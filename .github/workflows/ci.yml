@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  cpp:
+    name: C++ ${{ matrix.os }} / ${{ matrix.cxx }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, cxx: g++-13, cc: gcc-13 }
+          - { os: ubuntu-24.04, cxx: clang++-18, cc: clang-18 }
+          - { os: macos-14, cxx: clang++, cc: clang }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtest-dev libbenchmark-dev zlib1g-dev ninja-build
+      - name: Dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: brew install googletest google-benchmark ninja
+      - name: Configure
+        env: { CXX: "${{ matrix.cxx }}", CC: "${{ matrix.cc }}" }
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTICKFORGE_BUILD_PYTHON=OFF
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Benchmark smoke run
+        run: |
+          ./build/tf_bench --benchmark_min_time=0.05s
+          ./build/tf_latency
+
+  sanitizers:
+    name: ASan + UBSan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgtest-dev zlib1g-dev ninja-build
+      - run: >
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DTICKFORGE_SANITIZE=ON
+          -DTICKFORGE_BUILD_PYTHON=OFF -DTICKFORGE_BUILD_BENCH=OFF
+      - run: cmake --build build
+      - run: ctest --test-dir build --output-on-failure
+        env:
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: sudo apt-get update && sudo apt-get install -y zlib1g-dev
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install ".[dev]"
+      - name: pytest (synthetic data; real-data tests skip without `make data`)
+        run: python -m pytest -q
+      - name: Lint and strict typing
+        if: matrix.python == '3.12'
+        run: |
+          ruff check python tests scripts
+          ruff format --check python tests scripts
+          mypy
