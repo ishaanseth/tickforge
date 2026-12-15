@@ -59,6 +59,16 @@ std::vector<Event> generate_synthetic(const SyntheticConfig& cfg) {
     return s == Side::Buy ? bid0 : ask0;
   };
 
+  // Keep both sides alive so the simulation never degenerates: a side emptied
+  // by a sweep or a cancel is refilled one tick away from the other side.
+  auto ensure_side = [&](Side s, Timestamp ts) {
+    if (book.best(s)) return;
+    const Price px = reference_price(s);
+    const OrderId id = next_id++;
+    book.add(id, s, px, cfg.init_level_qty);
+    out.push_back(make(EventType::Add, ts, id, s, px, cfg.init_level_qty));
+  };
+
   const hawkes::Sample sample = hawkes::simulate(cfg.flow, cfg.horizon_s, cfg.seed);
   Timestamp last_ts = cfg.start_ns;
   for (std::size_t k = 0; k < sample.times.size(); ++k) {
@@ -74,14 +84,7 @@ std::vector<Event> generate_synthetic(const SyntheticConfig& cfg) {
       for (const Fill& f : fills) {
         out.push_back(make(EventType::Execute, ts, f.maker, opposite(side), 0, f.qty, match_no++));
       }
-      // Keep both sides alive so the simulation never degenerates.
-      if (!book.best(opposite(side))) {
-        const Side s = opposite(side);
-        const Price px = reference_price(s);
-        const OrderId id = next_id++;
-        book.add(id, s, px, cfg.init_level_qty);
-        out.push_back(make(EventType::Add, ts, id, s, px, cfg.init_level_qty));
-      }
+      ensure_side(opposite(side), ts);
     } else if (m == flow::kLimitBid || m == flow::kLimitAsk) {
       const Side side = m == flow::kLimitBid ? Side::Buy : Side::Sell;
       const Price best = reference_price(side);
@@ -122,6 +125,7 @@ std::vector<Event> generate_synthetic(const SyntheticConfig& cfg) {
         book.remove(id);
         out.push_back(make(EventType::Delete, ts, id, side, 0, 0));
       }
+      ensure_side(side, ts);
     }
   }
   return out;
