@@ -206,7 +206,7 @@ Notes: the latency numbers include the clock read itself, and the max is a singl
 
 ## Correctness: invariants and tests
 
-**C++ (GoogleTest, 36 tests)**, run in CI on gcc 13, clang 18, AppleClang (macOS 14) and under ASan + UBSan:
+**C++ (GoogleTest, 36 tests)**, run in CI on gcc 13, clang 18, AppleClang (GitHub's latest macOS runner) and under ASan + UBSan:
 
 - **Differential tests.** 20 random seeds of add/execute/cancel/replace sequences against a naive vector-based book; 30 seeds of random limit and market orders against a linear-scan reference matching engine, checking every fill and the conservation identity *submitted = resting + 2·traded + cancelled*.
 - **ITCH.** Message lengths against the specification, big-endian field decoding, encode/decode round trips for every message type, truncated input rejected, and a 60,000-message gzip file with symbol filtering.
