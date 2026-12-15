@@ -8,7 +8,7 @@ namespace tf {
 
 std::vector<SliceFill> run_schedule(const Event* events, std::size_t n, Side side, const Timestamp* times,
                                     const std::int64_t* qty, std::size_t m) {
-  Replayer rep(1 << 20);
+  Replayer rep(reserve_for(n));
   std::vector<SliceFill> out;
   out.reserve(m);
   std::size_t i = 0;
@@ -42,7 +42,7 @@ std::vector<SliceFill> run_schedule(const Event* events, std::size_t n, Side sid
 
 std::vector<std::int64_t> book_snapshots(const Event* events, std::size_t n, const Timestamp* grid,
                                          std::size_t m, std::size_t levels) {
-  Replayer rep(1 << 20);
+  Replayer rep(reserve_for(n));
   std::vector<std::int64_t> out(m * levels * 4, 0);
   std::size_t i = 0;
   for (std::size_t g = 0; g < m; ++g) {

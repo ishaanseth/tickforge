@@ -4,6 +4,7 @@
 // Every event is resolved against the book before it is applied (side, price,
 // remaining size, queue priority), which yields an analysis-ready "tape" and
 // lets the replayer check exchange invariants message by message.
+#include <algorithm>
 #include <cstdint>
 #include <vector>
 
@@ -70,6 +71,13 @@ struct ReplayStats {
   std::int64_t shares_executed = 0;
   std::int64_t shares_cancelled = 0;  // includes deletes and the removal half of replaces
 };
+
+// Initial order capacity for replaying `n_events` events. Resting orders are a
+// small fraction of the stream; the pool and id map grow if this is too small,
+// and over-reserving costs a large up-front allocation on short streams.
+inline std::size_t reserve_for(std::size_t n_events) noexcept {
+  return std::clamp<std::size_t>(n_events / 8, std::size_t{1} << 12, std::size_t{1} << 22);
+}
 
 class Replayer {
  public:

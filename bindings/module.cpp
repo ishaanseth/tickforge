@@ -165,7 +165,7 @@ PYBIND11_MODULE(_core, m) {
       "replay",
       [](const py::array& ev, bool tape) {
         const auto [p, n] = view<tf::Event>(ev);
-        tf::Replayer r(1 << 20);
+        tf::Replayer r(tf::reserve_for(n));
         std::vector<tf::TapeRow> rows;
         {
           py::gil_scoped_release rel;

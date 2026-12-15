@@ -31,7 +31,7 @@ constexpr double kScale = static_cast<double>(kPriceScale);
 
 BacktestResult run_backtest(const Event* events, std::size_t n, const BacktestConfig& cfg) {
   BacktestResult res;
-  Replayer rep(1 << 20);
+  Replayer rep(reserve_for(n));
   std::vector<TapeRow> rows;
   rows.reserve(4);
 
