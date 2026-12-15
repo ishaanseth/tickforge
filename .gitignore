@@ -1,0 +1,15 @@
+build/
+build-*/
+_skbuild/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.so
+# Market data is downloaded by `make data` and never committed.
+data/
+*.tfev
+*.gz
