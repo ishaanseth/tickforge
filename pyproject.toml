@@ -1,0 +1,52 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "tickforge"
+version = "0.1.0"
+description = "L3 limit order book replay, Hawkes order-flow models and queue-aware market making, with a C++20 core"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ishaan Seth" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5", "matplotlib>=3.8", "pandas>=2.1", "nbclient>=0.10", "ipykernel>=6"]
+
+[tool.scikit-build]
+cmake.version = ">=3.24"
+cmake.build-type = "Release"
+wheel.packages = ["python/tickforge"]
+build-dir = "build/{wheel_tag}"
+
+[tool.scikit-build.cmake.define]
+TICKFORGE_BUILD_TESTS = "OFF"
+TICKFORGE_BUILD_BENCH = "OFF"
+TICKFORGE_BUILD_TOOLS = "OFF"
+TICKFORGE_BUILD_PYTHON = "ON"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["realdata: needs the Nasdaq ITCH extract from `make data` (skipped when absent)", "slow: long-running"]
+addopts = "-ra"
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["python/tickforge", "tests", "scripts"]
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["python", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM", "RUF", "NPY", "PT"]
+ignore = ["N802", "N803", "N806", "N815", "S101", "S311", "RUF001", "RUF002", "RUF003"]
