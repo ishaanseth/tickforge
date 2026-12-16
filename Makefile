@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 notebooks clean
 
 all: build test
 
@@ -65,6 +65,13 @@ round2:           ## round 2: tune every idea on the 2019-20 days, then run the 
 	cd scripts/round2 && for s in "close" "open"; do $(PY) auction.py fit $$s; done
 	cd scripts/round2 && for m in leadlag flow latemom; do $(PY) $$m.py fit; done
 	cd scripts/round2 && $(PY) auction.py test close && $(PY) latemom.py test && $(PY) report.py
+
+data-french:      ## round 3: daily returns since 1926 from Kenneth French's data library -> data/french
+	cd scripts/round3 && $(PY) download.py
+
+round3:           ## round 3: tune five daily ideas on 1926-1999, then run the frozen rules once on 2000 onwards
+	cd scripts/round3 && $(PY) ideas.py fit all
+	cd scripts/round3 && $(PY) ideas.py test all && $(PY) report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
