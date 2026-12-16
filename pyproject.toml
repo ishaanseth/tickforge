@@ -14,6 +14,9 @@ dependencies = ["numpy>=1.26", "scipy>=1.11"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5", "matplotlib>=3.8", "pandas>=2.1", "nbclient>=0.10", "ipykernel>=6"]
+# Forecasting benchmark baselines. The DeepLOB-style model also needs PyTorch
+# (`pip install torch`), which is left out so CI stays small.
+research = ["scikit-learn>=1.4"]
 
 [tool.scikit-build]
 cmake.version = ">=3.24"
@@ -39,7 +42,7 @@ files = ["python/tickforge", "tests", "scripts"]
 plugins = []
 
 [[tool.mypy.overrides]]
-module = ["scipy.*", "matplotlib.*"]
+module = ["scipy.*", "matplotlib.*", "sklearn.*", "torch.*"]
 ignore_missing_imports = true
 
 [tool.ruff]

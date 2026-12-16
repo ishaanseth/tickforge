@@ -23,6 +23,15 @@ from .core import parse_itch, write_events
 BASE = "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/"
 DEFAULT_DATE = "07302019"
 DEFAULT_SYMBOLS = ("AAPL", "MSFT", "INTC", "CSCO")
+STUDY_DATES = ("07302019", "08302019")  # fit day, held-out test day
+
+# Nasdaq publishes no checksum next to these files. These are the sizes and md5
+# sums of the copies this repo's results were computed from (downloaded Dec 2026),
+# so a later download can at least be checked for being the same bytes.
+RECORDED: dict[str, tuple[int, str]] = {
+    "07302019": (3_662_140_094, "8744aba2ea125bfdde1a340ee2cea924"),
+    "08302019": (4_075_649_457, "5c8db179e4ea46ed26a93a6b3f9f5805"),
+}
 
 
 def file_name(date: str) -> str:
@@ -69,13 +78,22 @@ def fetch(date: str, out: Path) -> Path:
                 print(f"\r{name}: {done / 1e9:.2f} / {total / 1e9:.2f} GB", end="", file=sys.stderr)
         print(file=sys.stderr)
         part.rename(dest)
-    expected = _published_md5(url)
+    published = _published_md5(url)
+    recorded = RECORDED.get(date)
     actual = md5sum(dest)
-    meta = {"url": url, "md5": actual, "published_md5": expected, "bytes": dest.stat().st_size}
+    meta = {
+        "url": url,
+        "md5": actual,
+        "published_md5": published,
+        "recorded_md5": recorded[1] if recorded else None,
+        "bytes": dest.stat().st_size,
+    }
     (out / f"{date}.fetch.json").write_text(json.dumps(meta, indent=2))
+    expected = published or (recorded[1] if recorded else None)
     if expected is not None and expected != actual:
         raise RuntimeError(f"md5 mismatch for {dest}: expected {expected}, got {actual}")
-    print(f"md5 {actual} ({'matches published' if expected else 'no published checksum found'})")
+    how = "matches Nasdaq's published sum" if published else "matches the recorded sum" if recorded else "unchecked"
+    print(f"md5 {actual} ({how}; Nasdaq publishes no checksum for most files)")
     return dest
 
 
