@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 notebooks clean
 
 all: build test
 
@@ -57,6 +57,14 @@ strategy:         ## tune on 30 Jul, check on 30 Aug, then the frozen rules on 5
 	$(PY) scripts/strategy_search.py validate
 	$(PY) scripts/strategy_search.py test
 	$(PY) scripts/strategy_report.py
+
+scan: build       ## round 2: stream all 21 days through tf_scan, 4 at a time, into data/scan (about 170 GB of downloads, none kept)
+	for i in 1 2 3 4; do scripts/round2/scan_days.sh scripts/round2/days.txt & sleep 2; done; wait
+
+round2:           ## round 2: tune every idea on the 2019-20 days, then run the frozen rules on the test days (needs `make scan`)
+	cd scripts/round2 && for s in "close" "open"; do $(PY) auction.py fit $$s; done
+	cd scripts/round2 && for m in leadlag flow latemom; do $(PY) $$m.py fit; done
+	cd scripts/round2 && $(PY) auction.py test close && $(PY) latemom.py test && $(PY) report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py

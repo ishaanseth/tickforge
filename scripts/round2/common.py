@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "python"))
 
 from tickforge import costs  # noqa: E402
 
-SCAN = Path(os.environ.get("TICKFORGE_SCAN", "/home/user/scan"))
+SCAN = Path(os.environ.get("TICKFORGE_SCAN", str(ROOT / "data" / "scan")))
 OUT = ROOT / "results" / "round2"
 
 FIT_DAYS = [
