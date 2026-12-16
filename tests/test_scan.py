@@ -27,16 +27,18 @@ def _sym(s: str) -> bytes:
 
 
 def directory(locate: int, ts: int, sym: str) -> bytes:
-    return (
+    m = (
         _hdr("R", locate, ts)
         + _sym(sym)
         + b"QN"
         + struct.pack(">I", 100)
-        + b"NC  P"
-        + b"N1N"
+        + b"NC  P"  # round lots only, issue class, subtype, authenticity
+        + b"N 1N"  # short sale threshold, IPO flag, LULD tier, ETP flag
         + struct.pack(">I", 0)
         + b"N"
     )
+    assert len(m) == 39
+    return m
 
 
 def add(locate: int, ts: int, ref: int, side: str, qty: int, sym: str, px: int) -> bytes:
@@ -107,6 +109,7 @@ def scanned(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 def test_directory_and_noii(scanned: Path) -> None:
     dr = scan.read_directory(scanned)
+    assert dr.etp == ["N", "N"]
     assert dr.locate_of() == {"AAA": 1, "BBB": 2}
     n = scan.read(scanned, "noii.bin", scan.NOII_DTYPE)
     assert len(n) == 2
