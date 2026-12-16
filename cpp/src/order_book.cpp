@@ -122,6 +122,21 @@ Qty OrderBook::level_qty(Side side, Price price) const {
   return it == asks_.end() ? 0 : it->second.qty;
 }
 
+std::size_t OrderBook::depth_into(Side side, LevelView* out, std::size_t levels) const noexcept {
+  std::size_t k = 0;
+  auto collect = [&](const auto& m) {
+    for (auto it = m.begin(); it != m.end() && k < levels; ++it, ++k) {
+      out[k] = LevelView{it->first, it->second.qty, it->second.count};
+    }
+  };
+  if (side == Side::Buy) {
+    collect(bids_);
+  } else {
+    collect(asks_);
+  }
+  return k;
+}
+
 std::vector<LevelView> OrderBook::depth(Side side, std::size_t levels) const {
   std::vector<LevelView> out;
   out.reserve(levels);

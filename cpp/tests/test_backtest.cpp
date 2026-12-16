@@ -167,3 +167,44 @@ TEST(Execution, ScheduleWalksDepth) {
   EXPECT_NEAR(f[0].mid, 100.005, 1e-9);
   EXPECT_EQ(f[0].levels, 2);
 }
+
+// A zero fair-value table makes the micro-price policy identical to GLFT.
+TEST(Backtest, MicroPriceWithZeroTableEqualsGlft) {
+  const auto ev_ = tf::generate_synthetic(tftest::default_synth(120.0, 12));
+  BacktestConfig g;
+  g.start_ns = O;
+  g.end_ns = O + 120'000 * ms;
+  g.policy = tf::Policy::GLFT;
+  g.liquidate_at_end = false;
+  auto m = g;
+  m.policy = tf::Policy::MicroPrice;
+  m.imb_bins = 4;
+  m.spread_states = 2;
+  m.fair_adj.assign(8, 0.0);
+  const auto a = tf::run_backtest(ev_.data(), ev_.size(), g);
+  const auto b = tf::run_backtest(ev_.data(), ev_.size(), m);
+  ASSERT_GT(a.fills.size(), 5u);
+  ASSERT_EQ(a.fills.size(), b.fills.size());
+  EXPECT_DOUBLE_EQ(a.pnl, b.pnl);
+}
+
+// A large positive adjustment with price reading on never quotes the ask, so
+// every fill is a buy; a table of the wrong shape is rejected.
+TEST(Backtest, MicroPricePriceReadingPullsTheThreatenedSide) {
+  const auto ev_ = tf::generate_synthetic(tftest::default_synth(120.0, 12));
+  BacktestConfig m;
+  m.start_ns = O;
+  m.end_ns = O + 120'000 * ms;
+  m.policy = tf::Policy::MicroPrice;
+  m.liquidate_at_end = false;
+  m.max_inventory_lots = 1000;
+  m.imb_bins = 2;
+  m.spread_states = 1;
+  m.fair_adj = {0.02, 0.02};
+  m.adverse_threshold = 0.01;
+  const auto r = tf::run_backtest(ev_.data(), ev_.size(), m);
+  ASSERT_GT(r.fills.size(), 0u);
+  for (const auto& f : r.fills) EXPECT_EQ(f.side, static_cast<std::uint8_t>(Side::Buy));
+  m.fair_adj = {0.0};
+  EXPECT_THROW(tf::run_backtest(ev_.data(), ev_.size(), m), std::invalid_argument);
+}

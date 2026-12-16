@@ -18,7 +18,11 @@
 
 namespace tf {
 
-enum class Policy : std::int32_t { Symmetric = 0, AvellanedaStoikov = 1, GLFT = 2 };
+// MicroPrice: GLFT offsets around a fair value mid + adj(spread, imbalance) instead
+// of the mid, where adj is a lookup table fitted on earlier data (e.g. Stoikov's
+// 2018 micro-price). With `adverse_threshold` > 0 it also stops quoting the side
+// the table says is about to be picked off ("price reading").
+enum class Policy : std::int32_t { Symmetric = 0, AvellanedaStoikov = 1, GLFT = 2, MicroPrice = 3 };
 
 struct BacktestConfig {
   Timestamp start_ns = 0;
@@ -38,6 +42,13 @@ struct BacktestConfig {
   double taker_fee = 0.003;   // $/share paid when liquidating
   Price tick = kCentTick;
   bool liquidate_at_end = true;
+  // Policy::MicroPrice only. fair_adj[(s-1)*imb_bins + b] in $, for a spread of s
+  // ticks (s capped at spread_states) and level-1 imbalance bin b of
+  // Qb / (Qb + Qa) split into imb_bins equal bins.
+  std::vector<double> fair_adj;
+  int imb_bins = 0;
+  int spread_states = 0;
+  double adverse_threshold = 0.0;  // $; 0 disables price reading
 };
 
 #pragma pack(push, 1)

@@ -15,9 +15,12 @@
 #include "tickforge/backtest.hpp"
 #include "tickforge/event_io.hpp"
 #include "tickforge/execution.hpp"
+#include "tickforge/features.hpp"
 #include "tickforge/hawkes.hpp"
+#include "tickforge/hawkes_sumexp.hpp"
 #include "tickforge/itch.hpp"
 #include "tickforge/matching_engine.hpp"
+#include "tickforge/queue_reactive.hpp"
 #include "tickforge/quoting.hpp"
 #include "tickforge/replay.hpp"
 #include "tickforge/synthetic.hpp"
@@ -57,6 +60,21 @@ tf::hawkes::Params params(const py::array_t<double, py::array::c_style | py::arr
 using DArr = py::array_t<double, py::array::c_style | py::array::forcecast>;
 using IArr = py::array_t<std::int32_t, py::array::c_style | py::array::forcecast>;
 using LArr = py::array_t<std::int64_t, py::array::c_style | py::array::forcecast>;
+
+tf::hawkes::SumExpParams sumexp_params(const DArr& betas, const DArr& mu, const DArr& alpha) {
+  tf::hawkes::SumExpParams p;
+  p.dim = static_cast<int>(mu.size());
+  p.betas.assign(betas.data(), betas.data() + betas.size());
+  p.mu.assign(mu.data(), mu.data() + mu.size());
+  p.alpha.assign(alpha.data(), alpha.data() + alpha.size());
+  if (!p.valid()) throw std::invalid_argument("invalid sum-of-exponentials Hawkes parameters");
+  return p;
+}
+
+template <class T>
+py::array_t<T> vec_array(const std::vector<T>& v) {
+  return py::array_t<T>(static_cast<py::ssize_t>(v.size()), v.data());
+}
 
 py::dict stats_dict(const tf::ReplayStats& s, bool conserved) {
   py::dict d;
@@ -190,6 +208,32 @@ PYBIND11_MODULE(_core, m) {
       },
       "events"_a, "grid"_a, "levels"_a = 5);
   m.def(
+      "grid_features",
+      [](const py::array& ev, const LArr& grid, std::size_t levels) {
+        const auto [p, n] = view<tf::Event>(ev);
+        tf::GridFeatures f;
+        {
+          py::gil_scoped_release rel;
+          f = tf::grid_features(p, n, grid.data(), static_cast<std::size_t>(grid.size()), levels);
+        }
+        const auto rows = static_cast<py::ssize_t>(f.rows);
+        const auto L = static_cast<py::ssize_t>(levels);
+        py::array_t<std::int64_t> book({rows, 4 * L});
+        if (!f.book.empty()) std::memcpy(book.mutable_data(), f.book.data(), f.book.size() * sizeof(std::int64_t));
+        py::array_t<double> ofi({rows, L});
+        if (!f.ofi.empty()) std::memcpy(ofi.mutable_data(), f.ofi.data(), f.ofi.size() * sizeof(double));
+        py::dict d;
+        d["book"] = book;
+        d["ofi"] = ofi;
+        d["buy_volume"] = vec_array(f.buy_volume);
+        d["sell_volume"] = vec_array(f.sell_volume);
+        d["buy_trades"] = vec_array(f.buy_trades);
+        d["sell_trades"] = vec_array(f.sell_trades);
+        d["events"] = vec_array(f.events);
+        return d;
+      },
+      "events"_a, "grid"_a, "levels"_a = 10);
+  m.def(
       "run_schedule",
       [](const py::array& ev, int side, const LArr& times, const LArr& qty) {
         const auto [p, n] = view<tf::Event>(ev);
@@ -210,9 +254,14 @@ PYBIND11_MODULE(_core, m) {
       [](const py::array& ev, std::int64_t start_ns, std::int64_t end_ns, int policy, std::int64_t requote_ns,
          std::int64_t latency_ns, double gamma, double k, double A, double half_spread, double sigma_init,
          double sigma_halflife_s, std::int64_t order_size, int max_inventory_lots, double maker_rebate,
-         double taker_fee, bool liquidate_at_end) {
+         double taker_fee, bool liquidate_at_end, const DArr& fair_adj, int imb_bins, int spread_states,
+         double adverse_threshold) {
         const auto [p, n] = view<tf::Event>(ev);
         tf::BacktestConfig c;
+        c.fair_adj.assign(fair_adj.data(), fair_adj.data() + fair_adj.size());
+        c.imb_bins = imb_bins;
+        c.spread_states = spread_states;
+        c.adverse_threshold = adverse_threshold;
         c.start_ns = start_ns;
         c.end_ns = end_ns;
         c.policy = static_cast<tf::Policy>(policy);
@@ -250,7 +299,8 @@ PYBIND11_MODULE(_core, m) {
       "events"_a, "start_ns"_a, "end_ns"_a, "policy"_a = 0, "requote_ns"_a = 100'000'000,
       "latency_ns"_a = 100'000, "gamma"_a = 0.1, "k"_a = 100.0, "A"_a = 1.0, "half_spread"_a = 0.01,
       "sigma_init"_a = 0.01, "sigma_halflife_s"_a = 300.0, "order_size"_a = 100, "max_inventory_lots"_a = 10,
-      "maker_rebate"_a = 0.0, "taker_fee"_a = 0.003, "liquidate_at_end"_a = true);
+      "maker_rebate"_a = 0.0, "taker_fee"_a = 0.003, "liquidate_at_end"_a = true,
+      "fair_adj"_a = DArr(0), "imb_bins"_a = 0, "spread_states"_a = 0, "adverse_threshold"_a = 0.0);
 
   // ---- Hawkes ------------------------------------------------------------
   m.def(
@@ -307,6 +357,88 @@ PYBIND11_MODULE(_core, m) {
         return a;
       },
       "mu"_a, "alpha"_a, "beta"_a, "times"_a, "marks"_a);
+
+  // ---- sum-of-exponentials Hawkes ----------------------------------------
+  m.def(
+      "sumexp_loglik",
+      [](const DArr& betas, const DArr& mu, const DArr& alpha, const DArr& t, const IArr& mk, double T, bool grad) {
+        if (t.size() != mk.size()) throw std::invalid_argument("times and marks differ in length");
+        const auto p = sumexp_params(betas, mu, alpha);
+        std::vector<double> g;
+        double ll = 0;
+        {
+          py::gil_scoped_release rel;
+          ll = tf::hawkes::sumexp_loglik(p, t.data(), mk.data(), static_cast<std::size_t>(t.size()), T,
+                                         grad ? &g : nullptr);
+        }
+        return py::make_tuple(ll, vec_array(g));
+      },
+      "betas"_a, "mu"_a, "alpha"_a, "times"_a, "marks"_a, "T"_a, "grad"_a = true);
+  m.def(
+      "sumexp_loglik_bruteforce",
+      [](const DArr& betas, const DArr& mu, const DArr& alpha, const DArr& t, const IArr& mk, double T) {
+        const auto p = sumexp_params(betas, mu, alpha);
+        return tf::hawkes::sumexp_loglik_bruteforce(p, t.data(), mk.data(), static_cast<std::size_t>(t.size()), T);
+      },
+      "betas"_a, "mu"_a, "alpha"_a, "times"_a, "marks"_a, "T"_a);
+  m.def(
+      "sumexp_simulate",
+      [](const DArr& betas, const DArr& mu, const DArr& alpha, double T, std::uint64_t seed) {
+        const auto p = sumexp_params(betas, mu, alpha);
+        tf::hawkes::SumExpSample s;
+        {
+          py::gil_scoped_release rel;
+          s = tf::hawkes::sumexp_simulate(p, T, seed);
+        }
+        return py::make_tuple(vec_array(s.times), vec_array(s.marks));
+      },
+      "betas"_a, "mu"_a, "alpha"_a, "T"_a, "seed"_a = 1);
+  m.def(
+      "sumexp_compensator_increments",
+      [](const DArr& betas, const DArr& mu, const DArr& alpha, const DArr& t, const IArr& mk) {
+        const auto p = sumexp_params(betas, mu, alpha);
+        return vec_array(
+            tf::hawkes::sumexp_compensator_increments(p, t.data(), mk.data(), static_cast<std::size_t>(t.size())));
+      },
+      "betas"_a, "mu"_a, "alpha"_a, "times"_a, "marks"_a);
+
+  // ---- queue-reactive simulator --------------------------------------------
+  m.def(
+      "qr_simulate",
+      [](int bins, double bin_shares, const DArr& rates, const LArr& sizes, const LArr& size_offset,
+         const LArr& reinit, double theta, double tick, double mid0, double T, double step, std::uint64_t seed,
+         const LArr& reinit_new, const LArr& reinit_old) {
+        tf::qr::Model mdl;
+        mdl.bins = bins;
+        mdl.bin_shares = bin_shares;
+        mdl.rates.assign(rates.data(), rates.data() + rates.size());
+        mdl.sizes.assign(sizes.data(), sizes.data() + sizes.size());
+        mdl.size_offset.assign(size_offset.data(), size_offset.data() + size_offset.size());
+        mdl.reinit.assign(reinit.data(), reinit.data() + reinit.size());
+        mdl.reinit_new.assign(reinit_new.data(), reinit_new.data() + reinit_new.size());
+        mdl.reinit_old.assign(reinit_old.data(), reinit_old.data() + reinit_old.size());
+        mdl.theta = theta;
+        mdl.tick = tick;
+        if (!mdl.valid()) throw std::invalid_argument("invalid queue-reactive model");
+        tf::qr::Path path;
+        {
+          py::gil_scoped_release rel;
+          path = tf::qr::simulate(mdl, mid0, T, step, seed);
+        }
+        py::dict d;
+        d["mid"] = vec_array(path.grid_mid);
+        d["bid_q"] = vec_array(path.grid_bid_q);
+        d["ask_q"] = vec_array(path.grid_ask_q);
+        d["change_times"] = vec_array(path.change_times);
+        d["change_sign"] = vec_array(path.change_sign);
+        d["events"] = path.events;
+        d["limit"] = path.counts[0];
+        d["cancel"] = path.counts[1];
+        d["market"] = path.counts[2];
+        return d;
+      },
+      "bins"_a, "bin_shares"_a, "rates"_a, "sizes"_a, "size_offset"_a, "reinit"_a, "theta"_a, "tick"_a,
+      "mid0"_a, "T"_a, "step"_a, "seed"_a = 1, "reinit_new"_a = LArr(0), "reinit_old"_a = LArr(0));
 
   // ---- quoting -----------------------------------------------------------
   m.def(

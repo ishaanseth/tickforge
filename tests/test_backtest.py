@@ -11,8 +11,13 @@ from tickforge._dtypes import OPEN_NS
 S = 10**9
 
 
+# A non-trivial micro-price table (2 spread states x 4 imbalance buckets, $), antisymmetric.
+MICRO = {"fair_adj": (-0.004, -0.001, 0.001, 0.004, -0.006, -0.002, 0.002, 0.006), "imb_bins": 4, "spread_states": 2}
+
+
 def cfg(policy: tf.Policy, **kw: float) -> tf.BacktestConfig:
-    return tf.BacktestConfig(start_ns=OPEN_NS, end_ns=OPEN_NS + 600 * S, policy=policy, **kw)  # type: ignore[arg-type]
+    extra: dict[str, object] = dict(MICRO) if policy == tf.Policy.MICRO_PRICE else {}
+    return tf.BacktestConfig(start_ns=OPEN_NS, end_ns=OPEN_NS + 600 * S, policy=policy, **extra, **kw)  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize("policy", list(tf.Policy))

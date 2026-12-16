@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <optional>
+#include <stdexcept>
 
 #include "tickforge/quoting.hpp"
 #include "tickforge/replay.hpp"
@@ -30,6 +31,11 @@ constexpr double kScale = static_cast<double>(kPriceScale);
 }  // namespace
 
 BacktestResult run_backtest(const Event* events, std::size_t n, const BacktestConfig& cfg) {
+  if (cfg.policy == Policy::MicroPrice &&
+      (cfg.imb_bins < 1 || cfg.spread_states < 1 ||
+       cfg.fair_adj.size() != static_cast<std::size_t>(cfg.imb_bins) * static_cast<std::size_t>(cfg.spread_states))) {
+    throw std::invalid_argument("MicroPrice policy needs a fair_adj table of spread_states x imb_bins");
+  }
   BacktestResult res;
   Replayer rep(reserve_for(n));
   std::vector<TapeRow> rows;
@@ -122,18 +128,38 @@ BacktestResult run_backtest(const Event* events, std::size_t n, const BacktestCo
         break;
       }
       case Policy::GLFT: off = quoting::glft_asymptotic(q, sigma, cfg.gamma, cfg.k, cfg.A); break;
+      case Policy::MicroPrice: off = quoting::glft_asymptotic(q, sigma, cfg.gamma, cfg.k, cfg.A); break;
+    }
+    double center = *mid;
+    bool pull_bid = false;
+    bool pull_ask = false;
+    if (cfg.policy == Policy::MicroPrice) {
+      const Price bb0 = *rep.book().best_bid();
+      const Price ba0 = *rep.book().best_ask();
+      const double qb = static_cast<double>(rep.book().level_qty(Side::Buy, bb0));
+      const double qa = static_cast<double>(rep.book().level_qty(Side::Sell, ba0));
+      const double imb = qb + qa > 0.0 ? qb / (qb + qa) : 0.5;
+      const int b = std::clamp(static_cast<int>(imb * cfg.imb_bins), 0, cfg.imb_bins - 1);
+      const auto spread_ticks = static_cast<int>((ba0 - bb0 + cfg.tick / 2) / cfg.tick);
+      const int srow = std::clamp(spread_ticks, 1, cfg.spread_states) - 1;
+      const double adj = cfg.fair_adj[static_cast<std::size_t>(srow * cfg.imb_bins + b)];
+      center += adj;
+      if (cfg.adverse_threshold > 0.0) {
+        pull_ask = adj >= cfg.adverse_threshold;
+        pull_bid = adj <= -cfg.adverse_threshold;
+      }
     }
     const double tick = static_cast<double>(cfg.tick);
     // Round away from mid onto the tick grid; the epsilon stops 99.99 * 1e4 / 100
     // landing on 9998.999... and being floored a whole tick too far.
-    Price bid = static_cast<Price>(std::floor((*mid - off.bid) * kScale / tick + 1e-9)) * cfg.tick;
-    Price ask = static_cast<Price>(std::ceil((*mid + off.ask) * kScale / tick - 1e-9)) * cfg.tick;
+    Price bid = static_cast<Price>(std::floor((center - off.bid) * kScale / tick + 1e-9)) * cfg.tick;
+    Price ask = static_cast<Price>(std::ceil((center + off.ask) * kScale / tick - 1e-9)) * cfg.tick;
     const Price bb = *rep.book().best_bid();
     const Price ba = *rep.book().best_ask();
     bid = std::min(bid, ba - cfg.tick);
     ask = std::max(ask, bb + cfg.tick);
-    if (q >= cfg.max_inventory_lots) bid = 0;
-    if (q <= -cfg.max_inventory_lots) ask = 0;
+    if (q >= cfg.max_inventory_lots || pull_bid) bid = 0;
+    if (q <= -cfg.max_inventory_lots || pull_ask) ask = 0;
     const Price want[2] = {bid, ask};
     for (int si = 0; si < 2; ++si) {
       const VirtualOrder& o = vo[si];

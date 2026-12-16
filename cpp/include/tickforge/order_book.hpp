@@ -69,6 +69,8 @@ class OrderBook {
   }
   [[nodiscard]] Qty level_qty(Side side, Price price) const;
   [[nodiscard]] std::vector<LevelView> depth(Side side, std::size_t levels) const;
+  // Writes up to `levels` best levels of `side` into `out`; returns how many.
+  std::size_t depth_into(Side side, LevelView* out, std::size_t levels) const noexcept;
   [[nodiscard]] const Order* find(OrderId id) const noexcept;
   // Shares resting ahead of `id` in its level (strictly earlier priority).
   [[nodiscard]] Qty queue_ahead(OrderId id) const;

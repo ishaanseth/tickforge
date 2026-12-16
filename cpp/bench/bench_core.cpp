@@ -6,7 +6,9 @@
 #include <vector>
 
 #include "../tests/test_helpers.hpp"
+#include "tickforge/features.hpp"
 #include "tickforge/hawkes.hpp"
+#include "tickforge/hawkes_sumexp.hpp"
 #include "tickforge/itch.hpp"
 #include "tickforge/matching_engine.hpp"
 #include "tickforge/replay.hpp"
@@ -143,6 +145,43 @@ void BM_HawkesSimulate(benchmark::State& st) {
   st.SetItemsProcessed(n);
 }
 BENCHMARK(BM_HawkesSimulate)->Unit(benchmark::kMillisecond);
+
+// Multi-level OFI and book snapshots on a 100 ms grid, 10 levels, over a
+// simulated 30-minute session.
+void BM_GridFeatures(benchmark::State& st) {
+  const auto& ev = synthetic_day();
+  const tf::Timestamp t0 = ev.front().ts, t1 = ev.back().ts + 1;
+  std::vector<tf::Timestamp> grid;
+  for (tf::Timestamp t = t0; t < t1; t += 100'000'000) grid.push_back(t);
+  grid.push_back(t1);
+  for (auto _ : st) {
+    auto g = tf::grid_features(ev.data(), ev.size(), grid.data(), grid.size(), 10);
+    benchmark::DoNotOptimize(g.ofi.data());
+  }
+  st.SetItemsProcessed(st.iterations() * static_cast<std::int64_t>(ev.size()));
+}
+BENCHMARK(BM_GridFeatures)->Unit(benchmark::kMillisecond);
+
+// 6-d Hawkes with a 6-term exponential mixture per kernel (D*D*K = 216 kernel
+// weights): one log-likelihood pass, with and without the gradient.
+void BM_SumExpLoglik(benchmark::State& st) {
+  static const auto data = [] {
+    tf::hawkes::SumExpParams p;
+    p.dim = 6;
+    p.betas = {0.3, 3.0, 30.0, 300.0, 3000.0, 30000.0};
+    p.mu.assign(6, 2.0);
+    p.alpha.assign(6 * 6 * 6, 0.012);
+    return std::make_pair(p, tf::hawkes::sumexp_simulate(p, 300.0, 5));
+  }();
+  const auto& [p, s] = data;
+  std::vector<double> g;
+  for (auto _ : st) {
+    benchmark::DoNotOptimize(tf::hawkes::sumexp_loglik(p, s.times.data(), s.marks.data(), s.times.size(), 300.0,
+                                                        st.range(0) ? &g : nullptr));
+  }
+  st.SetItemsProcessed(st.iterations() * static_cast<std::int64_t>(s.times.size()));
+}
+BENCHMARK(BM_SumExpLoglik)->Arg(0)->Arg(1)->Unit(benchmark::kMillisecond);
 
 }  // namespace
 

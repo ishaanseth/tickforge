@@ -102,6 +102,7 @@ class Policy(IntEnum):
     SYMMETRIC = 0
     AVELLANEDA_STOIKOV = 1
     GLFT = 2
+    MICRO_PRICE = 3  # GLFT offsets around mid + micro-price adjustment (see microstructure.MicroPrice)
 
 
 @dataclass(frozen=True)
@@ -122,6 +123,13 @@ class BacktestConfig:
     maker_rebate: float = 0.0
     taker_fee: float = 0.003
     liquidate_at_end: bool = True
+    # MICRO_PRICE only: $ adjustment per (spread state, imbalance bucket), spread-major.
+    fair_adj: tuple[float, ...] = ()
+    imb_bins: int = 0
+    spread_states: int = 0
+    # Pull the quote on the side the fair value moved away from when |adj| >= this ($);
+    # 0 disables the filter.
+    adverse_threshold: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -157,6 +165,10 @@ def run_backtest(events: Records, cfg: BacktestConfig) -> BacktestResult:
         maker_rebate=cfg.maker_rebate,
         taker_fee=cfg.taker_fee,
         liquidate_at_end=cfg.liquidate_at_end,
+        fair_adj=np.asarray(cfg.fair_adj, dtype=np.float64),
+        imb_bins=cfg.imb_bins,
+        spread_states=cfg.spread_states,
+        adverse_threshold=cfg.adverse_threshold,
     )
     return BacktestResult(
         fills=_view(d["fills"], FILL_DTYPE),
