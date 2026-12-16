@@ -1,0 +1,59 @@
+{
+ "_note": "Frozen on 16 Dec 2026 from the 8 fit days by the rule in docs/round2_plan.md, before any test day was read. null means no grid point qualified, so the idea failed on the fit days and is not tested. Bar for the test: p < 0.05/8.",
+ "auction_close": {
+  "fit_daily": [
+   89.66583125000055,
+   1537.3762023000043,
+   231.98703695899488,
+   81.94783725399674,
+   18.043373464004013,
+   -562.9062868430002,
+   -82.6325957529986,
+   324.6639008820066
+  ],
+  "fit_trades": [
+   11,
+   16,
+   41,
+   30,
+   23,
+   37,
+   30,
+   27
+  ],
+  "min_edge_bps": 0,
+  "min_ratio": 1,
+  "q": 500,
+  "signal": "near",
+  "tau": "15:57:00"
+ },
+ "auction_open": null,
+ "flow": null,
+ "latemom": {
+  "decision": "15:30",
+  "direction": "reversal",
+  "fit_daily": [
+   -26.499505469998486,
+   179.732686899998,
+   31.99236035800122,
+   18.56764256799636,
+   101.93666742799931,
+   72.87652251900363,
+   68.94130803600244,
+   -332.08867105000115
+  ],
+  "fit_trades": [
+   20,
+   20,
+   20,
+   20,
+   20,
+   20,
+   20,
+   20
+  ],
+  "formation": "open",
+  "k": 10
+ },
+ "leadlag": null
+}

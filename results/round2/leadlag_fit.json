@@ -1,0 +1,283 @@
+{
+ "best_by_median": [
+  {
+   "days_up": 3,
+   "hold_s": 120,
+   "leader": "QQQ",
+   "median": -159.69739689999736,
+   "qualifies": false,
+   "thresh_bps": 16,
+   "total": -2748.3845215999804,
+   "trades_per_day": 15.25,
+   "window_s": 0.5
+  },
+  {
+   "days_up": 1,
+   "hold_s": 120,
+   "leader": "SPY",
+   "median": -166.70727210000354,
+   "qualifies": false,
+   "thresh_bps": 16,
+   "total": -2509.4357774999967,
+   "trades_per_day": 15.625,
+   "window_s": 0.5
+  },
+  {
+   "days_up": 1,
+   "hold_s": 30,
+   "leader": "QQQ",
+   "median": -202.97433294999036,
+   "qualifies": false,
+   "thresh_bps": 16,
+   "total": -2324.5211632999462,
+   "trades_per_day": 21.25,
+   "window_s": 0.5
+  },
+  {
+   "days_up": 1,
+   "hold_s": 120,
+   "leader": "QQQ",
+   "median": -375.8626518500036,
+   "qualifies": false,
+   "thresh_bps": 16,
+   "total": -6629.883949400003,
+   "trades_per_day": 28.375,
+   "window_s": 2
+  },
+  {
+   "days_up": 1,
+   "hold_s": 120,
+   "leader": "SPY",
+   "median": -386.39008995000495,
+   "qualifies": false,
+   "thresh_bps": 16,
+   "total": -6572.901516300013,
+   "trades_per_day": 29.5,
+   "window_s": 2
+  },
+  {
+   "days_up": 1,
+   "hold_s": 120,
+   "leader": "QQQ",
+   "median": -402.97974865000083,
+   "qualifies": false,
+   "thresh_bps": 16,
+   "total": -4181.410763300004,
+   "trades_per_day": 20.375,
+   "window_s": 1
+  },
+  {
+   "days_up": 0,
+   "hold_s": 120,
+   "leader": "SPY",
+   "median": -420.8262869500055,
+   "qualifies": false,
+   "thresh_bps": 16,
+   "total": -5035.652512100013,
+   "trades_per_day": 21.75,
+   "window_s": 1
+  },
+  {
+   "days_up": 0,
+   "hold_s": 30,
+   "leader": "SPY",
+   "median": -436.8811599499902,
+   "qualifies": false,
+   "thresh_bps": 16,
+   "total": -3910.8645022999654,
+   "trades_per_day": 21.625,
+   "window_s": 0.5
+  },
+  {
+   "days_up": 0,
+   "hold_s": 5,
+   "leader": "QQQ",
+   "median": -568.3640645499933,
+   "qualifies": false,
+   "thresh_bps": 16,
+   "total": -5392.015246099943,
+   "trades_per_day": 30.625,
+   "window_s": 0.5
+  },
+  {
+   "days_up": 0,
+   "hold_s": 5,
+   "leader": "SPY",
+   "median": -574.8110859999917,
+   "qualifies": false,
+   "thresh_bps": 16,
+   "total": -5549.947478099955,
+   "trades_per_day": 31.125,
+   "window_s": 0.5
+  }
+ ],
+ "days": [
+  "2019-01-30",
+  "2019-03-27",
+  "2019-07-30",
+  "2019-08-30",
+  "2019-10-18",
+  "2019-10-30",
+  "2019-12-30",
+  "2020-01-30"
+ ],
+ "frozen": null,
+ "grid_points": 128,
+ "idea": "leadlag",
+ "info": {
+  "2019-01-30": {
+   "snapshots": 234001,
+   "symbols": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CSCO",
+    "FB",
+    "GOOGL",
+    "INTC",
+    "IWM",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+   ]
+  },
+  "2019-03-27": {
+   "snapshots": 234001,
+   "symbols": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CSCO",
+    "FB",
+    "GOOGL",
+    "INTC",
+    "IWM",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+   ]
+  },
+  "2019-07-30": {
+   "snapshots": 234001,
+   "symbols": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CSCO",
+    "FB",
+    "GOOGL",
+    "INTC",
+    "IWM",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+   ]
+  },
+  "2019-08-30": {
+   "snapshots": 234001,
+   "symbols": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CSCO",
+    "FB",
+    "GOOGL",
+    "INTC",
+    "IWM",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+   ]
+  },
+  "2019-10-18": {
+   "snapshots": 234001,
+   "symbols": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CSCO",
+    "FB",
+    "GOOGL",
+    "INTC",
+    "IWM",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+   ]
+  },
+  "2019-10-30": {
+   "snapshots": 234001,
+   "symbols": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CSCO",
+    "FB",
+    "GOOGL",
+    "INTC",
+    "IWM",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+   ]
+  },
+  "2019-12-30": {
+   "snapshots": 234001,
+   "symbols": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CSCO",
+    "FB",
+    "GOOGL",
+    "INTC",
+    "IWM",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+   ]
+  },
+  "2020-01-30": {
+   "snapshots": 234001,
+   "symbols": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CSCO",
+    "FB",
+    "GOOGL",
+    "INTC",
+    "IWM",
+    "MSFT",
+    "NVDA",
+    "QQQ",
+    "SPY",
+    "TSLA"
+   ]
+  }
+ },
+ "qualifying": 0,
+ "share_of_points_with_positive_total": 0.0
+}

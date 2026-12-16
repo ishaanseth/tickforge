@@ -1,0 +1,188 @@
+{
+ "best_by_median": [
+  {
+   "days_up": 4,
+   "decision": "15:30",
+   "direction": "reversal",
+   "formation": "30",
+   "k": 10,
+   "median": 75.21212783900233,
+   "qualifies": false,
+   "total": 301.0970633660081,
+   "trades_per_day": 20.0
+  },
+  {
+   "days_up": 5,
+   "decision": "15:30",
+   "direction": "reversal",
+   "formation": "30",
+   "k": 25,
+   "median": 53.45512269800463,
+   "qualifies": false,
+   "total": -1015.5497650919774,
+   "trades_per_day": 50.0
+  },
+  {
+   "days_up": 6,
+   "decision": "15:30",
+   "direction": "reversal",
+   "formation": "open",
+   "k": 10,
+   "median": 50.46683419700183,
+   "qualifies": true,
+   "total": 115.45901128900132,
+   "trades_per_day": 20.0
+  },
+  {
+   "days_up": 5,
+   "decision": "15:00",
+   "direction": "momentum",
+   "formation": "60",
+   "k": 25,
+   "median": 20.081661486252436,
+   "qualifies": false,
+   "total": 437.55342069299786,
+   "trades_per_day": 50.0
+  },
+  {
+   "days_up": 4,
+   "decision": "15:00",
+   "direction": "momentum",
+   "formation": "60",
+   "k": 10,
+   "median": 18.613585079502354,
+   "qualifies": false,
+   "total": 600.098280419993,
+   "trades_per_day": 20.0
+  },
+  {
+   "days_up": 4,
+   "decision": "15:30",
+   "direction": "reversal",
+   "formation": "open",
+   "k": 25,
+   "median": 0.5701891335060836,
+   "qualifies": false,
+   "total": -241.27904254597638,
+   "trades_per_day": 50.0
+  },
+  {
+   "days_up": 3,
+   "decision": "15:00",
+   "direction": "momentum",
+   "formation": "30",
+   "k": 10,
+   "median": -5.845447249500165,
+   "qualifies": false,
+   "total": 360.3725577744997,
+   "trades_per_day": 20.0
+  },
+  {
+   "days_up": 4,
+   "decision": "15:30",
+   "direction": "reversal",
+   "formation": "60",
+   "k": 10,
+   "median": -7.8766300739982,
+   "qualifies": false,
+   "total": -488.8035892460036,
+   "trades_per_day": 20.0
+  },
+  {
+   "days_up": 3,
+   "decision": "15:45",
+   "direction": "momentum",
+   "formation": "open",
+   "k": 25,
+   "median": -23.464071580753128,
+   "qualifies": false,
+   "total": -449.73897702250065,
+   "trades_per_day": 50.0
+  },
+  {
+   "days_up": 2,
+   "decision": "15:50",
+   "direction": "momentum",
+   "formation": "30",
+   "k": 10,
+   "median": -26.36809567500012,
+   "qualifies": false,
+   "total": -492.6038239730028,
+   "trades_per_day": 20.0
+  }
+ ],
+ "days": [
+  "2019-01-30",
+  "2019-03-27",
+  "2019-07-30",
+  "2019-08-30",
+  "2019-10-18",
+  "2019-10-30",
+  "2019-12-30",
+  "2020-01-30"
+ ],
+ "frozen": {
+  "decision": "15:30",
+  "direction": "reversal",
+  "fit_daily": [
+   -26.499505469998486,
+   179.732686899998,
+   31.99236035800122,
+   18.56764256799636,
+   101.93666742799931,
+   72.87652251900363,
+   68.94130803600244,
+   -332.08867105000115
+  ],
+  "fit_trades": [
+   20,
+   20,
+   20,
+   20,
+   20,
+   20,
+   20,
+   20
+  ],
+  "formation": "open",
+  "k": 10
+ },
+ "grid_points": 48,
+ "idea": "latemom",
+ "info": {
+  "2019-01-30": {
+   "symbols": 176,
+   "with_close": 123
+  },
+  "2019-03-27": {
+   "symbols": 176,
+   "with_close": 121
+  },
+  "2019-07-30": {
+   "symbols": 179,
+   "with_close": 124
+  },
+  "2019-08-30": {
+   "symbols": 179,
+   "with_close": 123
+  },
+  "2019-10-18": {
+   "symbols": 180,
+   "with_close": 125
+  },
+  "2019-10-30": {
+   "symbols": 180,
+   "with_close": 127
+  },
+  "2019-12-30": {
+   "symbols": 181,
+   "with_close": 152
+  },
+  "2020-01-30": {
+   "symbols": 182,
+   "with_close": 129
+  }
+ },
+ "qualifying": 1,
+ "share_of_points_with_positive_total": 0.10416666666666667
+}

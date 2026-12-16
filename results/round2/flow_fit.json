@@ -1,0 +1,173 @@
+{
+ "best_by_median": [
+  {
+   "days_up": 3,
+   "direction": "momentum",
+   "feature": "return",
+   "hold_min": 30,
+   "k": 1,
+   "median": -1915.8370037124855,
+   "qualifies": false,
+   "total": -22965.331956831007,
+   "trades_per_day": 660.0,
+   "window_min": 30
+  },
+  {
+   "days_up": 3,
+   "direction": "momentum",
+   "feature": "return",
+   "hold_min": 60,
+   "k": 1,
+   "median": -3577.244472922994,
+   "qualifies": false,
+   "total": -42823.401925331986,
+   "trades_per_day": 600.0,
+   "window_min": 30
+  },
+  {
+   "days_up": 0,
+   "direction": "momentum",
+   "feature": "ofi",
+   "hold_min": 60,
+   "k": 1,
+   "median": -4305.608917793503,
+   "qualifies": false,
+   "total": -36363.90388391394,
+   "trades_per_day": 600.0,
+   "window_min": 1
+  },
+  {
+   "days_up": 0,
+   "direction": "momentum",
+   "feature": "signed_volume",
+   "hold_min": 60,
+   "k": 1,
+   "median": -4446.384380127489,
+   "qualifies": false,
+   "total": -36931.01873491495,
+   "trades_per_day": 600.0,
+   "window_min": 1
+  },
+  {
+   "days_up": 0,
+   "direction": "reversal",
+   "feature": "signed_volume",
+   "hold_min": 60,
+   "k": 1,
+   "median": -4606.787116625514,
+   "qualifies": false,
+   "total": -38763.06552497803,
+   "trades_per_day": 600.0,
+   "window_min": 1
+  },
+  {
+   "days_up": 0,
+   "direction": "momentum",
+   "feature": "signed_volume",
+   "hold_min": 30,
+   "k": 1,
+   "median": -4922.756623788984,
+   "qualifies": false,
+   "total": -40113.53509431095,
+   "trades_per_day": 660.0,
+   "window_min": 1
+  },
+  {
+   "days_up": 0,
+   "direction": "momentum",
+   "feature": "ofi",
+   "hold_min": 15,
+   "k": 1,
+   "median": -5110.203211010497,
+   "qualifies": false,
+   "total": -44113.36907361001,
+   "trades_per_day": 662.0,
+   "window_min": 1
+  },
+  {
+   "days_up": 0,
+   "direction": "momentum",
+   "feature": "ofi",
+   "hold_min": 30,
+   "k": 1,
+   "median": -5224.118759181491,
+   "qualifies": false,
+   "total": -44274.93949785601,
+   "trades_per_day": 660.0,
+   "window_min": 1
+  },
+  {
+   "days_up": 0,
+   "direction": "momentum",
+   "feature": "ofi",
+   "hold_min": 5,
+   "k": 1,
+   "median": -5289.1890221424965,
+   "qualifies": false,
+   "total": -44553.674845014044,
+   "trades_per_day": 662.0,
+   "window_min": 1
+  },
+  {
+   "days_up": 0,
+   "direction": "momentum",
+   "feature": "signed_volume",
+   "hold_min": 5,
+   "k": 1,
+   "median": -5290.65218197449,
+   "qualifies": false,
+   "total": -41721.09258980096,
+   "trades_per_day": 662.0,
+   "window_min": 1
+  }
+ ],
+ "days": [
+  "2019-01-30",
+  "2019-03-27",
+  "2019-07-30",
+  "2019-08-30",
+  "2019-10-18",
+  "2019-10-30",
+  "2019-12-30",
+  "2020-01-30"
+ ],
+ "frozen": null,
+ "grid_points": 288,
+ "idea": "flow",
+ "info": {
+  "2019-01-30": {
+   "snapshots": 23401,
+   "symbols": 176
+  },
+  "2019-03-27": {
+   "snapshots": 23401,
+   "symbols": 176
+  },
+  "2019-07-30": {
+   "snapshots": 23401,
+   "symbols": 179
+  },
+  "2019-08-30": {
+   "snapshots": 23401,
+   "symbols": 179
+  },
+  "2019-10-18": {
+   "snapshots": 23401,
+   "symbols": 180
+  },
+  "2019-10-30": {
+   "snapshots": 23401,
+   "symbols": 180
+  },
+  "2019-12-30": {
+   "snapshots": 23401,
+   "symbols": 181
+  },
+  "2020-01-30": {
+   "snapshots": 23401,
+   "symbols": 182
+  }
+ },
+ "qualifying": 0,
+ "share_of_points_with_positive_total": 0.0
+}
