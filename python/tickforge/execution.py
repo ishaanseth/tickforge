@@ -71,3 +71,85 @@ def integer_schedule(trades: F64, lot: int = 100) -> npt.NDArray[np.int64]:
     cum[-1] = total
     out: npt.NDArray[np.int64] = np.diff(np.concatenate([[0], cum])) * lot
     return out
+
+
+# ---------------------------------------------------------------------------
+# Transient impact (Obizhaeva-Wang, Alfonsi-Schied, Gatheral)
+# ---------------------------------------------------------------------------
+#
+# A trade of v shares at time s moves the price at t >= s by v * G(t - s). For a
+# schedule v_1..v_N executed at t_1..t_N, each trade pays the impact left by the
+# earlier ones and half of its own, so the expected cost over the arrival price is
+#     C(v) = 1/2 v' Gamma v,   Gamma_ij = G(|t_i - t_j|).
+# Gatheral (2010) shows a decay kernel admits no price manipulation when Gamma is
+# positive definite; convex decreasing kernels satisfy this (Alfonsi, Schied &
+# Slynko 2012). The cost-minimising schedule selling X is then
+#     v* = X Gamma^{-1} 1 / (1' Gamma^{-1} 1).
+# For an exponential kernel (Obizhaeva & Wang 2013) v* puts blocks at both ends
+# and trades evenly in between; a power-law kernel front- and back-loads less.
+
+
+@dataclass(frozen=True)
+class DecayKernel:
+    kind: str  # "exponential" or "power"
+    G0: float  # $ per share at lag 0
+    scale_s: float  # exponential: 1/rho; power: tau0
+    exponent: float = 0.0  # power only: G(t) = G0 (1 + t/tau0)^-exponent
+
+    def __call__(self, tau: npt.ArrayLike) -> F64:
+        t = np.abs(np.asarray(tau, dtype=np.float64))
+        if self.kind == "exponential":
+            out: F64 = self.G0 * np.exp(-t / self.scale_s)
+        elif self.kind == "power":
+            out = self.G0 * (1.0 + t / self.scale_s) ** (-self.exponent)
+        else:
+            raise ValueError(self.kind)
+        return out
+
+
+def fit_decay_kernel(lags_s: npt.ArrayLike, G: npt.ArrayLike, kind: str, tau0_s: float | None = None) -> DecayKernel:
+    """Least-squares fit of log G on the lags (exponential) or log(1 + lag/tau0) (power).
+
+    For the power law tau0 defaults to the smallest positive lag, so the fit
+    stays a linear regression.
+    """
+    lag = np.asarray(lags_s, dtype=np.float64)
+    g = np.asarray(G, dtype=np.float64)
+    ok = (g > 0) & np.isfinite(g) & (lag >= 0)
+    lag, g = lag[ok], g[ok]
+    if kind == "exponential":
+        slope, icpt = np.polyfit(lag, np.log(g), 1)
+        return DecayKernel("exponential", float(np.exp(icpt)), float(-1.0 / min(slope, -1e-12)))
+    tau0 = float(tau0_s if tau0_s is not None else lag[lag > 0].min())
+    slope, icpt = np.polyfit(np.log1p(lag / tau0), np.log(g), 1)
+    return DecayKernel("power", float(np.exp(icpt)), tau0, float(max(-slope, 0.0)))
+
+
+def impact_matrix(kernel: DecayKernel, times_s: npt.ArrayLike) -> F64:
+    t = np.asarray(times_s, dtype=np.float64)
+    out: F64 = kernel(np.subtract.outer(t, t))
+    return out
+
+
+@dataclass(frozen=True)
+class TransientSchedule:
+    times_s: F64
+    trades: F64  # shares per slice, sums to X
+    cost: float  # $ under the kernel it was optimised for
+    min_eigenvalue: float  # of Gamma; > 0 means no price manipulation on this grid
+
+
+def transient_cost(kernel: DecayKernel, times_s: npt.ArrayLike, trades: npt.ArrayLike) -> float:
+    v = np.asarray(trades, dtype=np.float64)
+    return float(0.5 * v @ impact_matrix(kernel, times_s) @ v)
+
+
+def optimal_transient_schedule(kernel: DecayKernel, X: float, times_s: npt.ArrayLike) -> TransientSchedule:
+    t = np.asarray(times_s, dtype=np.float64)
+    gam = impact_matrix(kernel, t)
+    lam_min = float(np.linalg.eigvalsh(gam).min())
+    if lam_min <= 0:
+        raise ValueError(f"impact matrix is not positive definite (min eigenvalue {lam_min:.3g})")
+    w = np.linalg.solve(gam, np.ones(len(t)))
+    v = X * w / w.sum()
+    return TransientSchedule(t, v, float(0.5 * v @ gam @ v), lam_min)

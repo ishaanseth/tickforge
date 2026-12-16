@@ -197,3 +197,118 @@ def flow_from_tape(
         rank = (np.arange(len(t)) - first_idx[grp - 1]).astype(np.float64)
     secs = (t - t0_ns).astype(np.float64) / 1e9 + rank * 1e-10
     return secs, m
+
+
+# --------------------------------------------------------------------------
+# Sum-of-exponentials kernels on a fixed decay grid (concave likelihood).
+# --------------------------------------------------------------------------
+
+DEFAULT_BETAS: F64 = np.array([0.1, 1.0, 10.0, 100.0, 1_000.0, 10_000.0])
+
+
+@dataclass(frozen=True)
+class SumExpParams:
+    """phi_ij(t) = sum_k alpha[i, j, k] * beta_k * exp(-beta_k t); ||phi_ij|| = alpha[i, j].sum()."""
+
+    betas: F64  # (K,)
+    mu: F64  # (D,)
+    alpha: F64  # (D, D, K)
+
+    @property
+    def dim(self) -> int:
+        return len(self.mu)
+
+    def branching_matrix(self) -> F64:
+        out: F64 = self.alpha.sum(axis=2)
+        return out
+
+    def spectral_radius(self) -> float:
+        return float(np.max(np.abs(np.linalg.eigvals(self.branching_matrix()))))
+
+    def kernel(self, t: npt.ArrayLike) -> F64:
+        """phi_ij(t) for each t: shape (len(t), D, D)."""
+        tt = np.atleast_1d(np.asarray(t, dtype=np.float64))
+        w = self.betas[None, :] * np.exp(-np.outer(tt, self.betas))  # (n, K)
+        out: F64 = np.einsum("ijk,nk->nij", self.alpha, w)
+        return out
+
+
+@dataclass(frozen=True)
+class SumExpFit:
+    params: SumExpParams
+    loglik: float
+    n_events: int
+    converged: bool
+    message: str
+
+    @property
+    def n_params(self) -> int:
+        return self.params.dim + self.params.alpha.size
+
+    @property
+    def aic(self) -> float:
+        return 2 * self.n_params - 2 * self.loglik
+
+
+def sumexp_loglik(p: SumExpParams, times: F64, marks: I32, T: float) -> float:
+    ll, _ = _core.sumexp_loglik(p.betas, p.mu, p.alpha.ravel(), times, marks, T, grad=False)
+    return float(ll)
+
+
+def sumexp_simulate(p: SumExpParams, T: float, seed: int = 1) -> tuple[F64, I32]:
+    t, m = _core.sumexp_simulate(p.betas, p.mu, p.alpha.ravel(), T, seed)
+    return t, m.astype(np.int32)
+
+
+def sumexp_compensator_increments(p: SumExpParams, times: F64, marks: I32) -> F64:
+    return _core.sumexp_compensator_increments(p.betas, p.mu, p.alpha.ravel(), times, marks)
+
+
+def fit_sumexp(
+    times: F64,
+    marks: I32,
+    T: float,
+    dim: int,
+    betas: npt.ArrayLike = DEFAULT_BETAS,
+    max_iter: int = 2000,
+) -> SumExpFit:
+    """MLE of (mu, alpha) with the decay grid fixed.
+
+    The intensity is linear in the parameters, so the negative log-likelihood is
+    convex and L-BFGS-B on the box [0, inf) finds the global optimum (no log
+    reparametrisation, no local optima from the decay rates).
+    """
+    times = np.ascontiguousarray(times, dtype=np.float64)
+    marks = np.ascontiguousarray(marks, dtype=np.int32)
+    b = np.ascontiguousarray(betas, dtype=np.float64)
+    if times.shape != marks.shape:
+        raise ValueError("times and marks must have the same length")
+    if np.any(np.diff(times) < 0):
+        raise ValueError("times must be non-decreasing")
+    D, K = dim, len(b)
+    counts = np.bincount(marks, minlength=D).astype(float)
+    mu0 = np.maximum(counts / T, 1e-6) * 0.5
+    alpha0 = np.full(D * D * K, 0.5 / (D * K))
+    x0 = np.concatenate([mu0, alpha0])
+    scale = max(len(times), 1)
+    lo_mu = 1e-9
+
+    def f(x: F64) -> tuple[float, F64]:
+        mu = np.maximum(x[:D], lo_mu)
+        ll, g = _core.sumexp_loglik(b, mu, np.maximum(x[D:], 0.0), times, marks, T, grad=True)
+        if not np.isfinite(ll):
+            return 1e30, np.zeros_like(x)
+        return -ll / scale, -np.asarray(g) / scale
+
+    bounds = [(lo_mu, None)] * D + [(0.0, None)] * (D * D * K)
+    res = optimize.minimize(
+        f, x0, jac=True, method="L-BFGS-B", bounds=bounds, options={"maxiter": max_iter, "ftol": 1e-12}
+    )
+    p = SumExpParams(betas=b, mu=np.maximum(res.x[:D], lo_mu), alpha=np.maximum(res.x[D:], 0.0).reshape(D, D, K))
+    return SumExpFit(
+        params=p,
+        loglik=float(-res.fun * scale),
+        n_events=len(times),
+        converged=bool(res.success),
+        message=str(res.message),
+    )
