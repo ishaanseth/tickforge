@@ -17,16 +17,19 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **The queue-reactive model of Huang, Lehalle & Rosenbaum fails here**, generating less than half the observed price moves on INTC and CSCO.
 - **Every market-making policy loses money on the held-out day**, because fills are adversely selected: 1 s markouts are −0.35 to −0.76 c/share. Using the micro-price to stop quoting the side about to be picked off cuts the loss per share by about 70% against GLFT for MSFT and CSCO, but does not make it positive.
 - **No strategy tested here reliably makes money.** A queue-aware maker tuned on 30 Jul, checked on 30 Aug and frozen in a commit loses on five untouched days without a rebate. Only INTC at 10 µs latency ends ahead, by $323 with Nasdaq's top rebate tier, which is not significant across five days.
+- **Eight ideas, still no reliable edge.** Round 2 scanned every Nasdaq stock on 21 days, tuned five more ideas (auction imbalances, index lead-lag, intraday flow, late-day reversal) on 2019-20 and tested the two that qualified once on 13 days from 2021 to 2026. Both end ahead ($2,041 and $1,282), but each total comes from one day and neither is significant.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (60 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (67 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
 make data-strategy # five more Nasdaq days, used once as the strategy's test
 make strategy     # tune, validate, freeze-check and test the queue-aware maker -> results/strategy/
+make scan         # round 2: every stock on 21 Nasdaq days through tf_scan (about 170 GB streamed, none kept)
+make round2       # round 2: tune eight ideas on 2019-20, test the frozen rules once -> results/round2/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -43,6 +46,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [What is modelled](#what-is-modelled)
 - [Results on real Nasdaq data](#results-on-real-nasdaq-data)
 - [Can it make money? A pre-registered strategy test](#can-it-make-money-a-pre-registered-strategy-test)
+- [Round 2: more days, more ideas, the same test](#round-2-more-days-more-ideas-the-same-test)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -475,6 +479,58 @@ The first version also filled our order when a hidden execution printed at our o
 
 ---
 
+## Round 2: more days, more ideas, the same test
+
+**None of the eight ideas makes money in a way you could rely on.** The two rules that survived tuning both end ahead on the 13 test days, the closing auction rule by $2,041 and the late-day reversal by $1,282, but each is up on fewer than half the days, each total comes from a single good day, and neither is close to significant (p = 0.23 and 0.24 against a bar of 0.0063).
+
+The market-making rules above lost on unseen days, so round 2 widened the search: every stock instead of four, 21 trading days instead of 7, and five new ideas that take liquidity or trade the auctions. The protocol was the same, and it was written down before any fitting.
+
+### The protocol
+
+- **Data.** Nasdaq's public server also holds full TotalView-ITCH days from 2021, December 2025 and May to June 2026. The 8 days of 2019-20 are used to tune; the 13 later days (2021-07-13, 2021-08-13, 2025-12-08 to 12, 2025-12-16 to 18, 2026-05-15, 2026-05-18, 2026-06-12) are used once to test. The test days are years after the fit days, so the test also asks whether an edge outlived a change in the market.
+- **One pass over every stock.** [`tf_scan`](cpp/tools/tf_scan.cpp) rebuilds every stock's book from each day's file and writes the auction imbalance messages with the book 1 ms and 100 ms after each, every opening and closing cross with the book just before it, and top-of-book and cumulative flow snapshots every second for about 200 names and every 100 ms for 15. [`tickforge.scan`](python/tickforge/scan.py) reads them.
+- **Costs, with no rebate.** $0.0030 a share to take liquidity, $0.0016 a share in the closing cross and $0.0015 in the opening cross (Nasdaq's highest tiers), the SEC Section 31 fee at the rate in force on each day ($0 from 14 May 2025, $20.60 per million from 4 Apr 2026), and a FINRA trading activity fee set above any published rate.
+- **Written down first.** [`docs/round2_plan.md`](docs/round2_plan.md) fixes the ideas, each grid, how a rule is chosen and the pass bar. It was committed before fitting; the changes made later are listed at its end with their reasons, and none was made after a test day was read.
+- **Chosen on the fit days only.** A grid point qualifies if it trades on at least 6 of the 8 days, averages at least 20 trades a day and makes money on at least 6 days. The qualifying point with the highest median daily profit is frozen. The frozen rules were committed (`7b06858`) before any test day was read.
+- **Tested once.** A rule makes money only if its total test profit is positive, it is up on more than half the test days and a one-sided t-test of daily profit gives p below 0.05 / 8, because eight ideas have been tried in all (the three from round 1 and five here).
+
+### The ideas
+
+1. **Closing auction imbalance.** From 15:55 Nasdaq publishes, every second, the shares left unmatched in the closing cross and the price it would print at now. Buy at the ask when buyers are unmatched (sell at the bid when sellers are) and close in the cross. After 15:55 only imbalance-only orders can be added, which fill only if the imbalance is still on our side at the close; otherwise the position is closed after the cross at the bid minus a cent.
+2. **Opening auction imbalance.** The same at 9:28 to 9:30, out in the opening cross.
+3. **Index lead-lag.** When QQQ or SPY has moved over the last 0.5 to 5 s and a large stock has not, trade the stock 100 ms later and hold 1 s to 2 min.
+4. **Intraday flow momentum or reversal.** Every minute, rank about 200 names by return, signed volume or order-flow imbalance over the last 1 to 30 minutes and trade the top and bottom names for 5 to 60 minutes.
+5. **Late-day momentum or reversal, out in the close.** Gao, Han, Li and Zhou (2018) find that the market's last half hour tends to continue its earlier move. At 15:00 to 15:50, rank names by their return so far and trade the top and bottom 10 or 25, closing every position in the closing cross to pay the cross fee instead of a second spread. This idea was added before fitting, when the others looked likely to fail.
+
+### Results on the 13 test days
+
+<!-- begin:round2 -->
+| Idea | Grid points | Qualify on fit days | Fit P&L of chosen rule | Test P&L | Test days > 0 | p (one-sided) | Makes money? |
+|---|---:|---:|---:|---:|---:|---:|:---:|
+| Closing auction imbalance | 1,620 | 4 | $1,638 | $2,041 | 6 of 13 | 0.232 | no |
+| Opening auction imbalance | 810 | 0 | not tested | | | | no |
+| Index lead-lag | 128 | 0 | not tested | | | | no |
+| Intraday flow momentum or reversal | 288 | 0 | not tested | | | | no |
+| Late-day momentum or reversal, out in the close | 48 | 1 | $115 | $1,282 | 4 of 13 | 0.239 | no |
+<!-- end:round2 -->
+
+![Daily P&L of the two frozen round 2 rules on the 13 test days](docs/figures/round2_test.png)
+
+[`results/round2/report.md`](results/round2/report.md) is written by [`scripts/round2/report.py`](scripts/round2/report.py) from the `*_fit.json` and `*_test.json` files beside it; [`frozen.json`](results/round2/frozen.json) holds the two rules exactly as committed before the test, and `source_md5.json` the checksum of every day's file.
+
+- **Both totals rest on one day.** The closing auction rule made $2,503 on 17 Dec 2025 and lost $461 over the other 12 days; its median day lost $25. The late-day rule made $1,531 on 18 May 2026 and lost $249 over the other 12; its median day lost $67. With the day-to-day spread seen here ($750 and $486), about 140 to 150 test days would be needed for these averages to clear the bar, if they are real at all.
+- **The closing auction rule does what it was built to do.** It made 627 trades, about 48 a day, and 75% of them were closed in the cross by imbalance-only orders; the rest were closed after the cross at the bid minus a cent. On the fit days it made $1,638, $1,460 of it from trades closed in the cross. On the test days it averaged about $3 a trade, which is small next to the noise from one stock's last few minutes.
+- **The opening auction is too thin.** The best opening settings were up on 7 or 8 of the 8 fit days, but found only 2 to 7 trades a day, so none qualified. 23% of the 810 settings made money on the fit days.
+- **Crossing the spread loses.** Index lead-lag lost at all 128 settings (the best lost $2,324 over 8 days): by the time a stock lags QQQ or SPY by enough to see on Nasdaq's own book, paying the spread and $0.003 a share twice costs more than the catch-up. Intraday flow momentum and reversal lost at all 288 settings, by at least $23,000 over 8 days, because each round trip pays the spread plus $0.006 a share in fees, and the signals predict a smaller move than that.
+
+### What round 2 does not show
+
+- **One venue.** The signals and fills use Nasdaq's book only, not the consolidated quote, and imbalance-only fills assume our order is filled whenever the final imbalance is on our side and at least our size.
+- **No feedback.** Our orders never change the replayed flow or the auction, which flatters every result.
+- **A small, uneven test set.** 13 days spread over five years can hold one unusual day, and here each result does. A positive total on these days is a reason to collect more days, not a reason to trade.
+
+---
+
 ## The core models on real AAPL
 
 Source: `python scripts/make_figures.py --source real --symbol AAPL` on 30 Jul 2019; every number is in [`results/real/aapl.json`](results/real/aapl.json). Notebooks 01 and 02 run the same code with more detail.
@@ -609,13 +665,14 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 60 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 67 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
 - **No look-ahead in the forecasting features**: changing the book after row $t$ leaves every feature at or before $t$ unchanged.
 - Exact GLFT against the closed form and the finite-horizon solution converging to the stationary one; Almgren-Chriss (zero risk aversion is TWAP, the frontier trades cost for variance, integer rounding keeps the total); no look-ahead through the Python API; P&L attribution summing to the reported P&L.
 - The maker's record layout against C++, the SEC fee rate switching on its published dates, and P&L rising exactly with the rebate times volume.
+- `tf_scan` on a hand-built ITCH day: the stock directory, imbalance messages with the book 1 ms and 100 ms later, the cross with the book before it, and signed volume in the snapshots; round 2's fees, trade walk, qualifying rule and auction trade arithmetic.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -649,6 +706,7 @@ All three are executed in place by `make notebooks`, so the committed outputs ar
 - **Hidden liquidity.** Non-displayed orders and midpoint executions appear in ITCH only as trades; they are counted in the audit but not modelled in queue position.
 - **Executions away from the queue front.** Up to 0.74% of visible executions per symbol-day hit an order that was not first in its queue. The cause is not identified; the backtests are unaffected because a virtual order only fills after the shares ahead of it trade.
 - **Every market-making policy loses.** The 100 ms quoting backtest has no queue-position management, a single fixed latency and flat fees. The queue-aware maker adds those, plus real 2019 fees, and still only breaks even with the top rebate tier on five test days; see [Can it make money?](#can-it-make-money-a-pre-registered-strategy-test).
+- **Round 2's two positive totals are not edges.** Each rests on one of 13 test days; see [Round 2](#round-2-more-days-more-ideas-the-same-test).
 - **The queue-reactive model does not reproduce price dynamics** for these stocks; it is included as a calibrated negative result, not a simulator to rely on.
 - **The micro-price helps only on event time.** On a 1 s clock it is worse than the mid for the large-tick names, and a quoting policy lives on a clock.
 - **Execution.** The Almgren-Chriss replay has temporary impact only, since the book refills between slices; the transient-impact study prices schedules with a fitted propagator rather than replaying them.
@@ -719,6 +777,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Almgren, R. and Chriss, N. (2001). Optimal execution of portfolio transactions. *Journal of Risk*.
 - Avellaneda, M. and Stoikov, S. (2008). High-frequency trading in a limit order book. *Quantitative Finance*.
 - Barzykin, A., Bergault, P., Guéant, O. and Lemmel, M. (2025). Optimal quoting under adverse selection and price reading. arXiv:2508.20225.
+- Gao, L., Han, Y., Li, S. Z. and Zhou, G. (2018). Market intraday momentum. *Journal of Financial Economics* 129(2), 394-414.
 - Gatheral, J. (2010). No-dynamic-arbitrage and market impact. *Quantitative Finance*.
 - Guéant, O., Lehalle, C.-A. and Fernandez-Tapia, J. (2013). Dealing with the inventory risk: a solution to the market making problem. *Mathematics and Financial Economics*.
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.

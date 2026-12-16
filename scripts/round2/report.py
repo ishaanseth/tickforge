@@ -87,11 +87,11 @@ def main() -> None:
             for s in ("top", "right"):
                 ax.spines[s].set_visible(False)
             ax.text(
-                0.99,
+                0.01,
                 0.97,
                 f"total {money(t['total'])}, p = {t['p_one_sided']:.2f}",
                 transform=ax.transAxes,
-                ha="right",
+                ha="left",
                 va="top",
                 fontsize=8,
                 color=INK,
