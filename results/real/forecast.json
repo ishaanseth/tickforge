@@ -1,0 +1,198 @@
+{
+  "train": "07302019",
+  "test": "08302019",
+  "window": "10:00-15:30",
+  "step_ms": 250,
+  "horizon_steps": 20,
+  "label": "sign of mid[t+h] - mid[t]: down / flat / up",
+  "symbols": {
+    "AAPL": {
+      "n_train": 79121,
+      "n_test": 79121,
+      "test_class_shares": [
+        0.4430682119791206,
+        0.13416160058644355,
+        0.42277018743443584
+      ],
+      "models": {
+        "class prior": {
+          "accuracy": 0.42277018743443584,
+          "macro_f1": 0.19809720087766833,
+          "log_loss": 1.0091942966955958
+        },
+        "logistic, L1 imbalance": {
+          "accuracy": 0.4394534952793822,
+          "macro_f1": 0.2955138300700961,
+          "log_loss": 1.0108740654932988,
+          "fit_seconds": 0.028750493999950777
+        },
+        "logistic, all features": {
+          "accuracy": 0.44291654554416654,
+          "macro_f1": 0.29501151108093,
+          "log_loss": 1.0087070583458382,
+          "fit_seconds": 0.994613395999977
+        },
+        "gradient boosting": {
+          "accuracy": 0.4341578089255697,
+          "macro_f1": 0.32362823558159043,
+          "log_loss": 1.0471588718490628,
+          "fit_seconds": 4.879380001999834
+        },
+        "MLP (64-64)": {
+          "accuracy": 0.4092339581147862,
+          "macro_f1": 0.34169852651020105,
+          "log_loss": 1.3530468274681888,
+          "fit_seconds": 18.815156599000147
+        },
+        "DeepLOB-style CNN-LSTM": {
+          "accuracy": 0.4228955121963556,
+          "macro_f1": 0.19813847120021802,
+          "log_loss": 1.001558601261325,
+          "fit_seconds": 809.6511314040001,
+          "parameters": 57827.0
+        }
+      }
+    },
+    "MSFT": {
+      "n_train": 79121,
+      "n_test": 79121,
+      "test_class_shares": [
+        0.37946942025505237,
+        0.24575018010389152,
+        0.3747803996410561
+      ],
+      "models": {
+        "class prior": {
+          "accuracy": 0.24575018010389152,
+          "macro_f1": 0.1315138910025533,
+          "log_loss": 1.1063046864718182
+        },
+        "logistic, L1 imbalance": {
+          "accuracy": 0.37385776216175226,
+          "macro_f1": 0.3641231613749553,
+          "log_loss": 1.1023816546775482,
+          "fit_seconds": 0.030912655999600247
+        },
+        "logistic, all features": {
+          "accuracy": 0.42543698891571136,
+          "macro_f1": 0.41967692425406605,
+          "log_loss": 1.0671743988595799,
+          "fit_seconds": 1.74896224899976
+        },
+        "gradient boosting": {
+          "accuracy": 0.4103461786377826,
+          "macro_f1": 0.39968130426055143,
+          "log_loss": 1.1070451413805094,
+          "fit_seconds": 112.63088084299989
+        },
+        "MLP (64-64)": {
+          "accuracy": 0.38487885643508046,
+          "macro_f1": 0.37314213666346974,
+          "log_loss": 1.6855998547329356,
+          "fit_seconds": 29.353641559000152
+        },
+        "DeepLOB-style CNN-LSTM": {
+          "accuracy": 0.3997926176957803,
+          "macro_f1": 0.3306988170675951,
+          "log_loss": 1.070142429559971,
+          "fit_seconds": 440.8844080670001,
+          "parameters": 57827.0
+        }
+      }
+    },
+    "INTC": {
+      "n_train": 79121,
+      "n_test": 79121,
+      "test_class_shares": [
+        0.14353964181443613,
+        0.7130976605452408,
+        0.14336269764032306
+      ],
+      "models": {
+        "class prior": {
+          "accuracy": 0.7130976605452408,
+          "macro_f1": 0.2775080786767201,
+          "log_loss": 0.8002723255531481
+        },
+        "logistic, L1 imbalance": {
+          "accuracy": 0.7130976605452408,
+          "macro_f1": 0.2775080786767201,
+          "log_loss": 0.7597178074010071,
+          "fit_seconds": 0.05760159300007217
+        },
+        "logistic, all features": {
+          "accuracy": 0.7128827997623892,
+          "macro_f1": 0.311629575707417,
+          "log_loss": 0.7355659986867688,
+          "fit_seconds": 1.7556644119999874
+        },
+        "gradient boosting": {
+          "accuracy": 0.6696957824092213,
+          "macro_f1": 0.37690504966866945,
+          "log_loss": 0.8132539560639005,
+          "fit_seconds": 5.38203328399959
+        },
+        "MLP (64-64)": {
+          "accuracy": 0.5473009694012968,
+          "macro_f1": 0.3847380719052003,
+          "log_loss": 1.7432338153233675,
+          "fit_seconds": 31.866326097999718
+        },
+        "DeepLOB-style CNN-LSTM": {
+          "accuracy": 0.7146343622361883,
+          "macro_f1": 0.29046834640340763,
+          "log_loss": 0.7905888672110245,
+          "fit_seconds": 431.6081015999998,
+          "parameters": 57827.0
+        }
+      }
+    },
+    "CSCO": {
+      "n_train": 79121,
+      "n_test": 79121,
+      "test_class_shares": [
+        0.16618849610090874,
+        0.675497023546214,
+        0.15831448035287723
+      ],
+      "models": {
+        "class prior": {
+          "accuracy": 0.675497023546214,
+          "macro_f1": 0.26877478306566993,
+          "log_loss": 0.8888520471398031
+        },
+        "logistic, L1 imbalance": {
+          "accuracy": 0.675497023546214,
+          "macro_f1": 0.26877478306566993,
+          "log_loss": 0.8519870625697286,
+          "fit_seconds": 0.05309814600013851
+        },
+        "logistic, all features": {
+          "accuracy": 0.676722993895426,
+          "macro_f1": 0.36332098793578876,
+          "log_loss": 0.802936307722914,
+          "fit_seconds": 1.9125090530001216
+        },
+        "gradient boosting": {
+          "accuracy": 0.6469079005573741,
+          "macro_f1": 0.39291168979988694,
+          "log_loss": 0.9120946954441991,
+          "fit_seconds": 4.006428048000089
+        },
+        "MLP (64-64)": {
+          "accuracy": 0.5555667901062928,
+          "macro_f1": 0.4013908443787264,
+          "log_loss": 2.2888210152212194,
+          "fit_seconds": 37.964635527000155
+        },
+        "DeepLOB-style CNN-LSTM": {
+          "accuracy": 0.6789747221203576,
+          "macro_f1": 0.29666914367499175,
+          "log_loss": 0.872728102148249,
+          "fit_seconds": 418.02494944599994,
+          "parameters": 57827.0
+        }
+      }
+    }
+  }
+}

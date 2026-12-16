@@ -107,3 +107,14 @@
 | MSFT | 7,537 | 709 s | 0.22 | 4.64 | 5.22 | 4.58 | 3.39 |
 | INTC | 8,649 | 1859 s | 0.16 | 5.54 | 6.47 | 5.47 | 4.89 |
 | CSCO | 4,231 | 2132 s | 0.25 | 2.98 | 3.88 | 2.93 | 2.71 |
+
+### Mid-move forecasting, trained 30 Jul, tested 30 Aug
+
+| Model | AAPL log-loss gain | AAPL macro F1 | MSFT log-loss gain | MSFT macro F1 | INTC log-loss gain | INTC macro F1 | CSCO log-loss gain | CSCO macro F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| class prior | — | 0.20 | — | 0.13 | — | 0.28 | — | 0.27 |
+| logistic, L1 imbalance | -0.2% | 0.30 | +0.4% | 0.36 | +5.1% | 0.28 | +4.1% | 0.27 |
+| logistic, all features | +0.0% | 0.30 | +3.5% | 0.42 | +8.1% | 0.31 | +9.7% | 0.36 |
+| gradient boosting | -3.8% | 0.32 | -0.1% | 0.40 | -1.6% | 0.38 | -2.6% | 0.39 |
+| MLP (64-64) | -34.1% | 0.34 | -52.4% | 0.37 | -117.8% | 0.38 | -157.5% | 0.40 |
+| DeepLOB-style CNN-LSTM | +0.8% | 0.20 | +3.3% | 0.33 | +1.2% | 0.29 | +1.8% | 0.30 |

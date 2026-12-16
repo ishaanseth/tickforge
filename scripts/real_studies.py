@@ -2,7 +2,7 @@
 and every docs/figures/real_*.png comes from this script.
 
     make data-study                 # downloads and extracts both days (about 7.7 GB)
-    python scripts/real_studies.py  # about 10 minutes on 4 cores
+    python scripts/real_studies.py  # all studies; --only NAME ... for a subset
 
 Day 1 (07/30/2019) is used to fit; day 2 (08/30/2019) is held out. Window 10:00-15:30
 unless a study says otherwise.
@@ -713,7 +713,7 @@ def fig_forecast(path_json: Path, out_png: Path, src: str) -> dict[str, Any]:
         ]
     )
     fig, ax = plt.subplots(figsize=(6.6, 0.42 * len(models) + 1.3))
-    lim = float(np.nanmax(np.abs(mat)))
+    lim = min(float(np.nanmax(np.abs(mat))), 10.0)  # colour clipped so small gains stay visible
     from matplotlib.colors import LinearSegmentedColormap
 
     cmap = LinearSegmentedColormap.from_list("div", ["#c62f30", "#efefef", "#1757ac"])
@@ -734,7 +734,8 @@ def fig_forecast(path_json: Path, out_png: Path, src: str) -> dict[str, Any]:
     ax.grid(False)
     ax.set_title(
         f"log-loss gain over class prior (%), {rep['horizon_steps'] * rep['step_ms'] / 1000:g} s ahead, "
-        f"train {rep['train'][:2]}/{rep['train'][2:4]}, test {rep['test'][:2]}/{rep['test'][2:4]}",
+        f"train {rep['train'][:2]}/{rep['train'][2:4]}, test {rep['test'][:2]}/{rep['test'][2:4]} "
+        f"\n(colour capped at +/-{lim:g}%; numbers are exact)",
         loc="left",
         fontsize=8.5,
     )

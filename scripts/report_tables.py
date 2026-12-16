@@ -329,22 +329,20 @@ def transient(t: dict[str, Any]) -> str:
 
 
 def forecast(f: dict[str, Any]) -> str:
+    syms = [s for s in SYMS if s in f.get("symbols", {})]
+    models = list(f["symbols"][syms[0]]["models"])
+    head = ["Model"]
+    for s in syms:
+        head += [f"{s} log-loss gain", f"{s} macro F1"]
     rows = []
-    for s in SYMS:
-        if s not in f.get("symbols", {}):
-            continue
-        r = f["symbols"][s]
-        for name, m in r["models"].items():
-            rows.append(
-                [
-                    f"{s}, {name}",
-                    f"{m['log_loss']:.3f}",
-                    pct(m["accuracy"]),
-                    f"{m['macro_f1']:.3f}",
-                    f"{m.get('fit_seconds', float('nan')):.0f}",
-                ]
-            )
-    return table(["Symbol, model", "Log loss (30 Aug)", "Accuracy", "Macro F1", "Fit time (s)"], rows)
+    for name in models:
+        row = [name]
+        for s in syms:
+            ms = f["symbols"][s]["models"]
+            gain = 100 * (1 - ms[name]["log_loss"] / ms["class prior"]["log_loss"])
+            row += ["—" if name == "class prior" else f"{gain:+.1f}%", f"{ms[name]['macro_f1']:.2f}"]
+        rows.append(row)
+    return table(head, rows)
 
 
 def main() -> int:
