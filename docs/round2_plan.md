@@ -40,8 +40,9 @@ before the freeze commit.
 
 ## The ideas
 
-Seven ideas are counted in total, including the three from round 1, and the
-final test is judged against that count.
+Seven ideas were counted when this file was first committed, including the three
+from round 1. An eighth was added before any fitting (see the end), so the final
+test is judged against eight.
 
 ### 1. Closing auction imbalance (new)
 
@@ -112,11 +113,40 @@ counted here because they were tried; they are not retested.
 3. The frozen rules are committed before any test day is read.
 4. Each frozen rule is run once on the 13 test days. It counts as making money only
    if its total test profit is positive, it is profitable on more than half the
-   test days, and a one-sided t-test of daily profit gives p below 0.05 / 7 (seven
-   ideas tried in total). Results that miss this bar are reported as they are.
+   test days, and a one-sided t-test of daily profit gives p below 0.05 / 8 (eight
+   ideas tried in total, see the end). Results that miss this bar are reported as they are.
 5. Whatever the outcome, every frozen rule's test result is reported, including
    the ones that lose.
 
 ## Changes after this commit
 
-None yet.
+Written on 16 Dec 2026 after the first fit day (2019-01-30) had been scanned and the
+code had been checked on it, before the rest of the fit was run and before any test
+day was read.
+
+1. **An eighth idea, added because the first four may all fail: late-day momentum or
+   reversal, closed in the closing cross.** Published work finds that the market's last
+   half hour tends to continue the day's earlier move (Gao, Han, Li and Zhou, Journal
+   of Financial Economics 129(2), 2018); this idea asks whether that holds across
+   single stocks, and allows the reverse. At 15:00, 15:30, 15:45 or 15:50, rank
+   the names of the 1 s list by their return since the open or over the last 60 or 30
+   minutes; buy the top k and sell the bottom k (or the reverse), $10,000 each, at the
+   next second's ask or bid, and close with a market-on-close order at the closing
+   cross price, paying the taker fee to enter and the cross fee to leave. k is 10 or
+   25. Only stocks with a Nasdaq closing cross can be traded (NYSE-listed names close
+   on NYSE). 48 grid points; same tuning rule. The test bar becomes p below 0.05 / 8.
+2. **Closing imbalance messages start at 15:55 in these files**, once a second, not
+   at 15:50. So the three decision times before 15:55 all act on the 15:55:00 message
+   and, being after the 15:55 market-on-close cut-off, exit with imbalance-only
+   orders. They stay in the grid; they are the same rule three times.
+3. `tf_scan` stores the book after an imbalance message only when the imbalance is
+   on the buy or sell side and at least 500 shares, so smaller imbalances are never
+   traded.
+4. If a position cannot be closed in the cross and there is no quote to leave at
+   either, it is charged a 1% loss.
+5. Lead-lag trades every name of the 100 ms list that is not an ETF.
+6. Flow: signed volume and order-flow imbalance are divided by the shares traded in
+   the same window so that names of different size can be ranked together; a
+   decision is skipped when its exit would fall after 16:00.
+7. Days are now fetched in 256 MB byte ranges, because long downloads kept being
+   cut off. This does not change the data (the md5 of each file is recorded).

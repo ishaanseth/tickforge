@@ -64,6 +64,10 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y zlib1g-dev
       - run: python -m pip install --upgrade pip
       - run: python -m pip install ".[dev]"
+      - name: Build tf_scan for its end-to-end test
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DTICKFORGE_BUILD_PYTHON=OFF -DTICKFORGE_BUILD_TESTS=OFF -DTICKFORGE_BUILD_BENCH=OFF
+          cmake --build build --target tf_scan
       - name: pytest (synthetic data; real-data tests skip without `make data`)
         run: python -m pytest -q
       - name: Lint and strict typing
