@@ -1,0 +1,2 @@
+# Sampled every 100 ms: the main index ETFs and the largest Nasdaq names (2019-2026).
+QQQ SPY IWM AAPL MSFT AMZN GOOGL FB META INTC CSCO NVDA TSLA AMD AVGO
