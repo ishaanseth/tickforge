@@ -62,6 +62,25 @@ MARK_DTYPE = np.dtype(
     ]
 )
 
+QM_FILL_DTYPE = np.dtype(
+    [
+        ("ts", "<i8"),
+        ("price", "<i8"),
+        ("qty", "<i8"),
+        ("inventory_after", "<i8"),
+        ("mid", "<f8"),
+        ("mid_1s", "<f8"),
+        ("mid_10s", "<f8"),
+        ("ahead_at_entry", "<f8"),
+        ("side", "u1"),
+        ("touch", "u1"),
+        ("source", "u1"),
+        ("pad", "V5"),
+    ]
+)
+
+QM_MARK_DTYPE = np.dtype([("ts", "<i8"), ("mid", "<f8"), ("cash", "<f8"), ("inventory", "<i8")])
+
 SLICE_DTYPE = np.dtype(
     [
         ("ts", "<i8"),

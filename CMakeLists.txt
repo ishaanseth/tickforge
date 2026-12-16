@@ -48,6 +48,7 @@ add_library(tfcore STATIC
   cpp/src/features.cpp
   cpp/src/hawkes_sumexp.cpp
   cpp/src/queue_reactive.cpp
+  cpp/src/queue_maker.cpp
 )
 target_include_directories(tfcore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/cpp/include)
 target_link_libraries(tfcore PUBLIC ZLIB::ZLIB PRIVATE tickforge_warnings)
@@ -80,6 +81,7 @@ if(TICKFORGE_BUILD_TESTS)
     cpp/tests/test_features.cpp
     cpp/tests/test_hawkes_sumexp.cpp
     cpp/tests/test_queue_reactive.cpp
+    cpp/tests/test_queue_maker.cpp
   )
   target_link_libraries(tf_tests PRIVATE tfcore tickforge_warnings GTest::gtest GTest::gtest_main)
   include(GoogleTest)

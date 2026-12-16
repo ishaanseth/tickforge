@@ -1,0 +1,746 @@
+{
+ "AAPL/10000": {
+  "params": {
+   "levels": 1,
+   "join_imb": 0.6,
+   "keep_imb": 0.0,
+   "max_join_queue": 500,
+   "guard_ahead": 1000,
+   "guard_behind": 3000,
+   "inv_skew": 0.0
+  },
+  "fit": {
+   "symbol": "AAPL",
+   "latency_ns": 10000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.6,
+    "keep_imb": 0.0,
+    "max_join_queue": 500,
+    "guard_ahead": 1000,
+    "guard_behind": 3000,
+    "inv_skew": 0.0
+   },
+   "fills": 135,
+   "volume": 7706,
+   "orders": 141197,
+   "cancels": 141168,
+   "fees": 18.789892191000003,
+   "final_inventory": 328,
+   "max_abs_inventory": 494,
+   "markout_1s": -7.410000000016879,
+   "markout_10s": 9.819999999994593,
+   "pnl": {
+    "none": 95.18010780896293,
+    "low": 106.73910780896293,
+    "mid": 110.59210780896294,
+    "top": 118.68340780896293
+   },
+   "edge": {
+    "none": -8.96989219100541,
+    "low": 2.5891078089945907,
+    "mid": 6.4421078089945905,
+    "top": 14.533407808994593
+   },
+   "fill_sources": [
+    1,
+    6,
+    6,
+    122
+   ]
+  },
+  "baseline_fit": {
+   "symbol": "AAPL",
+   "latency_ns": 10000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.0,
+    "keep_imb": 0.0,
+    "max_join_queue": 0,
+    "guard_ahead": 0,
+    "guard_behind": 0,
+    "inv_skew": 0.0
+   },
+   "fills": 8439,
+   "volume": 478348,
+   "orders": 35445,
+   "cancels": 31693,
+   "fees": 1061.5163135230005,
+   "final_inventory": -102,
+   "max_abs_inventory": 500,
+   "markout_1s": -1497.6950000001257,
+   "markout_10s": -1497.4850000000542,
+   "pnl": {
+    "none": -2415.626313523044,
+    "low": -1698.1043135230439,
+    "mid": -1458.9303135230439,
+    "top": -956.6649135230437
+   },
+   "edge": {
+    "none": -2559.0013135230547,
+    "low": -1841.4793135230548,
+    "mid": -1602.3053135230548,
+    "top": -1100.0399135230546
+   },
+   "fill_sources": [
+    7286,
+    124,
+    179,
+    850
+   ]
+  },
+  "share_positive_edge": 0.002036659877800407,
+  "candidates": 491
+ },
+ "AAPL/100000": {
+  "params": {
+   "levels": 1,
+   "join_imb": 0.6,
+   "keep_imb": 0.0,
+   "max_join_queue": 500,
+   "guard_ahead": 1000,
+   "guard_behind": 3000,
+   "inv_skew": 0.0
+  },
+  "fit": {
+   "symbol": "AAPL",
+   "latency_ns": 100000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.6,
+    "keep_imb": 0.0,
+    "max_join_queue": 500,
+    "guard_ahead": 1000,
+    "guard_behind": 3000,
+    "inv_skew": 0.0
+   },
+   "fills": 216,
+   "volume": 13812,
+   "orders": 108683,
+   "cancels": 108631,
+   "fees": 31.81733802900001,
+   "final_inventory": -228,
+   "max_abs_inventory": 498,
+   "markout_1s": -36.92999999999367,
+   "markout_10s": -1.6599999999837962,
+   "pnl": {
+    "none": 286.6826619709391,
+    "low": 307.4006619709391,
+    "mid": 314.3066619709391,
+    "top": 328.8092619709391
+   },
+   "edge": {
+    "none": -33.47733802898381,
+    "low": -12.759338028983809,
+    "mid": -5.853338028983806,
+    "top": 8.649261971016195
+   },
+   "fill_sources": [
+    16,
+    15,
+    62,
+    123
+   ]
+  },
+  "baseline_fit": {
+   "symbol": "AAPL",
+   "latency_ns": 100000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.0,
+    "keep_imb": 0.0,
+    "max_join_queue": 0,
+    "guard_ahead": 0,
+    "guard_behind": 0,
+    "inv_skew": 0.0
+   },
+   "fills": 7717,
+   "volume": 487789,
+   "orders": 33446,
+   "cancels": 30557,
+   "fees": 1081.9676689879998,
+   "final_inventory": 31,
+   "max_abs_inventory": 500,
+   "markout_1s": -2189.750000000063,
+   "markout_10s": -2321.5600000000504,
+   "pnl": {
+    "none": -3042.1376689881,
+    "low": -2310.4541689881,
+    "mid": -2066.5596689881,
+    "top": -1554.3812189880998
+   },
+   "edge": {
+    "none": -3403.52766898805,
+    "low": -2671.84416898805,
+    "mid": -2427.9496689880502,
+    "top": -1915.7712189880501
+   },
+   "fill_sources": [
+    5245,
+    145,
+    1482,
+    845
+   ]
+  },
+  "share_positive_edge": 0.00202020202020202,
+  "candidates": 495
+ },
+ "MSFT/10000": {
+  "params": {
+   "levels": 3,
+   "join_imb": 0.3,
+   "keep_imb": 0.4,
+   "max_join_queue": 3000,
+   "guard_ahead": 200,
+   "guard_behind": 1000,
+   "inv_skew": 0.0
+  },
+  "fit": {
+   "symbol": "MSFT",
+   "latency_ns": 10000,
+   "params": {
+    "levels": 3,
+    "join_imb": 0.3,
+    "keep_imb": 0.4,
+    "max_join_queue": 3000,
+    "guard_ahead": 200,
+    "guard_behind": 1000,
+    "inv_skew": 0.0
+   },
+   "fills": 628,
+   "volume": 47641,
+   "orders": 107903,
+   "cancels": 107739,
+   "fees": 72.60371224100003,
+   "final_inventory": -91,
+   "max_abs_inventory": 500,
+   "markout_1s": -46.1950000000389,
+   "markout_10s": 37.1199999999744,
+   "pnl": {
+    "none": -321.85371224108894,
+    "low": -250.39221224108894,
+    "mid": -226.57171224108896,
+    "top": -176.54866224108892
+   },
+   "edge": {
+    "none": -35.48371224102563,
+    "low": 35.97778775897437,
+    "mid": 59.79828775897437,
+    "top": 109.8213377589744
+   },
+   "fill_sources": [
+    360,
+    1,
+    30,
+    237
+   ]
+  },
+  "baseline_fit": {
+   "symbol": "MSFT",
+   "latency_ns": 10000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.0,
+    "keep_imb": 0.0,
+    "max_join_queue": 0,
+    "guard_ahead": 0,
+    "guard_behind": 0,
+    "inv_skew": 0.0
+   },
+   "fills": 5493,
+   "volume": 366278,
+   "orders": 20226,
+   "cancels": 17142,
+   "fees": 555.4116538149989,
+   "final_inventory": -74,
+   "max_abs_inventory": 500,
+   "markout_1s": -1300.4400000000594,
+   "markout_10s": -1403.025000000051,
+   "pnl": {
+    "none": -1709.4616538149694,
+    "low": -1160.0446538149695,
+    "mid": -976.9056538149694,
+    "top": -592.3137538149692
+   },
+   "edge": {
+    "none": -1958.4366538150498,
+    "low": -1409.0196538150499,
+    "mid": -1225.8806538150498,
+    "top": -841.2887538150496
+   },
+   "fill_sources": [
+    4502,
+    6,
+    399,
+    586
+   ]
+  },
+  "share_positive_edge": 0.1681614349775785,
+  "candidates": 446
+ },
+ "MSFT/100000": {
+  "params": {
+   "levels": 1,
+   "join_imb": 0.4,
+   "keep_imb": 0.2,
+   "max_join_queue": 500,
+   "guard_ahead": 1000,
+   "guard_behind": 3000,
+   "inv_skew": 0.05
+  },
+  "fit": {
+   "symbol": "MSFT",
+   "latency_ns": 100000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.4,
+    "keep_imb": 0.2,
+    "max_join_queue": 500,
+    "guard_ahead": 1000,
+    "guard_behind": 3000,
+    "inv_skew": 0.05
+   },
+   "fills": 235,
+   "volume": 19960,
+   "orders": 132390,
+   "cancels": 132295,
+   "fees": 30.692837982000018,
+   "final_inventory": -98,
+   "max_abs_inventory": 421,
+   "markout_1s": 10.739999999986026,
+   "markout_10s": 28.19499999999553,
+   "pnl": {
+    "none": 31.497162017980372,
+    "low": 61.43716201798037,
+    "mid": 71.41716201798037,
+    "top": 92.37516201798039
+   },
+   "edge": {
+    "none": -2.497837982004487,
+    "low": 27.442162017995514,
+    "mid": 37.42216201799552,
+    "top": 58.38016201799552
+   },
+   "fill_sources": [
+    11,
+    3,
+    116,
+    105
+   ]
+  },
+  "baseline_fit": {
+   "symbol": "MSFT",
+   "latency_ns": 100000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.0,
+    "keep_imb": 0.0,
+    "max_join_queue": 0,
+    "guard_ahead": 0,
+    "guard_behind": 0,
+    "inv_skew": 0.0
+   },
+   "fills": 6125,
+   "volume": 442456,
+   "orders": 19444,
+   "cancels": 16755,
+   "fees": 672.670646072,
+   "final_inventory": -466,
+   "max_abs_inventory": 500,
+   "markout_1s": -1980.8700000000977,
+   "markout_10s": -2123.2200000000166,
+   "pnl": {
+    "none": -2384.2706460720365,
+    "low": -1720.5866460720365,
+    "mid": -1499.3586460720364,
+    "top": -1034.7798460720364
+   },
+   "edge": {
+    "none": -2795.8906460720164,
+    "low": -2132.206646072016,
+    "mid": -1910.9786460720163,
+    "top": -1446.3998460720163
+   },
+   "fill_sources": [
+    3777,
+    9,
+    1840,
+    499
+   ]
+  },
+  "share_positive_edge": 0.044585987261146494,
+  "candidates": 471
+ },
+ "INTC/10000": {
+  "params": {
+   "levels": 1,
+   "join_imb": 0.3,
+   "keep_imb": 0.4,
+   "max_join_queue": 0,
+   "guard_ahead": 200,
+   "guard_behind": 1000,
+   "inv_skew": 0.05
+  },
+  "fit": {
+   "symbol": "INTC",
+   "latency_ns": 10000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.3,
+    "keep_imb": 0.4,
+    "max_join_queue": 0,
+    "guard_ahead": 200,
+    "guard_behind": 1000,
+    "inv_skew": 0.05
+   },
+   "fills": 517,
+   "volume": 42067,
+   "orders": 70932,
+   "cancels": 70720,
+   "fees": 25.14995981600002,
+   "final_inventory": 1,
+   "max_abs_inventory": 490,
+   "markout_1s": -33.43499999999532,
+   "markout_10s": -39.42499999999592,
+   "pnl": {
+    "none": -82.47995981599286,
+    "low": -19.379459815992853,
+    "mid": 1.654040184007144,
+    "top": 45.82439018400714
+   },
+   "edge": {
+    "none": -64.57495981599594,
+    "low": -1.4744598159959352,
+    "mid": 19.55904018400406,
+    "top": 63.72939018400406
+   },
+   "fill_sources": [
+    255,
+    0,
+    8,
+    254
+   ]
+  },
+  "baseline_fit": {
+   "symbol": "INTC",
+   "latency_ns": 10000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.0,
+    "keep_imb": 0.0,
+    "max_join_queue": 0,
+    "guard_ahead": 0,
+    "guard_behind": 0,
+    "inv_skew": 0.0
+   },
+   "fills": 3137,
+   "volume": 244249,
+   "orders": 6367,
+   "cancels": 4142,
+   "fees": 147.50514056699973,
+   "final_inventory": -419,
+   "max_abs_inventory": 500,
+   "markout_1s": -576.8049999999778,
+   "markout_10s": -581.2149999999962,
+   "pnl": {
+    "none": -875.0851405670874,
+    "low": -508.71164056708733,
+    "mid": -386.5871405670874,
+    "top": -130.1256905670873
+   },
+   "edge": {
+    "none": -728.720140566996,
+    "low": -362.3466405669959,
+    "mid": -240.22214056699596,
+    "top": 16.23930943300411
+   },
+   "fill_sources": [
+    2562,
+    0,
+    136,
+    439
+   ]
+  },
+  "share_positive_edge": 0.31496062992125984,
+  "candidates": 381
+ },
+ "INTC/100000": {
+  "params": {
+   "levels": 3,
+   "join_imb": 0.3,
+   "keep_imb": 0.1,
+   "max_join_queue": 500,
+   "guard_ahead": 0,
+   "guard_behind": 200,
+   "inv_skew": 0.0
+  },
+  "fit": {
+   "symbol": "INTC",
+   "latency_ns": 100000,
+   "params": {
+    "levels": 3,
+    "join_imb": 0.3,
+    "keep_imb": 0.1,
+    "max_join_queue": 500,
+    "guard_ahead": 0,
+    "guard_behind": 200,
+    "inv_skew": 0.0
+   },
+   "fills": 765,
+   "volume": 58291,
+   "orders": 3586,
+   "cancels": 3177,
+   "fees": 34.85522169000005,
+   "final_inventory": -5,
+   "max_abs_inventory": 500,
+   "markout_1s": -141.88500000001,
+   "markout_10s": -112.38500000001315,
+   "pnl": {
+    "none": -345.16522169003133,
+    "low": -257.7287216900313,
+    "mid": -228.58322169003134,
+    "top": -167.37767169003132
+   },
+   "edge": {
+    "none": -147.2402216900132,
+    "low": -59.80372169001319,
+    "mid": -30.65822169001318,
+    "top": 30.547328309986824
+   },
+   "fill_sources": [
+    715,
+    0,
+    34,
+    16
+   ]
+  },
+  "baseline_fit": {
+   "symbol": "INTC",
+   "latency_ns": 100000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.0,
+    "keep_imb": 0.0,
+    "max_join_queue": 0,
+    "guard_ahead": 0,
+    "guard_behind": 0,
+    "inv_skew": 0.0
+   },
+   "fills": 3142,
+   "volume": 252737,
+   "orders": 5792,
+   "cancels": 3618,
+   "fees": 152.55215265199976,
+   "final_inventory": -411,
+   "max_abs_inventory": 500,
+   "markout_1s": -731.1099999999834,
+   "markout_10s": -748.5949999999948,
+   "pnl": {
+    "none": -1095.4621526519986,
+    "low": -716.3566526519986,
+    "mid": -589.9881526519987,
+    "top": -324.6143026519986
+   },
+   "edge": {
+    "none": -901.1471526519946,
+    "low": -522.0416526519946,
+    "mid": -395.6731526519946,
+    "top": -130.2993026519946
+   },
+   "fill_sources": [
+    2265,
+    1,
+    560,
+    316
+   ]
+  },
+  "share_positive_edge": 0.09290953545232274,
+  "candidates": 409
+ },
+ "CSCO/10000": {
+  "params": {
+   "levels": 3,
+   "join_imb": 0.3,
+   "keep_imb": 0.2,
+   "max_join_queue": 0,
+   "guard_ahead": 0,
+   "guard_behind": 1000,
+   "inv_skew": 0.0
+  },
+  "fit": {
+   "symbol": "CSCO",
+   "latency_ns": 10000,
+   "params": {
+    "levels": 3,
+    "join_imb": 0.3,
+    "keep_imb": 0.2,
+    "max_join_queue": 0,
+    "guard_ahead": 0,
+    "guard_behind": 1000,
+    "inv_skew": 0.0
+   },
+   "fills": 483,
+   "volume": 41401,
+   "orders": 4992,
+   "cancels": 4770,
+   "fees": 27.57172578399999,
+   "final_inventory": 225,
+   "max_abs_inventory": 500,
+   "markout_1s": -45.925000000001596,
+   "markout_10s": -32.32500000000159,
+   "pnl": {
+    "none": -66.44172578400321,
+    "low": -4.340225784003209,
+    "mid": 16.360274215996796,
+    "top": 59.8313242159968
+   },
+   "edge": {
+    "none": -59.896725784001575,
+    "low": 2.2047742159984267,
+    "mid": 22.905274215998432,
+    "top": 66.37632421599844
+   },
+   "fill_sources": [
+    364,
+    0,
+    1,
+    118
+   ]
+  },
+  "baseline_fit": {
+   "symbol": "CSCO",
+   "latency_ns": 10000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.0,
+    "keep_imb": 0.0,
+    "max_join_queue": 0,
+    "guard_ahead": 0,
+    "guard_behind": 0,
+    "inv_skew": 0.0
+   },
+   "fills": 2136,
+   "volume": 158548,
+   "orders": 4302,
+   "cancels": 2877,
+   "fees": 102.75815610700009,
+   "final_inventory": 84,
+   "max_abs_inventory": 498,
+   "markout_1s": -384.0899999999977,
+   "markout_10s": -411.244999999993,
+   "pnl": {
+    "none": -409.8281561070753,
+    "low": -172.0061561070753,
+    "mid": -92.7321561070753,
+    "top": 73.74324389292474
+   },
+   "edge": {
+    "none": -514.0031561069931,
+    "low": -276.18115610699306,
+    "mid": -196.90715610699306,
+    "top": -30.43175610699302
+   },
+   "fill_sources": [
+    1705,
+    1,
+    166,
+    264
+   ]
+  },
+  "share_positive_edge": 0.4934640522875817,
+  "candidates": 306
+ },
+ "CSCO/100000": {
+  "params": {
+   "levels": 1,
+   "join_imb": 0.3,
+   "keep_imb": 0.4,
+   "max_join_queue": 3000,
+   "guard_ahead": 1000,
+   "guard_behind": 500,
+   "inv_skew": 0.0
+  },
+  "fit": {
+   "symbol": "CSCO",
+   "latency_ns": 100000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.3,
+    "keep_imb": 0.4,
+    "max_join_queue": 3000,
+    "guard_ahead": 1000,
+    "guard_behind": 500,
+    "inv_skew": 0.0
+   },
+   "fills": 172,
+   "volume": 14843,
+   "orders": 52352,
+   "cancels": 52272,
+   "fees": 10.645336220999999,
+   "final_inventory": 289,
+   "max_abs_inventory": 499,
+   "markout_1s": -6.654999999996264,
+   "markout_10s": 8.955000000003288,
+   "pnl": {
+    "none": 45.05466377899393,
+    "low": 67.31916377899393,
+    "mid": 74.74066377899393,
+    "top": 90.32581377899393
+   },
+   "edge": {
+    "none": -1.690336220996711,
+    "low": 20.574163779003293,
+    "mid": 27.995663779003287,
+    "top": 43.58081377900329
+   },
+   "fill_sources": [
+    42,
+    0,
+    41,
+    89
+   ]
+  },
+  "baseline_fit": {
+   "symbol": "CSCO",
+   "latency_ns": 100000,
+   "params": {
+    "levels": 1,
+    "join_imb": 0.0,
+    "keep_imb": 0.0,
+    "max_join_queue": 0,
+    "guard_ahead": 0,
+    "guard_behind": 0,
+    "inv_skew": 0.0
+   },
+   "fills": 2184,
+   "volume": 165722,
+   "orders": 4003,
+   "cancels": 2582,
+   "fees": 107.38581838200001,
+   "final_inventory": 82,
+   "max_abs_inventory": 495,
+   "markout_1s": -484.11499999999046,
+   "markout_10s": -507.3849999999868,
+   "pnl": {
+    "none": -529.3758183820873,
+    "low": -280.7928183820874,
+    "mid": -197.93181838208733,
+    "top": -23.923718382087316
+   },
+   "edge": {
+    "none": -614.7708183819868,
+    "low": -366.18781838198686,
+    "mid": -283.3268183819868,
+    "top": -109.3187183819868
+   },
+   "fill_sources": [
+    1530,
+    1,
+    445,
+    208
+   ]
+  },
+  "share_positive_edge": 0.326984126984127,
+  "candidates": 315
+ }
+}

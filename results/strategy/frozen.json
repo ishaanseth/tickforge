@@ -1,0 +1,342 @@
+{
+ "score_tier": "top",
+ "fit_day": "07302019",
+ "validation_day": "08302019",
+ "test_days": [
+  "10302019",
+  "12302019",
+  "01302020",
+  "01302019",
+  "03272019"
+ ],
+ "rules": {
+  "AAPL/10000": {
+   "params": {
+    "levels": 1,
+    "join_imb": 0.6,
+    "keep_imb": 0.0,
+    "max_join_queue": 500,
+    "guard_ahead": 1000,
+    "guard_behind": 3000,
+    "inv_skew": 0.0
+   },
+   "validation": {
+    "fills": 353,
+    "volume": 24706,
+    "orders": 108251,
+    "cancels": 108130,
+    "fees": 55.58579298099997,
+    "final_inventory": -180,
+    "max_abs_inventory": 499,
+    "markout_1s": -97.49000000001357,
+    "markout_10s": -56.580000000042105,
+    "pnl": {
+     "none": -275.10579298106313,
+     "low": -238.04679298106313,
+     "mid": -225.69379298106313,
+     "top": -199.75249298106314
+    },
+    "edge": {
+     "none": -112.16579298104207,
+     "low": -75.10679298104208,
+     "mid": -62.753792981042075,
+     "top": -36.81249298104207
+    },
+    "fill_sources": [
+     0,
+     15,
+     128,
+     210
+    ]
+   },
+   "passed_validation": false
+  },
+  "AAPL/100000": {
+   "params": {
+    "levels": 1,
+    "join_imb": 0.6,
+    "keep_imb": 0.0,
+    "max_join_queue": 500,
+    "guard_ahead": 1000,
+    "guard_behind": 3000,
+    "inv_skew": 0.0
+   },
+   "validation": {
+    "fills": 920,
+    "volume": 67275,
+    "orders": 81106,
+    "cancels": 80854,
+    "fees": 149.58472145899984,
+    "final_inventory": -143,
+    "max_abs_inventory": 500,
+    "markout_1s": -306.725000000005,
+    "markout_10s": -271.66000000003334,
+    "pnl": {
+     "none": -269.2847214589674,
+     "low": -168.37222145896737,
+     "mid": -134.73472145896739,
+     "top": -64.0959714589674
+    },
+    "edge": {
+     "none": -421.24472145903314,
+     "low": -320.3322214590331,
+     "mid": -286.69472145903313,
+     "top": -216.05597145903315
+    },
+    "fill_sources": [
+     78,
+     26,
+     544,
+     272
+    ]
+   },
+   "passed_validation": false
+  },
+  "MSFT/10000": {
+   "params": {
+    "levels": 3,
+    "join_imb": 0.3,
+    "keep_imb": 0.4,
+    "max_join_queue": 3000,
+    "guard_ahead": 200,
+    "guard_behind": 1000,
+    "inv_skew": 0.0
+   },
+   "validation": {
+    "fills": 1085,
+    "volume": 88236,
+    "orders": 179660,
+    "cancels": 179427,
+    "fees": 132.52271987699993,
+    "final_inventory": 432,
+    "max_abs_inventory": 500,
+    "markout_1s": -166.5999999999814,
+    "markout_10s": -133.8049999999716,
+    "pnl": {
+     "none": 54.537280123025994,
+     "low": 186.891280123026,
+     "mid": 231.009280123026,
+     "top": 323.657080123026
+    },
+    "edge": {
+     "none": -266.3277198769715,
+     "low": -133.9737198769715,
+     "mid": -89.8557198769715,
+     "top": 2.7920801230284837
+    },
+    "fill_sources": [
+     517,
+     32,
+     100,
+     436
+    ]
+   },
+   "passed_validation": true
+  },
+  "MSFT/100000": {
+   "params": {
+    "levels": 1,
+    "join_imb": 0.4,
+    "keep_imb": 0.2,
+    "max_join_queue": 500,
+    "guard_ahead": 1000,
+    "guard_behind": 3000,
+    "inv_skew": 0.05
+   },
+   "validation": {
+    "fills": 811,
+    "volume": 69220,
+    "orders": 240418,
+    "cancels": 240136,
+    "fees": 102.80427365999996,
+    "final_inventory": 68,
+    "max_abs_inventory": 484,
+    "markout_1s": -141.70500000000243,
+    "markout_10s": -169.12999999998365,
+    "pnl": {
+     "none": -152.6142736599595,
+     "low": -48.78427365995951,
+     "mid": -14.17427365995951,
+     "top": 58.5067263400405
+    },
+    "edge": {
+     "none": -271.9342736599836,
+     "low": -168.10427365998362,
+     "mid": -133.4942736599836,
+     "top": -60.813273659983594
+    },
+    "fill_sources": [
+     26,
+     15,
+     432,
+     338
+    ]
+   },
+   "passed_validation": false
+  },
+  "INTC/10000": {
+   "params": {
+    "levels": 1,
+    "join_imb": 0.3,
+    "keep_imb": 0.4,
+    "max_join_queue": 0,
+    "guard_ahead": 200,
+    "guard_behind": 1000,
+    "inv_skew": 0.05
+   },
+   "validation": {
+    "fills": 391,
+    "volume": 32825,
+    "orders": 92615,
+    "cancels": 92447,
+    "fees": 18.406943483000003,
+    "final_inventory": -93,
+    "max_abs_inventory": 453,
+    "markout_1s": -57.000000000008555,
+    "markout_10s": -41.6950000000093,
+    "pnl": {
+     "none": -89.53694348300996,
+     "low": -40.29944348300996,
+     "mid": -23.886943483009958,
+     "top": 10.579306516990044
+    },
+    "edge": {
+     "none": -60.10194348300931,
+     "low": -10.864443483009303,
+     "mid": 5.548056516990698,
+     "top": 40.0143065169907
+    },
+    "fill_sources": [
+     198,
+     0,
+     6,
+     187
+    ]
+   },
+   "passed_validation": true
+  },
+  "INTC/100000": {
+   "params": {
+    "levels": 3,
+    "join_imb": 0.3,
+    "keep_imb": 0.1,
+    "max_join_queue": 500,
+    "guard_ahead": 0,
+    "guard_behind": 200,
+    "inv_skew": 0.0
+   },
+   "validation": {
+    "fills": 673,
+    "volume": 47560,
+    "orders": 3368,
+    "cancels": 3042,
+    "fees": 27.555845682000015,
+    "final_inventory": -380,
+    "max_abs_inventory": 494,
+    "markout_1s": -178.46000000000436,
+    "markout_10s": -193.59999999999576,
+    "pnl": {
+     "none": -266.09584568199716,
+     "low": -194.75584568199716,
+     "mid": -170.97584568199716,
+     "top": -121.03784568199714
+    },
+    "edge": {
+     "none": -221.15584568199577,
+     "low": -149.81584568199577,
+     "mid": -126.03584568199577,
+     "top": -76.09784568199575
+    },
+    "fill_sources": [
+     650,
+     0,
+     16,
+     7
+    ]
+   },
+   "passed_validation": false
+  },
+  "CSCO/10000": {
+   "params": {
+    "levels": 3,
+    "join_imb": 0.3,
+    "keep_imb": 0.2,
+    "max_join_queue": 0,
+    "guard_ahead": 0,
+    "guard_behind": 1000,
+    "inv_skew": 0.0
+   },
+   "validation": {
+    "fills": 1063,
+    "volume": 91631,
+    "orders": 7873,
+    "cancels": 7425,
+    "fees": 50.21589781999991,
+    "final_inventory": -99,
+    "max_abs_inventory": 478,
+    "markout_1s": -143.72499999999195,
+    "markout_10s": -171.80999999999156,
+    "pnl": {
+     "none": -118.96589782004867,
+     "low": 18.480602179951347,
+     "mid": 64.29610217995133,
+     "top": 160.50865217995135
+    },
+    "edge": {
+     "none": -222.02589781999148,
+     "low": -84.57939781999147,
+     "mid": -38.763897819991485,
+     "top": 57.44865218000854
+    },
+    "fill_sources": [
+     767,
+     1,
+     2,
+     293
+    ]
+   },
+   "passed_validation": true
+  },
+  "CSCO/100000": {
+   "params": {
+    "levels": 1,
+    "join_imb": 0.3,
+    "keep_imb": 0.4,
+    "max_join_queue": 3000,
+    "guard_ahead": 1000,
+    "guard_behind": 500,
+    "inv_skew": 0.0
+   },
+   "validation": {
+    "fills": 457,
+    "volume": 40457,
+    "orders": 79505,
+    "cancels": 79308,
+    "fees": 23.298369197999996,
+    "final_inventory": -361,
+    "max_abs_inventory": 499,
+    "markout_1s": -60.240000000000045,
+    "markout_10s": -42.38500000000213,
+    "pnl": {
+     "none": 112.2716308019917,
+     "low": 172.9571308019917,
+     "mid": 193.1856308019917,
+     "top": 235.66548080199172
+    },
+    "edge": {
+     "none": -65.68336919800213,
+     "low": -4.997869198002121,
+     "mid": 15.230630801997876,
+     "top": 57.71048080199789
+    },
+    "fill_sources": [
+     112,
+     1,
+     87,
+     257
+    ]
+   },
+   "passed_validation": true
+  }
+ }
+}

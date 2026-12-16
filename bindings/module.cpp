@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "tickforge/backtest.hpp"
+#include "tickforge/queue_maker.hpp"
 #include "tickforge/event_io.hpp"
 #include "tickforge/execution.hpp"
 #include "tickforge/features.hpp"
@@ -114,6 +115,8 @@ PYBIND11_MODULE(_core, m) {
   m.attr("TAPE_SIZE") = sizeof(tf::TapeRow);
   m.attr("FILL_SIZE") = sizeof(tf::FillRecord);
   m.attr("MARK_SIZE") = sizeof(tf::MarkRecord);
+  m.attr("QM_FILL_SIZE") = sizeof(tf::QMFill);
+  m.attr("QM_MARK_SIZE") = sizeof(tf::QMMark);
   m.attr("SLICE_SIZE") = sizeof(tf::SliceFill);
 
   // ---- data -------------------------------------------------------------
@@ -301,6 +304,61 @@ PYBIND11_MODULE(_core, m) {
       "sigma_init"_a = 0.01, "sigma_halflife_s"_a = 300.0, "order_size"_a = 100, "max_inventory_lots"_a = 10,
       "maker_rebate"_a = 0.0, "taker_fee"_a = 0.003, "liquidate_at_end"_a = true,
       "fair_adj"_a = DArr(0), "imb_bins"_a = 0, "spread_states"_a = 0, "adverse_threshold"_a = 0.0);
+
+  // ---- queue-aware maker ------------------------------------------------
+  m.def(
+      "run_queue_maker",
+      [](const py::array& ev, std::int64_t start_ns, std::int64_t end_ns, std::int64_t latency_ns,
+         std::int64_t order_size, int max_inventory_lots, int levels, int max_spread_ticks, double join_imb,
+         double keep_imb, double inv_skew, std::int64_t max_join_queue, std::int64_t guard_ahead,
+         std::int64_t guard_behind, double maker_rebate, double taker_fee, double sec_fee_rate,
+         double taf_per_share, bool liquidate_at_end, std::int64_t mark_every_ns) {
+        const auto [p, n] = view<tf::Event>(ev);
+        tf::QueueMakerConfig c;
+        c.start_ns = start_ns;
+        c.end_ns = end_ns;
+        c.latency_ns = latency_ns;
+        c.order_size = order_size;
+        c.max_inventory_lots = max_inventory_lots;
+        c.levels = levels;
+        c.max_spread_ticks = max_spread_ticks;
+        c.join_imb = join_imb;
+        c.keep_imb = keep_imb;
+        c.inv_skew = inv_skew;
+        c.max_join_queue = max_join_queue;
+        c.guard_ahead = guard_ahead;
+        c.guard_behind = guard_behind;
+        c.maker_rebate = maker_rebate;
+        c.taker_fee = taker_fee;
+        c.sec_fee_rate = sec_fee_rate;
+        c.taf_per_share = taf_per_share;
+        c.liquidate_at_end = liquidate_at_end;
+        c.mark_every_ns = mark_every_ns;
+        tf::QueueMakerResult r;
+        {
+          py::gil_scoped_release rel;
+          r = tf::run_queue_maker(p, n, c);
+        }
+        py::dict d;
+        d["fills"] = to_bytes(r.fills);
+        d["marks"] = to_bytes(r.marks);
+        d["cash"] = r.cash;
+        d["rebates"] = r.rebates;
+        d["fees"] = r.fees;
+        d["liquidation_cost"] = r.liquidation_cost;
+        d["final_inventory"] = r.final_inventory;
+        d["final_mid"] = r.final_mid;
+        d["volume"] = r.volume;
+        d["orders"] = r.orders;
+        d["cancels"] = r.cancels;
+        d["pnl"] = r.pnl;
+        return d;
+      },
+      "events"_a, "start_ns"_a, "end_ns"_a, "latency_ns"_a = 100'000, "order_size"_a = 100,
+      "max_inventory_lots"_a = 5, "levels"_a = 1, "max_spread_ticks"_a = 1, "join_imb"_a = 0.0, "keep_imb"_a = 0.0,
+      "inv_skew"_a = 0.0, "max_join_queue"_a = 0, "guard_ahead"_a = 0,
+      "guard_behind"_a = 0, "maker_rebate"_a = 0.0, "taker_fee"_a = 0.003, "sec_fee_rate"_a = 0.0,
+      "taf_per_share"_a = 0.0, "liquidate_at_end"_a = true, "mark_every_ns"_a = 60'000'000'000);
 
   // ---- Hawkes ------------------------------------------------------------
   m.def(

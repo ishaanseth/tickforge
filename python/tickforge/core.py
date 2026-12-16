@@ -11,7 +11,7 @@ import numpy as np
 import numpy.typing as npt
 
 from . import _core
-from ._dtypes import EVENT_DTYPE, FILL_DTYPE, MARK_DTYPE, SLICE_DTYPE, TAPE_DTYPE
+from ._dtypes import EVENT_DTYPE, FILL_DTYPE, MARK_DTYPE, QM_FILL_DTYPE, QM_MARK_DTYPE, SLICE_DTYPE, TAPE_DTYPE
 from .flow import FlowParams, default_flow
 
 Records = npt.NDArray[np.void]
@@ -180,5 +180,85 @@ def run_backtest(events: Records, cfg: BacktestConfig) -> BacktestResult:
         final_inventory=int(d["final_inventory"]),
         final_mid=float(d["final_mid"]),
         volume=int(d["volume"]),
+        pnl=float(d["pnl"]),
+    )
+
+
+@dataclass(frozen=True)
+class QueueMakerConfig:
+    """Event-driven queue-aware maker; see cpp/include/tickforge/queue_maker.hpp."""
+
+    start_ns: int
+    end_ns: int
+    latency_ns: int = 100_000
+    order_size: int = 100
+    max_inventory_lots: int = 5
+    levels: int = 1
+    max_spread_ticks: int = 1
+    join_imb: float = 0.0
+    keep_imb: float = 0.0
+    inv_skew: float = 0.0
+    max_join_queue: int = 0
+    guard_ahead: int = 0
+    guard_behind: int = 0
+    maker_rebate: float = 0.0
+    taker_fee: float = 0.003
+    sec_fee_rate: float = 0.0
+    taf_per_share: float = 0.0
+    liquidate_at_end: bool = True
+    mark_every_ns: int = 60_000_000_000
+
+
+@dataclass(frozen=True)
+class QueueMakerResult:
+    fills: Records
+    marks: Records
+    cash: float
+    rebates: float
+    fees: float
+    liquidation_cost: float
+    final_inventory: int
+    final_mid: float
+    volume: int
+    orders: int
+    cancels: int
+    pnl: float
+
+
+def run_queue_maker(events: Records, cfg: QueueMakerConfig) -> QueueMakerResult:
+    d = _core.run_queue_maker(
+        as_events(events),
+        cfg.start_ns,
+        cfg.end_ns,
+        latency_ns=cfg.latency_ns,
+        order_size=cfg.order_size,
+        max_inventory_lots=cfg.max_inventory_lots,
+        levels=cfg.levels,
+        max_spread_ticks=cfg.max_spread_ticks,
+        join_imb=cfg.join_imb,
+        keep_imb=cfg.keep_imb,
+        inv_skew=cfg.inv_skew,
+        max_join_queue=cfg.max_join_queue,
+        guard_ahead=cfg.guard_ahead,
+        guard_behind=cfg.guard_behind,
+        maker_rebate=cfg.maker_rebate,
+        taker_fee=cfg.taker_fee,
+        sec_fee_rate=cfg.sec_fee_rate,
+        taf_per_share=cfg.taf_per_share,
+        liquidate_at_end=cfg.liquidate_at_end,
+        mark_every_ns=cfg.mark_every_ns,
+    )
+    return QueueMakerResult(
+        fills=_view(d["fills"], QM_FILL_DTYPE),
+        marks=_view(d["marks"], QM_MARK_DTYPE),
+        cash=float(d["cash"]),
+        rebates=float(d["rebates"]),
+        fees=float(d["fees"]),
+        liquidation_cost=float(d["liquidation_cost"]),
+        final_inventory=int(d["final_inventory"]),
+        final_mid=float(d["final_mid"]),
+        volume=int(d["volume"]),
+        orders=int(d["orders"]),
+        cancels=int(d["cancels"]),
         pnl=float(d["pnl"]),
     )

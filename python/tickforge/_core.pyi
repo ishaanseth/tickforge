@@ -10,6 +10,8 @@ EVENT_SIZE: int
 TAPE_SIZE: int
 FILL_SIZE: int
 MARK_SIZE: int
+QM_FILL_SIZE: int
+QM_MARK_SIZE: int
 SLICE_SIZE: int
 
 Bytes = npt.NDArray[np.uint8]
@@ -61,6 +63,28 @@ def run_backtest(
     imb_bins: int = ...,
     spread_states: int = ...,
     adverse_threshold: float = ...,
+) -> dict[str, Any]: ...
+def run_queue_maker(
+    events: npt.NDArray[Any],
+    start_ns: int,
+    end_ns: int,
+    latency_ns: int = ...,
+    order_size: int = ...,
+    max_inventory_lots: int = ...,
+    levels: int = ...,
+    max_spread_ticks: int = ...,
+    join_imb: float = ...,
+    keep_imb: float = ...,
+    inv_skew: float = ...,
+    max_join_queue: int = ...,
+    guard_ahead: int = ...,
+    guard_behind: int = ...,
+    maker_rebate: float = ...,
+    taker_fee: float = ...,
+    sec_fee_rate: float = ...,
+    taf_per_share: float = ...,
+    liquidate_at_end: bool = ...,
+    mark_every_ns: int = ...,
 ) -> dict[str, Any]: ...
 def hawkes_loglik(
     mu: F64, alpha: F64, beta: F64, times: F64, marks: npt.ArrayLike, T: float, grad: bool = ...
