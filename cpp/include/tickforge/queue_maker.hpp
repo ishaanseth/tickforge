@@ -5,7 +5,7 @@
 // price. On large-tick stocks that is the wrong question: the spread is almost
 // always one tick, so the only decisions are *whether* to stand in the queue at
 // each price and *when to leave it*. The value of a resting order comes from its
-// place in the queue (Moallemi & Yuan 2017) and the risk from being the last
+// place in the queue (Moallemi & Yuan 2016, working paper) and the risk from being the last
 // order filled before the level empties (Lehalle & Mounjid 2017). This module
 // models exactly that:
 //

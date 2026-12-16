@@ -24,6 +24,9 @@ BASE = "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/"
 DEFAULT_DATE = "07302019"
 DEFAULT_SYMBOLS = ("AAPL", "MSFT", "INTC", "CSCO")
 STUDY_DATES = ("07302019", "08302019")  # fit day, held-out test day
+# Five more sample days, used only once, as the untouched test of the frozen
+# market-making rules (scripts/strategy_search.py test).
+STRATEGY_TEST_DATES = ("10302019", "12302019", "01302020", "01302019", "03272019")
 
 # Nasdaq publishes no checksum next to these files. These are the sizes and md5
 # sums of the copies this repo's results were computed from (downloaded Dec 2026),
@@ -31,6 +34,11 @@ STUDY_DATES = ("07302019", "08302019")  # fit day, held-out test day
 RECORDED: dict[str, tuple[int, str]] = {
     "07302019": (3_662_140_094, "8744aba2ea125bfdde1a340ee2cea924"),
     "08302019": (4_075_649_457, "5c8db179e4ea46ed26a93a6b3f9f5805"),
+    "10302019": (3_872_931_242, "7da6127eb5082e322206fd83914e19bc"),
+    "12302019": (3_524_013_057, "23514ef98821448a3f8f4c5b4095f3f5"),
+    "01302020": (5_597_158_940, "baa0a7dfbf4384841a01594cd931e5c0"),
+    "01302019": (4_764_426_091, "54b7afd0be7f925f7e9d67a23898827b"),
+    "03272019": (5_510_131_732, "b8b7512da3f05b5565768d0da78ab36a"),
 }
 
 

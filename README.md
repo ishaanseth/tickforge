@@ -2,9 +2,9 @@
 
 **A C++20 limit-order-book engine and market-microstructure research lab, run on real Nasdaq TotalView-ITCH 5.0 data: L3 replay with invariant audits, order-flow imbalance, the Stoikov micro-price, propagator and transient-impact models, noise-robust volatility, fill-time survival analysis, the queue-reactive model, power-law Hawkes kernels, and queue-aware market-making and execution backtests, with typed Python bindings.**
 
-tickforge rebuilds the full order book from every ITCH message, checks it against exchange invariants, and then asks the questions a desk asks of real order flow: how much of a price move is explained by order-flow imbalance, what the fair price is when the queues are lopsided, how long the market remembers a trade, how likely a resting order is to fill before its owner gives up, and whether a market maker sitting in the real queue, with real latency, would have made money. The answer to the last one, on two real days and four stocks, is no, and the repo shows why.
+tickforge rebuilds the full order book from every ITCH message, checks it against exchange invariants, and then asks the questions a desk asks of real order flow: how much of a price move is explained by order-flow imbalance, what the fair price is when the queues are lopsided, how long the market remembers a trade, how likely a resting order is to fill before its owner gives up, and whether a market maker sitting in the real queue, with real latency, would have made money. The answer to the last one is no: rules tuned on one day and frozen before testing lose on five more days unless they get the largest exchange rebate, and the repo shows why.
 
-**Every number and figure below was produced by the scripts in this repo.** The real-data results use the full-day Nasdaq ITCH files for 30 Jul 2019 (used to fit) and 30 Aug 2019 (held out) for AAPL, MSFT, INTC and CSCO. Tables between `<!-- begin -->` / `<!-- end -->` markers are written by [`scripts/report_tables.py`](scripts/report_tables.py) from [`results/real/studies.json`](results/real/studies.json); nothing is typed in by hand. A separate, clearly labelled section uses the documented Hawkes-driven simulator as a test bed.
+**Every number and figure below was produced by the scripts in this repo.** The real-data results use the full-day Nasdaq ITCH files for 30 Jul 2019 (used to fit) and 30 Aug 2019 (held out) for AAPL, MSFT, INTC and CSCO. Tables between `<!-- begin -->` / `<!-- end -->` markers are written by [`scripts/report_tables.py`](scripts/report_tables.py) from [`results/real/studies.json`](results/real/studies.json), and the strategy table by [`scripts/strategy_report.py`](scripts/strategy_report.py); nothing is typed in by hand. A separate, clearly labelled section uses the documented Hawkes-driven simulator as a test bed.
 
 ### What the real data says
 
@@ -16,14 +16,17 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **One exponential is not enough.** Six exponential kernels per pair (a power law in all but name) halve the Hawkes time-rescaling KS statistic and raise the branching ratio from 0.66 to 0.88.
 - **The queue-reactive model of Huang, Lehalle & Rosenbaum fails here**, generating less than half the observed price moves on INTC and CSCO.
 - **Every market-making policy loses money on the held-out day**, because fills are adversely selected: 1 s markouts are −0.35 to −0.76 c/share. Using the micro-price to stop quoting the side about to be picked off cuts the loss per share by about 70% against GLFT for MSFT and CSCO, but does not make it positive.
+- **No strategy tested here reliably makes money.** A queue-aware maker tuned on 30 Jul, checked on 30 Aug and frozen in a commit loses on five untouched days without a rebate. Only INTC at 10 µs latency ends ahead, by $323 with Nasdaq's top rebate tier, which is not significant across five days.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (50 tests) + pytest (55 tests; 8 need real data)
+make test         # GoogleTest (57 tests) + pytest (60 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
+make data-strategy # five more Nasdaq days, used once as the strategy's test
+make strategy     # tune, validate, freeze-check and test the queue-aware maker -> results/strategy/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -39,6 +42,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Architecture](#architecture)
 - [What is modelled](#what-is-modelled)
 - [Results on real Nasdaq data](#results-on-real-nasdaq-data)
+- [Can it make money? A pre-registered strategy test](#can-it-make-money-a-pre-registered-strategy-test)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -413,6 +417,64 @@ Log-loss gain is the reduction in out-of-sample log loss relative to predicting 
 
 ---
 
+## Can it make money? A pre-registered strategy test
+
+**No rule found here makes money in a way you could rely on.** A queue-aware passive market maker was tuned on one day, checked on a second, frozen in a commit, and then run once on five Nasdaq days it had never seen. Without an exchange rebate every rule loses on those five days. With Nasdaq's top rebate tier ($0.00305 a share, which only the largest liquidity providers reach) one rule ends ahead, INTC at 10 µs latency, by $323 over five days, with a t-statistic of 1.2 across days. That is not evidence of an edge, and at 100 µs latency every rule loses at every tier.
+
+### The protocol
+
+1. **Fit on 30 Jul 2019 only.** [`scripts/strategy_search.py fit`](scripts/strategy_search.py) runs 528 rule settings per stock and latency (4,224 runs) from 09:45 to 15:45 and picks the one with the best 10 s markout edge after fees, with at least 100 fills. Markout edge, not P&L, is the score, so the search cannot pick a rule that was lucky on the day's drift.
+2. **Check on 30 Aug 2019.** A rule passes if its edge and P&L there are both positive at the top rebate tier. Four of eight passed.
+3. **Freeze before testing.** The chosen rules and their validation numbers were committed in `d026562` before any test day was read. [`results/strategy/fit_grid.json.gz`](results/strategy/fit_grid.json.gz) holds the full search behind them.
+4. **Test once.** The frozen rules ran once on 30 Oct 2019, 30 Dec 2019, 30 Jan 2020, 30 Jan 2019 and 27 Mar 2019, which are Nasdaq's other public sample days. Nothing was changed afterwards. `make data-strategy` downloads them and `make strategy` reruns all four stages.
+
+### The strategy and its costs
+
+[`queue_maker.cpp`](cpp/src/queue_maker.cpp) replays the real book and keeps virtual post-only orders in the real queues. An order joins at the back, behind every displayed share at its price, and keeps its place as the touch moves. Placements and cancels arrive after a fixed latency (10 µs or 100 µs), and an order can still fill while its cancel is in flight. The rules decide when to stand in the queue and when to leave it: join only when the near side holds a large enough share of the level-1 queue, leave when that share falls, skip queues that are too long, leave when nearly at the front with little behind, quote up to three levels, skew by inventory, and never hold more than 500 shares.
+
+An order fills when the shares ahead of it have traded, when an aggressive order sweeps through its price, when a new order on the other side crosses it, or when a hidden execution prints strictly through its price. Every fill is charged at 2019 rates from [`costs.py`](python/tickforge/costs.py): the SEC Section 31 fee on sales at the rate in force that day, the FINRA trading activity fee, the $0.0030 taker fee on the end-of-day flatten, and each of four rebate tiers (none, $0.0015, $0.0020, $0.00305).
+
+### Results on the five test days
+
+<!-- begin:strategy -->
+| Stock | Latency | Passed 30 Aug | Test P&L, no rebate | Test P&L, $0.0015 | Test P&L, $0.0020 | Test P&L, $0.00305 | Days > 0 (top) | Fills | Baseline P&L (top) |
+|---|---:|:---:|---:|---:|---:|---:|---:|---:|---:|
+| AAPL | 10 us | no | -859 | -797 | -776 | -732 | 1 of 5 | 560 | -5,618 |
+| AAPL | 100 us | no | -834 | -644 | -580 | -447 | 3 of 5 | 1,623 | -11,426 |
+| MSFT | 10 us | yes | -2,060 | -1,200 | -913 | -310 | 3 of 5 | 7,072 | -5,439 |
+| MSFT | 100 us | no | -1,578 | -1,096 | -936 | -598 | 2 of 5 | 3,783 | -7,534 |
+| INTC | 10 us | yes | -621 | -157 | -2 | 323 | 3 of 5 | 3,560 | -728 |
+| INTC | 100 us | no | -2,621 | -1,551 | -1,195 | -446 | 2 of 5 | 8,622 | -1,392 |
+| CSCO | 10 us | yes | -864 | -442 | -302 | -7 | 3 of 5 | 3,303 | 285 |
+| CSCO | 100 us | yes | -637 | -500 | -455 | -359 | 1 of 5 | 1,013 | -80 |
+<!-- end:strategy -->
+
+![Daily P&L of each frozen rule on the five test days](docs/figures/real_strategy.png)
+
+P&L is in dollars over all five days, trading 100-share lots, after every fee and the end-of-day flatten. "Baseline" always quotes one lot at both touches with no rules. [`results/strategy/report.md`](results/strategy/report.md) and [`summary.json`](results/strategy/summary.json) are written by [`scripts/strategy_report.py`](scripts/strategy_report.py) from [`test.json`](results/strategy/test.json).
+
+- **The rules lose less than the baseline mostly by trading less.** They trade 3 to 33 times fewer shares. Per share, before rebates, they do better than the baseline only for MSFT and INTC at 10 µs and AAPL at 100 µs. On CSCO the untuned baseline does better than either rule, and ends $285 ahead at the top tier on 1.4 million shares, which is the rebate and little else.
+- **Validation helped, but not enough.** The four rules that passed on 30 Aug did better on the test days than the four that failed, but three of them still lost at the top tier, and all four lost without a rebate.
+- **The only positive number depends on the rebate.** INTC at 10 µs earns 10 s markout edge on all five days at the top tier, but loses $621 without a rebate. It needs about $0.0020 a share just to break even. CSCO at 10 µs is flat at the top tier.
+
+### Why passive fills lose
+
+- **Fills come when the queue is being eaten.** About 55% of test fills came from the queue draining through our order. A level that is being depleted is usually about to give way, so the price tends to move against the fill: after fees and before rebates, the frozen rules' 10 s markouts are −0.2 to −0.9 c/share on the test days.
+- **Joining selectively does not fix it.** On the fit day, positive edge at the top tier was found in 0% of settings for AAPL, 4% to 17% for MSFT, 9% to 31% for INTC and 33% to 49% for CSCO, so the best of 528 settings is partly selected noise. That is what the test days show.
+- **Taking liquidity is worse.** A logistic 5 s direction signal crossed the spread on both sides and lost 0.6 to 4 c/share after fees, and lost even before them. Resting orders deep in the book to catch sweeps filled rarely and had no edge.
+
+### A correction made along the way
+
+The first version also filled our order when a hidden execution printed at our own price. On the real days, the displayed queue at that price was still there after every such print (MSFT: 407 at the bid, 369 at the ask; CSCO: 191 and 144), so hidden orders traded first and ours would not have filled. Those fills had positive markouts and made the strategy look better than it was. Only prints strictly through our price now count, and a test pins this down.
+
+### What this does not show
+
+- **It is still optimistic.** Our orders never change the replayed flow, latency is a fixed number rather than a distribution, and a hidden print through our price is assumed to fill us (26% of test fills). Each of these flatters the result.
+- **Five days, four stocks, one venue.** A real desk would test months, and route across venues with the consolidated quote. A rule that wins on five days could still lose on the next five.
+- **Firm-level economics are missing.** The top rebate tier needs a very large share of all US volume, and co-location, data and clearing costs are not counted.
+
+---
+
 ## The core models on real AAPL
 
 Source: `python scripts/make_figures.py --source real --symbol AAPL` on 30 Jul 2019; every number is in [`results/real/aapl.json`](results/real/aapl.json). Notebooks 01 and 02 run the same code with more detail.
@@ -535,7 +597,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 
 ## Correctness: invariants and tests
 
-**C++ (GoogleTest, 50 tests)**, run in CI on gcc 13, clang 18, AppleClang (GitHub's latest macOS runner) and under ASan + UBSan:
+**C++ (GoogleTest, 57 tests)**, run in CI on gcc 13, clang 18, AppleClang (GitHub's latest macOS runner) and under ASan + UBSan:
 
 - **Differential tests.** 20 random seeds of add/execute/cancel/replace sequences against a naive vector-based book; 30 seeds of random limit and market orders against a linear-scan reference matching engine, checking every fill and the conservation identity *submitted = resting + 2·traded + cancelled*.
 - **ITCH.** Message lengths against the specification, big-endian field decoding, encode/decode round trips for every message type, truncated input rejected, and a 60,000-message gzip file with symbol filtering.
@@ -545,14 +607,16 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Queue-reactive model.** Parameter validation, determinism, the mid moving by whole ticks and telescoping, volatility rising with the market-order rate, and the role-split refill pools.
 - **Backtest.** A virtual order cannot fill until the queue ahead has traded; latency delays activation; **no look-ahead**: splicing a different future onto the stream after time $t$ leaves every decision and fill before $t$ unchanged; the accounting identity holds and inventory stays within its limit (plus one lot for orders already in flight); the micro-price policy with an all-zero table reproduces GLFT exactly, and the adverse-selection guard pulls the threatened side.
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
+- **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 55 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 60 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
 - **No look-ahead in the forecasting features**: changing the book after row $t$ leaves every feature at or before $t$ unchanged.
 - Exact GLFT against the closed form and the finite-horizon solution converging to the stationary one; Almgren-Chriss (zero risk aversion is TWAP, the frontier trades cost for variance, integer rounding keeps the total); no look-ahead through the Python API; P&L attribution summing to the reported P&L.
-- Eight tests run the invariant audit on the real AAPL, MSFT, INTC and CSCO streams for both days; they are skipped until `make data-study` has run.
+- The maker's record layout against C++, the SEC fee rate switching on its published dates, and P&L rising exactly with the rebate times volume.
+- Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
 
@@ -560,7 +624,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 ## Data
 
-**Real data: Nasdaq TotalView-ITCH 5.0.** Nasdaq publishes full-day sample files at `https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/`. `make data-study` (or `python -m tickforge.data all --date 07302019 --symbols AAPL MSFT INTC CSCO`, then the same for `08302019`) downloads each day with resume support, checks it, and extracts the chosen symbols to `data/<date>_<SYMBOL>.tfev` with `tf_extract`. The downloads are 3.66 GB and 4.08 GB. Nasdaq does not publish checksums for these files, so [`data.py`](python/tickforge/data.py) checks the MD5 recorded when this study was run (`8744aba2…` for 30 Jul, `5c8db179…` for 30 Aug), and would use a published checksum if one appeared. Raw data and extracted files are never committed (`.gitignore`); only derived figures and statistics are.
+**Real data: Nasdaq TotalView-ITCH 5.0.** Nasdaq publishes full-day sample files at `https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/`. `make data-study` (or `python -m tickforge.data all --date 07302019 --symbols AAPL MSFT INTC CSCO`, then the same for `08302019`) downloads each day with resume support, checks it, and extracts the chosen symbols to `data/<date>_<SYMBOL>.tfev` with `tf_extract`. The downloads are 3.66 GB and 4.08 GB. `make data-strategy` adds the five strategy test days (30 Oct 2019, 30 Dec 2019, 30 Jan 2020, 30 Jan 2019, 27 Mar 2019; about 23 GB). Nasdaq does not publish checksums for these files, so [`data.py`](python/tickforge/data.py) checks the MD5 recorded when this study was run (`8744aba2…` for 30 Jul, `5c8db179…` for 30 Aug, and one for each test day), and would use a published checksum if one appeared. Raw data and extracted files are never committed (`.gitignore`); only derived figures and statistics are.
 
 **Simulated data.** `SyntheticMarket` draws event times from the 6-d Hawkes process by Ogata thinning and turns each event into an order on a real `MatchingEngine`: limit orders improve the touch with probability 0.4 or join at a geometric depth, market orders have geometric size and sweep the book, cancels pick a resting order near the touch. All parameters are in `flow.py` and `core.py` and mirrored in `cpp/tests/test_helpers.hpp`; a seed fully determines the stream.
 
@@ -584,7 +648,7 @@ All three are executed in place by `make notebooks`, so the committed outputs ar
 - **Two days, four stocks, one venue.** Every real-data result is from 30 Jul and 30 Aug 2019 on Nasdaq's own book: no consolidated NBBO, other exchanges or dark pools. Differences of a few percent between models are within what another pair of days could reverse.
 - **Hidden liquidity.** Non-displayed orders and midpoint executions appear in ITCH only as trades; they are counted in the audit but not modelled in queue position.
 - **Executions away from the queue front.** Up to 0.74% of visible executions per symbol-day hit an order that was not first in its queue. The cause is not identified; the backtests are unaffected because a virtual order only fills after the shares ahead of it trade.
-- **Every market-making policy loses.** The results show adverse selection, not a working strategy. The backtest has no queue-position management (an order joins at the back and stays), a single fixed latency and flat fees.
+- **Every market-making policy loses.** The 100 ms quoting backtest has no queue-position management, a single fixed latency and flat fees. The queue-aware maker adds those, plus real 2019 fees, and still only breaks even with the top rebate tier on five test days; see [Can it make money?](#can-it-make-money-a-pre-registered-strategy-test).
 - **The queue-reactive model does not reproduce price dynamics** for these stocks; it is included as a calibrated negative result, not a simulator to rely on.
 - **The micro-price helps only on event time.** On a 1 s clock it is worse than the mid for the large-tick names, and a quoting policy lives on a clock.
 - **Execution.** The Almgren-Chriss replay has temporary impact only, since the book refills between slices; the transient-impact study prices schedules with a fitted propagator rather than replaying them.
@@ -639,7 +703,10 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Bodor, H. and Carlier, L. (2024). A novel approach to queue-reactive models: the importance of order sizes. arXiv:2405.18594.
 - Huang, W., Lehalle, C.-A. and Rosenbaum, M. (2015). Simulating and analyzing order book data: the queue-reactive model. *Journal of the American Statistical Association*.
 - Kaplan, E. L. and Meier, P. (1958). Nonparametric estimation from incomplete observations. *Journal of the American Statistical Association*.
+- Lehalle, C.-A. and Mounjid, O. (2017). Limit order strategic placement with adverse selection risk and the role of latency. *Market Microstructure and Liquidity*. arXiv:1610.00261.
 - Lo, A. W., MacKinlay, A. C. and Zhang, J. (2002). Econometric models of limit-order executions. *Journal of Financial Economics*.
+
+- Moallemi, C. C. and Yuan, K. (2016). A model for queue position valuation in a limit order book. Working paper, Columbia Business School.
 
 **Volatility**
 
