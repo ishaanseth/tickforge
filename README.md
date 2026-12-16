@@ -1,19 +1,36 @@
 # tickforge
 
-**A C++20 limit-order-book engine for market microstructure research: L3 replay of Nasdaq TotalView-ITCH 5.0, multivariate Hawkes order-flow models, and queue-aware market-making and execution backtests, with Python bindings.**
+**A C++20 limit-order-book engine and market-microstructure research lab, run on real Nasdaq TotalView-ITCH 5.0 data: L3 replay with invariant audits, order-flow imbalance, the Stoikov micro-price, propagator and transient-impact models, noise-robust volatility, fill-time survival analysis, the queue-reactive model, power-law Hawkes kernels, and queue-aware market-making and execution backtests, with typed Python bindings.**
 
-tickforge rebuilds the full order book from every message, checks it against exchange invariants, models how order flow excites itself, and tests quoting and execution policies against the replayed queue. The question it answers is not "did a signal go up" but "if I had been resting in this queue with this latency, would I have been filled, and what did that fill cost me".
+tickforge rebuilds the full order book from every ITCH message, checks it against exchange invariants, and then asks the questions a desk asks of real order flow: how much of a price move is explained by order-flow imbalance, what the fair price is when the queues are lopsided, how long the market remembers a trade, how likely a resting order is to fill before its owner gives up, and whether a market maker sitting in the real queue, with real latency, would have made money. The answer to the last one, on two real days and four stocks, is no, and the repo shows why.
 
-Every number and figure below was produced by the scripts in this repo on the machine named in [Benchmarks](#benchmarks). Figures labelled *simulated* come from the documented Hawkes-driven generator; the same scripts run unchanged on real ITCH data after `make data` (see [Data](#data)).
+**Every number and figure below was produced by the scripts in this repo.** The real-data results use the full-day Nasdaq ITCH files for 30 Jul 2019 (used to fit) and 30 Aug 2019 (held out) for AAPL, MSFT, INTC and CSCO. Tables between `<!-- begin -->` / `<!-- end -->` markers are written by [`scripts/report_tables.py`](scripts/report_tables.py) from [`results/real/studies.json`](results/real/studies.json); nothing is typed in by hand. A separate, clearly labelled section uses the documented Hawkes-driven simulator as a test bed.
+
+### What the real data says
+
+- **The book is exact.** 8.35 million messages over 8 symbol-days replay with zero invariant violations and every share conserved.
+- **Order-flow imbalance explains most 1 s price moves.** On the held-out day, the integrated OFI across 10 levels explains 69% (AAPL) to 95% (INTC) of the variance of 1 s mid changes, against 41% to 73% for the best level alone.
+- **The micro-price helps for the next move, not on a clock.** It cuts the error in predicting the mid after its next change by 3% to 6% for MSFT, INTC and CSCO, but is worse than the plain mid 1 s ahead for INTC (+32%) and CSCO (+13%).
+- **The market has long memory.** Market-order signs stay correlated for hundreds of trades (power-law exponents 0.26 to 0.75), and a propagator fitted to that memory reproduces the measured response function to within 0.01 to 0.09 ticks.
+- **Kaplan-Meier overstates fill probabilities 2.7 to 6 times.** Treating cancels as competing risks, an AAPL order at the front of the queue has a 17% chance of a fill within 10 s, not the 46% a naive survival curve gives.
+- **One exponential is not enough.** Six exponential kernels per pair (a power law in all but name) halve the Hawkes time-rescaling KS statistic and raise the branching ratio from 0.66 to 0.88.
+- **The queue-reactive model of Huang, Lehalle & Rosenbaum fails here**, generating less than half the observed price moves on INTC and CSCO.
+- **Every market-making policy loses money on the held-out day**, because fills are adversely selected: 1 s markouts are −0.35 to −0.76 c/share. Using the micro-price to stop quoting the side about to be picked off cuts the loss per share by about 70% against GLFT for MSFT and CSCO, but does not make it positive.
+- **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
-make build      # C++ library, tools, tests, benchmarks, Python package (editable)
-make test       # GoogleTest (36 tests) + pytest (35 tests; 4 need real data)
-make data       # one command: download the Nasdaq ITCH 5.0 sample, verify md5, extract symbols
-make bench      # results/benchmarks.{json,md}
-make figures    # docs/figures/*.png and results/<source>.json
-make notebooks  # execute notebooks/*.ipynb in place
+make build        # C++ library, tools, tests, benchmarks, Python package (editable)
+make test         # GoogleTest (50 tests) + pytest (55 tests; 8 need real data)
+make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
+make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
+make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
+make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
+make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
+make bench        # results/benchmarks.{json,md}
+make notebooks    # execute notebooks/*.ipynb in place
 ```
+
+`python scripts/report_tables.py --readme README.md` refreshes every results table in this file from the JSON.
 
 ---
 
@@ -21,13 +38,16 @@ make notebooks  # execute notebooks/*.ipynb in place
 
 - [Architecture](#architecture)
 - [What is modelled](#what-is-modelled)
-- [Results on the simulated market](#results-on-the-simulated-market)
+- [Results on real Nasdaq data](#results-on-real-nasdaq-data)
+- [The core models on real AAPL](#the-core-models-on-real-aapl)
+- [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
 - [Correctness: invariants and tests](#correctness-invariants-and-tests)
 - [Data](#data)
 - [Notebooks](#notebooks)
 - [Limitations](#limitations)
 - [Layout](#layout)
+- [References](#references)
 
 ---
 
@@ -47,23 +67,29 @@ make notebooks  # execute notebooks/*.ipynb in place
                      open-addressing id map)  +  invariant audit  +  96-byte tape
                      (queue ahead, level depth, best prices, flags per message)
                                            |
-          +--------------------+-----------+-----------+----------------------+
-          |                    |                       |                      |
-   hawkes.cpp           backtest.cpp            execution.cpp           bindings/module.cpp
-   O(N D^2) likelihood  virtual orders in the   schedules walk the      pybind11, GIL released,
-   + exact gradient,    real queue: latency,    replayed depth          records as NumPy
-   Ogata simulation,    post-only, fees,                                structured arrays
-   compensator          rebates, liquidation                                   |
-          |                    |                       |                      |
-          +--------------------+-----------+-----------+----------------------+
-                                           |
-                          python/tickforge   (typed, mypy --strict)
-          hawkes.fit (L-BFGS-B MLE)   quoting.GLFTExact   execution.ACModel
-          analysis: A/k calibration, realized vol, P&L attribution, markouts, queue fill curves
-          data: one-command ITCH fetch + extract
+     +-----------------+-----------------+-+---------------+-----------------+-----------------+
+     |                 |                 |                 |                 |                 |
+ features.cpp     hawkes.cpp       hawkes_sumexp.cpp  queue_reactive.cpp  backtest.cpp     execution.cpp
+ clock grid:      exponential      K decays per pair  HLR 2015 model I:   virtual orders   schedules walk
+ 10-level book,   kernels,         (power-law proxy), state-dependent     in the real      the replayed
+ multi-level OFI, O(N D^2) MLE     O(N D^2 K) MLE     intensities, size   queue: latency,  depth
+ market-order     + gradient,      + gradient,        resampling, role-   fees, rebates;
+ signs, mids      Ogata sim.       simulation         split refills       Symmetric, AS,
+     |                 |                 |                 |              GLFT, MicroPrice
+     +-----------------+-----------------+-------+---------+-----------------+-----------------+
+                                                 |
+                                   bindings/module.cpp  pybind11, GIL released,
+                                   records as NumPy structured arrays
+                                                 |
+                           python/tickforge   (typed, mypy --strict)
+     microstructure: OFI (CKS, Xu et al., integrated), micro-price, sign ACF, response,
+                     propagator, TSRV, realised kernel          survival: Kaplan-Meier, Aalen-Johansen
+     hawkes: exponential and sum-of-exponentials MLE, time-rescaling tests
+     queue_reactive: calibration from the tape     execution: Almgren-Chriss, transient impact
+     quoting: exact GLFT      forecast: leak-free datasets      data: one-command ITCH fetch
 ```
 
-The hot path (decode, book updates, replay, likelihood, simulation, backtest) is C++20 compiled with `-O3`, `-Wall -Wextra -Wconversion -Werror` in CI, and run under ASan/UBSan in a separate CI job. Python orchestrates: fitting, calibration, analysis and plots. C++ records cross into Python as NumPy structured arrays (inputs are read in place, outputs copied once), and their dtypes are checked against the C++ layouts in a test.
+The hot path (decode, book updates, replay, feature grids, likelihoods, simulation, backtest) is C++20 compiled with `-O3`, `-Wall -Wextra -Wconversion -Werror` in CI, and run under ASan/UBSan in a separate CI job. Python orchestrates: fitting, calibration, statistics and plots. C++ records cross into Python as NumPy structured arrays (inputs are read in place, outputs copied once), and their dtypes are checked against the C++ layouts in a test.
 
 ---
 
@@ -71,25 +97,89 @@ The hot path (decode, book updates, replay, likelihood, simulation, backtest) is
 
 ### 1. The book
 
-Each price level is an intrusive FIFO of orders; levels live in an ordered map per side; order ids resolve through an open-addressing hash map. Adds, executions, cancels, deletes and replaces are applied exactly as ITCH specifies (a replace loses time priority). For each message the replayer records, among other things, the visible shares **ahead** of the touched order in its queue, which is what the backtests and the queue study use.
+Each price level is an intrusive FIFO of orders; levels live in an ordered map per side; order ids resolve through an open-addressing hash map. Adds, executions, cancels, deletes and replaces are applied exactly as ITCH specifies (a replace loses time priority). For each message the replayer records, among other things, the visible shares **ahead** of the touched order in its queue, which is what the backtests, the survival study and the queue-reactive calibration use. `features.cpp` samples the book on a clock grid (10 levels a side) and accumulates order flow between grid points, so every feature at time $t$ depends only on messages strictly before $t$.
 
 ### 2. Order flow as a multivariate Hawkes process
 
 Events at the touch are reduced to six marks: market buy, market sell, limit bid, limit ask, cancel bid, cancel ask. Their intensities are
 
 $$
-\lambda_i(t) = \mu_i + \sum_{j=1}^{D} \sum_{t^j_k < t} \alpha_{ij}\, e^{-\beta_{ij}(t - t^j_k)}
+\lambda_i(t) = \mu_i + \sum_{j=1}^{D} \sum_{t^j_k < t} \phi_{ij}(t - t^j_k).
 $$
 
-with log-likelihood on $[0, T]$
+**Exponential kernels**, $\phi_{ij}(t) = \alpha_{ij} e^{-\beta_{ij} t}$, give the log-likelihood on $[0, T]$
 
 $$
 \log L = \sum_{i}\Big(\sum_{k} \log \lambda_i(t^i_k) - \mu_i T - \sum_j \frac{\alpha_{ij}}{\beta_{ij}} \sum_{t^j_k \le T} \big(1 - e^{-\beta_{ij}(T - t^j_k)}\big)\Big).
 $$
 
-The excitation sums are carried forward with the Ozaki recursion $R_{ij}(k) = e^{-\beta_{ij}\Delta t}\,(R_{ij}(k-1) + \mathbb{1}[\text{mark}_{k-1} = j])$, so the likelihood and its exact gradient cost $O(ND^2)$ rather than $O(N^2)$. Fitting maximises over log-parameters with L-BFGS-B; the decay can be shared, per target, or a full matrix. The process is stationary when the spectral radius of $\alpha/\beta$ is below 1, and that radius (the branching ratio) is the fraction of events triggered by earlier events. Goodness of fit uses the time-rescaling theorem: compensator increments $\Lambda_i(t^i_k) - \Lambda_i(t^i_{k-1})$ are i.i.d. Exp(1) under the true model, tested with Kolmogorov-Smirnov.
+The excitation sums are carried forward with the Ozaki recursion $R_{ij}(k) = e^{-\beta_{ij}\Delta t}\,(R_{ij}(k-1) + \mathbb{1}[\text{mark}_{k-1} = j])$, so the likelihood and its exact gradient cost $O(ND^2)$ rather than $O(N^2)$. Fitting maximises over log-parameters with L-BFGS-B; the decay can be shared, per target, or a full matrix.
 
-### 3. Market making
+**Sum-of-exponentials kernels** (Bacry, Mastromatteo & Muzy 2015) fix a grid of decays $\beta_1 < \dots < \beta_K$ spanning several orders of magnitude (0.1/s to 10,000/s by default) and fit only the weights:
+
+$$
+\phi_{ij}(t) = \sum_{k=1}^{K} a_{ijk}\, \beta_k e^{-\beta_k t}, \qquad \|\phi_{ij}\| = \sum_k a_{ijk}.
+$$
+
+With the decays fixed the log-likelihood is concave in $(\mu, a)$, a mixture over time scales approximates the power-law kernels found in real order flow, and the same recursion gives $O(NKD^2)$ cost. The process is stationary when the spectral radius of the branching matrix $\|\phi\|$ is below 1; that radius is the fraction of events triggered by earlier events. Goodness of fit uses the time-rescaling theorem: compensator increments are i.i.d. Exp(1) under the true model, tested with Kolmogorov-Smirnov.
+
+### 3. Order-flow imbalance
+
+Between grid points, the order-flow imbalance at level $m$ (Cont, Kukanov & Stoikov 2014) adds the change in bid depth and subtracts the change in ask depth, with the usual case split when the price moves:
+
+$$
+e_n^{(m)} = \mathbb{1}[P^b_n \ge P^b_{n-1}] q^b_n - \mathbb{1}[P^b_n \le P^b_{n-1}] q^b_{n-1} - \mathbb{1}[P^a_n \le P^a_{n-1}] q^a_n + \mathbb{1}[P^a_n \ge P^a_{n-1}] q^a_{n-1}.
+$$
+
+Each level is divided by its average depth (Xu, Gould & Howison 2019). Three regressions of the 1 s mid change on these flows are compared: level 1 alone, all 10 levels by OLS, and the **integrated OFI** of Cont, Cucuringu & Zhang (2023), the first principal component of the normalised levels with weights scaled to sum to one. CKS predict the price impact coefficient $\beta$ to scale like one over the depth at the touch, which is checked window by window.
+
+### 4. The micro-price
+
+Stoikov (2018) defines the fair price as the limit of expected future mids given the current state, here (spread in ticks, level-1 imbalance bucket $I = Q^b/(Q^b+Q^a)$). With $Q$ the transition matrix between states without a mid move, $T$ the one with a move, and $R$ the distribution of the move $K$,
+
+$$
+G^1 = (I - Q)^{-1} R K, \qquad B = (I - Q)^{-1} T, \qquad P^{\text{micro}} = M + \sum_{i \ge 0} B^i G^1.
+$$
+
+The data are symmetrised so the adjustment is odd in the imbalance. It is scored on the held-out day against the mid and the imbalance-weighted mid $M + (I - \tfrac12)\,S$, both for the mid after its next change (what the theory predicts) and on a clock horizon (what a quoting policy experiences).
+
+### 5. Long memory, propagators and transient impact
+
+Market-order signs $\varepsilon_t$ are strongly autocorrelated, $C(\ell) = \mathbb{E}[\varepsilon_t \varepsilon_{t+\ell}] \sim \ell^{-\gamma}$ with $\gamma < 1$ (Bouchaud et al. 2004; Lillo & Farmer 2004). The exponent is fitted on log-binned averages, so the dense noisy tail does not dominate. If impact were permanent, prices would be predictable; the **propagator model** resolves this with a decaying kernel,
+
+$$
+m_{t+1} - m_t = \sum_{k \ge 0} g(k)\, \varepsilon_{t-k} + \text{noise}, \qquad G(\ell) = \sum_{k<\ell} g(k),
+$$
+
+estimated from the Toeplitz normal equations $\sum_k g(k) C(|j-k|) = \mathbb{E}[r_t \varepsilon_{t-j}]$ (Eisler, Bouchaud & Kockelkoren 2012). The fitted $g$ and the measured $C$ imply a response function $R(\ell) = \mathbb{E}[(m_{t+\ell} - m_t)\varepsilon_t]$, which is checked against the measured one.
+
+The same decay drives **optimal execution under transient impact** (Obizhaeva & Wang 2013; Gatheral 2010; Alfonsi, Schied & Slynko 2012). Trading $v_i$ shares at times $t_i$ costs $\tfrac12 v^\top \Gamma v$ with $\Gamma_{ij} = G(|t_i - t_j|)$; when $\Gamma$ is positive definite (no price manipulation) the cost-minimising schedule is $v \propto \Gamma^{-1}\mathbf{1}$. Schedules optimal for an exponential and for a power-law decay, both fitted to the empirical propagator, are compared with TWAP, each scored under both kernels.
+
+### 6. Volatility under microstructure noise
+
+Sampling every mid change adds bid-ask bounce; sampling every 5 min throws data away. Two consistent estimators are implemented: the **two-scale realised variance** (Zhang, Mykland & Aït-Sahalia 2005), which averages $K$ subsampled sparse RVs and subtracts the bias estimated from the dense one,
+
+$$
+\widehat{\mathrm{TSRV}} = \Big(1 - \frac{\bar n}{n}\Big)^{-1}\Big(\overline{[Y,Y]}^{(K)} - \frac{\bar n}{n}[Y,Y]^{(\text{all})}\Big),
+$$
+
+and the **realised kernel** with a Parzen weight and the bandwidth rule of Barndorff-Nielsen, Hansen, Lunde & Shephard (2008). A volatility signature plot shows the bias they remove.
+
+### 7. Fill-time survival with competing risks
+
+An order added at the best price ends in a fill, a cancel (delete or replace), or the end of the window. Kaplan-Meier treats cancels as independent censoring and estimates "the fill probability if nobody ever cancelled", which nobody can observe: traders cancel precisely when a fill has become unlikely or toxic. The **Aalen-Johansen** cumulative incidence functions for the two competing risks are the observable quantities:
+
+$$
+F_{\text{fill}}(t) = \sum_{t_j \le t} \hat S(t_{j}^-)\,\frac{d^{\text{fill}}_j}{n_j}, \qquad \hat S(t) = \prod_{t_j \le t}\Big(1 - \frac{d^{\text{fill}}_j + d^{\text{cancel}}_j}{n_j}\Big).
+$$
+
+Both are estimated by quartile of the queue ahead at arrival, read off the replay tape.
+
+### 8. The queue-reactive model
+
+Huang, Lehalle & Rosenbaum (2015) model the best queues as birth-death processes whose limit, cancel and market-order intensities depend only on the queue's own size. Calibration reads the tape while the spread is one tick and estimates each intensity as count over time spent in each size bin (the Poisson MLE); event sizes are resampled per bin, as in Bodor & Carlier (2024). When a queue empties the price moves; with probability $\theta$ (estimated from the data) it moves towards the empty side, and the new queues are drawn from the empirical sizes after a move, either pooled or split by role (the queue that formed at the vacated price vs the one already standing). The simulated mid is compared with the data on moves per hour and the autocorrelation of move signs.
+
+### 9. Market making
 
 **Fill intensity.** A quote at distance $\delta$ from the mid is hit at rate $\lambda(\delta) = A e^{-k\delta}$; $A$ and $k$ are fitted from how deep each market order (a same-timestamp sweep) reached relative to the pre-trade mid.
 
@@ -112,9 +202,11 @@ $$
 \delta^{b,a}_q \approx \frac1\gamma\ln\!\Big(1+\frac\gamma k\Big) \pm \Big(q \pm \tfrac12\Big)\sqrt{\frac{\sigma^2\gamma}{2kA}\Big(1+\frac\gamma k\Big)^{1+k/\gamma}}.
 $$
 
+**Micro-price quoting.** The `MicroPrice` policy places the same GLFT offsets around the micro-price, $\text{mid} + g^*(S, I)$, using the table fitted on the training day. With an `adverse_threshold` $\theta_a > 0$ it also pulls the threatened side: when $g^* \ge \theta_a$ it stops quoting the ask (the mid is about to tick up through it) and when $g^* \le -\theta_a$ it stops quoting the bid. This is a simple guard against adverse selection, the problem that Barzykin, Bergault, Guéant & Lemmel (2025) treat in a full optimal-quoting model. The threshold is chosen on the training day.
+
 **The backtest.** Quotes are recomputed every 100 ms from information strictly before the decision time, sent with a fixed latency (100 µs by default), rounded away from the mid to the tick and clamped to be post-only. A resting virtual order joins behind every order already at its price; because the data is L3 and the ids ahead of us are known, it fills only after those shares have traded, and a cancel moves it forward only if that order was ahead. Fills earn a maker rebate; the position is liquidated with a taker order (paying the fee and walking the book) at the end. P&L is decomposed into spread capture, inventory revaluation, rebates and liquidation cost, and the identity is tested.
 
-### 4. Optimal execution (Almgren-Chriss)
+### 10. Optimal execution (Almgren-Chriss)
 
 Selling $X$ shares over $T$ with temporary impact $h(v) = \epsilon\,\mathrm{sgn}(v) + \eta v$:
 
@@ -124,11 +216,236 @@ $$
 
 with the discrete-time expected cost and variance giving the efficient frontier. $\eta$ is fitted by walking the replayed book with market orders of increasing size, and each schedule (rounded to 100-share lots without changing the total) is then executed against the replayed depth from many start times.
 
+### 11. Forecasting the next mid move
+
+[`forecast.py`](python/tickforge/forecast.py) builds datasets on a 250 ms grid whose row $t$ uses only the book at $t$ and flows over intervals ending at $t$; the label is the sign of the mid change over the next 5 s (down, flat, up). Features are the spread, imbalance on each of 5 levels and cumulatively, depth at the touch, and the sums of level-1 and multi-level OFI, trade imbalance, returns and event counts over the last 1, 5, 20 and 60 rows; OFI is normalised by a running mean of depth, never a full-day one. Models are trained on 30 Jul and tested on 30 Aug: the class prior, logistic regressions, gradient boosting, an MLP, and a compact DeepLOB-style CNN-LSTM (Zhang, Zohren & Roberts 2019) on the raw 10-level book over the last 100 rows (25 s). The setup follows LOBCAST (Prata et al. 2023), whose benchmark found that every deep LOB model it tested lost significant performance on new data, and Wang (2025), which found on cryptocurrency order books that simpler models with better inputs match deep ones.
+
 ---
 
-## Results on the simulated market
+## Results on real Nasdaq data
 
-Source: `python scripts/make_figures.py` on one simulated hour (seed 2026, 231,740 messages); every number below is in [`results/synthetic.json`](results/synthetic.json). The generator is the 6-d Hawkes process in [`flow.py`](python/tickforge/flow.py) (branching ratio 0.35) placing orders on a real `MatchingEngine`. It is a test bed, not a claim about any market; the real-data run is `python scripts/make_figures.py --source real --symbol AAPL` after `make data`.
+Fit on 30 Jul 2019, held out 30 Aug 2019, 10:00 to 15:30 ET unless a table says otherwise. Source: `python scripts/real_studies.py`; every number is in [`results/real/studies.json`](results/real/studies.json).
+
+### Replay audit
+
+<!-- begin:audit -->
+| Symbol, day | Messages | Visible executions | Hidden trades | Invariant violations | Shares conserved | Executions not at queue front |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| AAPL 30 Jul | 1,315,842 | 48,545 | 16,652 | 0 | yes | 359 (0.74%) |
+| AAPL 30 Aug | 1,203,774 | 47,897 | 10,185 | 0 | yes | 87 (0.18%) |
+| MSFT 30 Jul | 1,211,420 | 26,250 | 4,517 | 0 | yes | 50 (0.19%) |
+| MSFT 30 Aug | 1,560,585 | 41,222 | 6,054 | 0 | yes | 134 (0.33%) |
+| INTC 30 Jul | 815,481 | 19,947 | 2,909 | 0 | yes | 0 (0.00%) |
+| INTC 30 Aug | 973,547 | 22,034 | 2,361 | 0 | yes | 122 (0.55%) |
+| CSCO 30 Jul | 541,311 | 10,575 | 2,236 | 0 | yes | 24 (0.23%) |
+| CSCO 30 Aug | 726,845 | 20,204 | 3,787 | 0 | yes | 25 (0.12%) |
+<!-- end:audit -->
+
+No message references an unknown order, executes more than is resting, crosses the book or goes back in time. "Hidden trades" are executions of non-displayed orders, which ITCH reports only as trades. The last column counts visible executions that did not hit the order at the front of its queue; on a strict price-time book this should be zero. The residual (0% to 0.74%) is not explained yet; the backtests do not depend on it, because they only let a virtual order fill once the shares ahead of it have traded.
+
+### Order-flow imbalance
+
+<!-- begin:ofi -->
+| Symbol | Level 1, 30 Jul (fit) | Integrated, 30 Jul (fit) | 10 levels, 30 Jul (fit) | Level 1, 30 Aug (held out) | Integrated, 30 Aug (held out) | 10 levels, 30 Aug (held out) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AAPL | 0.64 | 0.85 | 0.86 | 0.41 | 0.69 | 0.68 |
+| MSFT | 0.70 | 0.93 | 0.93 | 0.64 | 0.84 | 0.85 |
+| INTC | 0.69 | 0.95 | 0.96 | 0.73 | 0.95 | 0.97 |
+| CSCO | 0.68 | 0.95 | 0.98 | 0.63 | 0.91 | 0.92 |
+<!-- end:ofi -->
+
+![OFI R² on the held-out day and CKS impact coefficient by window](docs/figures/real_ofi.png)
+
+The fit is contemporaneous: OFI explains the price move over the same second, it does not predict the next one. Deeper levels add a lot (AAPL: 0.41 to 0.69 on the held-out day), the integrated OFI captures almost all of what 10 separate coefficients do with one number, and the coefficients carry over to a different day a month later. The right panel checks the CKS scaling: across half-hour windows $\beta$ varies by a factor of two or more, while $\beta$ times the mean depth at the touch stays mostly between 0.2 and 0.3 ticks.
+
+### The micro-price
+
+<!-- begin:microprice -->
+| Symbol | Adjustment at top imbalance (ticks) | Mid changes scored | Weighted mid vs mid, next change | Micro-price vs mid, next change | Micro-price vs mid, 1 s ahead |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AAPL | +0.27 | 168,906 | +11.2% | -0.0% | +0.3% |
+| MSFT | +0.44 | 195,606 | -1.1% | -3.4% | -1.9% |
+| INTC | +0.53 | 197,854 | -5.1% | -4.9% | +31.9% |
+| CSCO | +0.46 | 197,783 | -6.0% | -5.9% | +13.4% |
+<!-- end:microprice -->
+
+![Micro-price adjustment by imbalance and held-out error](docs/figures/real_microprice.png)
+
+At full imbalance the fair price sits a quarter to a half tick away from the mid; the adjustment is monotone in the imbalance, nearly linear for INTC and steeper at the extremes for AAPL. On the held-out day it predicts the mid after its next change better than the mid for MSFT, INTC and CSCO (3% to 6% lower error) and no better for AAPL. On a fixed 1 s horizon it is worse for the large-tick names, INTC (+32%) and CSCO (+13%): most seconds end with no change at all, and then the mid itself is the right answer. The micro-price says where the price goes next, not where it is a second from now.
+
+### Volatility under microstructure noise
+
+<!-- begin:volatility -->
+| Symbol | Mid changes | RV, every change | RV, 5 min | TSRV | Realised kernel |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AAPL | 51,057 | 9.4% | 12.1% | 11.2% | 11.0% |
+| MSFT | 22,311 | 9.2% | 9.6% | 10.5% | 10.0% |
+| INTC | 5,327 | 12.1% | 13.6% | 12.2% | 13.2% |
+| CSCO | 3,094 | 8.5% | 7.8% | 7.8% | 9.6% |
+<!-- end:volatility -->
+
+![Volatility signature plot and estimator comparison](docs/figures/real_volatility.png)
+
+Sampling every mid change gives the lowest estimate for AAPL (9.4% against 11.0% to 12.1% for the other three), and the signature plot shows the estimate moving with the sampling interval for every name. TSRV and the realised kernel agree to within one volatility point for AAPL, MSFT and INTC, using all the data instead of 66 five-minute returns; for CSCO, with only 3,094 mid changes, they differ by 1.8 points.
+
+### Order-sign memory, response and propagator
+
+<!-- begin:propagator -->
+| Symbol | Market orders | C(1) | ACF exponent γ | R(1) ticks | R(300) ticks | G(1) ticks | G(300) ticks | Max fit error (ticks) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AAPL | 19,012 | 0.33 | 0.75 | 0.50 | 0.97 | 0.52 | 0.12 | 0.010 |
+| MSFT | 10,334 | 0.37 | 0.36 | 0.46 | 1.05 | 0.47 | 0.20 | 0.015 |
+| INTC | 5,636 | 0.49 | 0.26 | 0.28 | 1.26 | 0.27 | 0.16 | 0.037 |
+| CSCO | 3,416 | 0.49 | 0.51 | 0.31 | 0.76 | 0.31 | 0.11 | 0.090 |
+<!-- end:propagator -->
+
+![Sign autocorrelation, response function and propagator](docs/figures/real_propagator.png)
+
+Consecutive market-order signs have a correlation of 0.33 to 0.49, and it decays slowly. The response function keeps rising for 300 trades while the propagator $G$ falls by 40% to 77% over the same lags, so the impact of a single trade is transient and the long memory in signs is what keeps prices close to diffusive. The propagator fitted on one set of moments reproduces the measured response to within 0.01 ticks for AAPL and 0.09 for CSCO.
+
+### Fill probability with competing risks
+
+<!-- begin:survival -->
+| Orders joining the best queue | Orders | 1 − KM at 10 s (biased) | Fill CIF at 10 s | Cancel CIF at 10 s |
+| --- | ---: | ---: | ---: | ---: |
+| AAPL, 0-100 sh ahead | 35,968 | 46% | 17% | 78% |
+| AAPL, 100-200 sh ahead | 45,887 | 33% | 10% | 85% |
+| AAPL, 200-348 sh ahead | 60,666 | 30% | 8% | 86% |
+| AAPL, 348-17,092 sh ahead | 47,552 | 27% | 6% | 88% |
+| INTC, 0-1,300 sh ahead | 40,203 | 22% | 8% | 80% |
+| INTC, 1,300-2,282 sh ahead | 41,612 | 12% | 3% | 86% |
+| INTC, 2,282-3,469 sh ahead | 40,905 | 9% | 2% | 88% |
+| INTC, 3,469-33,863 sh ahead | 40,911 | 6% | 1% | 93% |
+<!-- end:survival -->
+
+![Kaplan-Meier vs Aalen-Johansen by queue position](docs/figures/real_survival.png)
+
+Most orders at the touch are cancelled, not filled: within 10 s, 78% to 93% have gone. Kaplan-Meier overstates the fill probability by a factor of 2.7 to 4.5 across the AAPL quartiles and 2.8 to 6 for INTC. Fill probability falls steadily with the queue ahead, which is the quantity the backtests' queue model is built on.
+
+### The queue-reactive model
+
+<!-- begin:queue_reactive -->
+| Symbol, day | θ | Moves/h, data | Moves/h, pooled refill | Moves/h, refill by role | Sign AC(1), data | pooled | by role |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| INTC 30 Jul | 0.68 | 253 | 107 | 106 | -0.05 | -0.04 | -0.27 |
+| INTC 30 Aug | 0.75 | 295 | 135 | 136 | -0.13 | -0.01 | -0.32 |
+| CSCO 30 Jul | 0.79 | 197 | 97 | 91 | -0.14 | -0.01 | -0.25 |
+| CSCO 30 Aug | 0.73 | 341 | 163 | 153 | -0.10 | -0.02 | -0.26 |
+<!-- end:queue_reactive -->
+
+![Queue-reactive simulation vs data](docs/figures/real_queue_reactive.png)
+
+This is a negative result. INTC and CSCO are the large-tick stocks the model is meant for, but even calibrated on the same day it produces 42% to 49% of the observed mid moves per hour. Splitting the refill distribution by role makes move signs strongly mean-reverting (AC(1) of −0.25 to −0.32) where the data shows weak reversion (−0.05 to −0.14). Each queue's dynamics evidently depend on more than its own size; the joint model II of Huang et al. (2015) is the natural next step.
+
+### Hawkes kernels: one exponential vs a mixture
+
+<!-- begin:hawkes -->
+| Symbol | Events | KS, one exponential | KS, 6 exponentials | Branching, one exp. | Branching, 6 exp. | AIC improvement |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AAPL | 25,436 | 0.099 | 0.048 | 0.66 | 0.88 | 13,638 |
+| MSFT | 35,337 | 0.155 | 0.101 | 0.65 | 0.88 | 23,280 |
+| INTC | 23,767 | 0.144 | 0.085 | 0.66 | 0.87 | 16,198 |
+| CSCO | 14,792 | 0.132 | 0.081 | 0.68 | 0.89 | 11,538 |
+<!-- end:hawkes -->
+
+![Fitted kernel norms over time scales and time-rescaling QQ](docs/figures/real_hawkes_kernels.png)
+
+With one decay the fit settles on a time scale of 0.17 to 0.29 ms and puts the branching ratio at 0.65 to 0.68. Six decays from 0.1/s to 10,000/s pick up excitation at both millisecond and second scales, raise the branching ratio to 0.87 to 0.89 (close to the critical regime reported by Hardiman, Bercot & Bouchaud 2013), improve AIC by 11,538 to 23,280 and roughly halve the KS statistic. KS still rejects at these sample sizes, so neither model is the true one.
+
+### Market making on the held-out day
+
+<!-- begin:market_making -->
+| Symbol, policy | P&L | Fills | Shares | P&L / 100 sh | Spread capture | Inventory | Rebates | 1 s markout (c/sh) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AAPL, symmetric | −$2,238 | 5,227 | 344,697 | −$0.65 | $894 | −$3,816 | $689 | -0.68 |
+| AAPL, GLFT | −$3,239 | 8,426 | 560,511 | −$0.58 | $1,144 | −$5,503 | $1,121 | -0.69 |
+| AAPL, micro-price | −$3,388 | 8,652 | 580,031 | −$0.58 | $1,206 | −$5,753 | $1,160 | -0.72 |
+| AAPL, micro-price, pull threatened side | −$2,909 | 6,669 | 452,668 | −$0.64 | $744 | −$4,551 | $905 | -0.76 |
+| MSFT, symmetric | −$872 | 1,702 | 140,328 | −$0.62 | $317 | −$1,468 | $281 | -0.39 |
+| MSFT, GLFT | −$1,890 | 9,144 | 735,000 | −$0.26 | $1,433 | −$4,792 | $1,470 | -0.45 |
+| MSFT, micro-price | −$1,265 | 7,386 | 603,333 | −$0.21 | $1,146 | −$3,616 | $1,207 | -0.45 |
+| MSFT, micro-price, pull threatened side | −$289 | 4,276 | 357,299 | −$0.08 | $483 | −$1,483 | $715 | -0.48 |
+| INTC, symmetric | −$132 | 52 | 4,334 | −$3.05 | $19 | −$157 | $9 | -0.70 |
+| INTC, GLFT | −$515 | 2,832 | 197,414 | −$0.26 | $698 | −$1,607 | $395 | -0.39 |
+| INTC, micro-price | −$790 | 1,645 | 120,887 | −$0.65 | $409 | −$1,434 | $242 | -0.42 |
+| INTC, micro-price, pull threatened side | −$407 | 370 | 28,868 | −$1.41 | $86 | −$543 | $58 | -0.43 |
+| CSCO, symmetric | −$249 | 50 | 4,700 | −$5.30 | $19 | −$271 | $9 | -0.35 |
+| CSCO, GLFT | −$389 | 2,779 | 233,762 | −$0.17 | $805 | −$1,660 | $468 | -0.35 |
+| CSCO, micro-price | −$220 | 2,200 | 188,325 | −$0.12 | $658 | −$1,253 | $377 | -0.35 |
+| CSCO, micro-price, pull threatened side | −$71 | 1,503 | 131,701 | −$0.05 | $447 | −$773 | $263 | -0.35 |
+<!-- end:market_making -->
+
+![P&L by policy and markouts](docs/figures/real_market_making.png)
+
+Calibration ($\sigma$, $A$, $k$, the micro-price table and the threshold) uses 30 Jul only; the run is 30 Aug, 100-share lots, at most 10 lots of inventory, 100 µs latency, a 0.20 c/share rebate and a 0.30 c/share taker fee. **Every policy loses money on every stock.** Spread capture and rebates are positive, but inventory losses are larger, and 1 s markouts of −0.35 to −0.76 c/share show why: by the time a passive order fills, the price has already moved against it. Pulling the threatened side cuts the loss per 100 shares from $0.26 to $0.08 for MSFT and from $0.17 to $0.05 for CSCO relative to GLFT. An honest reading is that queue position, not the quoting formula, decides passive P&L at this latency, and a policy that sits at the back of a long queue is filled mostly when it should not be.
+
+### Transient-impact execution
+
+<!-- begin:transient -->
+| Symbol | Order (sh) | Exp. decay time | Power-law exponent | TWAP, power-law world | Exp.-optimal, power-law world | Power-optimal, power-law world | Exp.-optimal, exp. world |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AAPL | 12,593 | 257 s | 0.34 | 3.90 | 4.17 | 3.86 | 2.13 |
+| MSFT | 7,537 | 709 s | 0.22 | 4.64 | 5.22 | 4.58 | 3.39 |
+| INTC | 8,649 | 1859 s | 0.16 | 5.54 | 6.47 | 5.47 | 4.89 |
+| CSCO | 4,231 | 2132 s | 0.25 | 2.98 | 3.88 | 2.93 | 2.71 |
+<!-- end:transient -->
+
+![Propagator decay fits and optimal schedules](docs/figures/real_transient_execution.png)
+
+Selling 5% of the half-hour's market-order volume over 30 minutes in 61 trades, costed with the propagator fitted on 30 Jul and fitted in turn by an exponential and a power-law decay. The decay fitted by an exponential is far too slow for a world whose impact decays like a power law, so the exponential-optimal schedule costs more than TWAP (by 0.3 to 0.9 bps), while the power-law-optimal schedule saves a little (0.04 to 0.07 bps). The kernel's shape matters more than the optimiser.
+
+### Forecasting the next mid move
+
+<!-- begin:forecast -->
+| Model | AAPL log-loss gain | AAPL macro F1 | MSFT log-loss gain | MSFT macro F1 | INTC log-loss gain | INTC macro F1 | CSCO log-loss gain | CSCO macro F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| class prior | — | 0.20 | — | 0.13 | — | 0.28 | — | 0.27 |
+| logistic, L1 imbalance | -0.2% | 0.30 | +0.4% | 0.36 | +5.1% | 0.28 | +4.1% | 0.27 |
+| logistic, all features | +0.0% | 0.30 | +3.5% | 0.42 | +8.1% | 0.31 | +9.7% | 0.36 |
+| gradient boosting | -3.8% | 0.32 | -0.1% | 0.40 | -1.6% | 0.38 | -2.6% | 0.39 |
+| MLP (64-64) | -34.1% | 0.34 | -52.4% | 0.37 | -117.8% | 0.38 | -157.5% | 0.40 |
+| DeepLOB-style CNN-LSTM | +0.8% | 0.20 | +3.3% | 0.33 | +1.2% | 0.29 | +1.8% | 0.30 |
+<!-- end:forecast -->
+
+![Log-loss gain over the class prior by model and stock](docs/figures/real_forecast.png)
+
+Log-loss gain is the reduction in out-of-sample log loss relative to predicting the training day's class shares; positive is better, and it rewards calibrated probabilities rather than lucky argmaxes. The best model on MSFT, INTC and CSCO is a regularised logistic regression on the hand-built features (+3.5% to +9.7%). On AAPL nothing does much: the logistic regression ties the prior and the DeepLOB-style network beats it by 0.8% while almost always predicting the same class (macro F1 0.20, the prior's). Elsewhere the network gains 1.2% to 3.3%, less than the logistic regression. Gradient boosting and the MLP are worse than the prior on every stock: they are confidently wrong on a day whose outcomes are distributed differently (for MSFT the training day's most common outcome, "flat", is the rarest on the test day, at 25%). Accuracy is uninformative for INTC and CSCO, where about 70% of 5 s windows have no mid change and the logistic models predict "flat" throughout; [`results/real/forecast.json`](results/real/forecast.json) has accuracy, macro F1 and log loss for every cell. One train day and one test day is a hard but narrow test: it says these gains survive a month, not that they are stable.
+
+---
+
+## The core models on real AAPL
+
+Source: `python scripts/make_figures.py --source real --symbol AAPL` on 30 Jul 2019; every number is in [`results/real/aapl.json`](results/real/aapl.json). Notebooks 01 and 02 run the same code with more detail.
+
+**Replay.** 1,315,842 messages replayed in 0.38 s, zero invariant violations, 63,697,209 shares added = 5,313,386 executed + 58,383,823 cancelled. Median spread 2 ticks.
+
+![Resting depth by price level, AAPL](docs/figures/aapl_book.png)
+
+**Hawkes.** Fitted in each of the 13 half-hour windows, the 6-d exponential model is stable through the day: branching ratio 0.62 to 0.66, decay about 3,300 to 3,600/s (a time scale of 0.3 ms). Time rescaling strongly prefers it to Poisson (KS 0.080 to 0.107 against 0.42 to 0.51) but still rejects it, which the kernel mixture above addresses.
+
+![Hawkes branching matrix and time-rescaling QQ, AAPL](docs/figures/aapl_hawkes.png)
+
+**Quotes.** $\sigma = 0.0094$ USD/√s, $A = 0.41$/s and $k = 210$ per USD from 19,012 market orders. The exact GLFT half-spread at zero inventory is 0.52 cents with $\gamma = 0.5$; the closed form is within 2% for $|q| \le 3$ lots.
+
+![Exact GLFT quotes vs closed form, AAPL](docs/figures/aapl_glft.png)
+
+**Market making, one day.** Symmetric −$850, Avellaneda-Stoikov −$19 (140 fills; it quotes wide and rarely trades), GLFT −$1,735. Markouts are negative from 100 ms on (about −0.5 c/share) and stay negative for a minute. Notebook 02 shows that adding latency (0 to 50 ms) makes GLFT lose more (−$1,746 to −$1,935), and that raising risk aversion from 0.05 to 10 shrinks the loss (−$2,395 to −$1,268) without removing it.
+
+![P&L paths and markouts, AAPL](docs/figures/aapl_backtest.png)
+
+**Execution.** Selling 20,000 shares over 600 s in 20 slices from 64 start times, with $\eta = 3.1\times10^{-4}$ and $\epsilon = 0.82$ c/share from walking the book. Front-loading costs more than the model predicts: at $\lambda = 3\times10^{-5}$, +0.66 c/share over TWAP (standard error 0.34) against a predicted +0.13; the gap is about 1.6 standard errors with 64 starts, so not significant.
+
+![Almgren-Chriss frontier and replayed shortfall, AAPL](docs/figures/aapl_execution.png)
+
+**Queue position.** Of limit orders arriving at the best price, 22% of those opening a new level trade before leaving the book, against 13% with 1 to 199 shares ahead and 6% with 1,000 to 1,999 ahead.
+
+![Fill probability vs queue position, AAPL](docs/figures/aapl_queue.png)
+
+---
+
+## The simulated test bed
+
+Source: `python scripts/make_figures.py` on one simulated hour (seed 2026, 231,740 messages); every number below is in [`results/synthetic.json`](results/synthetic.json). The generator is the 6-d Hawkes process in [`flow.py`](python/tickforge/flow.py) (branching ratio 0.35) placing orders on a real `MatchingEngine`. It is a test bed, not a claim about any market: it checks that the estimators recover known parameters and that the backtest machinery behaves, and it shows how a market without informed traders flatters market making. The real-data version of every result below is in [The core models on real AAPL](#the-core-models-on-real-aapl).
 
 **The book.** The replay audit finds zero invariant violations and conserves shares (21,233,600 added = 5,559,400 executed + 15,670,300 cancelled).
 
@@ -175,47 +492,67 @@ No difference is statistically distinguishable from zero. The model's predicted 
 
 ## Benchmarks
 
-`python scripts/run_benchmarks.py` on an Intel Xeon @ 2.10 GHz, 4 cores, g++ 13.3, `-O3`, Python 3.13. Google Benchmark, median of 3 repetitions of at least 1 s each; an item is one message or one event. Copied from [`results/benchmarks.md`](results/benchmarks.md):
+`python scripts/run_benchmarks.py` on an Intel Xeon @ 2.30 GHz, 4 cores, g++ 13.3, `-O3`, Python 3.13. Google Benchmark, median of 3 repetitions of at least 1 s each; an item is one message or one event. Copied from [`results/benchmarks.md`](results/benchmarks.md):
 
 | Benchmark | Time / iteration | Throughput |
 |---|---:|---:|
-| `BM_AddCancel/1000` (add + cancel, 1,000 live orders) | 105 ns | 19.37 M items/s |
-| `BM_AddCancel/100000` (add + cancel, 100,000 live orders) | 332 ns | 6.08 M items/s |
-| `BM_ExecuteFront` | 336 ns | 5.98 M items/s |
-| `BM_MatchMarketOrder` | 650 ns | 6.16 M items/s |
-| `BM_Replay/0` (book only) | 8.38 ms | 13.90 M items/s |
-| `BM_Replay/1` (book + 96-byte tape) | 12.36 ms | 9.49 M items/s |
-| `BM_ItchDecode` | 4.17 ms | 72.44 M items/s, 2.07 GiB/s |
-| `BM_HawkesLoglik/0` (value) | 6.53 ms | 5.61 M items/s |
-| `BM_HawkesLoglik/1` (value + gradient) | 6.88 ms | 5.33 M items/s |
-| `BM_HawkesSimulate` | 4.83 ms | 3.79 M items/s |
+| `BM_AddCancel/1000` (add + cancel, 1,000 live orders) | 86 ns | 23.56 M items/s |
+| `BM_AddCancel/100000` (add + cancel, 100,000 live orders) | 203 ns | 9.88 M items/s |
+| `BM_ExecuteFront` | 300 ns | 6.71 M items/s |
+| `BM_MatchMarketOrder` | 504 ns | 7.98 M items/s |
+| `BM_Replay/0` (book only) | 7.40 ms | 15.76 M items/s |
+| `BM_Replay/1` (book + 96-byte tape) | 9.06 ms | 12.87 M items/s |
+| `BM_ItchDecode` | 3.23 ms | 94.09 M items/s, 2.69 GiB/s |
+| `BM_HawkesLoglik/0` (value) | 5.39 ms | 6.80 M items/s |
+| `BM_HawkesLoglik/1` (value + gradient) | 5.84 ms | 6.28 M items/s |
+| `BM_HawkesSimulate` | 4.06 ms | 4.50 M items/s |
+| `BM_GridFeatures` (10-level grid + OFI) | 18.21 ms | 6.44 M items/s |
+| `BM_SumExpLoglik/0` (6 decays, value) | 0.72 ms | 8.79 M items/s |
+| `BM_SumExpLoglik/1` (6 decays, value + gradient) | 0.82 ms | 7.66 M items/s |
 
-Per-message `apply()` latency, measured with `steady_clock` around each message (tape on):
+Per-message `apply()` latency on the real ITCH streams, measured with `steady_clock` around each message (tape on):
 
-| Stream | p50 | p90 | p99 | p99.9 | max |
-|---|---:|---:|---:|---:|---:|
-| simulated, 1,800 s, seed 42 (115,926 msgs) | 206 ns | 308 ns | 498 ns | 834 ns | 125.3 µs |
+| Stream | Messages | p50 | p90 | p99 | p99.9 | max |
+|---|---:|---:|---:|---:|---:|---:|
+| AAPL 30 Jul | 1,315,842 | 228 ns | 371 ns | 1,212 ns | 5,361 ns | 291.3 µs |
+| MSFT 30 Jul | 1,211,420 | 225 ns | 353 ns | 726 ns | 2,581 ns | 574.5 µs |
+| INTC 30 Jul | 815,481 | 239 ns | 389 ns | 705 ns | 3,069 ns | 386.0 µs |
+| CSCO 30 Jul | 541,311 | 227 ns | 393 ns | 2,861 ns | 3,336 ns | 727.6 µs |
+| AAPL 30 Aug | 1,203,774 | 243 ns | 434 ns | 1,360 ns | 6,384 ns | 284.6 µs |
+| MSFT 30 Aug | 1,560,585 | 246 ns | 378 ns | 601 ns | 3,301 ns | 440.7 µs |
+| INTC 30 Aug | 973,547 | 229 ns | 371 ns | 601 ns | 2,756 ns | 854.3 µs |
+| CSCO 30 Aug | 726,845 | 223 ns | 343 ns | 528 ns | 1,474 ns | 105.3 µs |
+| simulated, 1,800 s, seed 42 | 115,926 | 136 ns | 247 ns | 431 ns | 560 ns | 46.0 µs |
 
-- 6-d Hawkes log-likelihood on 7,425 events: C++ 1.31 ms against a vectorised NumPy implementation at 17 ms (13×), agreeing to 1.8e−12.
-- `MatchingEngine.submit_limit` called from Python: 538 ns per call, including building the fills list.
-- `tickforge.replay` from Python with the full tape: 6.7 M events/s.
+- 6-d Hawkes log-likelihood on 7,425 events: C++ 1.06 ms against a vectorised NumPy implementation at 15 ms (14×), agreeing to 1.8e−12.
+- `MatchingEngine.submit_limit` called from Python: 390 ns per call, including building the fills list.
+- `tickforge.replay` from Python with the full tape: 5.4 M events/s.
+- Replaying a full real AAPL day (1.3 M messages) with the tape takes 0.38 s.
 
-Notes: the latency numbers include the clock read itself, and the max is a single outlier (page faults and scheduling on a shared VM). Google Benchmark prints "Library was built as DEBUG"; that refers to the distribution's prebuilt `libbenchmark`, not to tickforge, which is built in Release. Real-ITCH latency rows are added automatically when `data/*.tfev` exists.
+Real messages cost more than simulated ones at the median and much more in the tail; the cause has not been profiled. The latency numbers include the clock read itself, and the maxima are single outliers (page faults and scheduling on a shared VM). Google Benchmark prints "Library was built as DEBUG"; that refers to the distribution's prebuilt `libbenchmark`, not to tickforge, which is built in Release.
 
 ---
 
 ## Correctness: invariants and tests
 
-**C++ (GoogleTest, 36 tests)**, run in CI on gcc 13, clang 18, AppleClang (GitHub's latest macOS runner) and under ASan + UBSan:
+**C++ (GoogleTest, 50 tests)**, run in CI on gcc 13, clang 18, AppleClang (GitHub's latest macOS runner) and under ASan + UBSan:
 
 - **Differential tests.** 20 random seeds of add/execute/cancel/replace sequences against a naive vector-based book; 30 seeds of random limit and market orders against a linear-scan reference matching engine, checking every fill and the conservation identity *submitted = resting + 2·traded + cancelled*.
 - **ITCH.** Message lengths against the specification, big-endian field decoding, encode/decode round trips for every message type, truncated input rejected, and a 60,000-message gzip file with symbol filtering.
 - **Replay invariants.** Queue position resolved on the tape, replace emitted as out/in, anomalies counted rather than hidden, and a simulated stream that must be fully clean (no unknown ids, over-executions, executions away from the best price or the front of the queue, crossed books or timestamps going backwards).
-- **Hawkes.** Ozaki recursion against the $O(N^2)$ brute-force likelihood, gradient against finite differences, simulated mean rate against $(I - \alpha/\beta)^{-1}\mu$, compensator increments passing KS against Exp(1) while a Poisson model is rejected, determinism under a seed.
-- **Backtest.** A virtual order cannot fill until the queue ahead has traded; latency delays activation; **no look-ahead**: splicing a different future onto the stream after time $t$ leaves every decision and fill before $t$ unchanged; the accounting identity holds and inventory stays within its limit (plus one lot for orders already in flight).
+- **Features.** Level-1 OFI against its definition computed by hand, and grid snapshots against the book's own snapshots.
+- **Hawkes.** Ozaki recursion against the $O(N^2)$ brute-force likelihood, gradient against finite differences, simulated mean rate against $(I - \alpha/\beta)^{-1}\mu$, compensator increments passing KS against Exp(1) while a Poisson model is rejected, determinism under a seed. The sum-of-exponentials version is tested the same way and must reduce to the exponential kernel with one decay.
+- **Queue-reactive model.** Parameter validation, determinism, the mid moving by whole ticks and telescoping, volatility rising with the market-order rate, and the role-split refill pools.
+- **Backtest.** A virtual order cannot fill until the queue ahead has traded; latency delays activation; **no look-ahead**: splicing a different future onto the stream after time $t$ leaves every decision and fill before $t$ unchanged; the accounting identity holds and inventory stays within its limit (plus one lot for orders already in flight); the micro-price policy with an all-zero table reproduces GLFT exactly, and the adverse-selection guard pulls the threatened side.
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 
-**Python (pytest, 35 tests)**, on Python 3.10, 3.12 and 3.13: dtype layout against the C++ structs, maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, the time-rescaling test, a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$, the 6-d fit on a replayed tape, exact GLFT against the closed form and the finite-horizon solution converging to the stationary one, Almgren-Chriss (zero risk aversion is TWAP, the frontier trades cost for variance, integer rounding keeps the total), no look-ahead through the Python API, and P&L attribution summing to the reported P&L. Four tests run invariant audits on real AAPL, MSFT, INTC and CSCO streams and are skipped until `make data` has run.
+**Python (pytest, 55 tests)**, on Python 3.10, 3.12 and 3.13:
+
+- dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
+- OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
+- **No look-ahead in the forecasting features**: changing the book after row $t$ leaves every feature at or before $t$ unchanged.
+- Exact GLFT against the closed form and the finite-horizon solution converging to the stationary one; Almgren-Chriss (zero risk aversion is TWAP, the frontier trades cost for variance, integer rounding keeps the total); no look-ahead through the Python API; P&L attribution summing to the reported P&L.
+- Eight tests run the invariant audit on the real AAPL, MSFT, INTC and CSCO streams for both days; they are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
 
@@ -223,64 +560,110 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 ## Data
 
-**Real data: Nasdaq TotalView-ITCH 5.0.** Nasdaq publishes full-day sample files at `https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/`. `make data` (or `python -m tickforge.data all --date 07302019 --symbols AAPL MSFT INTC CSCO`) downloads the 30 Jul 2019 file with resume support, verifies its MD5 against Nasdaq's published checksum, and extracts the chosen symbols to `data/<date>_<SYMBOL>.tfev` with `tf_extract`. The download is about 3.7 GB. Raw data and extracted files are never committed (`.gitignore`); only derived figures and statistics are.
+**Real data: Nasdaq TotalView-ITCH 5.0.** Nasdaq publishes full-day sample files at `https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/`. `make data-study` (or `python -m tickforge.data all --date 07302019 --symbols AAPL MSFT INTC CSCO`, then the same for `08302019`) downloads each day with resume support, checks it, and extracts the chosen symbols to `data/<date>_<SYMBOL>.tfev` with `tf_extract`. The downloads are 3.66 GB and 4.08 GB. Nasdaq does not publish checksums for these files, so [`data.py`](python/tickforge/data.py) checks the MD5 recorded when this study was run (`8744aba2…` for 30 Jul, `5c8db179…` for 30 Aug), and would use a published checksum if one appeared. Raw data and extracted files are never committed (`.gitignore`); only derived figures and statistics are.
 
 **Simulated data.** `SyntheticMarket` draws event times from the 6-d Hawkes process by Ogata thinning and turns each event into an order on a real `MatchingEngine`: limit orders improve the touch with probability 0.4 or join at a geometric depth, market orders have geometric size and sweep the book, cancels pick a resting order near the touch. All parameters are in `flow.py` and `core.py` and mirrored in `cpp/tests/test_helpers.hpp`; a seed fully determines the stream.
 
-**Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a public repo with figures would do. ITCH covers the same ground at the message level.
+**Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
 ---
 
 ## Notebooks
 
-Both are executed in place by `make notebooks`, so the committed outputs are real. They use ITCH data when present and the simulated market otherwise, and say which at the top.
+All three are executed in place by `make notebooks`, so the committed outputs are real. 01 and 02 use the AAPL ITCH stream when present and the simulated market otherwise, and say which at the top; 03 needs both real days.
 
-- [`01_order_flow.ipynb`](notebooks/01_order_flow.ipynb): replay audit, the 6-d Hawkes fit and its time-rescaling test, window-by-window stability, and two failure modes: forcing one decay rate onto flow with two time scales (KS p-value 3.6e−44 on the slow dimension, fixed by a full decay matrix), and coarse timestamps (estimates hold to 1 ms but collapse at 10 ms for a 5 ms kernel).
-- [`02_quoting_and_execution.ipynb`](notebooks/02_quoting_and_execution.ipynb): A/k and volatility calibration, exact vs closed-form GLFT, the three-policy backtest with attribution, and the stress tests: latency from 0 to 50 ms, markouts, sensitivity to the uncalibrated risk aversion, Almgren-Chriss replayed from 49 start times, and the variance-ratio check that explains why the simulator flatters market making.
+- [`01_order_flow.ipynb`](notebooks/01_order_flow.ipynb): replay audit, the 6-d Hawkes fit and its time-rescaling test, window-by-window stability through the day, and two failure modes on controlled simulations: forcing one decay rate onto flow with two time scales (fixed by a full decay matrix), and coarse timestamps (estimates hold to 1 ms but collapse at 10 ms for a 5 ms kernel).
+- [`02_quoting_and_execution.ipynb`](notebooks/02_quoting_and_execution.ipynb): A/k and volatility calibration, exact vs closed-form GLFT, the three-policy backtest with attribution, and the stress tests: latency from 0 to 50 ms, markouts, sensitivity to the uncalibrated risk aversion, Almgren-Chriss replayed from many start times, and a variance-ratio check of how far the price departs from a random walk.
+- [`03_real_microstructure.ipynb`](notebooks/03_real_microstructure.ipynb): OFI in and out of sample, the micro-price on event and clock horizons, Kaplan-Meier against Aalen-Johansen, why the queue-reactive model falls short, the forecasting results, and what each of these does not show.
 
 ---
 
 ## Limitations
 
 - **No feedback from our orders.** Virtual orders never change the replayed flow: fills, queue position and impact are computed against a market that does not know we exist. This is standard for L3 replay and is optimistic for large sizes or aggressive quoting.
-- **Temporary impact only in execution.** The book refills between slices, so the benefit of trading slowly is understated and permanent impact is absent.
+- **Two days, four stocks, one venue.** Every real-data result is from 30 Jul and 30 Aug 2019 on Nasdaq's own book: no consolidated NBBO, other exchanges or dark pools. Differences of a few percent between models are within what another pair of days could reverse.
 - **Hidden liquidity.** Non-displayed orders and midpoint executions appear in ITCH only as trades; they are counted in the audit but not modelled in queue position.
-- **Exponential kernels.** Empirical order flow shows slower, power-law-like decay; a full decay matrix helps (notebook 01) but is still an approximation.
+- **Executions away from the queue front.** Up to 0.74% of visible executions per symbol-day hit an order that was not first in its queue. The cause is not identified; the backtests are unaffected because a virtual order only fills after the shares ahead of it trade.
+- **Every market-making policy loses.** The results show adverse selection, not a working strategy. The backtest has no queue-position management (an order joins at the back and stays), a single fixed latency and flat fees.
+- **The queue-reactive model does not reproduce price dynamics** for these stocks; it is included as a calibrated negative result, not a simulator to rely on.
+- **The micro-price helps only on event time.** On a 1 s clock it is worse than the mid for the large-tick names, and a quoting policy lives on a clock.
+- **Execution.** The Almgren-Chriss replay has temporary impact only, since the book refills between slices; the transient-impact study prices schedules with a fitted propagator rather than replaying them.
 - **Uncalibrated preferences.** Risk aversion ($\gamma$, $\lambda$) is a choice, and notebook 02 shows how much results move with it.
-- **Flat fees.** One maker rebate and one taker fee per share; tiered schedules are not modelled.
 - **Simulated results are a test bed.** The generator has no informed flow, so its market-making P&L is not evidence that any policy works on a real venue.
-- **Single venue.** Nasdaq's book only; no consolidated NBBO, other exchanges or dark pools.
 
 ---
 
 ## Layout
 
 ```
-cpp/include/tickforge/   types, flat_id_map, order_book, matching_engine, itch, event_io,
-                         replay, hawkes, synthetic, quoting, backtest, execution
+cpp/include/tickforge/   types, flat_id_map, order_book, matching_engine, itch, event_io, replay,
+                         features, hawkes, hawkes_sumexp, queue_reactive, synthetic, quoting,
+                         backtest, execution
 cpp/src/                 implementations
 cpp/tools/               tf_extract (ITCH -> .tfev per symbol), tf_replay (audit as JSON)
 cpp/tests/               GoogleTest suites
 cpp/bench/               bench_core (Google Benchmark), latency (per-message percentiles)
 bindings/module.cpp      pybind11 module tickforge._core
-python/tickforge/        typed Python API (py.typed, _core.pyi stubs)
+python/tickforge/        typed Python API (py.typed, _core.pyi stubs): core, data, flow, hawkes,
+                         microstructure, survival, queue_reactive, quoting, execution, analysis,
+                         forecast
 tests/                   pytest
-scripts/                 run_benchmarks.py, make_figures.py, run_notebooks.py
+scripts/                 real_studies.py, forecast_benchmark.py, report_tables.py, make_figures.py,
+                         run_benchmarks.py, run_notebooks.py
 notebooks/               executed notebooks
 results/, docs/figures/  generated outputs
 ```
 
-Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Google Benchmark (system packages, or fetched by CMake if absent), Python ≥ 3.10 with NumPy and SciPy. `pip install ".[dev]"` builds the extension with scikit-build-core.
+Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Google Benchmark (system packages, or fetched by CMake if absent), Python ≥ 3.10 with NumPy and SciPy. `pip install ".[dev]"` builds the extension with scikit-build-core; `pip install ".[research]"` adds scikit-learn for the forecasting benchmark, and the deep model needs PyTorch.
 
 ## References
 
-- Almgren, R. and Chriss, N. (2001). Optimal execution of portfolio transactions. *Journal of Risk*.
-- Avellaneda, M. and Stoikov, S. (2008). High-frequency trading in a limit order book. *Quantitative Finance*.
-- Guéant, O., Lehalle, C.-A. and Fernandez-Tapia, J. (2013). Dealing with the inventory risk: a solution to the market making problem. *Mathematics and Financial Economics*.
+**Order flow and price formation**
+
+- Bacry, E., Mastromatteo, I. and Muzy, J.-F. (2015). Hawkes processes in finance. *Market Microstructure and Liquidity*.
+- Bouchaud, J.-P., Gefen, Y., Potters, M. and Wyart, M. (2004). Fluctuations and response in financial markets: the subtle nature of 'random' price changes. *Quantitative Finance*.
+- Cont, R., Cucuringu, M. and Zhang, C. (2023). Cross-impact of order flow imbalance in equity markets. *Quantitative Finance*.
+- Cont, R., Kukanov, A. and Stoikov, S. (2014). The price impact of order book events. *Journal of Financial Econometrics*.
+- Eisler, Z., Bouchaud, J.-P. and Kockelkoren, J. (2012). The price impact of order book events: market orders, limit orders and cancellations. *Quantitative Finance*.
+- Hardiman, S. J., Bercot, N. and Bouchaud, J.-P. (2013). Critical reflexivity in financial markets: a Hawkes process analysis. *The European Physical Journal B*.
 - Hawkes, A. G. (1971). Spectra of some self-exciting and mutually exciting point processes. *Biometrika*.
+- Lillo, F. and Farmer, J. D. (2004). The long memory of the efficient market. *Studies in Nonlinear Dynamics & Econometrics*.
 - Ogata, Y. (1981). On Lewis' simulation method for point processes. *IEEE Transactions on Information Theory*.
 - Ozaki, T. (1979). Maximum likelihood estimation of Hawkes' self-exciting point processes. *Annals of the Institute of Statistical Mathematics*.
-- Bacry, E., Mastromatteo, I. and Muzy, J.-F. (2015). Hawkes processes in finance. *Market Microstructure and Liquidity*.
+- Stoikov, S. (2018). The micro-price: a high-frequency estimator of future prices. *Quantitative Finance*.
+- Xu, K., Gould, M. D. and Howison, S. D. (2019). Multi-level order-flow imbalance in a limit order book. arXiv:1907.06230.
+
+**Queues and fills**
+
+- Aalen, O. O. and Johansen, S. (1978). An empirical transition matrix for non-homogeneous Markov chains based on censored observations. *Scandinavian Journal of Statistics*.
+- Bodor, H. and Carlier, L. (2024). A novel approach to queue-reactive models: the importance of order sizes. arXiv:2405.18594.
+- Huang, W., Lehalle, C.-A. and Rosenbaum, M. (2015). Simulating and analyzing order book data: the queue-reactive model. *Journal of the American Statistical Association*.
+- Kaplan, E. L. and Meier, P. (1958). Nonparametric estimation from incomplete observations. *Journal of the American Statistical Association*.
+- Lo, A. W., MacKinlay, A. C. and Zhang, J. (2002). Econometric models of limit-order executions. *Journal of Financial Economics*.
+
+**Volatility**
+
+- Barndorff-Nielsen, O. E., Hansen, P. R., Lunde, A. and Shephard, N. (2008). Designing realized kernels to measure the ex post variation of equity prices in the presence of noise. *Econometrica*.
+- Zhang, L., Mykland, P. A. and Aït-Sahalia, Y. (2005). A tale of two time scales. *Journal of the American Statistical Association*.
+
+**Market making and execution**
+
+- Alfonsi, A., Schied, A. and Slynko, A. (2012). Order book resilience, price manipulation, and the positive portfolio problem. *SIAM Journal on Financial Mathematics*.
+- Almgren, R. and Chriss, N. (2001). Optimal execution of portfolio transactions. *Journal of Risk*.
+- Avellaneda, M. and Stoikov, S. (2008). High-frequency trading in a limit order book. *Quantitative Finance*.
+- Barzykin, A., Bergault, P., Guéant, O. and Lemmel, M. (2025). Optimal quoting under adverse selection and price reading. arXiv:2508.20225.
+- Gatheral, J. (2010). No-dynamic-arbitrage and market impact. *Quantitative Finance*.
+- Guéant, O., Lehalle, C.-A. and Fernandez-Tapia, J. (2013). Dealing with the inventory risk: a solution to the market making problem. *Mathematics and Financial Economics*.
+- Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
+
+**Forecasting**
+
+- Prata, M., Masi, G., Berti, L., Arrigoni, V., Coletta, A., Cannistraci, I., Vyetrenko, S., Velardi, P. and Bartolini, N. (2023). LOB-based deep learning models for stock price trend prediction: a benchmark study. arXiv:2308.01915.
+- Wang, H. (2025). Exploring microstructural dynamics in cryptocurrency limit order books: better inputs matter more than stacking another hidden layer. arXiv:2506.05764.
+- Zhang, Z., Zohren, S. and Roberts, S. (2019). DeepLOB: deep convolutional neural networks for limit order books. *IEEE Transactions on Signal Processing*.
+
+**Data**
+
 - Nasdaq TotalView-ITCH 5.0 specification.
 
 ## License

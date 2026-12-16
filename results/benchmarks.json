@@ -1,71 +1,89 @@
 {
   "machine": {
-    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
     "cores": 4,
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
     "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
   },
   "cpp": [
     {
       "name": "BM_AddCancel/1000",
-      "time_per_iter_ns": 104.58512837785604,
-      "items_per_second": 19371510.317677617,
+      "time_per_iter_ns": 85.88386229296253,
+      "items_per_second": 23555475.300199542,
       "bytes_per_second": null
     },
     {
       "name": "BM_AddCancel/100000",
-      "time_per_iter_ns": 331.82770069944576,
-      "items_per_second": 6082528.74516531,
+      "time_per_iter_ns": 202.96869548067068,
+      "items_per_second": 9881749.189487744,
       "bytes_per_second": null
     },
     {
       "name": "BM_ExecuteFront",
-      "time_per_iter_ns": 336.2073065465136,
-      "items_per_second": 5980213.089695611,
+      "time_per_iter_ns": 299.5279156830951,
+      "items_per_second": 6712455.549808157,
       "bytes_per_second": null
     },
     {
       "name": "BM_MatchMarketOrder",
-      "time_per_iter_ns": 649.6512207189659,
-      "items_per_second": 6163848.927188054,
+      "time_per_iter_ns": 504.4179552238709,
+      "items_per_second": 7982898.341754992,
       "bytes_per_second": null
     },
     {
       "name": "BM_Replay/0",
-      "time_per_iter_ns": 8378156.959770944,
-      "items_per_second": 13898077.631800424,
+      "time_per_iter_ns": 7395389.952607169,
+      "items_per_second": 15761937.84985293,
       "bytes_per_second": null
     },
     {
       "name": "BM_Replay/1",
-      "time_per_iter_ns": 12357866.133334026,
-      "items_per_second": 9488363.036506224,
+      "time_per_iter_ns": 9062289.698530389,
+      "items_per_second": 12868645.259787794,
       "bytes_per_second": null
     },
     {
       "name": "BM_ItchDecode",
-      "time_per_iter_ns": 4165583.469915206,
-      "items_per_second": 72435296.08040366,
-      "bytes_per_second": 2221349079.7990456
+      "time_per_iter_ns": 3228288.1990506635,
+      "items_per_second": 94094459.16215102,
+      "bytes_per_second": 2885563414.305965
     },
     {
       "name": "BM_HawkesLoglik/0",
-      "time_per_iter_ns": 6525096.392695425,
-      "items_per_second": 5605649.356203703,
+      "time_per_iter_ns": 5391156.640926969,
+      "items_per_second": 6798117.568203296,
       "bytes_per_second": null
     },
     {
       "name": "BM_HawkesLoglik/1",
-      "time_per_iter_ns": 6879921.221674333,
-      "items_per_second": 5326491.04312523,
+      "time_per_iter_ns": 5840386.091669342,
+      "items_per_second": 6277575.370734882,
       "bytes_per_second": null
     },
     {
       "name": "BM_HawkesSimulate",
-      "time_per_iter_ns": 4826246.458781182,
-      "items_per_second": 3788816.9764986644,
+      "time_per_iter_ns": 4064498.011560533,
+      "items_per_second": 4497409.766300827,
+      "bytes_per_second": null
+    },
+    {
+      "name": "BM_GridFeatures",
+      "time_per_iter_ns": 18211524.468352776,
+      "items_per_second": 6435287.027434605,
+      "bytes_per_second": null
+    },
+    {
+      "name": "BM_SumExpLoglik/0",
+      "time_per_iter_ns": 715676.1032514939,
+      "items_per_second": 8787474.108298417,
+      "bytes_per_second": null
+    },
+    {
+      "name": "BM_SumExpLoglik/1",
+      "time_per_iter_ns": 821534.6868685932,
+      "items_per_second": 7663932.560148362,
       "bytes_per_second": null
     }
   ],
@@ -73,28 +91,108 @@
     {
       "source": "synthetic(1800s, seed 42)",
       "messages": 115926,
-      "p50_ns": 206,
-      "p90_ns": 308,
-      "p99_ns": 498,
-      "p999_ns": 834,
-      "max_ns": 125278,
-      "clock_overhead_p50_ns": 26
+      "p50_ns": 136,
+      "p90_ns": 247,
+      "p99_ns": 431,
+      "p999_ns": 560,
+      "max_ns": 46010,
+      "clock_overhead_p50_ns": 25
+    },
+    {
+      "source": "data/07302019_AAPL.tfev",
+      "messages": 1315842,
+      "p50_ns": 228,
+      "p90_ns": 371,
+      "p99_ns": 1212,
+      "p999_ns": 5361,
+      "max_ns": 291264,
+      "clock_overhead_p50_ns": 30
+    },
+    {
+      "source": "data/07302019_CSCO.tfev",
+      "messages": 541311,
+      "p50_ns": 227,
+      "p90_ns": 393,
+      "p99_ns": 2861,
+      "p999_ns": 3336,
+      "max_ns": 727587,
+      "clock_overhead_p50_ns": 22
+    },
+    {
+      "source": "data/07302019_INTC.tfev",
+      "messages": 815481,
+      "p50_ns": 239,
+      "p90_ns": 389,
+      "p99_ns": 705,
+      "p999_ns": 3069,
+      "max_ns": 386014,
+      "clock_overhead_p50_ns": 22
+    },
+    {
+      "source": "data/07302019_MSFT.tfev",
+      "messages": 1211420,
+      "p50_ns": 225,
+      "p90_ns": 353,
+      "p99_ns": 726,
+      "p999_ns": 2581,
+      "max_ns": 574459,
+      "clock_overhead_p50_ns": 22
+    },
+    {
+      "source": "data/08302019_AAPL.tfev",
+      "messages": 1203774,
+      "p50_ns": 243,
+      "p90_ns": 434,
+      "p99_ns": 1360,
+      "p999_ns": 6384,
+      "max_ns": 284628,
+      "clock_overhead_p50_ns": 28
+    },
+    {
+      "source": "data/08302019_CSCO.tfev",
+      "messages": 726845,
+      "p50_ns": 223,
+      "p90_ns": 343,
+      "p99_ns": 528,
+      "p999_ns": 1474,
+      "max_ns": 105292,
+      "clock_overhead_p50_ns": 24
+    },
+    {
+      "source": "data/08302019_INTC.tfev",
+      "messages": 973547,
+      "p50_ns": 229,
+      "p90_ns": 371,
+      "p99_ns": 601,
+      "p999_ns": 2756,
+      "max_ns": 854337,
+      "clock_overhead_p50_ns": 22
+    },
+    {
+      "source": "data/08302019_MSFT.tfev",
+      "messages": 1560585,
+      "p50_ns": 246,
+      "p90_ns": 378,
+      "p99_ns": 601,
+      "p999_ns": 3301,
+      "max_ns": 440656,
+      "clock_overhead_p50_ns": 22
     }
   ],
   "hawkes_loglik_vs_numpy": {
     "events": 7425,
-    "cpp_s": 0.0013051669998276338,
-    "numpy_s": 0.017365415999847755,
-    "speedup": 13.305129536788096,
+    "cpp_s": 0.0010636389997671358,
+    "numpy_s": 0.014762602999326191,
+    "speedup": 13.879335942512629,
     "abs_diff": 1.8189894035458565e-12
   },
   "pybind11_submit_limit": {
     "calls": 200000,
-    "ns_per_call": 537.7665000014531
+    "ns_per_call": 389.88769999832584
   },
   "python_replay_with_tape": {
     "events": 115926,
-    "seconds": 0.017303538000305707,
-    "events_per_second": 6699554.738340327
+    "seconds": 0.02137980800034711,
+    "events_per_second": 5422218.94593805
   }
 }
