@@ -23,8 +23,8 @@ def synth_tape(synth_events: npt.NDArray[np.void]) -> npt.NDArray[np.void]:
     return tape
 
 
-def real_events(symbol: str) -> npt.NDArray[np.void]:
-    path = DATA / f"{REAL_DATE}_{symbol}.tfev"
+def real_events(symbol: str, date: str = REAL_DATE) -> npt.NDArray[np.void]:
+    path = DATA / f"{date}_{symbol}.tfev"
     if not path.exists():
         pytest.skip(f"{path.name} not present (run `make data`)")
     return tf.read_events(path)

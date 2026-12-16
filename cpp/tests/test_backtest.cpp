@@ -188,9 +188,9 @@ TEST(Backtest, MicroPriceWithZeroTableEqualsGlft) {
   EXPECT_DOUBLE_EQ(a.pnl, b.pnl);
 }
 
-// A large positive adjustment with price reading on never quotes the ask, so
+// A large positive adjustment with side pulling on never quotes the ask, so
 // every fill is a buy; a table of the wrong shape is rejected.
-TEST(Backtest, MicroPricePriceReadingPullsTheThreatenedSide) {
+TEST(Backtest, MicroPricePullsTheThreatenedSide) {
   const auto ev_ = tf::generate_synthetic(tftest::default_synth(120.0, 12));
   BacktestConfig m;
   m.start_ns = O;

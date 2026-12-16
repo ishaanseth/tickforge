@@ -1,4 +1,4 @@
-"""Invariants on the real Nasdaq ITCH extract. Skipped when `make data` has not run."""
+"""Invariants on the real Nasdaq ITCH extracts. Skipped for any file that `make data-study` has not produced."""
 
 from __future__ import annotations
 
@@ -11,9 +11,10 @@ from .conftest import real_events
 pytestmark = pytest.mark.realdata
 
 
+@pytest.mark.parametrize("date", ["07302019", "08302019"])
 @pytest.mark.parametrize("symbol", ["AAPL", "MSFT", "INTC", "CSCO"])
-def test_real_replay_invariants(symbol: str) -> None:
-    ev = real_events(symbol)
+def test_real_replay_invariants(symbol: str, date: str) -> None:
+    ev = real_events(symbol, date)
     stats, _ = tf.replay(ev, tape=False)
     assert stats["unknown_refs"] == 0
     assert stats["duplicate_adds"] == 0

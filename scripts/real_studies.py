@@ -1,7 +1,7 @@
 """Real-data studies on Nasdaq TotalView-ITCH: every number in results/real/studies.json
 and every docs/figures/real_*.png comes from this script.
 
-    make data                       # downloads and extracts both days (about 7.7 GB)
+    make data-study                 # downloads and extracts both days (about 7.7 GB)
     python scripts/real_studies.py  # about 10 minutes on 4 cores
 
 Day 1 (07/30/2019) is used to fit; day 2 (08/30/2019) is held out. Window 10:00-15:30
@@ -402,8 +402,10 @@ def study_survival(d1: dict[str, Day], out_png: Path, src: str) -> dict[str, Any
         )
         ax.set_xlabel("shares queued ahead on arrival (quartiles)")
         ax.set_title(f"{sym}: P(filled within 10 s)", loc="left")
+    top = max(float(np.max(np.asarray(r["km_fill"])[:, 1])) for r in res.values()) * 100
+    axs[0].set_ylim(0, top * 1.3)  # shared y: size it for the taller panel
     axs[0].set_ylabel("%")
-    axs[0].legend(fontsize=7, loc="upper right")
+    axs[1].legend(fontsize=7, loc="upper right")
     save(fig, out_png, src)
     return res
 
@@ -548,7 +550,7 @@ def study_hawkes(d1: dict[str, Day], out_png: Path, src: str) -> dict[str, Any]:
 
 def study_market_making(days: dict[tuple[str, str], Day], out_png: Path, src: str) -> dict[str, Any]:
     res: dict[str, Any] = {}
-    names = ["symmetric", "GLFT", "micro-price", "micro-price + price reading"]
+    names = ["symmetric", "GLFT", "micro-price", "micro-price, pull threatened side"]
     pnl: dict[str, list[float]] = {n: [] for n in names}
     mk1: dict[str, list[float]] = {n: [] for n in names}
     for sym in SYMS:
@@ -573,7 +575,7 @@ def study_market_making(days: dict[tuple[str, str], Day], out_png: Path, src: st
             "imb_bins": 10,
             "spread_states": 2,
         }
-        # Choose the price-reading threshold on day 1 only.
+        # Choose the side-pulling threshold on day 1 only.
         best_thr, best_pnl, sweep = 0.0, -np.inf, {}
         for thr in (0.001, 0.002, 0.003, 0.004):
             p = tf.run_backtest(d1.events, tf.BacktestConfig(**base, **micro, adverse_threshold=thr)).pnl  # type: ignore[arg-type]
@@ -584,7 +586,7 @@ def study_market_making(days: dict[tuple[str, str], Day], out_png: Path, src: st
             "symmetric": {"policy": tf.Policy.SYMMETRIC},
             "GLFT": {"policy": tf.Policy.GLFT},
             "micro-price": micro,
-            "micro-price + price reading": micro | {"adverse_threshold": best_thr},
+            "micro-price, pull threatened side": micro | {"adverse_threshold": best_thr},
         }
         res[sym] = {
             "calibrated_on": "07302019",

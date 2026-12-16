@@ -7,8 +7,8 @@ leaks into the features, and `make_dataset` drops rows whose label window would
 run past the end of the grid.
 
 The benchmark (scripts/forecast_benchmark.py) trains on one day and tests on
-another, following the setup of LOBCAST (Prata et al. 2024) and the finding of
-Wang (2025) that simple models with good features match deep LOB models out of
+another, following the setup of LOBCAST (Prata et al. 2023) and the finding of
+Wang (2025), on crypto order books, that simple models with good inputs match deep LOB models out of
 sample.
 """
 

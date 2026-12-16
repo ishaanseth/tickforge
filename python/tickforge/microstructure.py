@@ -7,7 +7,7 @@ used to make a forecast only looks at data strictly before the forecast time.
 References
 ----------
 * Cont, Kukanov & Stoikov (2014), The price impact of order book events.
-* Xu, Gould & Howison (2018), Multi-level order-flow imbalance in a limit order book.
+* Xu, Gould & Howison (2019), Multi-level order-flow imbalance in a limit order book.
 * Cont, Cucuringu & Zhang (2023), Cross-impact of order flow imbalance in equity markets.
 * Stoikov (2018), The micro-price: a high-frequency estimator of future prices.
 * Bouchaud, Gefen, Potters & Wyart (2004); Eisler, Bouchaud & Kockelkoren (2012)
@@ -228,7 +228,7 @@ def _ols(X: F64, y: F64) -> tuple[float, F64]:
 def fit_ofi_model(gb: GridBook, levels: int = 10, tick: float = TICK) -> OfiModel:
     """Fits level-1, integrated (PCA) and full multi-level OFI regressions on one grid.
 
-    Depths are normalised by the average depth per level, as in Xu et al. (2018);
+    Depths are normalised by the average depth per level, as in Xu et al. (2019);
     the integrated OFI is the first principal component of the normalised levels
     (Cont, Cucuringu & Zhang 2023), with weights scaled to sum to one.
     """
