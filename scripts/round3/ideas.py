@@ -77,6 +77,7 @@ CAP = 2.0
 
 def rmmom(data: Data, p: Point) -> np.ndarray:
     N, target = p["N"], p["target"]
+    hold_cost = p.get("hold_cost", MOM_HOLD_PER_MONTH)  # r3report.py varies it for the sensitivity check
     ends = data.month_ends()
     out = np.full(len(data.dates), np.nan)
     prev = 0.0
@@ -86,7 +87,7 @@ def rmmom(data: Data, p: Point) -> np.ndarray:
         vol = float(np.std(data.mom[d - N + 1 : d + 1], ddof=1) * np.sqrt(TRADING_DAYS))
         w = min(target / vol, CAP) if vol > 0 else 0.0
         end = ends[k + 1] + 1 if k + 1 < len(ends) else len(data.dates)
-        seg = w * data.mom[d + 1 : end] - w * MOM_HOLD_PER_MONTH / max(end - d - 1, 1)
+        seg = w * data.mom[d + 1 : end] - w * hold_cost / max(end - d - 1, 1)
         if len(seg):
             seg[0] -= MOM_TRADE_COST * abs(w - prev)
         out[d + 1 : end] = seg

@@ -8,6 +8,7 @@ days instead of thirteen. Everything here is numpy only.
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import math
@@ -98,16 +99,34 @@ def parse_table(text: str) -> tuple[np.ndarray, list[str], np.ndarray]:
     return dates, header, vals / 100.0
 
 
-def _read_zip(path: Path) -> str:
-    with zipfile.ZipFile(path) as z:
-        name = z.namelist()[0]
-        return z.read(name).decode("latin-1")
+def source(key: str, data_dir: Path = DATA) -> Path:
+    """The library's zip for `key`, or the CSV inside it saved on its own."""
+    z = data_dir / FILES[key]
+    if z.exists():
+        return z
+    stem = FILES[key].removesuffix("_CSV.zip").lower()
+    for f in sorted(data_dir.glob("*")):
+        if f.name.lower() == stem + ".csv":
+            return f
+    raise SystemExit(f"missing {FILES[key]} (or the CSV inside it) in {data_dir}: run `make data-french`")
+
+
+def read_text(key: str, data_dir: Path = DATA) -> str:
+    path = source(key, data_dir)
+    if path.suffix.lower() == ".zip":
+        with zipfile.ZipFile(path) as z:
+            return z.read(z.namelist()[0]).decode("latin-1")
+    return path.read_text(encoding="latin-1")
+
+
+def md5s(data_dir: Path = DATA) -> dict[str, str]:
+    return {source(k, data_dir).name: hashlib.md5(source(k, data_dir).read_bytes()).hexdigest() for k in FILES}  # noqa: S324
 
 
 def load(data_dir: Path = DATA) -> Data:
-    fd, fh, fv = parse_table(_read_zip(data_dir / FILES["factors"]))
-    md, _, mv = parse_table(_read_zip(data_dir / FILES["momentum"]))
-    idd, ih, iv = parse_table(_read_zip(data_dir / FILES["industries"]))
+    fd, fh, fv = parse_table(read_text("factors", data_dir))
+    md, _, mv = parse_table(read_text("momentum", data_dir))
+    idd, ih, iv = parse_table(read_text("industries", data_dir))
     common = np.intersect1d(np.intersect1d(fd, md), idd)
     pick = [np.searchsorted(d, common) for d in (fd, md, idd)]
     f = fv[pick[0]]
@@ -286,6 +305,7 @@ def run(name: str, stage: str, grid: list[Point], evaluate: Evaluate, vs_market:
                 "frozen": frozen,
                 "grid": rows,
                 "data_last_day": int(data.dates[-1]),
+                "sources_md5": md5s(),
             },
         )
         print(name, "qualifying", len(ok), "of", len(grid), "frozen", frozen and {k: frozen[k] for k in grid[0]})

@@ -48,6 +48,8 @@ A frozen rule **makes money** only if, on the test years:
 - it makes money in more than half the calendar years, and
 - the one-sided p-value of the Newey-West t-statistic is below 0.05 / 13 = 0.0038, because 13 ideas have now been tried across the three rounds.
 
+Data are fetched by `make data-french`; `make round3` fits, writes `frozen.json` with [`freeze.py`](../scripts/round3/freeze.py), and after the freeze commit runs the test and [`r3report.py`](../scripts/round3/r3report.py).
+
 ## Changes after this commit
 
 None yet. Any change will be listed here with its reason and will say whether it was made before or after the test.

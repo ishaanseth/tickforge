@@ -70,8 +70,8 @@ data-french:      ## round 3: daily returns since 1926 from Kenneth French's dat
 	cd scripts/round3 && $(PY) download.py
 
 round3:           ## round 3: tune five daily ideas on 1926-1999, then run the frozen rules once on 2000 onwards
-	cd scripts/round3 && $(PY) ideas.py fit all
-	cd scripts/round3 && $(PY) ideas.py test all && $(PY) report.py
+	cd scripts/round3 && $(PY) ideas.py fit all && $(PY) freeze.py
+	cd scripts/round3 && $(PY) ideas.py test all && $(PY) r3report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py

@@ -52,6 +52,11 @@ def test_load_aligns_files(tmp_path: Path) -> None:
             z.writestr(c.FILES[key].replace(".zip", ""), text)
     data = c.load(tmp_path)
     assert data.dates.tolist() == [19990104, 19990105]
+    (tmp_path / c.FILES["factors"]).unlink()
+    (tmp_path / "F-F_Research_Data_Factors_daily.CSV").write_text(FACTORS)
+    assert c.load(tmp_path).mkt_rf.tolist() == pytest.approx(data.mkt_rf.tolist())
+    names = {"F-F_Research_Data_Factors_daily.CSV", c.FILES["momentum"], c.FILES["industries"]}
+    assert set(c.md5s(tmp_path)) == names
     assert data.mkt_rf.tolist() == pytest.approx([-0.002, 0.01])
     assert data.mom.tolist() == pytest.approx([0.003, -0.003])
     assert data.ind.shape == (2, 3)
