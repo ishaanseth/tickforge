@@ -1,0 +1,26 @@
+{
+ "coverage_at_n10": {
+  "buildup_reversed": {
+   "median_stocks": 121.5,
+   "min_stocks": 14,
+   "share_below_40": 0.037037037037037035
+  },
+  "expiry_day": {
+   "median_stocks": 175.0,
+   "min_stocks": 136,
+   "share_below_40": 0.0
+  },
+  "reversal5": {
+   "median_stocks": 175.0,
+   "min_stocks": 136,
+   "share_below_40": 0.0
+  },
+  "unwinding": {
+   "median_stocks": 75.0,
+   "min_stocks": 17,
+   "share_below_40": 0.12962962962962962
+  }
+ },
+ "fit_periods": 54,
+ "passes_plan_check": true
+}
