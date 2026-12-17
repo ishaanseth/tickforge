@@ -214,10 +214,12 @@ round25:          ## round 25: shares that lagged their usual companions on roun
 round26:          ## round 26: rising against falling delivery share on round 10's long-short stock-futures book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies (needs make round8 and round10's data)
 	cd scripts/round3 && $(PY) r26.py check && $(PY) r26.py fit
 	cd scripts/round3 && $(PY) r26.py gross && $(PY) r26.py test
+	cd scripts/round3 && $(PY) r26report.py
 
 round27:          ## round 27: round 26's delivery rule at N = 20, fixed after its fit and run once on 2021 onwards (needs make round26)
 	cd scripts/round3 && $(PY) r27.py freeze
 	cd scripts/round3 && $(PY) r27.py test
+	cd scripts/round3 && $(PY) r27report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
