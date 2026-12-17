@@ -18,11 +18,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **Every market-making policy loses money on the held-out day**, because fills are adversely selected: 1 s markouts are −0.35 to −0.76 c/share. Using the micro-price to stop quoting the side about to be picked off cuts the loss per share by about 70% against GLFT for MSFT and CSCO, but does not make it positive.
 - **No strategy tested here reliably makes money.** A queue-aware maker tuned on 30 Jul, checked on 30 Aug and frozen in a commit loses on five untouched days without a rebate. Only INTC at 10 µs latency ends ahead, by $323 with Nasdaq's top rebate tier, which is not significant across five days.
 - **Eight ideas, still no reliable edge.** Round 2 scanned every Nasdaq stock on 21 days, tuned five more ideas (auction imbalances, index lead-lag, intraday flow, late-day reversal) on 2019-20 and tested the two that qualified once on 13 days from 2021 to 2026. Both end ahead ($2,041 and $1,282), but each total comes from one day and neither is significant.
+- **Thirteen ideas, one near miss.** Round 3 moved to daily returns since 1926 so rules could be tested on 27 unseen years. A residual industry momentum rule of my own earned 4.2% a year after costs on 2000 to 2026 (Sharpe 0.40, p = 0.026), which is not enough once 13 tries are allowed for; three published ideas did worse.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (67 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (77 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -30,6 +31,8 @@ make data-strategy # five more Nasdaq days, used once as the strategy's test
 make strategy     # tune, validate, freeze-check and test the queue-aware maker -> results/strategy/
 make scan         # round 2: every stock on 21 Nasdaq days through tf_scan (about 170 GB streamed, none kept)
 make round2       # round 2: tune eight ideas on 2019-20, test the frozen rules once -> results/round2/
+make data-french  # round 3: daily returns since 1926 from Kenneth French's data library (about 4 MB)
+make round3       # round 3: tune five daily ideas on 1926-1999, test the frozen rules once on 2000 on -> results/round3/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -47,6 +50,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Results on real Nasdaq data](#results-on-real-nasdaq-data)
 - [Can it make money? A pre-registered strategy test](#can-it-make-money-a-pre-registered-strategy-test)
 - [Round 2: more days, more ideas, the same test](#round-2-more-days-more-ideas-the-same-test)
+- [Round 3: daily data since 1926, 6,700 unseen days](#round-3-daily-data-since-1926-6700-unseen-days)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -531,6 +535,64 @@ The market-making rules above lost on unseen days, so round 2 widened the search
 
 ---
 
+## Round 3: daily data since 1926, 6,700 unseen days
+
+**Still no rule clears the bar, but one comes close: my own crash-aware residual industry momentum earned 4.2% a year after costs on 2000 to 2026, with p = 0.026.** That would count as significant for a single idea, but it is the thirteenth idea tried across three rounds, and the pre-registered bar of 0.05 / 13 = 0.0038 is not met. The three published ideas tested did worse.
+
+Round 2 showed the limit of single Nasdaq days: its best rule would have needed about 140 test days to judge, and Nasdaq publishes only three more full ITCH days. Round 3 therefore uses daily returns from Kenneth French's data library (the market, the risk-free rate, the momentum factor and 49 value-weighted industry portfolios built from all CRSP stocks, delisted firms included), so a rule can be tested on 27 unseen years instead of 13 unseen days. The plan, the code and its tests were committed before any data was downloaded ([`docs/round3_plan.md`](docs/round3_plan.md), commits `25bfb0a` and `fb32f37`), the chosen rules were frozen in `1b0ac1d`, and the test was run once (`a098a2d`).
+
+### The protocol
+
+- **Fit on 3 Nov 1926 to 31 Dec 1999, test once on 3 Jan 2000 to 30 Oct 2026** (about 19,500 and 6,700 trading days).
+- **A grid point qualifies** if its Newey-West t-statistic on monthly net returns is at least 2 on the fit years and it makes money in more than half of them. The qualifying point with the highest fit Sharpe ratio is frozen.
+- **Costs on every change of weight:** 10 bps of each dollar traded in industry baskets plus a 0.25% a year borrow fee on shorts; 2 bps for the market through index futures; and for the momentum factor, which turns over heavily, an assumed 0.5% a month per unit held plus 10 bps on each change in its scaling.
+- **The bar:** a positive mean, money made in more than half the test years, and a one-sided p below 0.05 / 13, since 13 ideas have now been tried. The volatility-managed market is judged on what it earns beyond a beta to the market that was frozen with the rule.
+
+### The ideas
+
+9. **Industry momentum** (Moskowitz and Grinblatt 1999): buy the industries with the best past L months and short the worst. 36 settings.
+10. **Industry short-term reversal:** buy last week's or last month's losing industries and short the winners. 8 settings.
+11. **Risk-managed momentum** (Barroso and Santa-Clara 2015): hold the momentum factor scaled to a target volatility. 9 settings.
+12. **Volatility-managed market** (Moreira and Muir 2017): hold more of the market when its recent variance is low and less when it is high. 8 settings.
+13. **Crash-aware residual industry momentum (my own):** industry momentum crashes when the market rebounds after a fall, because the losing industries are then the high-beta ones (Daniel and Moskowitz 2016). This rule ranks industries on the part of their past return that the market does not explain, using each industry's beta over the year before, and sizes the whole book to 10% volatility a year from its own recent volatility. 8 settings.
+
+### Results on 2000 to 2026
+
+<!-- begin:round3 -->
+| Idea | Grid points | Qualify on 1926-99 | Fit Sharpe | Test return a year | Test Sharpe | Test years up | p (one-sided) | Makes money? |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| Industry momentum | 36 | 29 | 0.67 | 2.9% | 0.16 | 14 of 27 | 0.1918 | no |
+| Industry short-term reversal | 8 | 0 | not tested | | | | | no |
+| Risk-managed momentum | 9 | 9 | 0.37 | 0.4% | 0.03 | 14 of 27 | 0.4192 | no |
+| Volatility-managed market (vs the market) | 8 | 5 | 0.29 | 0.8% | 0.13 | 15 of 27 | 0.2564 | no |
+| Crash-aware residual industry momentum (mine) | 8 | 8 | 0.78 | 4.2% | 0.40 | 15 of 27 | 0.0257 | no |
+
+Returns are net of every cost in the plan; for the volatility-managed market they are what it earns beyond the frozen beta times the market. The bar is a positive mean, more than half the test years up and p below 0.05 / 13 = 0.0038.
+
+- Risk-managed momentum, 2012 on (after the paper's sample): -0.5% a year, Sharpe -0.05, p 0.600.
+- Volatility-managed market (vs the market), 2016 on (after the paper's sample): 0.2% a year, Sharpe 0.04, p 0.457.
+- Risk-managed momentum at 0.5 times the assumed cost: 2.9% a year, p 0.0564.
+- Risk-managed momentum at 2 times the assumed cost: -4.8% a year, p 0.9965.
+<!-- end:round3 -->
+
+![Growth of $1 in each frozen round 3 rule on the test years](docs/figures/round3_test.png)
+
+[`results/round3/report.md`](results/round3/report.md) is written by [`scripts/round3/r3report.py`](scripts/round3/r3report.py) from the `*_fit.json` and `*_test.json` files beside it; [`frozen.json`](results/round3/frozen.json) holds the rules exactly as committed before the test.
+
+- **My residual momentum rule is the one lead.** It grew $1 to about $2.65 after costs, with 10.6% volatility a year and a worst fall of 26%. Its Sharpe ratio was 0.12 in 2000 to 2009, 0.70 in 2010 to 2019 and 0.37 from 2020, so most of the gain came in one decade. At its test Sharpe ratio it would need about 50 years of data to clear a bar that allows for 13 tries.
+- **Plain industry momentum faded.** Its fit Sharpe ratio of 0.67 fell to 0.16, and it lost 42% in 2009, the momentum crash in the market rebound that residual ranking was meant to avoid. Residual ranking lost 11% that year.
+- **Risk-managed momentum earned almost nothing after costs,** and lost money after 2011, the end of its paper's sample. Its verdict depends on the assumed cost: at half the cost it earns 2.9% a year (p = 0.056), at double it loses 4.8% a year.
+- **The volatility-managed market added 0.8% a year over its frozen market beta,** and almost nothing after 2015, the end of its paper's sample, which is in line with Cederburg et al. (2020).
+- **Short-term reversal lost on the fit years at every setting,** because weekly or monthly turnover at 10 bps costs more than the reversal pays.
+
+### What round 3 does not show
+
+- **These are portfolios, not trades.** French's industry portfolios are value-weighted baskets of every stock in an industry, rebalanced daily by construction. Holding them means trading many stocks or using sector funds, which do not match the 49 industries exactly, and the 10 bps cost is a guess, not a measurement.
+- **The momentum factor's cost is an assumption,** and the risk-managed momentum result turns on it.
+- **The ideas are not independent of the test years.** The papers behind ideas 11 and 12 studied years that overlap the test; their results after each paper's sample are reported above and are worse. Idea 13 was designed with the 2009 momentum crash in mind, which is in the test years, so even its p = 0.026 overstates the evidence.
+
+---
+
 ## The core models on real AAPL
 
 Source: `python scripts/make_figures.py --source real --symbol AAPL` on 30 Jul 2019; every number is in [`results/real/aapl.json`](results/real/aapl.json). Notebooks 01 and 02 run the same code with more detail.
@@ -665,7 +727,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 67 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 77 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -673,6 +735,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Exact GLFT against the closed form and the finite-horizon solution converging to the stationary one; Almgren-Chriss (zero risk aversion is TWAP, the frontier trades cost for variance, integer rounding keeps the total); no look-ahead through the Python API; P&L attribution summing to the reported P&L.
 - The maker's record layout against C++, the SEC fee rate switching on its published dates, and P&L rising exactly with the rebate times volume.
 - `tf_scan` on a hand-built ITCH day: the stock directory, imbalance messages with the book 1 ms and 100 ms later, the cross with the book before it, and signed volume in the snapshots; round 2's fees, trade walk, qualifying rule and auction trade arithmetic.
+- Round 3: reading the French library's files (zip or CSV, value-weighted block only), the holding engine's timing, trading costs and borrow fee, Newey-West t-statistics, the pass rule, and **no look-ahead**: changing returns after day $t$ changes no net return on or before $t$ for any round 3 idea.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -684,6 +747,8 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 **Real data: Nasdaq TotalView-ITCH 5.0.** Nasdaq publishes full-day sample files at `https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/`. `make data-study` (or `python -m tickforge.data all --date 07302019 --symbols AAPL MSFT INTC CSCO`, then the same for `08302019`) downloads each day with resume support, checks it, and extracts the chosen symbols to `data/<date>_<SYMBOL>.tfev` with `tf_extract`. The downloads are 3.66 GB and 4.08 GB. `make data-strategy` adds the five strategy test days (30 Oct 2019, 30 Dec 2019, 30 Jan 2020, 30 Jan 2019, 27 Mar 2019; about 23 GB). Nasdaq does not publish checksums for these files, so [`data.py`](python/tickforge/data.py) checks the MD5 recorded when this study was run (`8744aba2…` for 30 Jul, `5c8db179…` for 30 Aug, and one for each test day), and would use a published checksum if one appeared. Raw data and extracted files are never committed (`.gitignore`); only derived figures and statistics are.
 
 **Simulated data.** `SyntheticMarket` draws event times from the 6-d Hawkes process by Ogata thinning and turns each event into an order on a real `MatchingEngine`: limit orders improve the touch with probability 0.4 or join at a geometric depth, market orders have geometric size and sweep the book, cancels pick a resting order near the touch. All parameters are in `flow.py` and `core.py` and mirrored in `cpp/tests/test_helpers.hpp`; a seed fully determines the stream.
+
+**Daily data (round 3).** `make data-french` downloads three files from Kenneth French's data library: the daily Fama-French three factors, the momentum factor and the 49 industry portfolios. Their md5s at download are in [`results/round3/source_md5.json`](results/round3/source_md5.json); the library updates them monthly, so a later download will differ slightly. They are not committed.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -707,6 +772,7 @@ All three are executed in place by `make notebooks`, so the committed outputs ar
 - **Executions away from the queue front.** Up to 0.74% of visible executions per symbol-day hit an order that was not first in its queue. The cause is not identified; the backtests are unaffected because a virtual order only fills after the shares ahead of it trade.
 - **Every market-making policy loses.** The 100 ms quoting backtest has no queue-position management, a single fixed latency and flat fees. The queue-aware maker adds those, plus real 2019 fees, and still only breaks even with the top rebate tier on five test days; see [Can it make money?](#can-it-make-money-a-pre-registered-strategy-test).
 - **Round 2's two positive totals are not edges.** Each rests on one of 13 test days; see [Round 2](#round-2-more-days-more-ideas-the-same-test).
+- **Round 3's daily results are for portfolios, not trades.** Industry portfolios are not directly tradable and every cost there is an assumption; see [Round 3](#round-3-daily-data-since-1926-6700-unseen-days).
 - **The queue-reactive model does not reproduce price dynamics** for these stocks; it is included as a calibrated negative result, not a simulator to rely on.
 - **The micro-price helps only on event time.** On a 1 s clock it is worse than the mid for the large-tick names, and a quoting policy lives on a clock.
 - **Execution.** The Almgren-Chriss replay has temporary impact only, since the book refills between slices; the transient-impact study prices schedules with a fitted propagator rather than replaying them.
@@ -776,10 +842,16 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Alfonsi, A., Schied, A. and Slynko, A. (2012). Order book resilience, price manipulation, and the positive portfolio problem. *SIAM Journal on Financial Mathematics*.
 - Almgren, R. and Chriss, N. (2001). Optimal execution of portfolio transactions. *Journal of Risk*.
 - Avellaneda, M. and Stoikov, S. (2008). High-frequency trading in a limit order book. *Quantitative Finance*.
+- Barroso, P. and Santa-Clara, P. (2015). Momentum has its moments. *Journal of Financial Economics* 116(1), 111-120.
 - Barzykin, A., Bergault, P., Guéant, O. and Lemmel, M. (2025). Optimal quoting under adverse selection and price reading. arXiv:2508.20225.
+- Cederburg, S., O'Doherty, M. S., Wang, F. and Yan, X. (2020). On the performance of volatility-managed portfolios. *Journal of Financial Economics* 138(1), 95-117.
+- Daniel, K. and Moskowitz, T. J. (2016). Momentum crashes. *Journal of Financial Economics* 122(2), 221-247.
 - Gao, L., Han, Y., Li, S. Z. and Zhou, G. (2018). Market intraday momentum. *Journal of Financial Economics* 129(2), 394-414.
 - Gatheral, J. (2010). No-dynamic-arbitrage and market impact. *Quantitative Finance*.
 - Guéant, O., Lehalle, C.-A. and Fernandez-Tapia, J. (2013). Dealing with the inventory risk: a solution to the market making problem. *Mathematics and Financial Economics*.
+- Moreira, A. and Muir, T. (2017). Volatility-managed portfolios. *Journal of Finance* 72(4), 1611-1644.
+- Moskowitz, T. J. and Grinblatt, M. (1999). Do industries explain momentum? *Journal of Finance* 54(4), 1249-1290.
+- Novy-Marx, R. and Velikov, M. (2016). A taxonomy of anomalies and their trading costs. *Review of Financial Studies* 29(1), 104-147.
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 
 **Forecasting**

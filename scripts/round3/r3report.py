@@ -33,7 +33,8 @@ LABELS = {
     "resmom": "Crash-aware residual industry momentum (mine)",
 }
 SAMPLE_END = {"rmmom": 2011, "vmmkt": 2015}  # last year studied by the source paper
-INK, MUTED, BAR = "#1f1f1f", "#6b6b6b", "#3d6fb6"
+INK, MUTED = "#1f1f1f", "#6b6b6b"
+SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600"]  # fixed categorical order
 
 
 def read(name: str) -> dict[str, Any] | None:
@@ -102,10 +103,10 @@ def main() -> None:
 
     if tests:
         fig, ax = plt.subplots(figsize=(9, 3.6))
-        for key, t in tests.items():
+        for i, (key, t) in enumerate(tests.items()):
             mm = np.array(t["monthly"])
             x = (mm[:, 0] // 100) + ((mm[:, 0] % 100) - 0.5) / 12
-            ax.plot(x, np.cumprod(1 + mm[:, 1]), lw=1.6, label=LABELS[key])
+            ax.plot(x, np.cumprod(1 + mm[:, 1]), lw=2, color=SERIES[i], label=LABELS[key])
         ax.axhline(1, color=INK, lw=0.8)
         ax.set_ylabel("growth of $1, net of costs", color=MUTED, fontsize=8)
         ax.set_title("Frozen round 3 rules on the test years, 2000 on", loc="left", fontsize=10, color=INK)
