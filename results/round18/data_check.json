@@ -1,0 +1,14 @@
+{
+ "checked_month_ends": 96,
+ "neglected": {
+  "median_scored": 200.0,
+  "min_scored": 200,
+  "share_80_or_more": 1.0
+ },
+ "passes_plan_check": true,
+ "volume_shock": {
+  "median_scored": 200.0,
+  "min_scored": 200,
+  "share_80_or_more": 1.0
+ }
+}
