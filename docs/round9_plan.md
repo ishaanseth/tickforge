@@ -61,3 +61,10 @@ Each rule is hedged every day, so it is judged on its own return: **beta is fixe
 - **Closing prices are not fills.** Weekly at-the-money options trade with tight spreads, but 1% of the premium is still an assumption.
 - **Returns per rupee of notional, not of margin.** Margin on a hedged short straddle is roughly 10% to 15% of notional.
 - **SEBI's November 2024 changes** (fewer weeklies, larger lots, margin on expiry day) are not modelled beyond the series stopping when NSE stopped listing it.
+
+## Amendment before any download (17 December 2026)
+
+Written while coding, before any new file was downloaded or any rule was run.
+
+- **The zero-skill check is replaced by a reproduction check.** A delta-hedged book with the options removed still holds futures, so it can make or lose money and is no test of anything. Instead, round 9's code is run on Nifty's monthly expiries from January 2017 to November 2026 and must reproduce round 7's rule 47 period for period (the same expiry months and the same returns to 1e-12). If it does not, round 9 stops. Unit tests also check that round 9's hedge equals round 7's on simulated prices, and round 7's test that the hedge earns only carry when the price never moves still stands.
+- **Weekly periods are those whose two expiries are at most 10 calendar days apart.** This is how "from the first weekly expiry to the last" is found in the files; before weeklies began and after Bank Nifty's stopped, consecutive expiries are a month apart and drop out.

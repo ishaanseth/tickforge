@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 notebooks clean
 
 all: build test
 
@@ -120,6 +120,12 @@ round8:           ## round 8: check the share data, tune six stock-picking ideas
 	cd scripts/round3 && $(PY) r8.py check && $(PY) r8.py fit && $(PY) r8.py freeze
 	cd scripts/round3 && $(PY) r8.py test
 	cd scripts/round3 && $(PY) r8report.py
+
+data-nsefo:       ## round 9: NSE's daily F&O bhavcopy for every trading day, May 2016 to Dec 2026 -> data/nsefo (needs round 5's data; reuses round 7's files)
+	cd scripts/round3 && $(PY) r9.py download
+
+round9:           ## round 9: check the data and that round 7's rule is reproduced, then run the four frozen tests once
+	cd scripts/round3 && $(PY) r9.py check && $(PY) r9.py test
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
