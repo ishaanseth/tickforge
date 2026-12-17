@@ -1,0 +1,49 @@
+{
+ "fit": [
+  20110805,
+  20181231
+ ],
+ "frozen": null,
+ "grid": [
+  {
+   "ann_return": -0.06657853260730107,
+   "ann_vol": 0.10685665399008853,
+   "beta": -0.18409005870511647,
+   "first": 201408,
+   "k": 2,
+   "last": 201812,
+   "max_drawdown": -0.3080600523680056,
+   "mean_month": -0.005548211050608423,
+   "months": 53,
+   "p_one_sided": 0.9851923858042557,
+   "qualifies": false,
+   "sharpe": -0.6230639845177686,
+   "t_nw": -2.236767348531188,
+   "worst_month": -0.10795074588746296,
+   "years": 5,
+   "years_up": 0
+  },
+  {
+   "ann_return": -0.0586454935098413,
+   "ann_vol": 0.10383083827431674,
+   "beta": -0.1367739783398873,
+   "first": 201408,
+   "k": 3,
+   "last": 201812,
+   "max_drawdown": -0.26068350347915925,
+   "mean_month": -0.0048871244591534415,
+   "months": 53,
+   "p_one_sided": 0.9500468164175251,
+   "qualifies": false,
+   "sharpe": -0.5648176831135885,
+   "t_nw": -1.6751637252206595,
+   "worst_month": -0.09589181844619087,
+   "years": 5,
+   "years_up": 0
+  }
+ ],
+ "grid_points": 2,
+ "idea": "seasonality",
+ "pre_sample_window": null,
+ "qualifying": 0
+}
