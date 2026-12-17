@@ -33,3 +33,7 @@ Month ends must be consecutive calendar months. Each idea's setting with N = 40 
 ## Amendment 1 (after the data check, before any fit)
 
 The data check failed for idea 80 only: with N = 40 it had 80 or more scored stocks in 87.5% of the checked month ends, short of 90%. The cause is the plan's own window. Idea 80 needs 44 of the last 55 other months, and the share files start in October 2007, so it cannot score most stocks before late 2011; the check began in December 2010, which suits idea 79's three years. As the plan says, idea 80 is dropped before the fit and still counted, so the bar stays at 0.05 / 80. Idea 79 passed (100% of month ends with at least 80 scored stocks for both settings) and goes on to the fit unchanged.
+
+## Note added with the write-up
+
+The plan's first paragraph says nothing in rounds 1 to 16 used a stock's own calendar month. That holds for single shares, but round 6 (idea 37) tried same-month seasonality on Indian sector indices, and nothing qualified. This note changes no rule.

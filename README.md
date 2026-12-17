@@ -1290,7 +1290,7 @@ One fixed rule: buy the 10 stock futures with the lowest 60-day beta to the Nift
 
 ## Round 17: the same calendar month, a year or more ago
 
-A US stock's return in one calendar month tends to come back in the same month of later years (Heston and Sadka 2008), and the pattern shows up across countries and asset classes (Keloharju, Linnainmaa and Nyberg 2016). Nothing in rounds 1 to 16 used a stock's own calendar month, so round 17 asked whether it holds in Indian shares, on round 8's machine: the 200 most traded NSE shares, the top N bought each month end against a short in Nifty, round 8's costs, fit on 2009 to 2016 and tested once from 2017. The plan was committed first ([`docs/round17_plan.md`](docs/round17_plan.md), `3a35faa`), then the code and its tests (`7ed9930`), the data check with one amendment (`ab78960`) and the fit (`93f077e`).
+A US stock's return in one calendar month tends to come back in the same month of later years (Heston and Sadka 2008), and the pattern shows up across countries and asset classes (Keloharju, Linnainmaa and Nyberg 2016). Round 6 tried it on Indian sector indices and nothing qualified; no round had tried it on single shares, so round 17 asked whether it holds in Indian shares, on round 8's machine: the 200 most traded NSE shares, the top N bought each month end against a short in Nifty, round 8's costs, fit on 2009 to 2016 and tested once from 2017. The plan was committed first ([`docs/round17_plan.md`](docs/round17_plan.md), `3a35faa`), then the code and its tests (`7ed9930`), the data check with one amendment (`ab78960`) and the fit (`93f077e`).
 
 ### The protocol
 
