@@ -2,7 +2,8 @@
 (docs/round26_plan.md).
 
 Round 10's monthly long-short book of stock futures, scored by round 8's delivery score on each future's own share:
-the mean delivery share over the last WINDOW trading days less the mean over the last HISTORY.
+the mean delivery share over the last WINDOW trading days less the mean over the last HISTORY, counted on round 8's
+calendar of NSE share files from 2007 (amendment 1), not round 10's, which starts in 2016.
 
 Usage: python r26.py check | fit | gross | test
 """
@@ -16,6 +17,7 @@ from dataclasses import replace
 from typing import Any
 
 import numpy as np
+import r8
 import r10
 import r19
 from r3common import ROOT, Point, excess_over_market, save, summarise
@@ -30,13 +32,16 @@ MIN_WINDOW = 15
 MIN_HISTORY = 200
 
 
-def make_idea(deliv: dict[str, np.ndarray]) -> Idea10:
+def make_idea(deliv: dict[str, np.ndarray], dates: np.ndarray) -> Idea10:
+    """deliv holds each symbol's delivery share on each of dates (round 8's calendar)."""
+
     def delivery_rise(h: Here, sym: str, q: Point) -> float:
         d = deliv.get(sym)
-        lo = h.t + 1 - HISTORY
+        t = int(np.searchsorted(dates, h.c.days[h.t], side="right")) - 1  # the signal day, or the last before it
+        lo = t + 1 - HISTORY
         if d is None or lo < 0:
             return math.nan
-        recent, past = d[h.t + 1 - WINDOW : h.t + 1], d[lo : h.t + 1]
+        recent, past = d[t + 1 - WINDOW : t + 1], d[lo : t + 1]
         a, b = recent[np.isfinite(recent)], past[np.isfinite(past)]
         if len(a) < MIN_WINDOW or len(b) < MIN_HISTORY:
             return math.nan
@@ -60,7 +65,8 @@ def main(stage: str) -> None:
     ps = r10.periods10(c)
     moves = r10.stock_moves(c, ps)
     fno = {s for day in c.fut for s in day}
-    ideas = {"delivery_rise": make_idea(r19.value_by_symbol(c.days, fno, "deliv", "deliv26.pkl"))}
+    dates = r8.load().dates
+    ideas = {"delivery_rise": make_idea(r19.value_by_symbol(dates, fno, "deliv", "deliv26_r8days.pkl"), dates)}
     if stage == "check":
         out = check26(c, ps, moves, ideas)
         save(OUT26 / "data_check.json", out)
