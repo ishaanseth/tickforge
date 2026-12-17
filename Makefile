@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 notebooks clean
 
 all: build test
 
@@ -203,7 +203,12 @@ round23:          ## round 23: frog-in-the-pan momentum on NSE shares, tuned on 
 
 round24:          ## round 24: last month's 40 biggest winners among NSE shares, one fixed rule, run once on 2017 onwards (needs make round8)
 	cd scripts/round3 && $(PY) r24.py fit
-	cd scripts/round3 && $(PY) r24.py test
+	cd scripts/round3 && $(PY) r24.py test && $(PY) r24.py baseline
+	cd scripts/round3 && $(PY) r24report.py
+
+round25:          ## round 25: shares that lagged their usual companions on round 10's long-short stock-futures book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies (needs round10's data)
+	cd scripts/round3 && $(PY) r25.py check && $(PY) r25.py fit
+	cd scripts/round3 && $(PY) r25.py test
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
