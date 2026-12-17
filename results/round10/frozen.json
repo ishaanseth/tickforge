@@ -1,0 +1,16 @@
+{
+ "calendar": null,
+ "iv_spread": {
+  "ann_return": 0.0755572533103131,
+  "beta": 0.037793623813594496,
+  "n": 20,
+  "params": [
+   "n"
+  ],
+  "sharpe": 0.6921039589168272,
+  "t_nw": 2.0089265177075437
+ },
+ "oi_buildup": null,
+ "pcr": null,
+ "skew": null
+}
