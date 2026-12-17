@@ -22,11 +22,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **The near miss did not hold up outside the US.** Run once, unchanged, on 21 non-US country markets from 1979 to 2025, the same rule earned 2.3% a year after costs (p = 0.11) and lost money from 2000 on, so it is dropped.
 - **Eighteen ideas, still no reliable edge.** Round 4 tuned four more ideas on Europe, Japan and Asia Pacific from 1990 to 2006 and tested three once on 2007 to 2026. Momentum held only after a three-year market rise came closest, at 3.5% a year after costs (Sharpe 0.46, p = 0.016), short of a bar that allows for 18 tries; its verdict turns on an assumed cost of holding momentum.
 - **On real funds it fails.** Run once on long IMTM, short EFA from 2015, with the funds' own fees in the prices, the same rule earned 1.4% a year (p = 0.27) and made money in 6 of 12 years. The real momentum fund did not cost more than assumed; the rule simply earned little after 2015.
+- **India: fourteen more ideas, none passes.** Round 5 traded Nifty futures with today's Indian charges (STT, stamp duty, exchange fees, GST, slippage), tuned on 2007 to 2016 and tested once on 2017 to 2026. Three ideas qualified; the best, buying for the last two days of a month and the first of the next, earned 0.7% a year beyond the market (p = 0.38). Buying at Monday's close and selling at Tuesday's lost money even on the fit years.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (103 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (127 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -42,6 +43,8 @@ make data-regions # round 4: daily factors for Europe, Japan, Asia Pacific and N
 make round4       # round 4: tune four ideas on 1990-2006, test the frozen rules once on 2007 on -> results/round4/
 make data-funds   # fund test: daily IMTM and EFA prices from Yahoo Finance (about 1 MB)
 make fund         # run round 4's state-gated momentum once on the real funds -> results/fund/
+make data-india   # round 5: daily Nifty, Nifty Bank, Sensex, India VIX and S&P 500 from Yahoo Finance (about 3 MB)
+make round5       # round 5: tune fourteen ideas on Nifty futures 2007-2016, test the frozen rules once on 2017 on -> results/round5/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -63,6 +66,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [The near miss outside the US: 21 country markets](#the-near-miss-outside-the-us-21-country-markets)
 - [Round 4: Europe, Japan and Asia Pacific, 20 unseen years](#round-4-europe-japan-and-asia-pacific-20-unseen-years)
 - [The closest rule on real funds](#the-closest-rule-on-real-funds)
+- [Round 5: India, fourteen ideas on Nifty futures](#round-5-india-fourteen-ideas-on-nifty-futures)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -716,6 +720,61 @@ Round 4's verdict on state-gated momentum turned on a guess: what it costs to ho
 
 [`results/fund/fund_test.json`](results/fund/fund_test.json) holds every number above and the monthly returns, written by [`scripts/round3/fund.py`](scripts/round3/fund.py).
 
+## Round 5: India, fourteen ideas on Nifty futures
+
+Round 5 moved to Indian exchanges. Retail investors in India can go short only through futures, so every rule trades Nifty 50 futures (and Nifty Bank futures for one idea), with the index standing in for the futures price. Simple "try it and see" rules sit beside rules from papers, and all of them count toward the bar. The plan was committed first ([`docs/round5_plan.md`](docs/round5_plan.md), `51698ac`), then the code and its tests (`65178c9`), and only then were prices downloaded. The rules were frozen in `05ae2bb` and the test was run once (`f40ef68`).
+
+### The protocol
+
+- **Fit:** 17 Sep 2007 to 31 Dec 2016. **Test:** 1 Jan 2017 to 16 Dec 2026, used once.
+- **Pre-sample check:** a rule that can run on the Sensex alone also had to make money beyond the Sensex on 1997 to 2007 to qualify.
+- **Costs at 2026 rates for every year:** 1.66 bps a buy and 6.46 bps a sell, mostly the 0.05% securities transaction tax on sales, plus stamp duty, NSE and SEBI fees, brokerage, GST and 1 bp of slippage. A round trip costs about 8 bps.
+- **Carry:** a long futures position pays 5% a year (the cash rate less the dividend yield) for each calendar day held over a close, and a short earns it.
+- **Judged beyond the market:** each rule's return minus its fit-year beta times Nifty futures, so earning the market's own return does not count.
+- **Bar:** 33 tests in all, so p below 0.05 / 33 = 0.0015, a positive mean and more than half the test years up.
+
+### Results on 2017 to 2026
+
+<!-- begin:round5 -->
+| Idea | Grid points | Qualify on 2007-2016 | Fit Sharpe | Test return a year | Test Sharpe | Test years up | p (one-sided) | Makes money? |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| 19. One weekday only | 10 | 0 | not tested | | | | | no |
+| 20. Overnight or intraday | 4 | 0 | not tested | | | | | no |
+| 21. Turn of the month | 6 | 6 | 0.85 | 0.7% | 0.12 | 6 of 10 | 0.379 | no |
+| 22. Monthly expiry | 6 | 0 | not tested | | | | | no |
+| 23. Before holidays | 4 | 0 | not tested | | | | | no |
+| 24. Halloween | 2 | 0 | not tested | | | | | no |
+| 25. Time-series momentum | 4 | 0 | not tested | | | | | no |
+| 26. Moving average | 6 | 0 | not tested | | | | | no |
+| 27. Buying after a big fall (mine) | 6 | 1 | 0.74 | −1.0% | -0.10 | 5 of 10 | 0.627 | no |
+| 28. Bank Nifty against Nifty (mine) | 6 | 1 | 0.66 | −1.5% | -0.13 | 6 of 10 | 0.698 | no |
+| 29. Volatility-managed | 2 | 0 | not tested | | | | | no |
+| 30. Following the US | 4 | 0 | not tested | | | | | no |
+| 31. Opening gaps (mine) | 4 | 0 | not tested | | | | | no |
+| 32. High India VIX | 4 | 0 | not tested | | | | | no |
+
+Returns are net of every cost in the plan and are what each rule earns beyond its frozen beta times Nifty futures. The bar is a positive mean, more than half the test years up and p below 0.05 / 33 = 0.0015.
+
+- Turn of the month: in 2017 to 2021 −1.4%, from 2022 2.8%, at a 3% carry 0.9%, at a 7% carry 0.5%, at twice the costs −0.3%.
+- Buying after a big fall (mine): in 2017 to 2021 −4.6%, from 2022 2.6%, at a 3% carry −0.8%, at a 7% carry −1.2%, at twice the costs −1.2%.
+- Bank Nifty against Nifty (mine): in 2017 to 2021 −1.3%, from 2022 −1.7%, at a 3% carry −1.3%, at a 7% carry −1.7%, at twice the costs −4.1%.
+<!-- end:round5 -->
+
+![Growth of 1 in each frozen round 5 rule beyond the market on the test years](docs/figures/round5_test.png)
+
+[`results/round5/report.md`](results/round5/report.md) is written by [`scripts/round3/r5report.py`](scripts/round3/r5report.py) from the `*_fit.json` and `*_test.json` files beside it.
+
+- **The turn of the month was the best idea, and it faded.** All six versions earned 6% to 8.5% a year beyond the market on 2007 to 2016 and also made money on the Sensex from 1997 to 2007. Frozen as the last two days of a month and the first of the next, it earned 0.7% a year on the test years: −1.4% a year in 2017 to 2021 and 2.8% from 2022, with p = 0.38.
+- **Buying at Monday's close and selling at Tuesday's lost money.** That is the Tuesday version of idea 19, and it lost 5.5% a year beyond the market on the fit years, so no weekday rule was tested.
+- **Trading every day loses to costs.** Holding only overnight or only during the session means a round trip every day, about 20% a year in charges, mostly STT.
+- **My two own rules failed.** Buying for five days after a fall of 2.5 standard deviations lost 1.0% a year, and 20-day momentum in Nifty Bank against Nifty lost 1.5% a year.
+
+### What round 5 does not show
+
+- **Yahoo's Nifty opens before late 2010 are mostly stale.** On more than half the days in 2008 to 2010 the recorded open sits within 0.05% of the previous close, before NSE's pre-open auction began in October 2010. The three ideas that trade at the open (20, 30 and 31) were judged partly on those years; none qualified.
+- **Index, not futures.** The futures basis moves around the assumed 5% carry.
+- **No single stocks.** Yahoo has no prices for delisted Indian stocks, so a stock-picking test would favour survivors.
+
 ---
 
 ## The core models on real AAPL
@@ -852,7 +911,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 103 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 127 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -864,6 +923,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - The non-US test: reading French's country files (first table only, missing values), scaling K from 10 of 49, trading costs, and **no look-ahead**: changing returns after month $t$ leaves the weights chosen at $t$ unchanged.
 - Round 4: reading the regional factor files and keeping only common days, per-factor trading and holding costs, grid sizes, and **no look-ahead** for all four ideas, including a check that US-led timing never uses the US return of the decision day.
 - The fund test: reading Yahoo's chart files by exchange date, aligning the two funds, the gate switching off after a three-year fall, trading and borrow costs, and **no look-ahead**: changing prices after day $t$ changes no return on or before $t$.
+- Round 5: reading Yahoo's daily bars, stale opens and data errors, holidays that need both Nifty and Sensex to be shut, the move of monthly expiry from Thursday to Tuesday, S&P 500 returns used only from earlier dates, the Indian charges and carry on a one-day trade, the Monday-close rule holding only Tuesday's return, and **no look-ahead** for every grid point of all fourteen ideas.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -883,6 +943,8 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 **Regional factors (round 4).** `make data-regions` downloads the daily five factors and momentum factor for Europe, Japan, Asia Pacific ex Japan and North America from the same library to `data/french/regions/`. Their md5s at download are in [`results/round4/source_md5.json`](results/round4/source_md5.json). They are not committed.
 
 **Fund prices (fund test).** `make data-funds` downloads daily prices for IMTM and EFA from Yahoo Finance's chart service to `data/funds/`. The test uses the closes adjusted for dividends and splits. Their md5s at download are in [`results/fund/fund_test.json`](results/fund/fund_test.json). They are not committed.
+
+**Indian prices (round 5).** `make data-india` downloads daily bars for Nifty 50, Nifty Bank, Sensex, India VIX and the S&P 500 from Yahoo Finance's chart service to `data/india/`. They were downloaded on 17 Dec 2026 before India's close, so the data ends on 16 Dec. Their md5s are in [`results/round5/source_md5.json`](results/round5/source_md5.json). They are not committed.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -995,6 +1057,20 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Novy-Marx, R. and Velikov, M. (2016). A taxonomy of anomalies and their trading costs. *Review of Financial Studies* 29(1), 104-147.
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
+
+**Calendar rules and Indian markets (round 5)**
+
+- Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
+- Ariel, R. A. (1990). High stock returns before holidays: existence and evidence on possible causes. *Journal of Finance* 45(5), 1611-1626.
+- Bekaert, G. and Hoerova, M. (2014). The VIX, the variance premium and stock market volatility. *Journal of Econometrics* 183(2), 181-192.
+- Bouman, S. and Jacobsen, B. (2002). The Halloween indicator, "sell in May and go away": another puzzle. *American Economic Review* 92(5), 1618-1635.
+- Brock, W., Lakonishok, J. and LeBaron, B. (1992). Simple technical trading rules and the stochastic properties of stock returns. *Journal of Finance* 47(5), 1731-1764.
+- Cliff, M., Cooper, M. J. and Gulen, H. (2008). Return differences between trading and non-trading hours: like night and day. Working paper.
+- Cross, F. (1973). The behavior of stock prices on Fridays and Mondays. *Financial Analysts Journal* 29(6), 67-69.
+- Kumari, D. and Mahendra, R. (2006). Day-of-the-week and other market anomalies in the Indian stock market. *International Journal of Emerging Markets* 1(3).
+- Lakonishok, J. and Smidt, S. (1988). Are seasonal anomalies real? A ninety-year perspective. *Review of Financial Studies* 1(4), 403-425.
+- Stoll, H. R. and Whaley, R. E. (1987). Program trading and expiration-day effects. *Financial Analysts Journal* 43(2), 16-28.
+- Vipul (2005). Futures and options expiration-day effects: the Indian evidence. *Journal of Futures Markets* 25(11), 1045-1065.
 
 **Forecasting**
 
