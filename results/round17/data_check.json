@@ -1,0 +1,21 @@
+{
+ "checked_month_ends": 72,
+ "consecutive_months": true,
+ "month_ends": 231,
+ "passes_plan_check": false,
+ "same_month years=1": {
+  "median_scored": 200.0,
+  "min_scored": 198,
+  "share_80_or_more": 1.0
+ },
+ "same_month years=5": {
+  "median_scored": 195.0,
+  "min_scored": 183,
+  "share_80_or_more": 1.0
+ },
+ "seasonal_spread": {
+  "median_scored": 189.0,
+  "min_scored": 0,
+  "share_80_or_more": 0.875
+ }
+}
