@@ -1,0 +1,52 @@
+{
+ "fit": [
+  201607,
+  202012
+ ],
+ "frozen": null,
+ "grid": [
+  {
+   "ann_return": -0.2167454664337829,
+   "ann_vol": 0.17555427547831706,
+   "beta": -0.004921771528420732,
+   "first": 201607,
+   "last": 202012,
+   "max_drawdown": -0.652083002374495,
+   "mean_month": -0.01806212220281524,
+   "months": 54,
+   "n": 10,
+   "p_one_sided": 0.9946387882375145,
+   "qualifies": false,
+   "sharpe": -1.2346350770622694,
+   "skipped": 0,
+   "skipped_share": 0.0,
+   "t_nw": -2.645114343675768,
+   "worst_month": -0.13917401808991123,
+   "years": 5,
+   "years_up": 0
+  },
+  {
+   "ann_return": -0.1519243623997342,
+   "ann_vol": 0.15124317562713235,
+   "beta": 0.04086395545257514,
+   "first": 201607,
+   "last": 202012,
+   "max_drawdown": -0.5665801109852049,
+   "mean_month": -0.012660363533311183,
+   "months": 54,
+   "n": 20,
+   "p_one_sided": 0.9779964972793089,
+   "qualifies": false,
+   "sharpe": -1.0045039174149661,
+   "skipped": 0,
+   "skipped_share": 0.0,
+   "t_nw": -2.0632012063946132,
+   "worst_month": -0.10476057811963875,
+   "years": 5,
+   "years_up": 1
+  }
+ ],
+ "grid_points": 2,
+ "idea": "illiquidity",
+ "qualifying": 0
+}
