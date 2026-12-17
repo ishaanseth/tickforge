@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 notebooks clean
 
 all: build test
 
@@ -147,6 +147,13 @@ round13:          ## round 13: round 12's short straddles re-hedged weekly or no
 	cd scripts/round3 && $(PY) r13.py fit
 	cd scripts/round3 && $(PY) r13.py test
 	cd scripts/round3 && $(PY) r13report.py
+
+data-nseoi:       ## round 14: NSE's daily participant-wise open interest files, from nsearchives.nseindia.com (needs round 5's data)
+	cd scripts/round3 && $(PY) r14.py download
+
+round14:          ## round 14: trade the Nifty future weekly on who holds index futures, tuned to 2018, then run once on 2019 onwards (needs make data-nseoi)
+	cd scripts/round3 && $(PY) r14.py check && $(PY) r14.py fit
+	cd scripts/round3 && $(PY) r14.py test
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
