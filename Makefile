@@ -159,6 +159,7 @@ round14:          ## round 14: trade the Nifty future weekly on who holds index 
 round15:          ## round 15: betting against beta, lottery stocks and steady winners in NSE stock futures, tuned on 2016-2020 expiries, then run once on 2021 onwards (needs make round10's cache)
 	cd scripts/round3 && $(PY) r15.py check && $(PY) r15.py fit
 	cd scripts/round3 && $(PY) r15.py test
+	cd scripts/round3 && $(PY) r15report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
