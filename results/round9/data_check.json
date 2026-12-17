@@ -1,0 +1,42 @@
+{
+ "days_with_file": 2620,
+ "passes_plan_check": true,
+ "reproduces_round7": {
+  "ann_return": 0.025570813804963496,
+  "explained": {
+   "202504": "round 7 sold the contract listed for 30 Apr 2025 but settled it at the 24 Apr close",
+   "202505": "so round 7 entered May 2025 on 25 Apr instead of the day after 30 Apr"
+  },
+  "max_abs_diff_elsewhere": 0.0,
+  "months_round7": 119,
+  "months_round9": 119,
+  "months_that_differ": [
+   202504,
+   202505
+  ],
+  "same": true
+ },
+ "tests": {
+  "bank_monthly": {
+   "first_expiry": 20170125,
+   "last_expiry": 20261123,
+   "periods": 119,
+   "skipped": 1,
+   "skipped_share": 0.008403361344537815
+  },
+  "bank_weekly": {
+   "first_expiry": 20160602,
+   "last_expiry": 20241113,
+   "periods": 442,
+   "skipped": 0,
+   "skipped_share": 0.0
+  },
+  "nifty_weekly": {
+   "first_expiry": 20190221,
+   "last_expiry": 20261215,
+   "periods": 409,
+   "skipped": 0,
+   "skipped_share": 0.0
+  }
+ }
+}
