@@ -1,7 +1,7 @@
 {
  "fit_periods": 54,
- "median_stocks": 159.0,
- "min_stocks": 0,
- "passes_plan_check": false,
- "share_below_80": 0.2037037037037037
+ "median_stocks": 174.0,
+ "min_stocks": 134,
+ "passes_plan_check": true,
+ "share_below_80": 0.0
 }
