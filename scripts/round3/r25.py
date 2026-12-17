@@ -4,7 +4,7 @@ Round 10's monthly long-short book of stock futures. Each share's companions are
 daily share returns moved most like its own over the BASE_DAYS before the last WINDOW days; the score is the
 companions' average return over the last WINDOW days less the share's own (Chen, Chen, Chen & Li 2019).
 
-Usage: python r25.py check | fit | test
+Usage: python r25.py check | fit | gross | test
 """
 
 from __future__ import annotations
@@ -12,11 +12,12 @@ from __future__ import annotations
 import json
 import math
 import sys
+from dataclasses import replace
 from typing import Any
 
 import numpy as np
 import r10
-from r3common import ROOT, Point, save
+from r3common import ROOT, Point, excess_over_market, save, summarise
 from r10 import FIT10, MAX_SKIP_FIT, MIN_MULT, Ctx10, Here, Idea10, Moves, Period10, grid
 
 OUT25 = ROOT / "results" / "round25"
@@ -102,6 +103,16 @@ def main(stage: str) -> None:
             print(r["n"], round(r["ann_return"], 4), round(r["t_nw"], 2), r["years_up"], r["years"],
                   round(r["beta"], 2), r["skipped"])  # fmt: skip
         print("frozen", frozen)
+    elif stage == "gross":  # the fit years with no costs, a description only
+        fit_ps = [p for p in ps if FIT10[0] <= p.month <= FIT10[1]]
+        rows = []
+        for q in ideas["peer_gap"].grid:
+            r = r10.run10(replace(c, cost_scale=0.0), fit_ps, moves, ideas["peer_gap"], q)
+            x, b = excess_over_market(r.months, r.net, r.mkt)
+            st = summarise(r.months, x)
+            rows.append({**q, "ann_return_before_costs": st["ann_return"], "t_nw": st["t_nw"], "beta": b})
+        save(OUT25 / "gross.json", rows)
+        print(json.dumps(rows, indent=1))
     elif stage == "test":
         rule = json.loads((OUT25 / "frozen.json").read_text())["peer_gap"]
         if rule is None:
