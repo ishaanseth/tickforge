@@ -59,14 +59,19 @@ def check26(c: Ctx10, ps: list[Period10], moves: Moves, ideas: dict[str, Idea10]
             "share_below_80": short, "passes_plan_check": bool(short <= MAX_SKIP_FIT)}  # fmt: skip
 
 
-def main(stage: str) -> None:
-    OUT26.mkdir(parents=True, exist_ok=True)
+def setup26() -> tuple[Ctx10, list[Period10], Moves, dict[str, Idea10]]:
     c = r10.load10()
     ps = r10.periods10(c)
     moves = r10.stock_moves(c, ps)
     fno = {s for day in c.fut for s in day}
     dates = r8.load().dates
     ideas = {"delivery_rise": make_idea(r19.value_by_symbol(dates, fno, "deliv", "deliv26_r8days.pkl"), dates)}
+    return c, ps, moves, ideas
+
+
+def main(stage: str) -> None:
+    OUT26.mkdir(parents=True, exist_ok=True)
+    c, ps, moves, ideas = setup26()
     if stage == "check":
         out = check26(c, ps, moves, ideas)
         save(OUT26 / "data_check.json", out)
