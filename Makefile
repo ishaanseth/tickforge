@@ -154,6 +154,7 @@ data-nseoi:       ## round 14: NSE's daily participant-wise open interest files,
 round14:          ## round 14: trade the Nifty future weekly on who holds index futures, tuned to 2018, then run once on 2019 onwards (needs make data-nseoi)
 	cd scripts/round3 && $(PY) r14.py check && $(PY) r14.py fit
 	cd scripts/round3 && $(PY) r14.py test
+	cd scripts/round3 && $(PY) r14report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py

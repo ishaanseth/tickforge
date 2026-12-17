@@ -31,11 +31,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **The traders' rule turned around: four more ideas, none passes.** Round 11 asked whether round 10's losing build-up rule works backwards, since it had lost money in every fit year. Frozen as written, the reversed rule lost 9.0% a year beyond the market on 2021 to 2026 and was up in 1 of 6 years, so round 10's loss was a feature of its fit years and not a reversal to trade. A plain 5-day reversal and a reversal of the expiry day's move did not qualify on 2016 to 2020.
 - **Selling option premium on Indian stocks: three more ideas, none qualifies.** Round 12 sold or bought delta-hedged at-the-money straddles on the stocks with the most option open interest. Before costs the premium is there: on 2016 to 2020, selling them on 50 stocks earned 13% a year of notional. After costs, with slippage of 2% of the premium each way, 3.1% was left, with a t of 0.57, so no rule was tested on 2021 to 2026.
 - **The same straddles, hedged less often: two more ideas, none qualifies.** Round 13 re-hedged round 12's short straddles weekly or not at all, to cut trading costs. The best setting left 1.8% a year beyond the market on 2016 to 2020, with a t of 0.52, so nothing was tested on 2021 to 2026. The weekly hedge cost less to trade but earned less, and the larger cost was the option legs', which hedging does not change.
+- **Who holds Nifty futures: three more ideas, none qualifies.** Round 14 traded the Nifty future weekly on NSE's daily file of index-futures positions held by clients, institutions and foreign investors. Following the foreign investors, following their change and going against clients all lost money beyond the market on 2012 to 2018, and before costs they earned about nothing, so nothing was tested on 2019 to 2026.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (214 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (219 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -65,6 +66,8 @@ make round10      # round 10: read stock futures and options from round 9's file
 make round11      # round 11: round 10's build-up rule reversed and two reversal ideas in stock futures, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round11/
 make round12      # round 12: sell or buy delta-hedged straddles on NSE stock options, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round12/
 make round13      # round 13: round 12's short straddles re-hedged weekly or not at all, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round13/
+make data-nseoi   # round 14: NSE's daily participant-wise open interest files since 2012, from nsearchives.nseindia.com (needs round 5's data)
+make round14      # round 14: trade the Nifty future weekly on who holds index futures, tuned on 2012-2018, then run once on 2019 onwards -> results/round14/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -95,6 +98,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 11: does the build-up rule work backwards?](#round-11-does-the-build-up-rule-work-backwards)
 - [Round 12: selling option premium on Indian stocks](#round-12-selling-option-premium-on-indian-stocks)
 - [Round 13: the same straddles, traded less](#round-13-the-same-straddles-traded-less)
+- [Round 14: who holds Nifty futures](#round-14-who-holds-nifty-futures)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1159,6 +1163,51 @@ Fit periods only (expiries July 2016 to December 2020), one return per monthly e
 
 ---
 
+## Round 14: who holds Nifty futures
+
+Rounds 12 and 13 found that single-stock options carry a premium their trading costs take. Round 14 went back to the cheapest trade in India, the Nifty future at about 8 bps a round trip (round 5), with a signal no earlier round used. Every evening NSE publishes how much index-futures open interest clients, proprietary desks, domestic institutions and foreign investors hold long and short. Indian traders watch the foreign investors' numbers closely, studies find that foreign flows move the Indian market (Chakrabarti 2001; Bose and Coondoo 2004), and in the US, individual investors' trades have been a contrarian signal (Kaniel, Saar and Titman 2008). The plan was committed first ([`docs/round14_plan.md`](docs/round14_plan.md), `080133a`), then the code and its tests (`3598688`), the data check (`dbf02fb`) and the fit (`673c70e`).
+
+### The protocol
+
+- **The trade:** round 5's Nifty future, costs and carry, rebalanced at each week's last close using the newest file dated before that day, so every signal is at least a day old when traded.
+- **Three ideas, 12 grid points:** 72, follow the foreign investors: long when their net long share of index futures is above its median over the previous 60 or 250 files; 73, follow the change in their net contracts over the last 5 or 20 files; 74, my own, go against clients: short when their net long share is above its median over 60 or 250 files. Each either long or short, or long or flat.
+- **Fit on 3 Jan 2012 (the first file) to 2018**, test once on 2019 to 2026. **Bar:** 74 tests in all, so p below 0.05 / 74 = 0.000676.
+- **The data check passed.** The files cover 99.8% of Nifty trading days in the fit years and all of them in the test years.
+
+### Results
+
+<!-- begin:round14 -->
+| Idea | Setting | Beyond the market a year | Newey-West t | Years up | Qualifies? | Tested? |
+|---|---|---:|---:|---:|:---:|:---:|
+| 72. Follow the foreign funds | median of 60 days, long or short | −0.5% | −0.11 | 3 of 7 | no | no |
+| 72. Follow the foreign funds | median of 60 days, long or flat | −0.1% | −0.05 | 3 of 7 | no | no |
+| 72. Follow the foreign funds | median of 250 days, long or short | −1.2% | −0.31 | 3 of 6 | no | no |
+| 72. Follow the foreign funds | median of 250 days, long or flat | −0.5% | −0.28 | 3 of 6 | no | no |
+| 73. Follow the foreign funds' change | change over 5 days, long or short | −9.1% | −1.72 | 3 of 7 | no | no |
+| 73. Follow the foreign funds' change | change over 5 days, long or flat | −4.4% | −1.65 | 3 of 7 | no | no |
+| 73. Follow the foreign funds' change | change over 20 days, long or short | −0.9% | −0.21 | 3 of 7 | no | no |
+| 73. Follow the foreign funds' change | change over 20 days, long or flat | −0.5% | −0.21 | 3 of 7 | no | no |
+| 74. Against the retail crowd (mine) | median of 60 days, long or short | −2.1% | −0.72 | 2 of 7 | no | no |
+| 74. Against the retail crowd (mine) | median of 60 days, long or flat | −1.0% | −0.66 | 3 of 7 | no | no |
+| 74. Against the retail crowd (mine) | median of 250 days, long or short | −3.5% | −1.13 | 1 of 6 | no | no |
+| 74. Against the retail crowd (mine) | median of 250 days, long or flat | −1.7% | −1.09 | 1 of 6 | no | no |
+
+Fit years only (3 Jan 2012 to 31 Dec 2018), Nifty futures rebalanced at each week's last close, net of round 5's costs and carry, monthly returns beyond the market. A setting qualifies with a Newey-West t of at least 2 and more than half its years up. No setting qualified, so no rule was run on 2019 to 2026; the bar there would have been p below 0.05 / 74 = 0.000676.
+<!-- end:round14 -->
+
+[`results/round14/report.md`](results/round14/report.md) is written by [`scripts/round3/r14report.py`](scripts/round3/r14report.py) from the JSON files beside it.
+
+- **Every setting lost money beyond the market on the fit years.** The best lost 0.1% a year. This is not a cost problem: before costs (a diagnostic only, not a test), the long-or-short settings earned between −7.1% and +0.4% a year.
+- **Following the foreign investors' last week lost the most:** 9.1% a year after costs and 7.1% before them, with a t of −1.7. Turning it around would be a new idea fitted to years already seen, so it is not claimed here.
+- **No rule was tested on 2019 to 2026,** so those years are still unseen for this signal.
+
+### What round 14 does not show
+
+- **Only index futures were used.** The files also give each group's index options and stock futures, which this round did not test.
+- **Weekly rebalancing only.** A daily rule would trade more on a day-old signal; round 5 found that daily trading in Nifty futures costs about 20% a year.
+
+---
+
 ## The core models on real AAPL
 
 Source: `python scripts/make_figures.py --source real --symbol AAPL` on 30 Jul 2019; every number is in [`results/real/aapl.json`](results/real/aapl.json). Notebooks 01 and 02 run the same code with more detail.
@@ -1293,7 +1342,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 214 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 219 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1314,6 +1363,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 11: the reversal score is minus the move and filters on open interest, the fixed rule is exactly round 10's build-up turned around, the bar of 66 tests, and the fixed rule frozen as written while others need to qualify.
 - Round 12: reading stock options of one expiry from both bhavcopy formats, the at-the-money pair needing both legs traded, exit prices from the close, then the settlement price, then the future, exiting the day before expiry, short and long straddles mirroring each other less costs, the hedge offsetting a move in the future, a corporate action skipping the stock, and the bar of 69 tests.
 - Round 13: the last trading day of each calendar week, a weekly hedge set once inside one week and costing less than a daily one, no hedge earning and costing nothing while the option legs stay the same, and the bar of 71 tests.
+- Round 14: reading each group's index-futures positions from NSE's file, signals that use only files dated before the trading day, each idea's direction in both modes, weekly positions set from the right file, and the bar of 74 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1351,6 +1401,8 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 **Stock options (round 12).** `make round12` reads every stock option of the period expiry from round 9's F&O files on each period's entry and exit days and caches them in `data/nsefo/opts12.pkl`, which is not committed. Nothing new is downloaded.
 
 **Round 13** reads round 12's cache and downloads nothing.
+
+**Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1464,7 +1516,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 13)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 14)**
 
 - Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. *Journal of Finance* 61(1), 259-299.
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
@@ -1473,9 +1525,11 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Bakshi, G. and Kapadia, N. (2003). Delta-hedged gains and the negative market volatility risk premium. *Review of Financial Studies* 16(2), 527-566.
 - Banz, R. W. (1981). The relationship between return and market value of common stocks. *Journal of Financial Economics* 9(1), 3-18.
 - Bekaert, G. and Hoerova, M. (2014). The VIX, the variance premium and stock market volatility. *Journal of Econometrics* 183(2), 181-192.
+- Bose, S. and Coondoo, D. (2004). The impact of FII regulations in India: a time-series intervention analysis of equity flows. *Money and Finance* (ICRA Bulletin).
 - Bouman, S. and Jacobsen, B. (2002). The Halloween indicator, "sell in May and go away": another puzzle. *American Economic Review* 92(5), 1618-1635.
 - Brock, W., Lakonishok, J. and LeBaron, B. (1992). Simple technical trading rules and the stochastic properties of stock returns. *Journal of Finance* 47(5), 1731-1764.
 - Carr, P. and Wu, L. (2009). Variance risk premiums. *Review of Financial Studies* 22(3), 1311-1341.
+- Chakrabarti, R. (2001). FII flows to India: nature and causes. *Money and Finance* (ICRA Bulletin) 2(7).
 - Cliff, M., Cooper, M. J. and Gulen, H. (2008). Return differences between trading and non-trading hours: like night and day. Working paper.
 - Cremers, M. and Weinbaum, D. (2010). Deviations from put-call parity and stock return predictability. *Journal of Financial and Quantitative Analysis* 45(2), 335-367.
 - Cross, F. (1973). The behavior of stock prices on Fridays and Mondays. *Financial Analysts Journal* 29(6), 67-69.
@@ -1485,6 +1539,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Heston, S. L. and Sadka, R. (2008). Seasonality in the cross-section of stock returns. *Journal of Financial Economics* 87(2), 418-445.
 - Jegadeesh, N. (1990). Evidence of predictable behavior of security returns. *Journal of Finance* 45(3), 881-898.
 - Jegadeesh, N. and Titman, S. (1993). Returns to buying winners and selling losers: implications for stock market efficiency. *Journal of Finance* 48(1), 65-91.
+- Kaniel, R., Saar, G. and Titman, S. (2008). Individual investor trading and stock returns. *Journal of Finance* 63(1), 273-310.
 - Kumar, A. (2009). Who gambles in the stock market? *Journal of Finance* 64(4), 1889-1933.
 - Kumari, D. and Mahendra, R. (2006). Day-of-the-week and other market anomalies in the Indian stock market. *International Journal of Emerging Markets* 1(3).
 - Lakonishok, J. and Smidt, S. (1988). Are seasonal anomalies real? A ninety-year perspective. *Review of Financial Studies* 1(4), 403-425.
