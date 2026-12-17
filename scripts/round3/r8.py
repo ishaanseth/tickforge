@@ -465,7 +465,7 @@ Score = Callable[[Panel, Signals, int, Point], np.ndarray]
 
 def momentum(p: Panel, s: Signals, t: int, q: Point) -> np.ndarray:
     k = int(np.searchsorted(s.me, t))
-    lb = int(q["months"])
+    lb = int(q["lookback"])
     if k < lb:
         return np.full(len(p.isin), np.nan)
     a, b = s.me[k - lb], s.me[k - 1]
@@ -526,7 +526,7 @@ class Idea8:
 
 
 IDEAS8: dict[str, Idea8] = {
-    "momentum": Idea8(momentum, grid(months=(6, 12), n=(20, 40))),
+    "momentum": Idea8(momentum, grid(lookback=(6, 12), n=(20, 40))),
     "low_vol": Idea8(low_vol, grid(days=(60, 250), n=(20, 40))),
     "delivery": Idea8(delivery, grid(side=("rise", "fall"), n=(20, 40))),
     "losers": Idea8(losers, grid(n=(20, 40))),

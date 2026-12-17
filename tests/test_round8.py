@@ -142,11 +142,11 @@ def test_momentum_leaves_out_the_latest_month() -> None:
     p = toy(rets)
     s = r8.signals(p)
     t = int(s.me[-1])
-    before = r8.momentum(p, s, t, {"months": 6})
+    before = r8.momentum(p, s, t, {"lookback": 6})
     rets2 = rets.copy()
     rets2[int(s.me[-2]) + 1 : t + 1] += 0.05
     p2 = toy(rets2)
-    assert r8.momentum(p2, r8.signals(p2), t, {"months": 6}) == pytest.approx(before)
+    assert r8.momentum(p2, r8.signals(p2), t, {"lookback": 6}) == pytest.approx(before)
 
 
 def test_no_signal_looks_ahead() -> None:
