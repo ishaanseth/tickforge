@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 notebooks clean
 
 all: build test
 
@@ -91,6 +91,13 @@ data-funds:       ## fund test: daily IMTM and EFA prices from Yahoo Finance's c
 
 fund:             ## run round 4's state-gated momentum once on long IMTM, short EFA -> results/fund/
 	cd scripts/round3 && $(PY) fund.py
+
+data-india:       ## round 5: daily Nifty, Nifty Bank, Sensex, India VIX and S&P 500 from Yahoo Finance -> data/india
+	cd scripts/round3 && $(PY) r5common.py
+
+round5:           ## round 5: tune fourteen ideas on Nifty futures 2007-2016, then run the frozen rules once on 2017 onwards
+	cd scripts/round3 && $(PY) r5ideas.py fit all && $(PY) r5freeze.py
+	cd scripts/round3 && $(PY) r5ideas.py test all
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
