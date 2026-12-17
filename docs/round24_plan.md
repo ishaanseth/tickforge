@@ -1,6 +1,8 @@
 # Round 24 plan: last month's winners, one fixed rule, tested once
 
-Written and committed before this rule was run on any year. Round 8 tried buying last month's biggest losers among NSE's 200 most traded shares (idea 51), the one-month reversal that US studies find. On 2009 to 2016 it lost 21.1% a year beyond the market with 20 shares (Newey-West t −3.82, up in 1 of 8 years) and 14.3% with 40 (t −2.78), the strongest result of any idea in rounds 5 to 23, in either direction. It was not tested, because it lost. In India the last month's losers kept losing, which points the other way: short-term momentum, not reversal.
+Written and committed before this rule was run on any year. Round 8 tried buying last month's biggest losers among NSE's 200 most traded shares (idea 51), the one-month reversal that US studies find. On 2009 to 2016 it lost 21.1% a year beyond the market with 20 shares (Newey-West t −3.82, up in 1 of 8 years) and 14.3% with 40 (t −2.78). It was not tested, because it lost. In India the last month's losers kept losing, which points the other way: short-term momentum, not reversal. Round 6's sector reversal (idea 35) also lost heavily on NSE's sector indices over 5 and 21 days.
+
+(Amendment 1, before any code: the first version called round 8's result the strongest of any idea in rounds 5 to 23. It is not: round 5's overnight and intraday rules, round 6's sector reversal and round 12's volatility gap had larger t-statistics, all negative.)
 
 **This round was chosen after seeing round 8's fit years**, so 2009 to 2016 are not blind here and are reported only as a description. Buying the winners is not the same book as round 8's losers turned around: it holds different shares and pays its own costs. The test years, 2017 onwards, have not been run for any one-month return score and are the only evidence this round offers.
 
