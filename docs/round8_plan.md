@@ -94,3 +94,7 @@ So, before any rule is run:
 - **The check is rerun on the stock days a rule could hold** (stocks eligible at the previous month end): moves beyond 40% there must be under 0.01%. The share over all stocks is still reported. It also counts listing days, where the previous close is the issue price (about 600 of the 3,089), and thinly traded stocks outside the universe.
 
 If the rerun check fails, round 8 stops before the fit and says so.
+
+## Fourth amendment before the fit (17 December 2026): new ISINs after splits
+
+While matching Yahoo's events, 193 of the 549 that fall inside the data found no price for the stock on that day. When an Indian company changes its share's face value, the share gets a new ISIN on the ex-date. Followed by ISIN alone, the old share would look delisted (and be sold at a 30% loss if held) while the new one starts with too little history to be eligible for a year. So an ISIN that starts trading on the day after another ISIN with the same symbol stopped is joined to it as one stock. Yahoo's events are then applied to the joined stock. The universe is rebuilt with the joined histories, Yahoo's events are fetched for any stock that is newly eligible, and the data check is run again. No return of any rule has been computed.

@@ -247,6 +247,27 @@ def clean_returns(close: np.ndarray, prev: np.ndarray) -> np.ndarray:
     return out
 
 
+def chain_isins(days: Sequence[list[Row] | None], base: Callable[[Row], str]) -> dict[str, str]:
+    """New ISIN -> the ISIN it replaces, when one stops trading and the other starts on the next day under the
+    same symbol, as happens when a company changes its share's face value."""
+    first: dict[str, tuple[int, str]] = {}
+    last: dict[str, tuple[int, str]] = {}
+    for i, rows in enumerate(days):
+        for r in rows or []:
+            k = base(r)
+            first.setdefault(k, (i, r.symbol))
+            last[k] = (i, r.symbol)
+    have = [i for i, rows in enumerate(days) if rows is not None]
+    before = {have[n + 1]: have[n] for n in range(len(have) - 1)}
+    ending = {(d, sym): k for k, (d, sym) in last.items()}
+    parent = {}
+    for k, (f, sym) in first.items():
+        a = ending.get((before.get(f, -1), sym))
+        if a is not None and a != k:
+            parent[k] = a
+    return parent
+
+
 def assemble(
     dates: np.ndarray,
     days: Sequence[list[Row] | None],
@@ -260,8 +281,18 @@ def assemble(
             if r.isin:
                 link.setdefault(r.symbol, r.isin)
 
-    def key(r: Row) -> str:
+    def base(r: Row) -> str:
         return r.isin or link.get(r.symbol, "SYM:" + r.symbol)
+
+    parent = chain_isins(days, base)
+
+    def root(k: str) -> str:
+        while k in parent:
+            k = parent[k]
+        return k
+
+    def key(r: Row) -> str:
+        return root(base(r))
 
     isins = sorted({key(r) for rows in days if rows for r in rows})
     col = {s: j for j, s in enumerate(isins)}
@@ -281,7 +312,10 @@ def assemble(
             symbol[j] = r.symbol
             if mto is not None and (r.symbol, r.series) in mto:
                 deliv[i, j] = mto[(r.symbol, r.series)]
-    applied, unmatched = apply_splits(dates, close, prev, col, splits or {})
+    events: dict[str, set[tuple[int, float]]] = {}
+    for k, ev in (splits or {}).items():
+        events.setdefault(root(k), set()).update(ev)
+    applied, unmatched = apply_splits(dates, close, prev, col, {k: sorted(v) for k, v in events.items()})
     with np.errstate(invalid="ignore"):
         big_at = np.argwhere(np.abs(close / prev - 1.0) > MAX_DAY_MOVE)
     ret = clean_returns(close, prev).astype(np.float32)

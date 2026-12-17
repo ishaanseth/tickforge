@@ -238,3 +238,17 @@ def test_splits_adjust_the_previous_close_near_yahoos_date() -> None:
     prev2 = np.array([[4280.0], [4300.0], [4290.0], [4292.0], [4300.0]])
     close2 = np.array([[4300.0], [4290.0], [4292.0], [4301.0], [4310.0]])
     assert r8.apply_splits(dates, close2, prev2, {"INE1": 0}, {"INE1": [(20110623, 10.0)]}) == (0, 1)
+
+
+def test_a_new_isin_after_a_split_continues_the_same_stock() -> None:
+    day = "SYMBOL,SERIES,OPEN,HIGH,LOW,CLOSE,LAST,PREVCLOSE,TOTTRDQTY,TOTTRDVAL,TIMESTAMP,TOTALTRADES,ISIN,\n"
+    d1 = day + "AAA,EQ,1,1,1,1000,1,990,1,1,x,1,INE111A01011,\nBBB,EQ,1,1,1,50,1,50,1,1,x,1,INE222A01011,\n"
+    d2 = day + "AAA,EQ,1,1,1,101,1,1000,1,1,x,1,INE111A01029,\nBBB,EQ,1,1,1,51,1,50,1,1,x,1,INE222A01011,\n"
+    d3 = day + "CCC,EQ,1,1,1,9,1,9,1,1,x,1,INE333A01011,\n"  # BBB stops; CCC is a different symbol
+    dates = np.array([20150101, 20150102, 20150105])
+    days = [r8.parse_cm(d1), r8.parse_cm(d2), r8.parse_cm(d3)]
+    p = r8.assemble(dates, days, [None] * 3, nifty_for(dates), {"INE111A01029": [(20150102, 10.0)]})
+    assert p.isin == ["INE111A01011", "INE222A01011", "INE333A01011"]
+    assert p.ret[1, 0] == pytest.approx(0.01)
+    assert p.splits_applied == 1
+    assert p.symbol[0] == "AAA"
