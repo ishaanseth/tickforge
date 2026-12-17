@@ -40,7 +40,8 @@ def test_the_fixed_rule_is_round_10s_build_up_turned_around() -> None:
 
 
 def test_grid_and_bar() -> None:
-    assert sum(len(i.grid) for i in r11.IDEAS11.values()) == 7
+    assert sum(len(i.grid) for i in r11.IDEAS11.values()) == 5
+    assert set(r11.WITHDRAWN) == {"unwinding"}
     assert pytest.approx(0.05 / 66) == r11.ALPHA11
     st = {"mean_month": 0.01, "years_up": 4, "years": 6, "p_one_sided": 0.0007}
     assert r10.passes10(st, r11.ALPHA11)

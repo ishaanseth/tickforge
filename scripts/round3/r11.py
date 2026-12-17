@@ -47,9 +47,11 @@ KEYS = ("days", "oi")
 IDEAS11: dict[str, Idea10] = {
     FIXED: Idea10(reversal, grid(days=(5,), oi=("up",), n=(10,)), KEYS),
     "reversal5": Idea10(reversal, grid(days=(5,), oi=("any",), n=(10, 20)), KEYS),
-    "unwinding": Idea10(reversal, grid(days=(5,), oi=("down",), n=(10, 20)), KEYS),
     "expiry_day": Idea10(reversal, grid(days=(1,), oi=("any",), n=(10, 20)), KEYS),
 }
+# Idea 65 failed the data check (too few stocks in 13% of fit periods) and is withdrawn by amendment 1;
+# it still counts toward the 66 tests. Kept here so the check can be reproduced.
+WITHDRAWN = {"unwinding": Idea10(reversal, grid(days=(5,), oi=("down",), n=(10, 20)), KEYS)}
 LABELS11 = {
     FIXED: "63. The build-up rule reversed (fixed)",
     "reversal5": "64. Five-day reversal",
@@ -62,12 +64,12 @@ def check11(c: Ctx10, ps: list[Period10], moves: Moves) -> dict[str, Any]:
     fit_ps = [p for p in ps if FIT10[0] <= p.month <= FIT10[1]]
     out: dict[str, Any] = {}
     ok = True
-    for name, idea in IDEAS11.items():
+    for name, idea in {**IDEAS11, **WITHDRAWN}.items():
         q = idea.grid[0]
         counts = [sum(1 for s in r10.scores(c, p, idea, q) if s in moves.ret.get(p.month, {})) for p in fit_ps]
         short = sum(1 for n in counts if n < MIN_MULT * 10) / max(len(counts), 1)
         out[name] = {"median_stocks": float(np.median(counts)), "min_stocks": int(min(counts)), "share_below_40": short}
-        ok &= short <= MAX_SKIP_FIT
+        ok &= short <= MAX_SKIP_FIT or name in WITHDRAWN
     return {"fit_periods": len(fit_ps), "coverage_at_n10": out, "passes_plan_check": bool(ok)}
 
 

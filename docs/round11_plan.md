@@ -50,3 +50,9 @@ That is 7 grid points across 4 ideas.
 4. Fit and freeze, committed.
 5. Test once, committed as run.
 6. Write-up in the README, whatever the results.
+
+## Amendment 1, before the fit: idea 65 is withdrawn
+
+The data check failed for one idea only. Among stocks whose open interest fell over the 5 days before an expiry, fewer than 40 had a signal in 13.0% of the fit periods (median 75, lowest 17), above the 10% limit. The other three ideas pass (63: 3.7% of periods below 40; 64 and 66: none). No return of any idea had been computed.
+
+Idea 65 is withdrawn rather than re-gridded to a smaller N, because a book of 5 stocks a side would be a different and noisier rule. The bar stays at **66 tests** (p below 0.000758), which is stricter than counting 65. Nothing else changes.
