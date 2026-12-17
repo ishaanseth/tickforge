@@ -10,7 +10,7 @@ Rounds 1 to 20 and the fund test made 84 tests. Round 21 adds 1 idea, so **85 te
 
 Round 5's machine, unchanged: Nifty 50 index futures, close to close, round 5's costs at 2026 rates and its carry of 5% a year, monthly returns beyond the market with the beta frozen on the fit years.
 
-- **The moon's age** on each trading day is the time since the last new moon at India's close (15:30 IST, 10:00 UTC), from the mean synodic month of 29.530588853 days counted from the new moon of 6 Jan 2000 at 18:14 UTC. The mean moon can be up to about 15 hours from the true one, which is under a trading day. A day is **near the new moon** if its age is within k days of a new moon, and **near the full moon** if within k days of half a cycle.
+- **The moon's age** on each trading day is the time since the last new moon at India's close (15:30 IST, 10:00 UTC), from the mean synodic month of 29.530588853 days counted from Meeus's mean new moon of 6 Jan 2000 (Julian day 2451550.09766). The mean moon can be up to about 15 hours from the true one, which is under a trading day. (Amendment 1, before any code: the first version counted from the true new moon of 6 Jan 2000 at 18:14 UTC, which would have added about 4 hours of error to every date.) A day is **near the new moon** if its age is within k days of a new moon, and **near the full moon** if within k days of half a cycle.
 - **Grid:** k = 3 or 7 days, and two modes: **long-flat**, long Nifty futures on days near the new moon and flat otherwise; **long-short**, also short on days near the full moon. 4 grid points.
 - The moon is known in advance, so a day's position uses nothing from that day's prices.
 
