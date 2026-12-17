@@ -189,6 +189,16 @@ def test_book_earns_the_stock_less_the_market_and_charges_costs() -> None:
     assert bk.held == pytest.approx(1.0)
 
 
+def test_book_does_not_count_futures_carry_as_a_gain() -> None:
+    """A basket that moves exactly with spot Nifty earns nothing over cash, whatever the futures carry."""
+    n = 60
+    spot = np.full(n, 0.01)
+    p = replace(toy(np.full((n, 1), 0.01), mkt=spot), cost_scale=0.0)
+    p = replace(p, mkt=spot - 0.05 / 250)  # futures' excess return is spot less carry
+    bk = r8.book8(p, {9: np.array([0])})
+    assert bk.ret[11:] == pytest.approx(np.zeros(n - 11), abs=1e-8)
+
+
 def test_book_drifts_between_rebalances() -> None:
     rets = np.zeros((30, 2))
     rets[11:, 0] = 0.02  # stock 0 rises, stock 1 flat

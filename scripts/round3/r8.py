@@ -598,7 +598,9 @@ def book8(p: Panel, chosen: dict[int, np.ndarray]) -> Book:
                 if gone:
                     del pos[j]
                     growth.pop(j)
-            gross -= hedge * float(p.mkt[i])
+            # The long side is paid for in cash, so it is hedged against spot Nifty: stocks less Nifty is an
+            # excess return. Hedging against futures' excess return (spot less carry) would count carry as gain.
+            gross -= hedge * float(p.nifty_rc[i])
             if i in expiry:
                 cost += (fbuy + fsell) * hedge
             out[i] = gross - cost

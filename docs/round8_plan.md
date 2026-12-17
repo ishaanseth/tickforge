@@ -98,3 +98,13 @@ If the rerun check fails, round 8 stops before the fit and says so.
 ## Fourth amendment before the fit (17 December 2026): new ISINs after splits
 
 While matching Yahoo's events, 193 of the 549 that fall inside the data found no price for the stock on that day. When an Indian company changes its share's face value, the share gets a new ISIN on the ex-date. Followed by ISIN alone, the old share would look delisted (and be sold at a 30% loss if held) while the new one starts with too little history to be eligible for a year. So an ISIN that starts trading on the day after another ISIN with the same symbol stopped is joined to it as one stock. Yahoo's events are then applied to the joined stock. The universe is rebuilt with the joined histories, Yahoo's events are fetched for any stock that is newly eligible, and the data check is run again. No return of any rule has been computed.
+
+## Correction after the test (17 December 2026): the hedge counted futures carry as a gain
+
+This was found after the one test had run, so it is reported as a mistake and not as an amendment.
+
+The book bought shares with cash and shorted Nifty futures, but the code charged the hedge with Nifty futures' excess return (spot Nifty less 5% a year of carry) instead of spot Nifty's return. A basket that moved exactly with Nifty therefore earned about 5% a year from nothing. Round 6, which built the same kind of book, hedged against spot Nifty and was not affected. A unit test built its toy market with the same series for spot and futures, so it could not see the difference.
+
+With that error the test results, committed exactly as run, showed low volatility passing (5.8% a year beyond the market, p 0.00006). They are kept in `results/round8/as_run_with_carry_error/`. Nothing in them should be read as a result.
+
+The fix hedges against spot Nifty, so a basket that moves with Nifty earns nothing over cash, and adds a test that fails on the old code. Nothing else changes: the same grid, the same qualifying rule, the same freeze and the same bar. The fit, freeze and test are then run again on the fixed code. The test years have now been seen once, so the rerun is not a clean out-of-sample test, but the fix makes every rule worse by roughly the same amount and was not chosen by looking at any rule's result.
