@@ -1,0 +1,16 @@
+{
+ "adjusted_moves_over_40pct_all_stocks": 2779,
+ "adjusted_moves_over_40pct_in_universe": 61,
+ "days": 4712,
+ "days_without_delivery_file": 0,
+ "days_without_share_file": 0,
+ "passes_plan_check": true,
+ "plan_limit": 0.0001,
+ "share_all_stocks": 0.00034591398902809124,
+ "share_in_universe": 6.865534566278296e-05,
+ "splits_applied": 398,
+ "splits_unmatched": 164,
+ "stock_days": 8033789,
+ "stocks": 4093,
+ "universe_stock_days": 888496
+}
