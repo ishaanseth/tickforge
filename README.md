@@ -45,11 +45,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **Shares that lagged their usual companions: one more idea, none qualifies.** Round 25 bought the stock futures whose shares had lagged the shares they usually move with and sold those that ran ahead, after a US pairs study. Both settings lost about 4% a year beyond the market on 2016 to 2020 expiries and were flat before costs, so nothing was tested from 2021.
 - **Rising against falling delivery share: one more idea, none qualifies.** Round 26 bought stock futures whose shares' delivery share had risen and sold those where it had fallen, chosen after round 8's buy-only results. At N = 20 it earned 9.5% a year beyond the market on 2016 to 2020 expiries, but its t of 1.90 fell short of 2, so nothing was tested.
 - **Round 26's delivery rule, tested once: one more test, it fails.** Round 27 fixed N = 20 after round 26's fit and ran it once. It lost 5.6% a year beyond the market on 2021 to 2026 expiries, up in 1 of 6 years (p = 0.96), against a bar of 0.000549 that 91 tests set.
+- **Shares that rise overnight: one more idea, none qualifies.** Round 28 scored stock futures by their shares' overnight moves over the last month. Buying the overnight risers lost 13% to 17% a year beyond the market on 2016 to 2020 expiries; the reverse made 5% to 9% with t under 1, so nothing was tested.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (268 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (271 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -94,6 +95,7 @@ make round24      # round 24: last month's 40 biggest winners among NSE shares, 
 make round25      # round 25: shares that lagged their usual companions on round 10's long-short stock-futures book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies -> results/round25/
 make round26      # round 26: rising against falling delivery share on round 10's long-short stock-futures book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies -> results/round26/
 make round27      # round 27: round 26's delivery rule at N = 20, fixed after its fit and run once on 2021 onwards -> results/round27/
+make round28      # round 28: shares' overnight moves on round 10's long-short stock-futures book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies -> results/round28/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -138,6 +140,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 25: shares that lagged their usual companions](#round-25-shares-that-lagged-their-usual-companions)
 - [Round 26: rising delivery against falling delivery](#round-26-rising-delivery-against-falling-delivery)
 - [Round 27: round 26's delivery rule, tested once](#round-27-round-26s-delivery-rule-tested-once)
+- [Round 28: shares that rise overnight](#round-28-shares-that-rise-overnight)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1641,6 +1644,33 @@ One fixed rule: at each stock-futures expiry, buy the 20 stock futures whose sha
 - **It fails, and turns around.** On 2021 to 2026 expiries it lost 5.6% a year beyond the market (p = 0.96), up in 1 of 6 years, and lost more from 2024 (8.7% a year). At twice the costs it lost 9.5%.
 - **The sold side did the damage.** The futures bought did about as well as the market (0.8% a year better); the ones sold, where delivery had fallen, beat the market by 6.4% a year. A t of 1.9 on five years was not an edge.
 
+## Round 28: shares that rise overnight
+
+A share's move from one close to the next is its move overnight, from the close to the next open, plus its move during the day. Aboody, Even-Tov, Lehavy and Trueman (2018) read US shares' overnight moves as a gauge of how keen individual buyers are, since their orders fill at the open, and found that high overnight returns carried on in the short run. Individual buyers are a large share of Indian trading. Round 5 tested overnight holding for the Nifty as a whole; no round had scored single shares this way. The plan was committed first ([`docs/round28_plan.md`](docs/round28_plan.md), `d64c117`), then the code and its tests (`a654e24`), the data check (`36262dd`) and the fit (`28bf0c8`).
+
+### The protocol
+
+- **One idea, 4 grid points (92):** sum each share's daily overnight moves (log of the open over the previous close, from NSE's share files) over the last 20 days; buy the N = 10 or 20 stock futures with the highest sums and sell the lowest, or the reverse, on round 10's machine.
+- **Bar:** 92 tests in all, so p below 0.05 / 92 = 0.000543. **The data check passed:** every fit period had 135 or more scored stocks.
+
+### Results
+
+<!-- begin:round28 -->
+| Idea | Setting | Beyond the market a year | Before costs | Newey-West t | Years up | Periods skipped | Qualifies? | Tested? |
+|---|---|---:|---:|---:|---:|---:|:---:|:---:|
+| 92. Overnight moves | Buy overnight risers, N = 10 | −17.1% | −13.3% | −1.77 | 2 of 5 | 0 of 54 | no | no |
+| 92. Overnight moves | Buy overnight risers, N = 20 | −12.9% | −9.1% | −1.93 | 1 of 5 | 0 of 54 | no | no |
+| 92. Overnight moves | Buy overnight fallers, N = 10 | 9.4% | 13.3% | 0.97 | 3 of 5 | 0 of 54 | no | no |
+| 92. Overnight moves | Buy overnight fallers, N = 20 | 5.2% | 9.1% | 0.78 | 3 of 5 | 0 of 54 | no | no |
+
+Fit years only (expiries July 2016 to December 2020), round 10's book: each share's overnight moves (open over the previous close) summed over the last 20 share-file days; buy the N stock futures with the highest sums and sell the N lowest, or the reverse, in equal rupees, net of round 10's costs. A setting qualifies with a Newey-West t of at least 2, more than half its years up and at most 10% of periods skipped. No setting qualified, so no rule was run from 2021; the bar there would have been p below 0.05 / 92 = 0.000543.
+<!-- end:round28 -->
+
+[`results/round28/report.md`](results/round28/report.md) is written by [`scripts/round3/r28report.py`](scripts/round3/r28report.py) from the JSON files beside it.
+
+- **In India the overnight keenness fades.** Buying the overnight risers lost 12.9% to 17.1% a year beyond the market on 2016 to 2020 expiries, the opposite of the US finding. The reverse book made 5.2% to 9.4% a year, but its t stayed under 1, so nothing was tested.
+- **Before costs the fading side made 9% to 13% a year** (t about 1.4, `python r28.py gross`, a description only). Costs took about 4% a year.
+
 ---
 
 ## The core models on real AAPL
@@ -1777,7 +1807,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 268 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 271 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1812,6 +1842,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 25: companions chosen by correlation, the gap to them, the priced days a share and a companion need, and the bar of 89 tests.
 - Round 26: the delivery score's two windows, the figures it needs, its history taken from round 8's longer calendar, and the bar of 90 tests.
 - Round 27: the frozen rule taking round 26's beta for its own setting, and the bar of 91 tests.
+- Round 28: overnight moves from both share-file formats, the EQ row preferred, the 20-day sum and the days it needs, and the bar of 92 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1852,7 +1883,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 **Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
-**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing. **Round 26** and **round 27** read round 8's share and delivery files and round 10's cache, and download nothing.
+**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing. **Round 26** and **round 27** read round 8's share and delivery files and round 10's cache, and download nothing. So does **round 28**.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1967,8 +1998,9 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 27)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 28)**
 
+- Aboody, D., Even-Tov, O., Lehavy, R. and Trueman, B. (2018). Overnight returns and firm-specific investor sentiment. *Journal of Financial and Quantitative Analysis* 53(2), 485-505.
 - Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. *Journal of Finance* 61(1), 259-299.
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
 - Ariel, R. A. (1990). High stock returns before holidays: existence and evidence on possible causes. *Journal of Finance* 45(5), 1611-1626.

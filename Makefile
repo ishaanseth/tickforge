@@ -224,6 +224,7 @@ round27:          ## round 27: round 26's delivery rule at N = 20, fixed after i
 round28:          ## round 28: shares' overnight moves on round 10's long-short stock-futures book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies (needs make round8 and round10's data)
 	cd scripts/round3 && $(PY) r28.py check && $(PY) r28.py fit
 	cd scripts/round3 && $(PY) r28.py gross && $(PY) r28.py test
+	cd scripts/round3 && $(PY) r28report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
