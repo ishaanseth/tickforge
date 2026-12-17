@@ -33,11 +33,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **The same straddles, hedged less often: two more ideas, none qualifies.** Round 13 re-hedged round 12's short straddles weekly or not at all, to cut trading costs. The best setting left 1.8% a year beyond the market on 2016 to 2020, with a t of 0.52, so nothing was tested on 2021 to 2026. The weekly hedge cost less to trade but earned less, and the larger cost was the option legs', which hedging does not change.
 - **Who holds Nifty futures: three more ideas, none qualifies.** Round 14 traded the Nifty future weekly on NSE's daily file of index-futures positions held by clients, institutions and foreign investors. Following the foreign investors, following their change and going against clients all lost money beyond the market on 2012 to 2018, and before costs they earned about nothing, so nothing was tested on 2019 to 2026.
 - **Signals from the shares' own past: three more ideas, none qualifies.** Round 15 traded round 10's long-short stock-futures book on betting against beta, lottery stocks and steady winners. Betting against beta came close, earning 23.9% a year beyond the market on 2016 to 2020, but its t of 1.93 was just under the 2 needed, so nothing was tested on 2021 to 2026.
+- **Betting against beta at a beta of one: one more test, it fails.** Round 16 scaled each side of round 15's betting-against-beta book to a beta of one and tested that fixed rule once. It lost 6.1% a year beyond the market on 2021 to 2026, up in 2 of 6 years (p = 0.70), against a bar of 0.000641 that 78 tests set.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (223 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (227 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -70,6 +71,7 @@ make round13      # round 13: round 12's short straddles re-hedged weekly or not
 make data-nseoi   # round 14: NSE's daily participant-wise open interest files since 2012, from nsearchives.nseindia.com (needs round 5's data)
 make round14      # round 14: trade the Nifty future weekly on who holds index futures, tuned on 2012-2018, then run once on 2019 onwards -> results/round14/
 make round15      # round 15: betting against beta, lottery stocks and steady winners in NSE stock futures, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round15/
+make round16      # round 16: betting against beta with each side held at a beta of one, one fixed rule, run once on 2021 onwards -> results/round16/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -102,6 +104,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 13: the same straddles, traded less](#round-13-the-same-straddles-traded-less)
 - [Round 14: who holds Nifty futures](#round-14-who-holds-nifty-futures)
 - [Round 15: three stock-futures signals from the shares' own past](#round-15-three-stock-futures-signals-from-the-shares-own-past)
+- [Round 16: betting against beta, held at a beta of one](#round-16-betting-against-beta-held-at-a-beta-of-one)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1249,6 +1252,39 @@ Fit periods only (expiries July 2016 to December 2020), round 10's long-short bo
 - **The book is not beta-neutral.** Equal rupees long and short leave the book short the market when it sells high-beta stocks. Frazzini and Pedersen scale each side to a beta of one; this round did not.
 - **Betting against beta's near miss is not a result.** A t of 1.93 on five years is what one of 77 tries can produce by chance, which is why the plan required 2 to qualify.
 
+## Round 16: betting against beta, held at a beta of one
+
+Round 15's best near miss was betting against beta, and its plan said why it was not a clean test: equal rupees long and short left the book short the market. Round 16 fixed that the way Frazzini and Pedersen (2014) do, scaling each side to a beta of one, and tested that one rule once. **I chose this round after seeing round 15's fit years,** so 2016 to 2020 are not blind here and are shown only as a description; 2021 to 2026 had not been run for any betting-against-beta book. The plan was committed first ([`docs/round16_plan.md`](docs/round16_plan.md), `d1cd82a`), then the code and its tests (`8e6d168`), the fit-year description and frozen market beta (`5dbaf7c`), and the test as run (`f84138f`).
+
+### The protocol
+
+- **One fixed rule, no grid (idea 78):** buy the 10 stock futures with the lowest 60-day beta to the Nifty future and sell the 10 with the highest, as in round 15. Each beta is shrunk to 0.6 × beta + 0.4, and each side is held at 1 / (its average shrunk beta) rupees per rupee of book, so each side should have a beta of about one. Costs are round 10's, times each side's size.
+- **Test once on January 2021 to November 2026 expiries.** **Bar:** 78 tests in all, so p below 0.05 / 78 = 0.000641.
+
+### Results
+
+<!-- begin:round16 -->
+| Years | Beyond the market a year | Newey-West t | p (one-sided) | Years up | Before the market adjustment |
+|---|---:|---:|---:|---:|---:|
+| 2016 to 2020 (seen before the rule was chosen) | −3.0% | −0.23 | 0.59 | 2 of 5 | 2.3% |
+| **2021 to 2026 (the test)** | **−6.1%** | −0.54 | 0.70 | 2 of 6 | −3.6% |
+| 2021 to 2023 | −8.3% | | 0.69 | 1 of 3 | |
+| 2024 on | −3.9% | | 0.59 | 1 of 3 | |
+| 2021 to 2026 at twice the costs | −11.3% | | 0.84 | 2 of 6 | |
+
+One fixed rule: buy the 10 stock futures with the lowest 60-day beta to the Nifty future and sell the 10 with the highest, each side scaled to a shrunk beta of one, one return per monthly expiry, net of round 10's costs on each side's size. The market beta used for the test (0.71) was frozen on the fit years. Bar: p below 0.05 / 78 = 0.000641. Passes: no.
+<!-- end:round16 -->
+
+[`results/round16/report.md`](results/round16/report.md) is written by [`scripts/round3/r16report.py`](scripts/round3/r16report.py) from the JSON files beside it.
+
+- **Held at a beta of one, betting against beta lost money.** On 2021 to 2026 it lost 6.1% a year beyond the market, up in 2 of 6 years, and it lost in both halves of the test. On the fit years, where the equal-rupee book of round 15 had earned 23.9%, this one lost 3.0% a year.
+- **The scaling overshot.** The long side averaged about 2.0 rupees per rupee of book and the short side about 0.6, so the book was net long low-beta stocks. Its measured beta to the market was 0.71 on the fit years and 0.40 on the test years, not zero: the low-beta stocks moved with the market more in the month held than their past 60 days said.
+
+### What round 16 does not show
+
+- **This is not the last word on betting against beta in India.** The shrinkage and the 60-day window were fixed before the run and left as they were; changing them now would be another try chosen after seeing 2021 to 2026.
+- **Round 15's equal-rupee book was never run on 2021 to 2026,** because it did not qualify on its fit years, and it stays untested.
+
 ---
 
 ## The core models on real AAPL
@@ -1385,7 +1421,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 223 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 227 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1408,6 +1444,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 13: the last trading day of each calendar week, a weekly hedge set once inside one week and costing less than a daily one, no hedge earning and costing nothing while the option legs stay the same, and the bar of 71 tests.
 - Round 14: reading each group's index-futures positions from NSE's file, signals that use only files dated before the trading day, each idea's direction in both modes, weekly positions set from the right file, and the bar of 74 tests.
 - Round 15: beta as the slope on the Nifty future using only days up to the signal day, the lottery and steady-winner scores and their minimum days, and the bar of 77 tests.
+- Round 16: shrunk betas, each side's size and its costs, a negative beta floored, a period with too few stocks skipped, and the bar of 78 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1448,7 +1485,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 **Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
-**Round 15** reads round 10's cache and downloads nothing.
+**Round 15** reads round 10's cache and downloads nothing. So does **round 16**.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1562,7 +1599,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 15)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 16)**
 
 - Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. *Journal of Finance* 61(1), 259-299.
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
