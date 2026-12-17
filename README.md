@@ -445,7 +445,7 @@ Log-loss gain is the reduction in out-of-sample log loss relative to predicting 
 
 1. **Fit on 30 Jul 2019 only.** [`scripts/strategy_search.py fit`](scripts/strategy_search.py) runs 528 rule settings per stock and latency (4,224 runs) from 09:45 to 15:45 and picks the one with the best 10 s markout edge after fees, with at least 100 fills. Markout edge, not P&L, is the score, so the search cannot pick a rule that was lucky on the day's drift.
 2. **Check on 30 Aug 2019.** A rule passes if its edge and P&L there are both positive at the top rebate tier. Four of eight passed.
-3. **Freeze before testing.** The chosen rules and their validation numbers were committed in `d026562` before any test day was read. [`results/strategy/fit_grid.json.gz`](results/strategy/fit_grid.json.gz) holds the full search behind them.
+3. **Freeze before testing.** The chosen rules and their validation numbers were committed in `d16b35d` before any test day was read. [`results/strategy/fit_grid.json.gz`](results/strategy/fit_grid.json.gz) holds the full search behind them.
 4. **Test once.** The frozen rules ran once on 30 Oct 2019, 30 Dec 2019, 30 Jan 2020, 30 Jan 2019 and 27 Mar 2019, which are Nasdaq's other public sample days. Nothing was changed afterwards. `make data-strategy` downloads them and `make strategy` reruns all four stages.
 
 ### The strategy and its costs
@@ -507,7 +507,7 @@ The market-making rules above lost on unseen days, so round 2 widened the search
 - **One pass over every stock.** [`tf_scan`](cpp/tools/tf_scan.cpp) rebuilds every stock's book from each day's file and writes the auction imbalance messages with the book 1 ms and 100 ms after each, every opening and closing cross with the book just before it, and top-of-book and cumulative flow snapshots every second for about 200 names and every 100 ms for 15. [`tickforge.scan`](python/tickforge/scan.py) reads them.
 - **Costs, with no rebate.** $0.0030 a share to take liquidity, $0.0016 a share in the closing cross and $0.0015 in the opening cross (Nasdaq's highest tiers), the SEC Section 31 fee at the rate in force on each day ($0 from 14 May 2025, $20.60 per million from 4 Apr 2026), and a FINRA trading activity fee set above any published rate.
 - **Written down first.** [`docs/round2_plan.md`](docs/round2_plan.md) fixes the ideas, each grid, how a rule is chosen and the pass bar. It was committed before fitting; the changes made later are listed at its end with their reasons, and none was made after a test day was read.
-- **Chosen on the fit days only.** A grid point qualifies if it trades on at least 6 of the 8 days, averages at least 20 trades a day and makes money on at least 6 days. The qualifying point with the highest median daily profit is frozen. The frozen rules were committed (`7b06858`) before any test day was read.
+- **Chosen on the fit days only.** A grid point qualifies if it trades on at least 6 of the 8 days, averages at least 20 trades a day and makes money on at least 6 days. The qualifying point with the highest median daily profit is frozen. The frozen rules were committed (`f420ec2`) before any test day was read.
 - **Tested once.** A rule makes money only if its total test profit is positive, it is up on more than half the test days and a one-sided t-test of daily profit gives p below 0.05 / 8, because eight ideas have been tried in all (the three from round 1 and five here).
 
 ### The ideas
@@ -551,7 +551,7 @@ The market-making rules above lost on unseen days, so round 2 widened the search
 
 **Still no rule clears the bar, but one comes close: my own crash-aware residual industry momentum earned 4.2% a year after costs on 2000 to 2026, with p = 0.026.** That would count as significant for a single idea, but it is the thirteenth idea tried across three rounds, and the pre-registered bar of 0.05 / 13 = 0.0038 is not met. The three published ideas tested did worse.
 
-Round 2 showed the limit of single Nasdaq days: its best rule would have needed about 140 test days to judge, and Nasdaq publishes only three more full ITCH days. Round 3 therefore uses daily returns from Kenneth French's data library (the market, the risk-free rate, the momentum factor and 49 value-weighted industry portfolios built from all CRSP stocks, delisted firms included), so a rule can be tested on 27 unseen years instead of 13 unseen days. The plan, the code and its tests were committed before any data was downloaded ([`docs/round3_plan.md`](docs/round3_plan.md), commits `25bfb0a` and `fb32f37`), the chosen rules were frozen in `1b0ac1d`, and the test was run once (`a098a2d`).
+Round 2 showed the limit of single Nasdaq days: its best rule would have needed about 140 test days to judge, and Nasdaq publishes only three more full ITCH days. Round 3 therefore uses daily returns from Kenneth French's data library (the market, the risk-free rate, the momentum factor and 49 value-weighted industry portfolios built from all CRSP stocks, delisted firms included), so a rule can be tested on 27 unseen years instead of 13 unseen days. The plan, the code and its tests were committed before any data was downloaded ([`docs/round3_plan.md`](docs/round3_plan.md), commits `6339a0b` and `962a69b`), the chosen rules were frozen in `73087b3`, and the test was run once (`145b8af`).
 
 ### The protocol
 
@@ -605,7 +605,7 @@ Returns are net of every cost in the plan; for the volatility-managed market the
 
 ## The near miss outside the US: 21 country markets
 
-Round 3's best rule, my residual momentum rule (idea 13), missed the bar only because 13 ideas had been tried. A market it had never seen is the cleanest second look, so it was run once, unchanged, on non-US data. The plan was committed before the rule touched that data ([`docs/intl_test_plan.md`](docs/intl_test_plan.md), commit `fb47bcb`), the code and its tests next (`108a845`), and the run came after.
+Round 3's best rule, my residual momentum rule (idea 13), missed the bar only because 13 ideas had been tried. A market it had never seen is the cleanest second look, so it was run once, unchanged, on non-US data. The plan was committed before the rule touched that data ([`docs/intl_test_plan.md`](docs/intl_test_plan.md), commit `3132f1d`), the code and its tests next (`a0f0fb5`), and the run came after.
 
 ### What was tested
 
@@ -637,7 +637,7 @@ The country files are monthly, so three parts of the rule had to move from days 
 
 ## Round 4: Europe, Japan and Asia Pacific, 20 unseen years
 
-After the country test, the main data this project could reach that no round had used was Kenneth French's daily factors for Europe, Japan and Asia Pacific ex Japan: the market, size, value, profitability, investment and momentum, from November 1990. The plan was committed first ([`docs/round4_plan.md`](docs/round4_plan.md), `0b24684`), then the code and its tests (`62932eb`), and only then was the data downloaded. The chosen rules were frozen in `d15f279` and the test was run once (`54e858e`).
+After the country test, the main data this project could reach that no round had used was Kenneth French's daily factors for Europe, Japan and Asia Pacific ex Japan: the market, size, value, profitability, investment and momentum, from November 1990. The plan was committed first ([`docs/round4_plan.md`](docs/round4_plan.md), `989bf4a`), then the code and its tests (`8f13eae`), and only then was the data downloaded. The chosen rules were frozen in `1f4d6b6` and the test was run once (`88e8e08`).
 
 ### The protocol
 
@@ -690,7 +690,7 @@ Returns are net of every cost in the plan; for time-series momentum they are wha
 
 ## The closest rule on real funds
 
-Round 4's verdict on state-gated momentum turned on a guess: what it costs to hold the momentum factor. Real fund prices already include the fund's fees and its own trading, so the frozen rule (G 36, N 63) was run once on two iShares funds instead of French's factor: **long IMTM** (international momentum, from 2015) and **short EFA** (developed markets outside North America), in equal dollars. The plan, the code and its tests were committed before any prices were downloaded ([`docs/fund_test_plan.md`](docs/fund_test_plan.md), `68a0a98`).
+Round 4's verdict on state-gated momentum turned on a guess: what it costs to hold the momentum factor. Real fund prices already include the fund's fees and its own trading, so the frozen rule (G 36, N 63) was run once on two iShares funds instead of French's factor: **long IMTM** (international momentum, from 2015) and **short EFA** (developed markets outside North America), in equal dollars. The plan, the code and its tests were committed before any prices were downloaded ([`docs/fund_test_plan.md`](docs/fund_test_plan.md), `9d9a4cc`).
 
 - **The rule:** hold the spread only when EFA has risen over the past 36 months, sized to 10% volatility from the past 63 days and capped at 2 times, rebalanced at each month end and held from the next day.
 - **Costs beyond the funds' fees:** 5 bps of each dollar traded in each fund and 0.25% a year to borrow EFA.
