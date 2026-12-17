@@ -54,7 +54,7 @@ Checks, fixed now:
 ## Fit, pre-sample check and test
 
 - **Fit:** 17 Sep 2007 to 31 Dec 2016 (India VIX from 3 Mar 2008).
-- **Test:** 1 Jan 2017 to the last day downloaded, used once.
+- **Test:** 1 Jan 2017 to 16 Dec 2026, used once. The prices were downloaded on 17 Dec 2026 before India's close, so that day's partial bar is dropped.
 - **Pre-sample check:** where a rule can be run on the Sensex alone (with the S&P 500 for idea 30), it is also run on 1 Jul 1997 to 14 Sep 2007. It does not pick the rule, but a grid point qualifies only if its return beyond the Sensex there is also positive. This does not apply to ideas 22, 28 and 32, which need expiry dates, Nifty Bank or India VIX before they existed, nor to rules that trade at the open if fewer than 80% of Sensex's pre-sample days have a valid open.
 - A grid point **qualifies** on the fit years if its Newey-West t-statistic is at least 2, it made money in more than half the fit years, and it passes the pre-sample check where that applies. Among qualifiers, the rule with the highest fit Sharpe ratio is frozen in a commit. An idea with no qualifier is not tested.
 - **Every rule is judged on its return beyond the market:** its monthly return minus beta times Nifty futures' monthly excess return, with beta estimated on the fit years and frozen with the rule. Earning the market's own return is not counted as an edge.

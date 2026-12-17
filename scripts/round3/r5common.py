@@ -29,6 +29,7 @@ TICKERS = {"nifty": "^NSEI", "bank": "^NSEBANK", "sensex": "^BSESN", "vix": "^IN
 FIT5 = (20070917, 20161231)
 PRE5 = (19970701, 20070914)
 TEST_START5 = 20170101
+LAST_DAY5 = 20261216  # data downloaded on 17 Dec 2026 before India's close, so that day's bar is partial
 N_TESTS5 = 33  # 19 tests in rounds 1 to 4 and the fund test, 14 ideas here
 ALPHA5 = 0.05 / N_TESTS5
 
@@ -79,7 +80,9 @@ def read(name: str, data_dir: Path = DATA5) -> tuple[np.ndarray, np.ndarray, np.
     path = data_dir / f"{name}.json"
     if not path.exists():
         raise SystemExit(f"missing {path}: run `make data-india`")
-    return parse_ohlc(json.loads(path.read_text()))
+    d, o, cl = parse_ohlc(json.loads(path.read_text()))
+    keep = d <= LAST_DAY5
+    return d[keep], o[keep], cl[keep]
 
 
 def md5s5(data_dir: Path = DATA5) -> dict[str, str]:
