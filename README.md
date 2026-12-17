@@ -30,11 +30,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **What India's stock futures and options say: five more ideas, none passes.** Round 10 traded long-short books of stock futures, ranked each month by signals from NSE's own stock option and futures prices. Only the call-put volatility spread qualified on 2016 to 2020 (7.6% a year beyond the market); on 2021 to 2026 it lost 0.9% a year (p = 0.58). The traders' "long build-up" open-interest rule lost 22.5% a year on the fit years, and both directions of the calendar spread and the put-call ratio lost about what their costs take.
 - **The traders' rule turned around: four more ideas, none passes.** Round 11 asked whether round 10's losing build-up rule works backwards, since it had lost money in every fit year. Frozen as written, the reversed rule lost 9.0% a year beyond the market on 2021 to 2026 and was up in 1 of 6 years, so round 10's loss was a feature of its fit years and not a reversal to trade. A plain 5-day reversal and a reversal of the expiry day's move did not qualify on 2016 to 2020.
 - **Selling option premium on Indian stocks: three more ideas, none qualifies.** Round 12 sold or bought delta-hedged at-the-money straddles on the stocks with the most option open interest. Before costs the premium is there: on 2016 to 2020, selling them on 50 stocks earned 13% a year of notional. After costs, with slippage of 2% of the premium each way, 3.1% was left, with a t of 0.57, so no rule was tested on 2021 to 2026.
+- **The same straddles, hedged less often: two more ideas, none qualifies.** Round 13 re-hedged round 12's short straddles weekly or not at all, to cut trading costs. The best setting left 1.8% a year beyond the market on 2016 to 2020, with a t of 0.52, so nothing was tested on 2021 to 2026. The weekly hedge cost less to trade but earned less, and the larger cost was the option legs', which hedging does not change.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (210 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (214 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -63,6 +64,7 @@ make round9       # round 9: check the data and reproduce round 7, then run roun
 make round10      # round 10: read stock futures and options from round 9's files, check them, tune five ideas on 2016-2020 expiries, then run the frozen rules once on 2021 onwards -> results/round10/
 make round11      # round 11: round 10's build-up rule reversed and two reversal ideas in stock futures, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round11/
 make round12      # round 12: sell or buy delta-hedged straddles on NSE stock options, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round12/
+make round13      # round 13: round 12's short straddles re-hedged weekly or not at all, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round13/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -92,6 +94,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 10: what India's stock futures and options say about the shares](#round-10-what-indias-stock-futures-and-options-say-about-the-shares)
 - [Round 11: does the build-up rule work backwards?](#round-11-does-the-build-up-rule-work-backwards)
 - [Round 12: selling option premium on Indian stocks](#round-12-selling-option-premium-on-indian-stocks)
+- [Round 13: the same straddles, traded less](#round-13-the-same-straddles-traded-less)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1115,6 +1118,47 @@ Fit periods only (expiries July 2016 to December 2020), one return per monthly e
 
 ---
 
+## Round 13: the same straddles, traded less
+
+Round 12 found that selling hedged straddles on Indian stocks earned 13% a year of notional before costs on 2016 to 2020 and about 3% after. Its daily hedge cost about 3% a year to trade, and round 7 had found that hedging Nifty only on Fridays did about as well as hedging daily. Round 13 asked whether hedging less often leaves enough to pass. The fit years are not blind here: the idea was chosen after seeing round 12's costs on them. The test years, 2021 to 2026, were still unseen. The plan was committed first ([`docs/round13_plan.md`](docs/round13_plan.md), `210729b`), then the code and its tests (`ccee8d8`, which also checks that round 12's fit results come out unchanged) and the fit (`ec16267`).
+
+### The protocol
+
+- **Round 12 exactly, except the hedge:** "weekly" sets the hedge at entry, re-sets it at the last close of each calendar week, and closes it at exit; "none" never hedges. Round 12's stocks, periods, data check and costs, including slippage of 2% of the premium each way, are unchanged.
+- **Two ideas, 8 grid points:** 70, round 12's short straddles on the K stocks with the most open interest (K 20 or 50); 71, round 12's straddles on the K stocks with the highest implied volatility (K 10 or 20); each with a weekly hedge or none.
+- **Fit on July 2016 to December 2020 expiries**, test once on January 2021 to November 2026. **Bar:** 71 tests in all, so p below 0.05 / 71 = 0.000704.
+
+### Results
+
+<!-- begin:round13 -->
+| Idea | Setting | Beyond the market a year | Before the market adjustment | Newey-West t | Years up | Qualifies? | Tested? |
+|---|---|---:|---:|---:|---:|:---:|:---:|
+| 70. Short straddles, traded less | K = 20, weekly hedge | 0.4% | 1.8% | 0.11 | 3 of 5 | no | no |
+| 70. Short straddles, traded less | K = 20, no hedge | −4.3% | −1.8% | −0.85 | 3 of 5 | no | no |
+| 70. Short straddles, traded less | K = 50, weekly hedge | 1.8% | 3.0% | 0.52 | 4 of 5 | no | no |
+| 70. Short straddles, traded less | K = 50, no hedge | −4.4% | −1.8% | −0.87 | 3 of 5 | no | no |
+| 71. Dearest options, traded less | K = 10, weekly hedge | 1.0% | 3.1% | 0.15 | 3 of 5 | no | no |
+| 71. Dearest options, traded less | K = 10, no hedge | −2.2% | 0.1% | −0.24 | 3 of 5 | no | no |
+| 71. Dearest options, traded less | K = 20, weekly hedge | 1.8% | 3.9% | 0.39 | 3 of 5 | no | no |
+| 71. Dearest options, traded less | K = 20, no hedge | −4.2% | −1.2% | −0.56 | 3 of 5 | no | no |
+
+Fit periods only (expiries July 2016 to December 2020), one return per monthly expiry, per rupee of notional on one side, net of every cost in the plan (round 12's). A setting qualifies with a Newey-West t of at least 2, more than half its years up and at most 10% of its periods skipped. No setting qualified, so no rule was run on 2021 to 2026; the bar there would have been p below 0.05 / 71 = 0.000704.
+<!-- end:round13 -->
+
+[`results/round13/report.md`](results/round13/report.md) is written by [`scripts/round3/r13report.py`](scripts/round3/r13report.py) from the JSON files beside it.
+
+- **Hedging less did not help.** On 50 stocks, the weekly hedge left 3.0% a year before the market adjustment, against 3.1% with the daily hedge, and no hedge lost 1.8%. On the 10 dearest options, the weekly hedge left 3.1% against round 12's 9.1%.
+- **The weekly hedge saved costs but earned less.** Taking the fit years apart (a diagnostic only, not a test), on 50 stocks the hedge's trading cost fell from 3.0% to 1.6% a year of notional, but what the hedge itself earned before costs fell from 8.0% to 6.5%. On the 10 dearest, it fell from 11.8% to 4.6%. A delta hedge should earn about nothing on average, so this most likely means stock futures kept moving in the same direction within the month in those years, which a daily hedge follows more closely.
+- **The cost that matters is the option legs'.** Without any hedge, the option legs on 50 stocks earned 5.0% a year before costs and lost 1.8% after them. Hedging less cannot reduce that.
+- **No rule was tested on 2021 to 2026,** so those years are still unseen for option trades on single stocks.
+
+### What round 13 does not show
+
+- **Slippage is still assumed, not measured,** as in round 12. Everything here turns on the 2% of the premium each way.
+- **Hedging in between was not tried.** Hedging only when the delta has moved by a set amount is another common choice; this round tested only weekly and none.
+
+---
+
 ## The core models on real AAPL
 
 Source: `python scripts/make_figures.py --source real --symbol AAPL` on 30 Jul 2019; every number is in [`results/real/aapl.json`](results/real/aapl.json). Notebooks 01 and 02 run the same code with more detail.
@@ -1249,7 +1293,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 210 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 214 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1269,6 +1313,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 10: reading stock futures and options from both bhavcopy formats, expiries and periods, a corporate action replaced by the share's move and an unmatched jump zeroed, implied volatility round trips, each signal's direction, ties and thin months in the long-short book, costs on every buy and sale, no look-ahead, and matching futures to shares by each day's symbol.
 - Round 11: the reversal score is minus the move and filters on open interest, the fixed rule is exactly round 10's build-up turned around, the bar of 66 tests, and the fixed rule frozen as written while others need to qualify.
 - Round 12: reading stock options of one expiry from both bhavcopy formats, the at-the-money pair needing both legs traded, exit prices from the close, then the settlement price, then the future, exiting the day before expiry, short and long straddles mirroring each other less costs, the hedge offsetting a move in the future, a corporate action skipping the stock, and the bar of 69 tests.
+- Round 13: the last trading day of each calendar week, a weekly hedge set once inside one week and costing less than a daily one, no hedge earning and costing nothing while the option legs stay the same, and the bar of 71 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1304,6 +1349,8 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 **Round 11** reads round 10's cache and downloads nothing.
 
 **Stock options (round 12).** `make round12` reads every stock option of the period expiry from round 9's F&O files on each period's entry and exit days and caches them in `data/nsefo/opts12.pkl`, which is not committed. Nothing new is downloaded.
+
+**Round 13** reads round 12's cache and downloads nothing.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1417,7 +1464,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 12)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 13)**
 
 - Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. *Journal of Finance* 61(1), 259-299.
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.

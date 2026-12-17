@@ -146,6 +146,7 @@ round12:          ## round 12: sell or buy delta-hedged straddles on NSE stock o
 round13:          ## round 13: round 12's short straddles re-hedged weekly or not at all, tuned on 2016-2020 expiries, then run once on 2021 onwards (needs make round12's cache)
 	cd scripts/round3 && $(PY) r13.py fit
 	cd scripts/round3 && $(PY) r13.py test
+	cd scripts/round3 && $(PY) r13report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
