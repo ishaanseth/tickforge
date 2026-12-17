@@ -1,4 +1,4 @@
-"""Table for round 17 (docs/round18_plan.md).
+"""Table for round 18 (docs/round18_plan.md).
 
     python scripts/round3/r18report.py
 
