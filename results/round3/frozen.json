@@ -1,0 +1,50 @@
+{
+ "indmom": {
+  "H": 1,
+  "K": 10,
+  "L": 12,
+  "S": 0,
+  "beta": null,
+  "fit_sharpe": 0.6709069672093122,
+  "params": [
+   "L",
+   "S",
+   "H",
+   "K"
+  ]
+ },
+ "resmom": {
+  "K": 10,
+  "L": 12,
+  "V": 63,
+  "beta": null,
+  "fit_sharpe": 0.7834159306491213,
+  "params": [
+   "L",
+   "K",
+   "V"
+  ]
+ },
+ "rmmom": {
+  "N": 126,
+  "beta": null,
+  "fit_sharpe": 0.3658668308869832,
+  "params": [
+   "N",
+   "target"
+  ],
+  "target": 0.1
+ },
+ "vmmkt": {
+  "N": 21,
+  "beta": 0.42658337330465324,
+  "cap": 1.5,
+  "fit_sharpe": 0.2856238958091868,
+  "mode": "var",
+  "params": [
+   "N",
+   "mode",
+   "cap"
+  ]
+ }
+}

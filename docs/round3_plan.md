@@ -52,4 +52,6 @@ Data are fetched by `make data-french`; `make round3` fits, writes `frozen.json`
 
 ## Changes after this commit
 
-None yet. Any change will be listed here with its reason and will say whether it was made before or after the test.
+Any change is listed here with its reason and says whether it was made before or after the test.
+
+1. **Before the freeze:** the files were downloaded on 17 Dec 2026 and end on 30 Oct 2026. The three files share days only from 3 Nov 1926, when the momentum series starts, so the fit years run from 3 Nov 1926, not 1 Jul. Their md5s are in `results/round3/source_md5.json` and in each `*_fit.json`.
