@@ -40,10 +40,10 @@ def test_same_month_reads_last_years_coming_month_only() -> None:
     rets = rng.normal(0, 0.01, (800, 3))
     *_, mo = setup(rets)
     k = 24  # month end k; the coming month is row 25, a year earlier row 13
-    got = r17.same_month(mo, k, {"years": 1})
+    got = r17.same_month(mo, k, {"back": 1})
     assert got == pytest.approx(mo.ret[13])
-    assert np.isnan(r17.same_month(mo, k, {"years": 5})).all()  # only 2 years behind it, 3 needed
-    assert r17.same_month(mo, 36, {"years": 5}) == pytest.approx((mo.ret[25] + mo.ret[13] + mo.ret[1]) / 3)
+    assert np.isnan(r17.same_month(mo, k, {"back": 5})).all()  # only 2 years behind it, 3 needed
+    assert r17.same_month(mo, 36, {"back": 5}) == pytest.approx((mo.ret[25] + mo.ret[13] + mo.ret[1]) / 3)
 
 
 def test_spread_is_same_month_less_the_other_months(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -75,10 +75,10 @@ def test_months_with_too_few_scores_are_not_traded(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(r8, "UNIVERSE", 3)
     rng = np.random.default_rng(4)
     p, s, mo = setup(rng.normal(0, 0.01, (800, 3)))
-    chosen = r17.picks17(p, s, mo, r17.IDEAS17["same_month"], {"years": 1, "n": 1})
+    chosen = r17.picks17(p, s, mo, r17.IDEAS17["same_month"], {"back": 1, "n": 1})
     first = min(k for k, t in enumerate(s.me) if int(t) in chosen)
     assert first == 12  # the first month end with last year's coming month behind it
-    assert r17.picks17(p, s, mo, r17.IDEAS17["same_month"], {"years": 1, "n": 2}) == {}  # 3 scored < 2 x 2
+    assert r17.picks17(p, s, mo, r17.IDEAS17["same_month"], {"back": 1, "n": 2}) == {}  # 3 scored < 2 x 2
 
 
 def test_bar_and_grid() -> None:

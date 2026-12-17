@@ -27,6 +27,7 @@ VALID_SHARE = 0.8  # a month counts for a stock with a close on this share of it
 SPREAD_YEARS = 5
 SPREAD_SAME = 3
 SPREAD_OTHER = 0.8
+DROPPED17 = {"seasonal_spread"}  # failed the data check (plan, amendment 1); still counted
 CHECK_FROM = 201012  # first month end that can have three years of history behind the coming month
 
 
@@ -70,7 +71,7 @@ def _mean_valid(mo: Months, rows: list[int]) -> tuple[np.ndarray, np.ndarray]:
 
 
 def same_month(mo: Months, k: int, q: Point) -> np.ndarray:
-    years = int(q["years"])
+    years = int(q["back"])
     need = 1 if years == 1 else 3
     avg, cnt = _mean_valid(mo, same_rows(k, years))
     out: np.ndarray = np.where(cnt >= need, avg, np.nan)
@@ -98,7 +99,7 @@ class Idea17:
 
 
 IDEAS17: dict[str, Idea17] = {
-    "same_month": Idea17(same_month, grid(years=(1, 5), n=(20, 40))),
+    "same_month": Idea17(same_month, grid(back=(1, 5), n=(20, 40))),
     "seasonal_spread": Idea17(seasonal_spread, grid(n=(20, 40))),
 }
 LABELS17 = {
@@ -197,6 +198,8 @@ def main(stage: str) -> None:
     elif stage == "fit":
         frozen: dict[str, Any] = {}
         for name, idea in IDEAS17.items():
+            if name in DROPPED17:
+                continue
             res = fit17(name, p, s, mo)
             save(OUT17 / f"{name}_fit.json", res)
             fz = res["frozen"]
