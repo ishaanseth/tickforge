@@ -1,0 +1,54 @@
+{
+ "fit": [
+  201607,
+  202012
+ ],
+ "frozen": null,
+ "grid": [
+  {
+   "ann_return": 0.014005549078537632,
+   "ann_vol": 0.08401777490262428,
+   "beta": 0.20779129347459435,
+   "first": 201607,
+   "k": 20,
+   "last": 202012,
+   "max_drawdown": -0.15685181509428758,
+   "mean_month": 0.001167129089878136,
+   "months": 54,
+   "p_one_sided": 0.3768523948798207,
+   "qualifies": false,
+   "raw_ann_return": 0.0260472673971983,
+   "sharpe": 0.16669745294694976,
+   "skipped": 1,
+   "skipped_share": 0.018518518518518517,
+   "t_nw": 0.3153890681040865,
+   "worst_month": -0.04333036284757608,
+   "years": 5,
+   "years_up": 2
+  },
+  {
+   "ann_return": 0.01951028609394665,
+   "ann_vol": 0.06559522538936617,
+   "beta": 0.20337601279000841,
+   "first": 201607,
+   "k": 50,
+   "last": 202012,
+   "max_drawdown": -0.10598364090666978,
+   "mean_month": 0.0016258571744955544,
+   "months": 54,
+   "p_one_sided": 0.28704332095884255,
+   "qualifies": false,
+   "raw_ann_return": 0.03129613437391339,
+   "sharpe": 0.2974345461599636,
+   "skipped": 0,
+   "skipped_share": 0.0,
+   "t_nw": 0.5655494930464671,
+   "worst_month": -0.030437674339130614,
+   "years": 5,
+   "years_up": 3
+  }
+ ],
+ "grid_points": 2,
+ "idea": "short_straddles",
+ "qualifying": 0
+}
