@@ -141,6 +141,7 @@ round11:          ## round 11: round 10's build-up rule reversed and three rever
 round12:          ## round 12: sell or buy delta-hedged straddles on NSE stock options, tuned on 2016-2020 expiries, then run once on 2021 onwards (needs make round10's cache)
 	cd scripts/round3 && $(PY) r12.py parse && $(PY) r12.py check && $(PY) r12.py fit
 	cd scripts/round3 && $(PY) r12.py test
+	cd scripts/round3 && $(PY) r12report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
