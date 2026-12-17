@@ -88,6 +88,7 @@ def test_assemble_links_early_symbols_to_their_later_isin() -> None:
     assert p.deliv[0].tolist() == pytest.approx([0.25, 1.0])
     assert p.eq[0].tolist() == [True, False]
     assert p.expiry.tolist() == [2]
+    assert p.big_moves == 0
 
 
 def toy(rets: np.ndarray, value: np.ndarray | None = None, mkt: np.ndarray | None = None) -> r8.Panel:

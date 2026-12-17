@@ -170,6 +170,7 @@ class Panel:
     nifty_rc: np.ndarray  # (day,) Nifty close to close
     expiry: np.ndarray  # indices of F&O expiry days
     cost_scale: float = 1.0
+    big_moves: int = 0  # adjusted daily moves beyond MAX_DAY_MOVE before they were set to zero
     last_traded: np.ndarray = field(default_factory=lambda: np.zeros(0, np.int64))  # (stock,) last day with a price
 
     def __post_init__(self) -> None:
@@ -216,6 +217,8 @@ def assemble(
             close[i, j], prev[i, j], value[i, j], eq[i, j] = r.close, r.prev, r.value, r.series == "EQ"
             if mto is not None and (r.symbol, r.series) in mto:
                 deliv[i, j] = mto[(r.symbol, r.series)]
+    with np.errstate(invalid="ignore"):
+        big = int((np.abs(close / prev - 1.0) > MAX_DAY_MOVE).sum())
     ret = clean_returns(close, prev).astype(np.float32)
     pos = np.searchsorted(nifty.dates, dates)
     if not np.array_equal(nifty.dates[pos], dates):
@@ -233,6 +236,7 @@ def assemble(
         np.nan_to_num(market(nifty)[pos]),
         np.nan_to_num(nifty.rc[pos]),
         exp,
+        big_moves=big,
     )
 
 
@@ -259,6 +263,7 @@ def load(data_dir: Path = DATA8) -> Panel:
             z["mkt"],
             z["nifty_rc"],
             z["expiry"],
+            big_moves=int(z["big_moves"]),
         )
     dates = calendar(nifty)
     p = assemble(dates, [read_cm(int(d), data_dir) for d in dates], [read_mto(int(d), data_dir) for d in dates], nifty)
@@ -275,6 +280,7 @@ def load(data_dir: Path = DATA8) -> Panel:
         mkt=p.mkt,
         nifty_rc=p.nifty_rc,
         expiry=p.expiry,
+        big_moves=np.array(p.big_moves),
     )
     return p
 
@@ -571,19 +577,20 @@ def check(p: Panel) -> dict[str, Any]:
     """Data checks run before the fit; no rule is run."""
     raw = p.close[1:] / np.where(np.isfinite(p.close[:-1]), p.close[:-1], np.nan)  # day to day, unadjusted
     with np.errstate(invalid="ignore"):
-        adj = p.ret.astype(np.float64)
-        big = int((np.abs(adj) >= MAX_DAY_MOVE).sum())
         rawbig = int((np.abs(raw - 1.0) > MAX_DAY_MOVE).sum())
     stock_days = int(np.isfinite(p.close).sum())
+    share = p.big_moves / stock_days if stock_days else 1.0
     return {
         "days": len(p.dates),
         "days_without_share_file": int((~p.have).sum()),
         "days_without_delivery_file": int((~np.isfinite(p.deliv).any(axis=1)).sum()),
         "stocks": len(p.isin),
         "stock_days": stock_days,
-        "moves_over_40pct_after_clean": big,
-        "raw_close_to_close_over_40pct": rawbig,
-        "share_raw_over_40pct": rawbig / stock_days if stock_days else None,
+        "adjusted_moves_over_40pct": p.big_moves,
+        "share_adjusted_over_40pct": share,
+        "plan_limit": 0.0001,
+        "passes_plan_check": bool(share < 0.0001),
+        "unadjusted_close_to_close_over_40pct": rawbig,
     }
 
 
