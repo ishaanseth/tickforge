@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 notebooks clean
 
 all: build test
 
@@ -78,6 +78,13 @@ data-intl:        ## non-US test: Kenneth French's 21 country market files -> da
 
 intl:             ## run round 3's rule 13 once on the country markets -> results/intl/
 	$(PY) scripts/round3/intl.py
+
+data-regions:     ## round 4: daily regional factors for Europe, Japan, Asia Pacific and North America -> data/french/regions
+	cd scripts/round3 && $(PY) r4common.py
+
+round4:           ## round 4: tune four ideas on 1990-2006, then run the frozen rules once on 2007 onwards
+	cd scripts/round3 && $(PY) r4ideas.py fit all && $(PY) r4freeze.py
+	cd scripts/round3 && $(PY) r4ideas.py test all
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
