@@ -1,0 +1,18 @@
+{
+ "buildup_reversed": {
+  "ann_return": 0.15009020757878688,
+  "beta": 0.09212820759116398,
+  "days": 5,
+  "n": 10,
+  "oi": "up",
+  "params": [
+   "days",
+   "oi",
+   "n"
+  ],
+  "sharpe": 0.6541690528826596,
+  "t_nw": 1.4363846951369459
+ },
+ "expiry_day": null,
+ "reversal5": null
+}

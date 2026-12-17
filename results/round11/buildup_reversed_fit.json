@@ -1,0 +1,34 @@
+{
+ "fit": [
+  201607,
+  202012
+ ],
+ "frozen": null,
+ "grid": [
+  {
+   "ann_return": 0.15009020757878688,
+   "ann_vol": 0.22943642307351556,
+   "beta": 0.09212820759116398,
+   "days": 5,
+   "first": 201607,
+   "last": 202012,
+   "max_drawdown": -0.24454045928491808,
+   "mean_month": 0.01250751729823224,
+   "months": 54,
+   "n": 10,
+   "oi": "up",
+   "p_one_sided": 0.07838485684491844,
+   "qualifies": false,
+   "sharpe": 0.6541690528826596,
+   "skipped": 2,
+   "skipped_share": 0.037037037037037035,
+   "t_nw": 1.4363846951369459,
+   "worst_month": -0.12316129668208577,
+   "years": 5,
+   "years_up": 4
+  }
+ ],
+ "grid_points": 1,
+ "idea": "buildup_reversed",
+ "qualifying": 0
+}
