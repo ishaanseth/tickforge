@@ -113,12 +113,13 @@ round7:           ## round 7: tune six option-selling ideas on 2009-2016 expirie
 	cd scripts/round3 && $(PY) r7.py fit && $(PY) r7.py freeze
 	cd scripts/round3 && $(PY) r7.py test
 
-data-nsecm:       ## round 8: NSE's daily share price and delivery files, Oct 2007 to Dec 2026 -> data/nsecm (needs round 5's data)
-	cd scripts/round3 && $(PY) r8.py download
+data-nsecm:       ## round 8: NSE's daily share price and delivery files, Oct 2007 to Dec 2026, and split events from Yahoo -> data/nsecm (needs round 5's data)
+	cd scripts/round3 && $(PY) r8.py download && $(PY) r8.py splits
 
 round8:           ## round 8: check the share data, tune six stock-picking ideas on 2009-2016, then run the frozen rules once on 2017 onwards
 	cd scripts/round3 && $(PY) r8.py check && $(PY) r8.py fit && $(PY) r8.py freeze
 	cd scripts/round3 && $(PY) r8.py test
+	cd scripts/round3 && $(PY) r8report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
