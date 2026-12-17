@@ -50,6 +50,11 @@ LOT = {"NIFTY": 75, "BANKNIFTY": 30}
 LEG = {"NIFTY": "nifty", "BANKNIFTY": "bank"}
 WEEK_DAYS = 10  # consecutive expiries at most this many calendar days apart make a weekly period
 MAX_SKIPPED = 0.05
+# Months where round 7's own run was wrong, found by this check (see the plan's second amendment).
+ROUND7_ERROR = {
+    202504: "round 7 sold the contract listed for 30 Apr 2025 but settled it at the 24 Apr close",
+    202505: "so round 7 entered May 2025 on 25 Apr instead of the day after 30 Apr",
+}
 
 
 # ------------------------------------------------------------------ reading NSE files
@@ -117,7 +122,8 @@ def bank_market(nifty: Mkt) -> Mkt:
 class Period9:
     entry: int  # index into the market's dates
     expiry: int
-    expiry_date: int
+    expiry_date: int  # the day the contract actually expired
+    contract: int = 0  # the contract's expiry as listed on the entry day (0: the same as expiry_date)
 
 
 def real_expiries(book: dict[int, dict[str, list[Opt]]], sym: str) -> list[int]:
@@ -125,11 +131,51 @@ def real_expiries(book: dict[int, dict[str, list[Opt]]], sym: str) -> list[int]:
     return sorted(d for d, opts in book.items() if any(o.expiry == d for o in opts[sym]))
 
 
-def monthly_expiries(expiries: list[int]) -> list[int]:
-    last: dict[int, int] = {}
-    for e in expiries:
-        last[e // 100] = max(last.get(e // 100, 0), e)
-    return sorted(last.values())
+NEAR_DAYS = 3  # a contract re-dated for a holiday keeps its old date in files listed before the change
+
+
+def listed_near(opts: list[Opt], day: int) -> int | None:
+    """The expiry listed in a file that is nearest to an actual expiry day, within NEAR_DAYS."""
+    best: tuple[int, int] | None = None
+    for e in {o.expiry for o in opts}:
+        gap = abs((to_date(e) - to_date(day)).days)
+        if gap <= NEAR_DAYS and (best is None or (gap, e) < best):
+            best = (gap, e)
+    return best[1] if best else None
+
+
+def monthly_periods(m: Mkt, book: dict[int, dict[str, list[Opt]]], sym: str, real: list[int]) -> list[Period9]:
+    """Round 7's way: after each monthly expiry, sell the latest contract of the next month listed that day.
+
+    The period ends on the actual expiry nearest that contract's listed date. A month whose entry day has
+    no file still ends on that month's last actual expiry, and its period is skipped when it is priced.
+    """
+    idx = {int(d): i for i, d in enumerate(m.dates)}
+    real_set = [e for e in real if e in idx]
+    if not real_set:
+        return []
+    first_month = real_set[0] // 100
+    prev = max(e for e in real_set if e // 100 == first_month)
+    out = []
+    while True:
+        entry = idx[prev] + 1
+        y, mo = divmod(prev // 100, 100)
+        nxt = (y + 1) * 100 + 1 if mo == 12 else prev // 100 + 1
+        in_month = [e for e in real_set if e // 100 == nxt]
+        if entry >= len(m.dates) or not in_month:
+            break
+        opts = book.get(int(m.dates[entry]), {}).get(sym, [])
+        listed = [o.expiry for o in opts if o.expiry // 100 == nxt]
+        end, contract = max(in_month), 0
+        if listed:
+            contract = max(listed)
+            near = [e for e in real_set if abs((to_date(e) - to_date(contract)).days) <= NEAR_DAYS]
+            if near:
+                end = min(near, key=lambda e: (abs((to_date(e) - to_date(contract)).days), e))
+        if idx[end] > entry:
+            out.append(Period9(entry, idx[end], end, contract))
+        prev = end
+    return out
 
 
 def make_periods(m: Mkt, expiries: list[int], weekly: bool) -> list[Period9]:
@@ -193,7 +239,8 @@ def hedged_straddle9(
     spot, settle = float(m.close[p.entry]), float(m.close[p.expiry])
     if not (np.isfinite(spot) and np.isfinite(settle)):
         return None
-    pair = straddle_strike([o for o in opts if o.expiry == p.expiry_date], spot)
+    want = p.contract or p.expiry_date
+    pair = straddle_strike([o for o in opts if o.expiry == want], spot)
     if pair is None:
         return None
     hp = hedge9(m, LEG[sym], p.entry, p.expiry, pair[0].strike, pair[0].close + pair[1].close, scale)
@@ -236,8 +283,13 @@ def periods_for(c: Ctx9, t: Test9) -> list[Period9]:
     m = c.mkt[t.sym]
     ex = real_expiries(c.book, t.sym)
     if not t.weekly:
-        ex = monthly_expiries(ex)
-    return [p for p in make_periods(m, ex, t.weekly) if t.lo <= p.expiry_date <= t.hi]
+        ps = monthly_periods(m, c.book, t.sym, ex)
+    else:
+        ps = []
+        for p in make_periods(m, ex, True):
+            listed = listed_near(c.book.get(int(m.dates[p.entry]), {}).get(t.sym, []), p.expiry_date)
+            ps.append(replace(p, contract=listed or 0))
+    return [p for p in ps if t.lo <= p.expiry_date <= t.hi]
 
 
 def run9(c: Ctx9, t: Test9, scale: float = 1.0, options: bool = True) -> tuple[np.ndarray, np.ndarray, int, int]:
@@ -348,6 +400,7 @@ def trading_days(nifty: Mkt) -> list[int]:
 
 
 def download(nifty: Mkt) -> None:
+    import http.client
     import urllib.error
     import urllib.request
 
@@ -358,10 +411,17 @@ def download(nifty: Mkt) -> None:
             continue
         for url in urls(d):
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "*/*"})  # noqa: S310
-            try:
-                with urllib.request.urlopen(req, timeout=60) as resp:  # noqa: S310
-                    body = resp.read()
-            except urllib.error.HTTPError:
+            body = b""
+            for _ in range(4):  # a dropped connection is retried; a missing file (HTTP error) is not
+                try:
+                    with urllib.request.urlopen(req, timeout=60) as resp:  # noqa: S310
+                        body = resp.read()
+                    break
+                except urllib.error.HTTPError:
+                    break
+                except (http.client.IncompleteRead, urllib.error.URLError, TimeoutError, ConnectionError):
+                    time.sleep(5)
+            if not body:
                 continue
             if body[:2] == b"PK":
                 (DATA9 / f"{d}.zip").write_bytes(body)
@@ -376,12 +436,21 @@ def download(nifty: Mkt) -> None:
 
 
 def load9() -> Ctx9:
+    """Reads every file once and caches the Nifty and Bank Nifty options in data/nsefo/options.pkl."""
+    import pickle
+
     nifty = build("nifty")
+    cache = DATA9 / "options.pkl"
+    days = trading_days(nifty)
     book: dict[int, dict[str, list[Opt]]] = {}
-    for d in trading_days(nifty):
-        path = file_for(d)
-        if path is not None:
-            book[d] = read_fo(path)
+    if cache.exists():
+        book = pickle.loads(cache.read_bytes())  # noqa: S301 - written by this script from NSE's files
+    if any(d not in book and file_for(d) is not None for d in days):
+        for d in days:
+            path = file_for(d)
+            if path is not None and d not in book:
+                book[d] = read_fo(path)
+        cache.write_bytes(pickle.dumps(book))
     return Ctx9({"NIFTY": nifty, "BANKNIFTY": bank_market(nifty)}, book)
 
 
@@ -410,12 +479,21 @@ def check(c: Ctx9) -> dict[str, Any]:
     q = {"every": "daily", "when": "after"}
     mo7, x7, _, _ = r7.run_rule(r7ctx, r7.IDEAS7["hedged_straddle"], q, *r7.TEST7)
     mo9, x9, _, _ = run9(c, Test9("NIFTY", False, r7.TEST7[0] * 100 + 1, r7.TEST7[1] * 100 + 31))
-    same = mo7.tolist() == mo9.tolist() and bool(np.allclose(x7, x9, rtol=0, atol=1e-12))
+    same_months = mo7.tolist() == mo9.tolist()
+    diff = np.abs(x7 - x9) if same_months else np.array([np.inf])
+    bad = [int(k) for k, v in zip(mo7.tolist(), diff.tolist(), strict=False) if v > 1e-12] if same_months else []
+    same = same_months and set(bad) <= set(ROUND7_ERROR)
     out["reproduces_round7"] = {
         "months_round7": len(mo7),
         "months_round9": len(mo9),
         "same": same,
-        "max_abs_diff": float(np.max(np.abs(x7 - x9))) if len(mo7) == len(mo9) and len(mo7) else None,
+        "months_that_differ": bad,
+        "explained": {str(k): v for k, v in ROUND7_ERROR.items()},
+        "max_abs_diff_elsewhere": float(
+            max((v for k, v in zip(mo7.tolist(), diff.tolist(), strict=False) if k not in ROUND7_ERROR), default=0.0)
+        )
+        if same_months
+        else None,
         "ann_return": float(x9.mean() * 12) if len(x9) else None,
     }
     ok &= same

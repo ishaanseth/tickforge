@@ -68,3 +68,12 @@ Written while coding, before any new file was downloaded or any rule was run.
 
 - **The zero-skill check is replaced by a reproduction check.** A delta-hedged book with the options removed still holds futures, so it can make or lose money and is no test of anything. Instead, round 9's code is run on Nifty's monthly expiries from January 2017 to November 2026 and must reproduce round 7's rule 47 period for period (the same expiry months and the same returns to 1e-12). If it does not, round 9 stops. Unit tests also check that round 9's hedge equals round 7's on simulated prices, and round 7's test that the hedge earns only carry when the price never moves still stands.
 - **Weekly periods are those whose two expiries are at most 10 calendar days apart.** This is how "from the first weekly expiry to the last" is found in the files; before weeklies began and after Bank Nifty's stopped, consecutive expiries are a month apart and drop out.
+
+## Second amendment, after the data check and before the test (17 December 2026)
+
+The reproduction check failed at first: round 9's code gave 118 months where round 7 had 119. No Bank Nifty or weekly result had been looked at. Two causes were found, both in how a contract's dates are read, and both are fixed before the test:
+
+- **Round 9 chose monthly expiries wrongly.** It took the last expiry traded in each month, which in April 2025 was a weekly moved from 1 May to 30 April for a holiday. It now follows round 7's own rule: after each monthly expiry, sell the latest contract of the next month listed in that day's file, and end the period on the actual expiry nearest that contract's listed date.
+- **Contracts moved for a holiday after they were listed** keep their old date in earlier files (June 2023's monthly was listed for 29 June and expired on 28 June). A period's contract is now the listed expiry within 3 calendar days of the actual expiry, for weeklies too.
+
+After the fix, round 9 reproduces round 7 exactly in 117 of 119 months. The other two are round 7's own error, which this check found: on 28 March 2025 the latest April contract listed was the one dated 30 April, round 7 sold it but settled it at the 24 April close, and so entered May's straddle on 25 April instead of 2 May. Round 9 holds that contract to 30 April. The two months are named in the code and in `results/round9/data_check.json`. Round 7's reported result is not changed; the README notes the error (−1.9% instead of −2.1% in April 2025 and −0.8% instead of −0.9% in May 2025, so round 7 was flattered very slightly).

@@ -51,7 +51,6 @@ def test_only_expiries_that_traded_on_their_own_day_count() -> None:
         20240130: {"NIFTY": [opt(20240130)], "BANKNIFTY": []},
     }
     assert r9.real_expiries(book, "NIFTY") == [20240104, 20240111, 20240130]
-    assert r9.monthly_expiries([20240104, 20240111, 20240130, 20240201]) == [20240130, 20240201]
 
 
 def test_weekly_periods_enter_after_the_previous_expiry_and_skip_long_gaps() -> None:
@@ -141,3 +140,28 @@ def test_weekly_returns_add_up_within_a_month() -> None:
     assert skipped == 0
     each = [r9.hedged_straddle9(m, "NIFTY", book[int(m.dates[p.entry])]["NIFTY"], p) for p in r9.periods_for(ctx, t)]
     assert float(r.sum()) == pytest.approx(sum(x for x in each if x is not None))
+
+
+def test_monthly_periods_follow_the_contract_listed_on_the_entry_day() -> None:
+    """A weekly moved into the month by a holiday is not the monthly; a monthly moved a day early still is."""
+    m = market(n=120)
+    d = [int(x) for x in m.dates]
+    month = sorted({x // 100 for x in d})
+    a = max(x for x in d if x // 100 == month[0])  # first month's last day: a monthly expiry
+    b_listed = max(x for x in d if x // 100 == month[1])  # next monthly as listed on the entry day
+    b_real = d[d.index(b_listed) - 1]  # but it expired a day early (a holiday)
+    stray = max(x for x in d if x // 100 == month[1] and x < b_real and x > d[d.index(a) + 5])
+    book: dict[int, dict[str, list[r7.Opt]]] = {x: {"NIFTY": [], "BANKNIFTY": []} for x in d}
+    entry = d[d.index(a) + 1]
+    book[entry]["NIFTY"] = [opt(b_listed), opt(d[d.index(a) + 5])]
+    real = [a, d[d.index(a) + 5], stray, b_real]
+    ps = r9.monthly_periods(m, book, "NIFTY", real)
+    assert ps[0].entry == d.index(a) + 1
+    assert ps[0].expiry_date == b_real
+    assert ps[0].contract == b_listed
+
+
+def test_a_re_dated_weekly_is_priced_from_its_listed_date() -> None:
+    opts = [opt(20230629), opt(20230706)]
+    assert r9.listed_near(opts, 20230628) == 20230629
+    assert r9.listed_near(opts, 20230620) is None
