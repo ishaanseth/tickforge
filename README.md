@@ -39,11 +39,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **The same volume ratio long and short in stock futures: one more idea, none qualifies.** Round 19 bought the stock futures whose shares' trading had jumped and sold those whose trading had dried up. On 2016 to 2020 the better setting earned 3.7% a year beyond the market (t 0.30): selling the neglected shares worked again, but buying the busy ones lost more.
 - **Selling neglected stock futures against Nifty: one more test, it fails.** Round 20 sold the 20 stock futures whose trading had dried up most and bought Nifty futures, one rule fixed after seeing rounds 18 and 19 and tested once. It lost 1.1% a year beyond the market on 2021 to 2026, up in 3 of 6 years (p = 0.58), against a bar of 0.000595 that 84 tests set.
 - **The moon: one more idea, none qualifies.** Round 21 held Nifty futures near new moons, and in one mode sold them near full moons, after a 48-country study. Every setting made money beyond the market on 2007 to 2016 and on the Sensex from 1997 to 2007, but no t reached 1, so nothing was tested from 2017.
+- **The moon study's own rule: one more test, it fails.** Round 22 tested Yuan, Zheng and Zhu's 15-day new-moon and full-moon windows once on 2017 to 2026. It lost 3.6% a year beyond the market, up in 3 of 10 years (p = 0.82), against a bar of 0.000581 that 86 tests set.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (250 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (252 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -82,6 +83,7 @@ make round18      # round 18: volume shocks in NSE shares, tuned on 2009-2016, t
 make round19      # round 19: round 18's volume ratio long-short in NSE stock futures, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round19/
 make round20      # round 20: sell the 20 most neglected NSE stock futures against Nifty futures, one fixed rule, run once on 2021 onwards -> results/round20/
 make round21      # round 21: the moon and Nifty futures, tuned on 2007-2016, then run once on 2017 onwards if anything qualifies -> results/round21/
+make round22      # round 22: the moon study's own rule, fixed after round 21 and run once on 2017 onwards -> results/round22/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -120,6 +122,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 19: sell the shares nobody is trading, buy the ones everyone is](#round-19-sell-the-shares-nobody-is-trading-buy-the-ones-everyone-is)
 - [Round 20: sell the neglected stock futures, buy Nifty](#round-20-sell-the-neglected-stock-futures-buy-nifty)
 - [Round 21: the moon](#round-21-the-moon)
+- [Round 22: the moon study's own rule, tested once](#round-22-the-moon-studys-own-rule-tested-once)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1461,6 +1464,35 @@ Fit years only (17 Sep 2007 to 2016), round 5's Nifty futures book, close to clo
 
 - **It does not show the moon moves Indian prices.** Twenty years of mostly positive but small, noisy returns are what a weak effect and no effect both look like at this sample size.
 
+## Round 22: the moon study's own rule, tested once
+
+Round 21's moon rules all leaned the right way on 1997 to 2016 without qualifying. **I chose this round after seeing that,** and took the one rule that is Yuan, Zheng and Zhu's own design, the 15 days around each new moon against the 15 days around each full moon, as a single fixed test on 2017 to 2026, which no moon rule had touched. The plan was committed first ([`docs/round22_plan.md`](docs/round22_plan.md), `e34abe0`), then the code, its tests and the frozen rule (`03afc56`) and the test as run (`7eef386`).
+
+### The protocol
+
+- **One fixed rule, no grid (86):** long Nifty futures within 7 days of a new moon, short within 7 days of a full moon, on round 5's machine, with the beta round 21 estimated for it on 2007 to 2016.
+- **Bar:** 86 tests in all, so p below 0.05 / 86 = 0.000581.
+
+### Results
+
+<!-- begin:round22 -->
+| Years | Beyond the market a year | p (one-sided) | Years up |
+|---|---:|---:|---:|
+| Sensex, 1997 to 2007 (seen in round 21) | 17.3% | | |
+| 2007 to 2016 (seen in round 21) | 5.7% | 0.18 | 5 of 10 |
+| **2017 to 2026 (the test)** | **−3.6%** | 0.82 | 3 of 10 |
+| 2017 to 2021 | −2.6% | 0.67 | 1 of 5 |
+| 2022 on | −4.6% | 0.84 | 2 of 5 |
+| 2017 to 2026 at twice the costs | −5.6% | 0.92 | 2 of 10 |
+
+One fixed rule: long Nifty futures on days within 7 days of a new moon, short within 7 days of a full moon, close to close, net of round 5's costs and a carry of 5% a year. The market beta used for the test (0.04) was round 21's estimate on 2007 to 2016. Bar: p below 0.05 / 86 = 0.000581. Passes: no.
+<!-- end:round22 -->
+
+[`results/round22/report.md`](results/round22/report.md) is written by [`scripts/round3/r22report.py`](scripts/round3/r22report.py) from the JSON files it reads.
+
+- **It fails, and points the wrong way.** On 2017 to 2026 it lost 3.6% a year beyond the market (p = 0.82), up in 3 of 10 years. Both halves lost money, 2.6% a year in 2017 to 2021 and 4.6% from 2022.
+- **The earlier years now look like noise.** Twenty years of small gains, then ten years of small losses, is what a rule with no edge looks like.
+
 ---
 
 ## The core models on real AAPL
@@ -1597,7 +1629,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 250 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 252 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1626,6 +1658,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 19: the volume ratio on a stock future's own share, the days it skips and the priced days it needs, and the bar of 83 tests.
 - Round 20: the lowest scores among stocks that can be held, the Nifty leg and both costs, a period with too few stocks held flat, and the bar of 84 tests.
 - Round 21: the mean moon's age against four eclipses, the positions in each mode, and the bar of 85 tests.
+- Round 22: the frozen rule taking round 21's beta for its own setting, and the bar of 86 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1666,7 +1699,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 **Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
-**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** reads round 5's Yahoo files and downloads nothing.
+**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1781,7 +1814,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 21)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 22)**
 
 - Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. *Journal of Finance* 61(1), 259-299.
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
