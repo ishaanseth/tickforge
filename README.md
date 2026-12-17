@@ -24,11 +24,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **On real funds it fails.** Run once on long IMTM, short EFA from 2015, with the funds' own fees in the prices, the same rule earned 1.4% a year (p = 0.27) and made money in 6 of 12 years. The real momentum fund did not cost more than assumed; the rule simply earned little after 2015.
 - **India: fourteen more ideas, none passes.** Round 5 traded Nifty futures with today's Indian charges (STT, stamp duty, exchange fees, GST, slippage), tuned on 2007 to 2016 and tested once on 2017 to 2026. Three ideas qualified; the best, buying for the last two days of a month and the first of the next, earned 0.7% a year beyond the market (p = 0.38). Buying at Monday's close and selling at Tuesday's lost money even on the fit years.
 - **Indian sectors and midcaps: eight more ideas, none passes.** Round 6 held sector and midcap baskets against a short Nifty future, with delivery charges and the monthly futures roll. Only low-volatility sectors qualified on 2011 to 2018; on 2019 to 2026 it earned 3.8% a year beyond the market with p = 0.044, against a bar of 0.0012, and made money in 4 of 8 years.
+- **Selling Nifty options: six more ideas, none passes, one comes close.** Round 7 used NSE's own daily option prices. Selling the monthly at-the-money straddle and hedging its direction daily with Nifty futures earned 2.9% a year of notional beyond the market on 2017 to 2026 (p = 0.012, 7 of 10 years up), short of the bar of 0.00106 that 47 tests set.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (145 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (157 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -48,6 +49,8 @@ make data-india   # round 5: daily Nifty, Nifty Bank, Sensex, India VIX and S&P 
 make round5       # round 5: tune fourteen ideas on Nifty futures 2007-2016, test the frozen rules once on 2017 on -> results/round5/
 make data-india6  # round 6: daily NSE sector indices, Nifty Midcap 50, Nifty Next 50 and dollar-rupee from Yahoo Finance (about 5 MB)
 make round6       # round 6: tune eight sector and size ideas 2011-2018, test the frozen rule once on 2019 on -> results/round6/
+make data-nseopt  # round 7: NSE F&O bhavcopy files for each entry day, from nsearchives.nseindia.com (needs round 5's data)
+make round7       # round 7: tune six option-selling ideas on 2009-2016 expiries, test the frozen rules once on 2017 on -> results/round7/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -71,6 +74,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [The closest rule on real funds](#the-closest-rule-on-real-funds)
 - [Round 5: India, fourteen ideas on Nifty futures](#round-5-india-fourteen-ideas-on-nifty-futures)
 - [Round 6: Indian sectors and midcaps](#round-6-indian-sectors-and-midcaps)
+- [Round 7: selling Nifty options](#round-7-selling-nifty-options)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -824,6 +828,49 @@ Each rule is hedged with a short Nifty future. Returns are net of every cost in 
 - **Price indices.** The hedge assumes the basket and the Nifty pay the same dividend yield; FMCG usually pays more than the Nifty, which would have helped the low-volatility rule slightly.
 - **Short history.** Most sectors start in 2011, so the fit has about 7 years.
 
+## Round 7: selling Nifty options
+
+Round 7 stopped trying to predict direction and tested the best-known way Indian traders earn: selling Nifty options and collecting the premium buyers pay for protection. It used NSE's own daily option prices (the F&O bhavcopy files, 429 entry days, none missing). The plan was committed first ([`docs/round7_plan.md`](docs/round7_plan.md), `c3eaaa4`), then the code and its tests (`7b84704`). The rules were frozen in `3241dc0` and the test was run once (`a215061`).
+
+### The protocol
+
+- **Fit:** monthly expiries from January 2009 to December 2016. **Test:** January 2017 to November 2026, used once.
+- **Trades:** monthly options sold at an entry day's close and held to expiry, settled against the Nifty close on expiry day. Returns are per rupee of Nifty notional.
+- **Costs at 2026 rates:** 0.15% STT on premium sold and on bought options that expire in the money, NSE and SEBI fees, Rs 20 an order with GST, and slippage of 1% of the premium (at least Rs 0.50) on every leg. The hedge pays round 5's futures charges and carry.
+- **Judged beyond the market,** as in rounds 5 and 6, over each holding period. **Bar:** 47 tests in all, so p below 0.05 / 47 = 0.00106, a positive mean and more than half the test years up.
+
+### Results on 2017 to 2026
+
+<!-- begin:round7 -->
+| Idea | Grid points | Qualify on 2009-2016 | Fit Sharpe | Test return a year | Test Sharpe | Test years up | p (one-sided) | Makes money? |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| 42. Short straddle | 2 | 0 | not tested | | | | | no |
+| 43. Short strangle | 4 | 0 | not tested | | | | | no |
+| 44. Iron condor | 2 | 0 | not tested | | | | | no |
+| 45. Put writing | 2 | 1 | 0.90 | 0.4% | 0.07 | 6 of 10 | 0.378 | no |
+| 46. Straddle when insurance is dear (mine) | 2 | 0 | not tested | | | | | no |
+| 47. Delta-hedged straddle | 2 | 1 | 0.85 | 2.9% | 0.73 | 7 of 10 | 0.012 | no |
+
+Returns are per rupee of Nifty notional, one per monthly expiry, net of every cost in the plan, and are what each rule earns beyond its frozen beta times Nifty futures. The bar is a positive mean, more than half the test years up and p below 0.05 / 47 = 0.00106.
+
+- Put writing: in 2017 to 2021 −0.6%, from 2022 1.3%, at twice the costs 0.3%.
+- Delta-hedged straddle: in 2017 to 2021 4.4%, from 2022 1.3%, at twice the costs 1.2%.
+<!-- end:round7 -->
+
+![Growth of 1 in each frozen round 7 rule beyond the market on the test expiries](docs/figures/round7_test.png)
+
+[`results/round7/report.md`](results/round7/report.md) is written by [`scripts/round3/r7report.py`](scripts/round3/r7report.py) from the `*_fit.json` and `*_test.json` files beside it.
+
+- **The delta-hedged straddle came closest of any rule in seven rounds.** Selling the at-the-money straddle after each expiry and hedging its direction every day with Nifty futures earned 3.8% a year of notional on 2009 to 2016 and 2.9% a year on the test expiries, with 7 of 10 years up. Its p of 0.012 does not clear a bar of 0.00106, and it earned 4.4% a year in 2017 to 2021 but 1.3% from 2022, and 1.2% at twice the costs. Its worst month lost 4.3% of notional (September 2019, the day of the corporate tax cut).
+- **Selling options without a hedge did not pay.** The plain straddle lost 0.7% a year beyond the market on the fit years; the iron condor lost 2.6% a year, because four legs pay four sets of charges.
+- **Put writing 5% below the market** qualified on 2009 to 2016 at 3.4% a year beyond the market, then earned 0.4% a year on the test expiries, and lost 13% of notional in March 2020.
+
+### What round 7 does not show
+
+- **Closing prices are not fills.** The 1% slippage and the doubled-cost check are the only guard; at twice the costs the hedged straddle keeps 1.2% a year.
+- **Returns per rupee of notional, not of margin.** A straddle needs roughly 10% to 15% of notional as margin, so 2.9% of notional is very roughly 20% to 30% a year on margin, with losses scaled the same way.
+- **No weekly options.** Only monthly contracts were tested.
+
 ---
 
 ## The core models on real AAPL
@@ -960,7 +1007,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 145 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 157 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -974,6 +1021,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - The fund test: reading Yahoo's chart files by exchange date, aligning the two funds, the gate switching off after a three-year fall, trading and borrow costs, and **no look-ahead**: changing prices after day $t$ changes no return on or before $t$.
 - Round 5: reading Yahoo's daily bars, stale opens and data errors, holidays that need both Nifty and Sensex to be shut, the move of monthly expiry from Thursday to Tuesday, S&P 500 returns used only from earlier dates, the Indian charges and carry on a one-day trade, the Monday-close rule holding only Tuesday's return, and **no look-ahead** for every grid point of all fourteen ideas.
 - Round 6: carrying a missing close forward for at most five days, data errors, the dollar-rupee rate used only from earlier dates, delivery charges, the two-day wait between a signal and the holding, switching sectors without touching the hedge, the futures roll at expiry, and **no look-ahead** for every grid point of all eight ideas.
+- Round 7: reading both NSE bhavcopy formats, picking the monthly contract among weeklies, straddle and strangle strikes, every option charge, implied volatility, a delta hedge that earns nothing when the price never moves, and returns that use only the entry day's prices and the expiry close.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -997,6 +1045,8 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 **Indian prices (round 5).** `make data-india` downloads daily bars for Nifty 50, Nifty Bank, Sensex, India VIX and the S&P 500 from Yahoo Finance's chart service to `data/india/`. They were downloaded on 17 Dec 2026 before India's close, so the data ends on 16 Dec. Their md5s are in [`results/round5/source_md5.json`](results/round5/source_md5.json). They are not committed.
 
 **Indian sector prices (round 6).** `make data-india6` downloads daily closes for nine NSE sector indices, Nifty Midcap 50, Nifty Next 50 and the dollar-rupee rate from Yahoo Finance's chart service to `data/india6/`. Yahoo has no daily history for Nifty Media, so it was dropped before the fit. The data are cut at 16 Dec 2026. Their md5s are in [`results/round6/source_md5.json`](results/round6/source_md5.json). They are not committed.
+
+**NSE option prices (round 7).** `make data-nseopt` downloads NSE's daily F&O bhavcopy file for each round 7 entry day (429 files, old format to July 2024, NSE's new format after) to `data/nseopt/`. Only traded Nifty index options with a positive close are used. Their md5s are in [`results/round7/source_md5.json`](results/round7/source_md5.json). They are not committed.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1110,15 +1160,17 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors and Indian markets (rounds 5 and 6)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 7)**
 
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
 - Ariel, R. A. (1990). High stock returns before holidays: existence and evidence on possible causes. *Journal of Finance* 45(5), 1611-1626.
 - Baker, M., Bradley, B. and Wurgler, J. (2011). Benchmarks as limits to arbitrage: understanding the low-volatility anomaly. *Financial Analysts Journal* 67(1), 40-54.
+- Bakshi, G. and Kapadia, N. (2003). Delta-hedged gains and the negative market volatility risk premium. *Review of Financial Studies* 16(2), 527-566.
 - Banz, R. W. (1981). The relationship between return and market value of common stocks. *Journal of Financial Economics* 9(1), 3-18.
 - Bekaert, G. and Hoerova, M. (2014). The VIX, the variance premium and stock market volatility. *Journal of Econometrics* 183(2), 181-192.
 - Bouman, S. and Jacobsen, B. (2002). The Halloween indicator, "sell in May and go away": another puzzle. *American Economic Review* 92(5), 1618-1635.
 - Brock, W., Lakonishok, J. and LeBaron, B. (1992). Simple technical trading rules and the stochastic properties of stock returns. *Journal of Finance* 47(5), 1731-1764.
+- Carr, P. and Wu, L. (2009). Variance risk premiums. *Review of Financial Studies* 22(3), 1311-1341.
 - Cliff, M., Cooper, M. J. and Gulen, H. (2008). Return differences between trading and non-trading hours: like night and day. Working paper.
 - Cross, F. (1973). The behavior of stock prices on Fridays and Mondays. *Financial Analysts Journal* 29(6), 67-69.
 - George, T. J. and Hwang, C.-Y. (2004). The 52-week high and momentum investing. *Journal of Finance* 59(5), 2145-2176.
