@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 notebooks clean
 
 all: build test
 
@@ -98,6 +98,13 @@ data-india:       ## round 5: daily Nifty, Nifty Bank, Sensex, India VIX and S&P
 round5:           ## round 5: tune fourteen ideas on Nifty futures 2007-2016, then run the frozen rules once on 2017 onwards
 	cd scripts/round3 && $(PY) r5ideas.py fit all && $(PY) r5freeze.py
 	cd scripts/round3 && $(PY) r5ideas.py test all
+
+data-india6:      ## round 6: daily NSE sector indices, Nifty Midcap 50, Nifty Next 50 and dollar-rupee from Yahoo Finance -> data/india6
+	cd scripts/round3 && $(PY) r6.py download
+
+round6:           ## round 6: tune eight sector and size ideas on 2011-2018, then run the frozen rules once on 2019 onwards
+	cd scripts/round3 && $(PY) r6.py fit && $(PY) r6.py freeze
+	cd scripts/round3 && $(PY) r6.py test
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
