@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 notebooks clean
 
 all: build test
 
@@ -137,6 +137,10 @@ round11:          ## round 11: round 10's build-up rule reversed and three rever
 	cd scripts/round3 && $(PY) r11.py check && $(PY) r11.py fit
 	cd scripts/round3 && $(PY) r11.py test
 	cd scripts/round3 && $(PY) r11report.py
+
+round12:          ## round 12: sell or buy delta-hedged straddles on NSE stock options, tuned on 2016-2020 expiries, then run once on 2021 onwards (needs make round10's cache)
+	cd scripts/round3 && $(PY) r12.py parse && $(PY) r12.py check && $(PY) r12.py fit
+	cd scripts/round3 && $(PY) r12.py test
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
