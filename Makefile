@@ -136,6 +136,7 @@ round10:          ## round 10: read stock futures and options from round 9's fil
 round11:          ## round 11: round 10's build-up rule reversed and three reversal ideas in stock futures, tuned on 2016-2020 expiries, then run once on 2021 onwards (needs make round10's cache)
 	cd scripts/round3 && $(PY) r11.py check && $(PY) r11.py fit
 	cd scripts/round3 && $(PY) r11.py test
+	cd scripts/round3 && $(PY) r11report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py

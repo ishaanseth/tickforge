@@ -28,11 +28,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **Picking Indian stocks: six more ideas, none passes.** Round 8 bought baskets of the 200 most traded NSE shares against a short Nifty future, using NSE's daily share and delivery files. A first run showed low volatility passing, but the hedge had counted futures carry as gain; corrected, it earned 1.7% a year beyond the market on 2017 to 2026 (p = 0.16) against a bar of 0.00094 that 53 tests set.
 - **The closest rule, on new Indian options: four more tests, none passes.** Round 9 ran round 7's frozen hedged straddle, with no fit and no changes, on Bank Nifty's monthly options and on Bank Nifty and Nifty weekly options. Nifty weekly came closest of any rule in nine rounds: 3.4% a year of notional from 2019 to 2026 (p = 0.0033), up in all 8 years, short of a bar of 0.00088 that 57 tests set. At twice the costs it kept 0.4% a year, so the edge is about the size of the costs.
 - **What India's stock futures and options say: five more ideas, none passes.** Round 10 traded long-short books of stock futures, ranked each month by signals from NSE's own stock option and futures prices. Only the call-put volatility spread qualified on 2016 to 2020 (7.6% a year beyond the market); on 2021 to 2026 it lost 0.9% a year (p = 0.58). The traders' "long build-up" open-interest rule lost 22.5% a year on the fit years, and both directions of the calendar spread and the put-call ratio lost about what their costs take.
+- **The traders' rule turned around: four more ideas, none passes.** Round 11 asked whether round 10's losing build-up rule works backwards, since it had lost money in every fit year. Frozen as written, the reversed rule lost 9.0% a year beyond the market on 2021 to 2026 and was up in 1 of 6 years, so round 10's loss was a feature of its fit years and not a reversal to trade. A plain 5-day reversal and a reversal of the expiry day's move did not qualify on 2016 to 2020.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (198 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (202 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -59,6 +60,7 @@ make round8       # round 8: tune six stock-picking ideas on 2009-2016, test the
 make data-nsefo   # round 9: NSE F&O bhavcopy files for every trading day since May 2016, from nsearchives.nseindia.com (needs round 5's data)
 make round9       # round 9: check the data and reproduce round 7, then run round 7's frozen hedged straddle once on four new option series -> results/round9/
 make round10      # round 10: read stock futures and options from round 9's files, check them, tune five ideas on 2016-2020 expiries, then run the frozen rules once on 2021 onwards -> results/round10/
+make round11      # round 11: round 10's build-up rule reversed and two reversal ideas in stock futures, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round11/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -86,6 +88,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 8: picking Indian stocks](#round-8-picking-indian-stocks)
 - [Round 9: the hedged straddle on Bank Nifty and weekly options](#round-9-the-hedged-straddle-on-bank-nifty-and-weekly-options)
 - [Round 10: what India's stock futures and options say about the shares](#round-10-what-indias-stock-futures-and-options-say-about-the-shares)
+- [Round 11: does the build-up rule work backwards?](#round-11-does-the-build-up-rule-work-backwards)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1025,6 +1028,48 @@ Returns are one per monthly expiry, per rupee of the long side of a long-short b
 
 ---
 
+## Round 11: does the build-up rule work backwards?
+
+Round 10's "long build-up" rule lost 22.5% a year on its fit years and was down in all five, which is as consistent as any rule in this repo, only the wrong way round. Round 11 asked whether it works backwards: whether stocks that traders pile into on a rise fall back over the next month, and those they pile into on a fall recover, as short-term reversal does in US stocks (Lehmann 1990; Jegadeesh 1990). Round 10 had run no rule of this kind on 2021 to 2026, so those years were unseen; its fit years were not, and the plan says so. The plan was committed first ([`docs/round11_plan.md`](docs/round11_plan.md), `66cd65b`), then the code and its tests (`b8b3adf`), one amendment (`43c10c3`), the data check (`8a1984a`) and the fit (`6de78e6`). The test was run once (`191a939`).
+
+### The protocol
+
+- **Everything as round 10:** the same stock futures, monthly periods, long-short book per rupee of the long side, costs, corporate-action rule, fit (July 2016 to December 2020 expiries) and test (January 2021 to November 2026).
+- **Four ideas:** 63, the build-up rule turned around (buy the 10 stocks whose price fell most over 5 days while their futures open interest rose, sell the 10 that rose most), **frozen as written with no tuning**, its fit window used only for its beta; 64, a 5-day reversal over every stock (N 10 or 20); 65, the same reversal only where open interest fell (N); and 66, a random idea, the reversal of the expiry day's own move (N).
+- **Bar:** 66 tests in all, so p below 0.05 / 66 = 0.000758, a positive mean and more than half the calendar years up, beyond the frozen beta times Nifty futures.
+- **One amendment before the fit.** Idea 65 failed the data check: in 13% of fit periods fewer than 40 stocks had falling open interest, above the 10% limit. It was withdrawn before any return was computed, and still counts toward the 66 tests.
+
+### Results
+
+<!-- begin:round11 -->
+| Idea | Grid points | Qualify on 2016-2020 | Fit Sharpe | Test return a year | Test Sharpe | Test years up | p (one-sided) | Makes money? |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| 63. The build-up rule reversed (fixed) | 1 | fixed | 0.65 | −9.0% | −0.59 | 1 of 6 | 0.943 | no |
+| 64. Five-day reversal | 2 | 0 | not tested | | | | | no |
+| 65. Reversal where open interest fell (mine) | 2 | withdrawn before the fit | | | | | | no |
+| 66. Expiry-day reversal (random) | 2 | 0 | not tested | | | | | no |
+
+Returns are one per monthly expiry, per rupee of the long side of a long-short book in stock futures, net of every cost in the plan, and are what each rule earns beyond its frozen beta times Nifty futures. The bar is a positive mean, more than half the test years up and p below 0.05 / 66 = 0.000758.
+
+- The build-up rule reversed (fixed): in 2021 to 2023 −3.5%, from 2024 −14.7%, at twice the costs −12.9%, long side against the market −4.6%, with no market adjustment −8.7%, short side against the market −4.1%.
+<!-- end:round11 -->
+
+![Growth of 1 per rupee of the long side for the reversed build-up rule](docs/figures/round11_test.png)
+
+[`results/round11/report.md`](results/round11/report.md) is written by [`scripts/round3/r11report.py`](scripts/round3/r11report.py) from the JSON files beside it.
+
+- **The reversal did not repeat.** Turned around, the build-up rule earned 15.0% a year on the fit years (t = 1.44, 4 of 5 years up), which only restates round 10's loss. On 2021 to 2026 it lost 9.0% a year beyond the market, with a deepest fall of 52%, and made money in 1 of 6 years. Both halves of the test lost, and so did both sides of the book. Round 10's loss on 2016 to 2020 was a feature of those years, not a pattern that held.
+- **A plain 5-day reversal did not qualify:** 11.4% a year on the fit years at N = 10, but with a t of 0.81.
+- **The expiry day's move did not reverse:** buying the expiry day's losers and selling its winners lost about 6% a year on the fit years at both sizes.
+
+### What round 11 does not show
+
+- **The fit years were not blind.** The reversed rule's fit result was known from round 10, and the 5-day reversal shares its price signal. The test years were unseen for all of them.
+- **Monthly holding only.** A reversal may work over days rather than a month; a weekly book would pay about four times the costs, and this round did not test one.
+- **Round 10's limits apply:** closing prices, not fills, and returns per rupee of the long side, not of margin.
+
+---
+
 ## The core models on real AAPL
 
 Source: `python scripts/make_figures.py --source real --symbol AAPL` on 30 Jul 2019; every number is in [`results/real/aapl.json`](results/real/aapl.json). Notebooks 01 and 02 run the same code with more detail.
@@ -1159,7 +1204,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 198 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 202 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1177,6 +1222,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 8: reading NSE's share files with and without ISINs and its delivery files, Yahoo's split events applied near their date, a new ISIN after a split continuing the same stock, the universe's history and traded-value rules, ETFs left out, ties broken by ISIN, momentum skipping the latest month, a drifting basket, the delisting loss, a hedge that never counts futures carry as gain, and **no look-ahead** for every grid point of all six ideas.
 - Round 9: reading Nifty and Bank Nifty options from both bhavcopy formats, expiries counted only if they traded on their own day, the monthly contract listed on the entry day, a weekly re-dated for a holiday, weekly periods that skip long gaps, a hedge and straddle that match round 7's exactly, a missing close skipping its period, Bank Nifty's lot size, and weekly returns added up within a month.
 - Round 10: reading stock futures and options from both bhavcopy formats, expiries and periods, a corporate action replaced by the share's move and an unmatched jump zeroed, implied volatility round trips, each signal's direction, ties and thin months in the long-short book, costs on every buy and sale, no look-ahead, and matching futures to shares by each day's symbol.
+- Round 11: the reversal score is minus the move and filters on open interest, the fixed rule is exactly round 10's build-up turned around, the bar of 66 tests, and the fixed rule frozen as written while others need to qualify.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1208,6 +1254,8 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 **NSE F&O files (round 9).** `make data-nsefo` downloads NSE's daily F&O bhavcopy for every trading day from 1 May 2016 to 16 Dec 2026 to `data/nsefo/`, reusing round 7's files where they exist: 2,620 days, one missing (30 Mar 2021). Only traded Nifty and Bank Nifty index options with a positive close are used. Their md5s are in [`results/round9/source_md5.json`](results/round9/source_md5.json). They are not committed.
 
 **Stock futures and options (round 10).** Round 10 downloads nothing new. `make round10` reads every stock future, and the stock options on each monthly expiry day, from round 9's F&O files, and uses round 8's share files to check futures moves. It caches them in `data/nsefo/stocks.pkl` and `data/nsefo/cash10.pkl`, which are not committed.
+
+**Round 11** reads round 10's cache and downloads nothing.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1321,7 +1369,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 10)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 11)**
 
 - Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. *Journal of Finance* 61(1), 259-299.
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
