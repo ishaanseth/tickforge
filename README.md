@@ -42,11 +42,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **The moon study's own rule: one more test, it fails.** Round 22 tested Yuan, Zheng and Zhu's 15-day new-moon and full-moon windows once on 2017 to 2026. It lost 3.6% a year beyond the market, up in 3 of 10 years (p = 0.82), against a bar of 0.000581 that 86 tests set.
 - **Momentum that came in small steps: one more idea, none qualifies.** Round 23 bought the NSE winners whose gains had come most steadily, after a US study. Both settings lost 2% to 4% a year beyond the market on 2009 to 2016, so nothing was tested from 2017.
 - **Last month's winners: one more test, it fails.** Round 24 bought the 40 NSE shares that rose most in the month just ended, chosen after round 8's losers kept losing, and tested that rule once. It lost 7.0% a year beyond the market on 2017 to 2026, up in 4 of 10 years (p = 0.93), against a bar of 0.000568 that 88 tests set.
+- **Shares that lagged their usual companions: one more idea, none qualifies.** Round 25 bought the stock futures whose shares had lagged the shares they usually move with and sold those that ran ahead, after a US pairs study. Both settings lost about 4% a year beyond the market on 2016 to 2020 expiries and were flat before costs, so nothing was tested from 2021.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (259 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (262 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -88,6 +89,7 @@ make round21      # round 21: the moon and Nifty futures, tuned on 2007-2016, th
 make round22      # round 22: the moon study's own rule, fixed after round 21 and run once on 2017 onwards -> results/round22/
 make round23      # round 23: frog-in-the-pan momentum on NSE shares, tuned on 2009-2016, then run once on 2017 onwards if anything qualifies -> results/round23/
 make round24      # round 24: last month's 40 biggest winners among NSE shares, one fixed rule, run once on 2017 onwards -> results/round24/
+make round25      # round 25: shares that lagged their usual companions on round 10's long-short stock-futures book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies -> results/round25/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -129,6 +131,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 22: the moon study's own rule, tested once](#round-22-the-moon-studys-own-rule-tested-once)
 - [Round 23: momentum that came in small steps](#round-23-momentum-that-came-in-small-steps)
 - [Round 24: last month's winners, tested once](#round-24-last-months-winners-tested-once)
+- [Round 25: shares that lagged their usual companions](#round-25-shares-that-lagged-their-usual-companions)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1552,6 +1555,31 @@ One fixed rule: at each month end, buy the 40 of NSE's 200 most traded shares th
 - **Both ends lagged.** Even on the fit years, the winners lost 5.8% a year beyond the market, so round 8's losing losers did not mean the winners won. Before costs the winners were about flat (−0.8% a year), and trading the whole book about ten times a year cost the rest.
 - **A baseline for round 8's machine, which reframes rounds 8, 17, 18, 23 and 24.** Holding all 200 eligible shares in equal rupees against Nifty futures lost 5.7% a year beyond the market on 2009 to 2016 (4.3% before costs, t −1.52), and about nothing from 2017 (−0.6%). Every long-only pick on this machine started about 5% a year behind on its fit years. Against that baseline, last month's winners were about level on 2009 to 2016 and lagged by about 6% a year on 2017 to 2026, while round 8's losers lagged by 9% to 15% a year. This is a description (`python r24.py baseline`, [`results/round24/baseline.json`](results/round24/baseline.json)), not a test, and nothing was re-judged against it.
 
+## Round 25: shares that lagged their usual companions
+
+Chen, Chen, Chen and Li (2019) paired each US share with the shares whose returns had moved most like it, and found that a share which lagged those companions over a month tended to catch up the next month, beyond plain one-month reversal. Round 24 showed that buy-only books of NSE shares start behind the market, so round 25 used round 10's long-short book of stock futures, which buys and sells equal amounts. The plan was committed first ([`docs/round25_plan.md`](docs/round25_plan.md), `1c7b6f3`), then the code and its tests (`40493ab`), the data check (`7530501`) and the fit (`0c46e98`).
+
+### The protocol
+
+- **One idea, 2 grid points (89):** on each signal day, each stock future's share gets 20 companions, the other futures shares whose daily returns correlated most with its own over the 120 trading days before the last 20. The score is the companions' average return over the last 20 days less the share's own. Buy the N = 10 or 20 highest scores, sell the N lowest, on round 10's machine.
+- **Bar:** 89 tests in all, so p below 0.05 / 89 = 0.000562. **The data check passed:** 49 of 54 fit periods had 80 or more scored stocks; the first 5 lacked 140 days of history and were skipped.
+
+### Results
+
+<!-- begin:round25 -->
+| Idea | Setting | Beyond the market a year | Before costs | Newey-West t | Years up | Periods skipped | Qualifies? | Tested? |
+|---|---|---:|---:|---:|---:|---:|:---:|:---:|
+| 89. Lagged its companions | N = 10 | −4.4% | −0.9% | −0.61 | 2 of 5 | 5 of 54 | no | no |
+| 89. Lagged its companions | N = 20 | −4.3% | −0.8% | −0.71 | 2 of 5 | 5 of 54 | no | no |
+
+Fit years only (expiries July 2016 to December 2020), round 10's book: buy the N stock futures whose shares lagged their 20 most similar shares most over the last 20 trading days, sell the N that ran furthest ahead, in equal rupees, net of round 10's costs. A setting qualifies with a Newey-West t of at least 2, more than half its years up and at most 10% of periods skipped. No setting qualified, so no rule was run from 2021; the bar there would have been p below 0.05 / 89 = 0.000562.
+<!-- end:round25 -->
+
+[`results/round25/report.md`](results/round25/report.md) is written by [`scripts/round3/r25report.py`](scripts/round3/r25report.py) from the JSON files beside it.
+
+- **Laggards did not catch up.** Both settings lost 4.3% to 4.4% a year beyond the market on 2016 to 2020 expiries (t −0.61 and −0.71), up in 2 of 5 years, so nothing was tested from 2021.
+- **Before costs it was flat.** About −0.9% a year (`python r25.py gross`, [`results/round25/gross.json`](results/round25/gross.json), a description only), so the companion gap carried no signal on NSE stock futures and the monthly trading cost the rest.
+
 ---
 
 ## The core models on real AAPL
@@ -1688,7 +1716,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 259 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 262 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1720,6 +1748,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 22: the frozen rule taking round 21's beta for its own setting, and the bar of 86 tests.
 - Round 23: information discreteness for steady, jumpy and losing shares, the top-half filter, the closes it needs, no score looking past the month end, and the bar of 87 tests.
 - Round 24: the winners score as last month's return, and the bar of 88 tests.
+- Round 25: companions chosen by correlation, the gap to them, the priced days a share and a companion need, and the bar of 89 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1760,7 +1789,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 **Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
-**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing.
+**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1875,7 +1904,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 24)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 25)**
 
 - Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. *Journal of Finance* 61(1), 259-299.
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
@@ -1890,6 +1919,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Brock, W., Lakonishok, J. and LeBaron, B. (1992). Simple technical trading rules and the stochastic properties of stock returns. *Journal of Finance* 47(5), 1731-1764.
 - Carr, P. and Wu, L. (2009). Variance risk premiums. *Review of Financial Studies* 22(3), 1311-1341.
 - Chakrabarti, R. (2001). FII flows to India: nature and causes. *Money and Finance* (ICRA Bulletin) 2(7).
+- Chen, H., Chen, S., Chen, Z. and Li, F. (2019). Empirical investigation of an equity pairs trading strategy. *Management Science* 65(1), 370-389.
 - Cliff, M., Cooper, M. J. and Gulen, H. (2008). Return differences between trading and non-trading hours: like night and day. Working paper.
 - Cremers, M. and Weinbaum, D. (2010). Deviations from put-call parity and stock return predictability. *Journal of Financial and Quantitative Analysis* 45(2), 335-367.
 - Cross, F. (1973). The behavior of stock prices on Fridays and Mondays. *Financial Analysts Journal* 29(6), 67-69.

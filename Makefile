@@ -208,7 +208,8 @@ round24:          ## round 24: last month's 40 biggest winners among NSE shares,
 
 round25:          ## round 25: shares that lagged their usual companions on round 10's long-short stock-futures book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies (needs round10's data)
 	cd scripts/round3 && $(PY) r25.py check && $(PY) r25.py fit
-	cd scripts/round3 && $(PY) r25.py test
+	cd scripts/round3 && $(PY) r25.py gross && $(PY) r25.py test
+	cd scripts/round3 && $(PY) r25report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
