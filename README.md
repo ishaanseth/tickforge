@@ -21,11 +21,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **Thirteen ideas, one near miss.** Round 3 moved to daily returns since 1926 so rules could be tested on 27 unseen years. A residual industry momentum rule of my own earned 4.2% a year after costs on 2000 to 2026 (Sharpe 0.40, p = 0.026), which is not enough once 13 tries are allowed for; three published ideas did worse.
 - **The near miss did not hold up outside the US.** Run once, unchanged, on 21 non-US country markets from 1979 to 2025, the same rule earned 2.3% a year after costs (p = 0.11) and lost money from 2000 on, so it is dropped.
 - **Eighteen ideas, still no reliable edge.** Round 4 tuned four more ideas on Europe, Japan and Asia Pacific from 1990 to 2006 and tested three once on 2007 to 2026. Momentum held only after a three-year market rise came closest, at 3.5% a year after costs (Sharpe 0.46, p = 0.016), short of a bar that allows for 18 tries; its verdict turns on an assumed cost of holding momentum.
+- **On real funds it fails.** Run once on long IMTM, short EFA from 2015, with the funds' own fees in the prices, the same rule earned 1.4% a year (p = 0.27) and made money in 6 of 12 years. The real momentum fund did not cost more than assumed; the rule simply earned little after 2015.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (98 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (103 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -39,6 +40,8 @@ make data-intl    # non-US test: Kenneth French's 21 country market files (about
 make intl         # run round 3's rule 13 once on the country markets -> results/intl/
 make data-regions # round 4: daily factors for Europe, Japan, Asia Pacific and North America (about 3 MB)
 make round4       # round 4: tune four ideas on 1990-2006, test the frozen rules once on 2007 on -> results/round4/
+make data-funds   # fund test: daily IMTM and EFA prices from Yahoo Finance (about 1 MB)
+make fund         # run round 4's state-gated momentum once on the real funds -> results/fund/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -59,6 +62,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 3: daily data since 1926, 6,700 unseen days](#round-3-daily-data-since-1926-6700-unseen-days)
 - [The near miss outside the US: 21 country markets](#the-near-miss-outside-the-us-21-country-markets)
 - [Round 4: Europe, Japan and Asia Pacific, 20 unseen years](#round-4-europe-japan-and-asia-pacific-20-unseen-years)
+- [The closest rule on real funds](#the-closest-rule-on-real-funds)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -684,6 +688,34 @@ Returns are net of every cost in the plan; for time-series momentum they are wha
 - **The holding costs are assumptions.** They decide the verdict on state-gated momentum, and real costs for small caps in Asia Pacific are likely higher than assumed.
 - **These are factor portfolios, not funds.** A single momentum fund for each region would track French's factor only loosely, and its fee and tracking error would replace the assumed cost.
 
+## The closest rule on real funds
+
+Round 4's verdict on state-gated momentum turned on a guess: what it costs to hold the momentum factor. Real fund prices already include the fund's fees and its own trading, so the frozen rule (G 36, N 63) was run once on two iShares funds instead of French's factor: **long IMTM** (international momentum, from 2015) and **short EFA** (developed markets outside North America), in equal dollars. The plan, the code and its tests were committed before any prices were downloaded ([`docs/fund_test_plan.md`](docs/fund_test_plan.md), `68a0a98`).
+
+- **The rule:** hold the spread only when EFA has risen over the past 36 months, sized to 10% volatility from the past 63 days and capped at 2 times, rebalanced at each month end and held from the next day.
+- **Costs beyond the funds' fees:** 5 bps of each dollar traded in each fund and 0.25% a year to borrow EFA.
+- **Bar:** one test of one rule, so p below 0.05 with a positive mean and more than half the years up. It was also checked against round 4's 0.0028.
+
+### Result: it fails
+
+| Test months | Return a year | Volatility | Sharpe | Years up | Worst fall | p (one-sided) | Makes money? |
+|---|---:|---:|---:|---:|---:|---:|:---:|
+| May 2015 to Dec 2026 | 1.4% | 8.1% | 0.18 | 6 of 12 | −14% | 0.266 | no |
+
+![Growth of $1 in state-gated momentum on real funds and on French's factors](docs/figures/fund_test.png)
+
+- **Cost was not the problem.** Over the same 138 months, the fund version earned 2.1% a year and round 4's French-factor version, with its assumed 0.5% a month holding cost, earned 1.7%. The two move together only loosely (correlation 0.57), so the 0.4-point gap is a rough guide, not a measurement of cost.
+- **The rule earned little after 2015 either way.** It lost 0.3% a year from 2015 to 2019. Nearly all its gain came in 2020 (+24%) and 2024 (+15%), and it lost 10% in 2026, ending with $1 worth about $1.14.
+- **So state-gated momentum is dropped.** On French's factors it earned 5.7% a year in 2007 to 2014 and 1.7% from 2015, so its round 4 result came mostly from years that no fund covers.
+
+### What the fund test does not show
+
+- **It is not new out-of-sample evidence.** IMTM's years were already in round 4's test, so a pass would only have settled the cost.
+- **The pair is not French's factor.** IMTM holds only winners, includes Canada and is rebalanced twice a year; EFA excludes Canada. Shorting EFA is not the same as holding French's losers.
+- **The borrow and trading costs are assumptions,** though small next to the funds' own fees, which are measured.
+
+[`results/fund/fund_test.json`](results/fund/fund_test.json) holds every number above and the monthly returns, written by [`scripts/round3/fund.py`](scripts/round3/fund.py).
+
 ---
 
 ## The core models on real AAPL
@@ -820,7 +852,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 98 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 103 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -831,6 +863,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 3: reading the French library's files (zip or CSV, value-weighted block only), the holding engine's timing, trading costs and borrow fee, Newey-West t-statistics, the pass rule, and **no look-ahead**: changing returns after day $t$ changes no net return on or before $t$ for any round 3 idea.
 - The non-US test: reading French's country files (first table only, missing values), scaling K from 10 of 49, trading costs, and **no look-ahead**: changing returns after month $t$ leaves the weights chosen at $t$ unchanged.
 - Round 4: reading the regional factor files and keeping only common days, per-factor trading and holding costs, grid sizes, and **no look-ahead** for all four ideas, including a check that US-led timing never uses the US return of the decision day.
+- The fund test: reading Yahoo's chart files by exchange date, aligning the two funds, the gate switching off after a three-year fall, trading and borrow costs, and **no look-ahead**: changing prices after day $t$ changes no return on or before $t$.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -848,6 +881,8 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 **Country data (non-US test).** `make data-intl` downloads `F-F_International_Countries.zip` from the same library to `data/french/intl/`. Its md5 at download is in [`results/intl/countries_test.json`](results/intl/countries_test.json). It is not committed.
 
 **Regional factors (round 4).** `make data-regions` downloads the daily five factors and momentum factor for Europe, Japan, Asia Pacific ex Japan and North America from the same library to `data/french/regions/`. Their md5s at download are in [`results/round4/source_md5.json`](results/round4/source_md5.json). They are not committed.
+
+**Fund prices (fund test).** `make data-funds` downloads daily prices for IMTM and EFA from Yahoo Finance's chart service to `data/funds/`. The test uses the closes adjusted for dividends and splits. Their md5s at download are in [`results/fund/fund_test.json`](results/fund/fund_test.json). They are not committed.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
