@@ -40,3 +40,8 @@ This is one pre-registered test of one rule, so the bar is the usual one for a s
 - and the one-sided Newey-West p-value (6 lags) is below 0.05.
 
 The write-up will also say whether it clears round 3's stricter 0.0038. If the rule passes here, the US near miss and this test together are the case for it. If it fails, rule 13 is dropped, and nothing about it is changed and run again.
+
+## Changes after this commit
+
+1. **Citation only.** The plan cited Richards (1997) for momentum across country indices; that paper is about long-horizon reversals. The right reference is Chan, Hameed and Tong (2000). Nothing in the test changed.
+2. **What K came to.** Between 14 and 21 countries were eligible in each month, so K was 3 or 4, as the formula in the table gives.

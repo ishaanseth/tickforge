@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl notebooks clean
 
 all: build test
 
@@ -72,6 +72,12 @@ data-french:      ## round 3: daily returns since 1926 from Kenneth French's dat
 round3:           ## round 3: tune five daily ideas on 1926-1999, then run the frozen rules once on 2000 onwards
 	cd scripts/round3 && $(PY) ideas.py fit all && $(PY) freeze.py
 	cd scripts/round3 && $(PY) ideas.py test all && $(PY) r3report.py
+
+data-intl:        ## non-US test: Kenneth French's 21 country market files -> data/french/intl
+	mkdir -p data/french/intl && curl -fsSL -o data/french/intl/F-F_International_Countries.zip https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_International_Countries.zip
+
+intl:             ## run round 3's rule 13 once on the country markets -> results/intl/
+	$(PY) scripts/round3/intl.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py

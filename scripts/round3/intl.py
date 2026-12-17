@@ -135,6 +135,9 @@ def figure(months: np.ndarray, r: np.ndarray) -> None:
     ax.plot(t, np.cumprod(1.0 + r), color="#257de0", lw=2)
     ax.axhline(1.0, color="#9aa0a6", lw=0.8)
     ax.set_yscale("log")
+    ax.set_yticks([1.0, 1.5, 2.0, 3.0])
+    ax.set_yticklabels(["$1", "$1.50", "$2", "$3"])
+    ax.minorticks_off()
     ax.set_title("Rule 13 on 21 country markets: growth of $1 after costs", loc="left", fontsize=11)
     ax.set_ylabel("Value of $1 (log scale)")
     for side in ("top", "right"):

@@ -19,11 +19,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **No strategy tested here reliably makes money.** A queue-aware maker tuned on 30 Jul, checked on 30 Aug and frozen in a commit loses on five untouched days without a rebate. Only INTC at 10 µs latency ends ahead, by $323 with Nasdaq's top rebate tier, which is not significant across five days.
 - **Eight ideas, still no reliable edge.** Round 2 scanned every Nasdaq stock on 21 days, tuned five more ideas (auction imbalances, index lead-lag, intraday flow, late-day reversal) on 2019-20 and tested the two that qualified once on 13 days from 2021 to 2026. Both end ahead ($2,041 and $1,282), but each total comes from one day and neither is significant.
 - **Thirteen ideas, one near miss.** Round 3 moved to daily returns since 1926 so rules could be tested on 27 unseen years. A residual industry momentum rule of my own earned 4.2% a year after costs on 2000 to 2026 (Sharpe 0.40, p = 0.026), which is not enough once 13 tries are allowed for; three published ideas did worse.
+- **The near miss did not hold up outside the US.** Run once, unchanged, on 21 non-US country markets from 1979 to 2025, the same rule earned 2.3% a year after costs (p = 0.11) and lost money from 2000 on, so it is dropped.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (77 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (88 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -33,6 +34,8 @@ make scan         # round 2: every stock on 21 Nasdaq days through tf_scan (abou
 make round2       # round 2: tune eight ideas on 2019-20, test the frozen rules once -> results/round2/
 make data-french  # round 3: daily returns since 1926 from Kenneth French's data library (about 4 MB)
 make round3       # round 3: tune five daily ideas on 1926-1999, test the frozen rules once on 2000 on -> results/round3/
+make data-intl    # non-US test: Kenneth French's 21 country market files (about 2 MB)
+make intl         # run round 3's rule 13 once on the country markets -> results/intl/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -51,6 +54,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Can it make money? A pre-registered strategy test](#can-it-make-money-a-pre-registered-strategy-test)
 - [Round 2: more days, more ideas, the same test](#round-2-more-days-more-ideas-the-same-test)
 - [Round 3: daily data since 1926, 6,700 unseen days](#round-3-daily-data-since-1926-6700-unseen-days)
+- [The near miss outside the US: 21 country markets](#the-near-miss-outside-the-us-21-country-markets)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -591,6 +595,38 @@ Returns are net of every cost in the plan; for the volatility-managed market the
 - **The momentum factor's cost is an assumption,** and the risk-managed momentum result turns on it.
 - **The ideas are not independent of the test years.** The papers behind ideas 11 and 12 studied years that overlap the test; their results after each paper's sample are reported above and are worse. Idea 13 was designed with the 2009 momentum crash in mind, which is in the test years, so even its p = 0.026 overstates the evidence.
 
+## The near miss outside the US: 21 country markets
+
+Round 3's best rule, my residual momentum rule (idea 13), missed the bar only because 13 ideas had been tried. A market it had never seen is the cleanest second look, so it was run once, unchanged, on non-US data. The plan was committed before the rule touched that data ([`docs/intl_test_plan.md`](docs/intl_test_plan.md), commit `fb47bcb`), the code and its tests next (`108a845`), and the run came after.
+
+### What was tested
+
+Kenneth French publishes no industry portfolios outside the US, so the rule ranks **country markets** instead: the monthly value-weighted US-dollar return of 21 developed markets from his international files, from 1975 (or a country's first month) to December 2025. Momentum across country indices is a known effect (Chan, Hameed and Tong 2000; Asness, Moskowitz and Pedersen 2013), and like industries, country indices are broad baskets that futures and funds can trade.
+
+The country files are monthly, so three parts of the rule had to move from days to months, all fixed in the plan: each country's beta is taken over 36 months instead of 252 days, the 10% volatility target uses the book's past 12 months instead of 63 days, and the book holds the top and bottom 4 countries of 20 (10 of 49, scaled; 3 when only 14 or 15 countries are eligible). The 12-month formation that skips a month, monthly rebalancing and the round 3 costs (10 bps per dollar traded, 0.25% a year to borrow) are unchanged. Every month is unseen, because the rule was chosen on US data only. As a single pre-registered test, the bar is a one-sided p below 0.05, with money made in more than half the years.
+
+### Result: it fails
+
+| | Return a year | Volatility | Sharpe | p (one-sided) | Years up | Worst fall |
+|---|---|---|---|---|---|---|
+| Feb 1979 to Dec 2025, as planned | 2.3% | 12.1% | 0.19 | 0.11 | 24 of 47 | −51% |
+| The same at double cost | 0.8% | | | 0.35 | | |
+| 2000 to 2025 only (not part of the bar) | −0.5% | | −0.04 | 0.58 | 11 of 26 | |
+
+![Growth of $1 in rule 13 on 21 country markets](docs/figures/intl_test.png)
+
+[`results/intl/countries_test.json`](results/intl/countries_test.json) holds every monthly return and the summaries, written by [`scripts/round3/intl.py`](scripts/round3/intl.py).
+
+- **All of the gain came before 2000.** $1 grew to about $3 by 2000 (Sharpe 0.58 in the 1980s and 0.37 in the 1990s) and was worth about $2.12 at the end of 2025. Over 2000 to 2025, the years in which the US version earned 4.2% a year, the country version lost 0.5% a year.
+- **The two versions are related but not the same bet.** Their monthly returns over the shared years have a correlation of 0.38.
+- **Rule 13 is dropped.** The plan said that if it failed here, nothing about it would be changed and run again, and nothing has been.
+
+### What this test does not show
+
+- **Countries are not industries.** A failure here does not prove that residual industry momentum fails outside the US; that needs non-US industry data, which this project cannot reach.
+- **Monthly data changes the rule.** A 36-month beta and a 12-month volatility estimate react more slowly than the daily versions, which matters most in sharp rebounds like 2009.
+- **The returns are unhedged US dollars,** so currency moves are part of every country's return.
+
 ---
 
 ## The core models on real AAPL
@@ -727,7 +763,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 77 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 88 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -736,6 +772,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - The maker's record layout against C++, the SEC fee rate switching on its published dates, and P&L rising exactly with the rebate times volume.
 - `tf_scan` on a hand-built ITCH day: the stock directory, imbalance messages with the book 1 ms and 100 ms later, the cross with the book before it, and signed volume in the snapshots; round 2's fees, trade walk, qualifying rule and auction trade arithmetic.
 - Round 3: reading the French library's files (zip or CSV, value-weighted block only), the holding engine's timing, trading costs and borrow fee, Newey-West t-statistics, the pass rule, and **no look-ahead**: changing returns after day $t$ changes no net return on or before $t$ for any round 3 idea.
+- The non-US test: reading French's country files (first table only, missing values), scaling K from 10 of 49, trading costs, and **no look-ahead**: changing returns after month $t$ leaves the weights chosen at $t$ unchanged.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -749,6 +786,8 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 **Simulated data.** `SyntheticMarket` draws event times from the 6-d Hawkes process by Ogata thinning and turns each event into an order on a real `MatchingEngine`: limit orders improve the touch with probability 0.4 or join at a geometric depth, market orders have geometric size and sweep the book, cancels pick a resting order near the touch. All parameters are in `flow.py` and `core.py` and mirrored in `cpp/tests/test_helpers.hpp`; a seed fully determines the stream.
 
 **Daily data (round 3).** `make data-french` downloads three files from Kenneth French's data library: the daily Fama-French three factors, the momentum factor and the 49 industry portfolios. Their md5s at download are in [`results/round3/source_md5.json`](results/round3/source_md5.json); the library updates them monthly, so a later download will differ slightly. They are not committed.
+
+**Country data (non-US test).** `make data-intl` downloads `F-F_International_Countries.zip` from the same library to `data/french/intl/`. Its md5 at download is in [`results/intl/countries_test.json`](results/intl/countries_test.json). It is not committed.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -842,8 +881,11 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Alfonsi, A., Schied, A. and Slynko, A. (2012). Order book resilience, price manipulation, and the positive portfolio problem. *SIAM Journal on Financial Mathematics*.
 - Almgren, R. and Chriss, N. (2001). Optimal execution of portfolio transactions. *Journal of Risk*.
 - Avellaneda, M. and Stoikov, S. (2008). High-frequency trading in a limit order book. *Quantitative Finance*.
+- Asness, C. S., Moskowitz, T. J. and Pedersen, L. H. (2013). Value and momentum everywhere. *Journal of Finance* 68(3), 929-985.
 - Barroso, P. and Santa-Clara, P. (2015). Momentum has its moments. *Journal of Financial Economics* 116(1), 111-120.
 - Barzykin, A., Bergault, P., Guéant, O. and Lemmel, M. (2025). Optimal quoting under adverse selection and price reading. arXiv:2508.20225.
+- Blitz, D., Huij, J. and Martens, M. (2011). Residual momentum. *Journal of Empirical Finance* 18(3), 506-521.
+- Chan, K., Hameed, A. and Tong, W. (2000). Profitability of momentum strategies in the international equity markets. *Journal of Financial and Quantitative Analysis* 35(2), 153-172.
 - Cederburg, S., O'Doherty, M. S., Wang, F. and Yan, X. (2020). On the performance of volatility-managed portfolios. *Journal of Financial Economics* 138(1), 95-117.
 - Daniel, K. and Moskowitz, T. J. (2016). Momentum crashes. *Journal of Financial Economics* 122(2), 221-247.
 - Gao, L., Han, Y., Li, S. Z. and Zhou, G. (2018). Market intraday momentum. *Journal of Financial Economics* 129(2), 394-414.
