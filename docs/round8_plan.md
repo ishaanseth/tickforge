@@ -81,3 +81,16 @@ NSE's share price files before late 2010 have no ISIN column. On those days a st
 ## Second amendment before the fit (17 December 2026)
 
 Exchange-traded funds also trade in NSE's EQ series, and some of them, such as liquid funds, trade a great deal and barely move. They are not company shares, so a stock is eligible only if its ISIN starts with INE (an Indian company's shares), or, before ISINs appear in the files, if its symbol was never joined to an ISIN of another kind. This was found from one file's first rows, before any return was computed or any rule was run.
+
+## Third amendment before the fit (17 December 2026): splits and bonuses
+
+The plan assumed that NSE's previous close is adjusted on the day a stock goes ex for a split or bonus. The data check showed it is not. It found 3,089 daily moves beyond 40% (0.038% of stock days, against the plan's limit of 0.01%). In each of the 152 that fell on stocks in the universe, the file's previous close was simply the day before's close, and most were splits and bonuses (Titan in June 2011, SBI in November 2014, Infosys in December 2014 and June 2015). Splits and bonuses whose price ratio is within 40%, such as a 1-for-2 bonus, would have counted as real losses.
+
+So, before any rule is run:
+
+- **Splits and bonuses come from Yahoo Finance's split events** for every stock that is ever in the universe, looked up by its latest NSE symbol. The universe depends only on series, price counts and traded value, so it does not change with this adjustment.
+- **Each event is applied** on the trading day within 3 days of Yahoo's date where the day's close over the previous close is within 25% of the event's price ratio, by dividing that day's previous close by the ratio. Events that match no day are counted and left out.
+- **Moves beyond 40% that remain are still set to zero**, as planned.
+- **The check is rerun on the stock days a rule could hold** (stocks eligible at the previous month end): moves beyond 40% there must be under 0.01%. The share over all stocks is still reported. It also counts listing days, where the previous close is the issue price (about 600 of the 3,089), and thinly traded stocks outside the universe.
+
+If the rerun check fails, round 8 stops before the fit and says so.

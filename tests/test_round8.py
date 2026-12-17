@@ -206,3 +206,35 @@ def test_book_books_a_delisting_loss() -> None:
     assert bk.ret[15:20].tolist() == [0.0] * 5
     assert bk.ret[20] == pytest.approx(-0.30)
     assert bk.delisted == 1
+
+
+def test_parse_yahoo_split_events() -> None:
+    obj = {
+        "chart": {
+            "result": [
+                {
+                    "meta": {"gmtoffset": 19800},
+                    "events": {
+                        "splits": {
+                            "1": {"date": 1308800700, "numerator": 10, "denominator": 1},  # 23 Jun 2011, 09:15 IST
+                            "2": {"date": 1400000000, "numerator": 1, "denominator": 1},
+                        }
+                    },
+                }
+            ]
+        }
+    }
+    assert r8.parse_splits(obj) == [(20110623, 10.0)]
+    assert r8.parse_splits({"chart": {"result": None}}) == []
+
+
+def test_splits_adjust_the_previous_close_near_yahoos_date() -> None:
+    dates = np.array([20110620, 20110621, 20110622, 20110624, 20110627])
+    close = np.array([[4300.0], [4290.0], [4292.0], [440.0], [441.0]])
+    prev = np.array([[4280.0], [4300.0], [4290.0], [4292.0], [440.0]])
+    applied = r8.apply_splits(dates, close, prev, {"INE1": 0}, {"INE1": [(20110623, 10.0)], "INE2": [(1, 2.0)]})
+    assert applied == (1, 0)
+    assert prev[3, 0] == pytest.approx(429.2)
+    prev2 = np.array([[4280.0], [4300.0], [4290.0], [4292.0], [4300.0]])
+    close2 = np.array([[4300.0], [4290.0], [4292.0], [4301.0], [4310.0]])
+    assert r8.apply_splits(dates, close2, prev2, {"INE1": 0}, {"INE1": [(20110623, 10.0)]}) == (0, 1)

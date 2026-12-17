@@ -3,7 +3,7 @@
 Every rule holds an equal-weight basket of stocks, left to drift between monthly rebalances, and
 shorts Nifty futures of the same value. Signals use prices up to a month's last trading day t, the
 basket is bought at the close of day t + 1 and earns from day t + 2.
-Usage: python r8.py download | check | fit | freeze | test
+Usage: python r8.py download | splits | check | fit | freeze | test
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import warnings
 import zipfile
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
-from datetime import datetime
+from datetime import datetime, timezone
 from itertools import product
 from pathlib import Path
 from typing import Any
@@ -32,6 +32,9 @@ OUT8 = ROOT / "results" / "round8"
 OLD_URL = "https://nsearchives.nseindia.com/content/historical/EQUITIES/{y}/{mon}/cm{d}{mon}{y}bhav.csv.zip"
 NEW_URL = "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{ymd}_F_0000.csv.zip"
 MTO_URL = "https://nsearchives.nseindia.com/archives/equities/mto/MTO_{dmy}.DAT"
+SPLIT_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{t}?period1=0&period2={now}&interval=1mo&events=split"
+SPLIT_WINDOW = 3  # trading days either side of Yahoo's date
+SPLIT_MATCH = 0.25  # the day's close over previous close must be within 25% of the split's price ratio
 NEW_FROM = 20240708
 FIRST_DAY = 20071001
 
@@ -171,6 +174,10 @@ class Panel:
     expiry: np.ndarray  # indices of F&O expiry days
     cost_scale: float = 1.0
     big_moves: int = 0  # adjusted daily moves beyond MAX_DAY_MOVE before they were set to zero
+    big_at: np.ndarray = field(default_factory=lambda: np.zeros((0, 2), np.int64))  # (day, stock) of each
+    symbol: list[str] = field(default_factory=list)  # each stock's latest NSE symbol
+    splits_applied: int = 0
+    splits_unmatched: int = 0
     last_traded: np.ndarray = field(default_factory=lambda: np.zeros(0, np.int64))  # (stock,) last day with a price
 
     def __post_init__(self) -> None:
@@ -178,6 +185,60 @@ class Panel:
             ok = np.isfinite(self.close)
             idx = np.arange(len(self.dates))[:, None]
             self.last_traded = np.where(ok, idx, -1).max(axis=0) if ok.size else np.zeros(0, np.int64)
+
+
+def parse_splits(obj: dict[str, Any]) -> list[tuple[int, float]]:
+    """(YYYYMMDD in the exchange's time zone, shares after over shares before) from a Yahoo chart response."""
+    res = (obj.get("chart") or {}).get("result") or []
+    if not res:
+        return []
+    off = int(res[0].get("meta", {}).get("gmtoffset", 0))
+    out = []
+    for e in ((res[0].get("events") or {}).get("splits") or {}).values():
+        num, den = float(e["numerator"]), float(e["denominator"])
+        if num > 0 and den > 0 and num != den:
+            d = datetime.fromtimestamp(int(e["date"]) + off, tz=timezone.utc)
+            out.append((d.year * 10000 + d.month * 100 + d.day, num / den))
+    return sorted(out)
+
+
+def read_splits(data_dir: Path = DATA8) -> dict[str, list[tuple[int, float]]]:
+    out = {}
+    for f in sorted((data_dir / "splits").glob("*.json")):
+        try:
+            out[f.stem] = parse_splits(json.loads(f.read_text()))
+        except (KeyError, ValueError, TypeError):
+            out[f.stem] = []
+    return out
+
+
+def apply_splits(
+    dates: np.ndarray,
+    close: np.ndarray,
+    prev: np.ndarray,
+    col: dict[str, int],
+    splits: dict[str, list[tuple[int, float]]],
+) -> tuple[int, int]:
+    """Divide the previous close by the ratio on each split's ex-date, found near Yahoo's date. Changes prev."""
+    applied = unmatched = 0
+    for isin, events in splits.items():
+        j = col.get(isin)
+        if j is None:
+            continue
+        for d, ratio in events:
+            k = int(np.searchsorted(dates, d))
+            best = None
+            for i in range(max(k - SPLIT_WINDOW, 0), min(k + SPLIT_WINDOW + 1, len(dates))):
+                c, pv = close[i, j], prev[i, j]
+                near = best is None or abs(i - k) < abs(best - k)
+                if near and np.isfinite(c) and np.isfinite(pv) and abs(c / pv * ratio - 1.0) < SPLIT_MATCH:
+                    best = i
+            if best is None:
+                unmatched += 1
+            else:
+                prev[best, j] /= ratio
+                applied += 1
+    return applied, unmatched
 
 
 def clean_returns(close: np.ndarray, prev: np.ndarray) -> np.ndarray:
@@ -191,6 +252,7 @@ def assemble(
     days: Sequence[list[Row] | None],
     mtos: Sequence[dict[tuple[str, str], float] | None],
     nifty: Mkt,
+    splits: dict[str, list[tuple[int, float]]] | None = None,
 ) -> Panel:
     link: dict[str, str] = {}  # symbol -> its ISIN on the first day the files carry one
     for rows in days:
@@ -210,15 +272,18 @@ def assemble(
     eq = np.zeros((n, m), bool)
     deliv = np.full((n, m), np.nan, np.float32)
     have = np.array([rows is not None for rows in days])
+    symbol = [""] * m
     for i, rows in enumerate(days):
         mto = mtos[i]
         for r in rows or []:
             j = col[key(r)]
             close[i, j], prev[i, j], value[i, j], eq[i, j] = r.close, r.prev, r.value, r.series == "EQ"
+            symbol[j] = r.symbol
             if mto is not None and (r.symbol, r.series) in mto:
                 deliv[i, j] = mto[(r.symbol, r.series)]
+    applied, unmatched = apply_splits(dates, close, prev, col, splits or {})
     with np.errstate(invalid="ignore"):
-        big = int((np.abs(close / prev - 1.0) > MAX_DAY_MOVE).sum())
+        big_at = np.argwhere(np.abs(close / prev - 1.0) > MAX_DAY_MOVE)
     ret = clean_returns(close, prev).astype(np.float32)
     pos = np.searchsorted(nifty.dates, dates)
     if not np.array_equal(nifty.dates[pos], dates):
@@ -236,7 +301,11 @@ def assemble(
         np.nan_to_num(market(nifty)[pos]),
         np.nan_to_num(nifty.rc[pos]),
         exp,
-        big_moves=big,
+        big_moves=len(big_at),
+        big_at=big_at,
+        symbol=symbol,
+        splits_applied=applied,
+        splits_unmatched=unmatched,
     )
 
 
@@ -264,9 +333,19 @@ def load(data_dir: Path = DATA8) -> Panel:
             z["nifty_rc"],
             z["expiry"],
             big_moves=int(z["big_moves"]),
+            big_at=z["big_at"],
+            symbol=[str(x) for x in z["symbol"]],
+            splits_applied=int(z["splits_applied"]),
+            splits_unmatched=int(z["splits_unmatched"]),
         )
     dates = calendar(nifty)
-    p = assemble(dates, [read_cm(int(d), data_dir) for d in dates], [read_mto(int(d), data_dir) for d in dates], nifty)
+    p = assemble(
+        dates,
+        [read_cm(int(d), data_dir) for d in dates],
+        [read_mto(int(d), data_dir) for d in dates],
+        nifty,
+        read_splits(data_dir),
+    )
     np.savez(
         cache,
         dates=p.dates,
@@ -281,6 +360,10 @@ def load(data_dir: Path = DATA8) -> Panel:
         nifty_rc=p.nifty_rc,
         expiry=p.expiry,
         big_moves=np.array(p.big_moves),
+        big_at=p.big_at,
+        symbol=np.array(p.symbol),
+        splits_applied=np.array(p.splits_applied),
+        splits_unmatched=np.array(p.splits_unmatched),
     )
     return p
 
@@ -579,25 +662,72 @@ def test8(name: str, rule: dict[str, Any], p: Panel, s: Signals) -> dict[str, An
     }
 
 
-def check(p: Panel) -> dict[str, Any]:
+def universe_days(p: Panel, s: Signals) -> np.ndarray:
+    """(day, stock) True where the stock was eligible at the previous month end, so a rule could hold it."""
+    out = np.zeros(p.close.shape, bool)
+    ends = [*s.me.tolist(), len(p.dates) - 1]
+    for k, t in enumerate(s.me):
+        el = s.elig[int(t)]
+        if len(el):
+            out[int(t) + 1 : ends[k + 1] + 1, el] = True
+    return out
+
+
+def check(p: Panel, s: Signals) -> dict[str, Any]:
     """Data checks run before the fit; no rule is run."""
-    raw = p.close[1:] / np.where(np.isfinite(p.close[:-1]), p.close[:-1], np.nan)  # day to day, unadjusted
-    with np.errstate(invalid="ignore"):
-        rawbig = int((np.abs(raw - 1.0) > MAX_DAY_MOVE).sum())
     stock_days = int(np.isfinite(p.close).sum())
-    share = p.big_moves / stock_days if stock_days else 1.0
+    univ = universe_days(p, s) & np.isfinite(p.close)
+    big_univ = int(univ[p.big_at[:, 0], p.big_at[:, 1]].sum()) if len(p.big_at) else 0
+    share = big_univ / max(int(univ.sum()), 1)
     return {
         "days": len(p.dates),
         "days_without_share_file": int((~p.have).sum()),
         "days_without_delivery_file": int((~np.isfinite(p.deliv).any(axis=1)).sum()),
         "stocks": len(p.isin),
         "stock_days": stock_days,
-        "adjusted_moves_over_40pct": p.big_moves,
-        "share_adjusted_over_40pct": share,
+        "splits_applied": p.splits_applied,
+        "splits_unmatched": p.splits_unmatched,
+        "adjusted_moves_over_40pct_all_stocks": p.big_moves,
+        "share_all_stocks": p.big_moves / stock_days if stock_days else None,
+        "universe_stock_days": int(univ.sum()),
+        "adjusted_moves_over_40pct_in_universe": big_univ,
+        "share_in_universe": share,
         "plan_limit": 0.0001,
         "passes_plan_check": bool(share < 0.0001),
-        "unadjusted_close_to_close_over_40pct": rawbig,
     }
+
+
+def ever_eligible(s: Signals) -> np.ndarray:
+    out: np.ndarray = np.unique(np.concatenate([e for e in s.elig.values() if len(e)] or [np.zeros(0, np.int64)]))
+    return out
+
+
+def download_splits(p: Panel, s: Signals, data_dir: Path = DATA8) -> None:
+    """Yahoo's split and bonus events for every stock ever in the universe, by its latest NSE symbol."""
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    (data_dir / "splits").mkdir(parents=True, exist_ok=True)
+    now = int(time.time())
+    missing = []
+    for j in ever_eligible(s):
+        isin, sym = p.isin[int(j)], p.symbol[int(j)]
+        path = data_dir / "splits" / f"{isin}.json"
+        if path.exists():
+            continue
+        url = SPLIT_URL.format(t=urllib.parse.quote(sym + ".NS"), now=now)
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})  # noqa: S310
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:  # noqa: S310
+                path.write_bytes(resp.read())
+        except (urllib.error.URLError, TimeoutError):
+            missing.append(f"{isin} {sym}")
+        time.sleep(0.3)
+    files = sorted((data_dir / "splits").glob("*.json"))
+    md5 = {f.name: hashlib.md5(f.read_bytes()).hexdigest() for f in files}  # noqa: S324
+    save(OUT8 / "splits_md5.json", {"files": md5, "missing": missing})
+    print("split files", len(md5), "missing", len(missing))
 
 
 def download(nifty: Mkt, data_dir: Path = DATA8) -> None:
@@ -657,12 +787,16 @@ def main(stage: str) -> None:
         download(build("nifty"))
         return
     p = load()
+    s = signals(p)
+    if stage == "splits":
+        download_splits(p, s)
+        (DATA8 / "panel.npz").unlink(missing_ok=True)  # rebuild with the splits applied
+        return
     if stage == "check":
-        out = check(p)
+        out = check(p, s)
         save(OUT8 / "data_check.json", out)
         print(json.dumps(out, indent=1))
         return
-    s = signals(p)
     if stage == "fit":
         for name in IDEAS8:
             out = fit8(name, p, s)
