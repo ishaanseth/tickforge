@@ -28,12 +28,15 @@ BASE_DAYS = 120
 PRICED = 0.8
 
 
-def value_by_symbol(days: np.ndarray, fno: set[str]) -> dict[str, np.ndarray]:
-    """Rupees traded in each futures symbol's share on each day, NaN where the share had no price that day.
-    Shares are matched by the symbol each carries in that day's share file, as round 10 matched returns."""
+def value_by_symbol(
+    days: np.ndarray, fno: set[str], field: str = "value", cache_name: str = "value19.pkl"
+) -> dict[str, np.ndarray]:
+    """Rupees traded (or another of round 8's panel fields) in each futures symbol's share on each day, NaN where
+    the share had no price that day. Shares are matched by the symbol each carries in that day's share file, as
+    round 10 matched returns."""
     import r8
 
-    cache = DATA9 / "value19.pkl"
+    cache = DATA9 / cache_name
     if cache.exists():
         out: dict[str, np.ndarray] = pickle.loads(cache.read_bytes())  # noqa: S301 - written by this script
         return out
@@ -68,7 +71,7 @@ def value_by_symbol(days: np.ndarray, fno: set[str]) -> dict[str, np.ndarray]:
             if r.symbol in out and r.series in r8.SERIES:
                 j = col.get(root(base(r)), -1)
                 if j >= 0 and math.isfinite(float(panel.close[k, j])):
-                    out[r.symbol][i] = float(panel.value[k, j])
+                    out[r.symbol][i] = float(getattr(panel, field)[k, j])
     cache.write_bytes(pickle.dumps(out))
     return out
 
