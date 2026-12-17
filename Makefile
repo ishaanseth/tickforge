@@ -184,6 +184,7 @@ round19:          ## round 19: round 18's volume ratio on round 10's long-short 
 round20:          ## round 20: sell the 20 most neglected stock futures against Nifty futures, one fixed rule, run once on 2021 onwards (needs make round19)
 	cd scripts/round3 && $(PY) r20.py fit
 	cd scripts/round3 && $(PY) r20.py test
+	cd scripts/round3 && $(PY) r20report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
