@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 notebooks clean
 
 all: build test
 
@@ -105,6 +105,13 @@ data-india6:      ## round 6: daily NSE sector indices, Nifty Midcap 50, Nifty N
 round6:           ## round 6: tune eight sector and size ideas on 2011-2018, then run the frozen rules once on 2019 onwards
 	cd scripts/round3 && $(PY) r6.py fit && $(PY) r6.py freeze
 	cd scripts/round3 && $(PY) r6.py test
+
+data-nseopt:      ## round 7: NSE F&O bhavcopy files for each rule's entry days -> data/nseopt (needs round 5's data)
+	cd scripts/round3 && $(PY) r7.py download
+
+round7:           ## round 7: tune six option-selling ideas on 2009-2016 expiries, then run the frozen rules once on 2017 onwards
+	cd scripts/round3 && $(PY) r7.py fit && $(PY) r7.py freeze
+	cd scripts/round3 && $(PY) r7.py test
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
