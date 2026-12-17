@@ -27,11 +27,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **Selling Nifty options: six more ideas, none passes, one comes close.** Round 7 used NSE's own daily option prices. Selling the monthly at-the-money straddle and hedging its direction daily with Nifty futures earned 2.9% a year of notional beyond the market on 2017 to 2026 (p = 0.012, 7 of 10 years up), short of the bar of 0.00106 that 47 tests set.
 - **Picking Indian stocks: six more ideas, none passes.** Round 8 bought baskets of the 200 most traded NSE shares against a short Nifty future, using NSE's daily share and delivery files. A first run showed low volatility passing, but the hedge had counted futures carry as gain; corrected, it earned 1.7% a year beyond the market on 2017 to 2026 (p = 0.16) against a bar of 0.00094 that 53 tests set.
 - **The closest rule, on new Indian options: four more tests, none passes.** Round 9 ran round 7's frozen hedged straddle, with no fit and no changes, on Bank Nifty's monthly options and on Bank Nifty and Nifty weekly options. Nifty weekly came closest of any rule in nine rounds: 3.4% a year of notional from 2019 to 2026 (p = 0.0033), up in all 8 years, short of a bar of 0.00088 that 57 tests set. At twice the costs it kept 0.4% a year, so the edge is about the size of the costs.
+- **What India's stock futures and options say: five more ideas, none passes.** Round 10 traded long-short books of stock futures, ranked each month by signals from NSE's own stock option and futures prices. Only the call-put volatility spread qualified on 2016 to 2020 (7.6% a year beyond the market); on 2021 to 2026 it lost 0.9% a year (p = 0.58). The traders' "long build-up" open-interest rule lost 22.5% a year on the fit years, and both directions of the calendar spread and the put-call ratio lost about what their costs take.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (186 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (198 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -57,6 +58,7 @@ make data-nsecm   # round 8: NSE daily share and delivery files since Oct 2007 f
 make round8       # round 8: tune six stock-picking ideas on 2009-2016, test the frozen rules once on 2017 on -> results/round8/
 make data-nsefo   # round 9: NSE F&O bhavcopy files for every trading day since May 2016, from nsearchives.nseindia.com (needs round 5's data)
 make round9       # round 9: check the data and reproduce round 7, then run round 7's frozen hedged straddle once on four new option series -> results/round9/
+make round10      # round 10: read stock futures and options from round 9's files, check them, tune five ideas on 2016-2020 expiries, then run the frozen rules once on 2021 onwards -> results/round10/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -83,6 +85,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 7: selling Nifty options](#round-7-selling-nifty-options)
 - [Round 8: picking Indian stocks](#round-8-picking-indian-stocks)
 - [Round 9: the hedged straddle on Bank Nifty and weekly options](#round-9-the-hedged-straddle-on-bank-nifty-and-weekly-options)
+- [Round 10: what India's stock futures and options say about the shares](#round-10-what-indias-stock-futures-and-options-say-about-the-shares)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -975,6 +978,53 @@ Returns are per rupee of index notional, summed over the contracts that expire i
 
 ---
 
+## Round 10: what India's stock futures and options say about the shares
+
+Round 10 asked whether India's derivatives market knows something about a stock before its share price moves. In the US, stocks whose calls are dear relative to their puts beat those whose puts are dear (Cremers and Weinbaum 2010), and stocks with a steep put skew do worse (Xing, Zhang and Zhao 2010). India has one of the world's busiest single-stock futures and options markets, and its trading desks follow two rules of their own: buy a "long build-up" (price and open interest rising together) and read a high put-call ratio as bullish. Round 10 tested all four, and one idea of mine, on round 9's daily F&O files, which had never been parsed for stocks. The plan was committed first ([`docs/round10_plan.md`](docs/round10_plan.md), `9048bd0`), then the code and its tests (`149a7d1`), one amendment before the fit (`d457a3d`), the data check (`97bb11a`) and the fit (`14b668e`). The test was run once (`da106d7`).
+
+### The protocol
+
+- **The book:** on each monthly expiry day, rank every stock with a future by the idea's signal, then at the next day's close buy the top N stock futures and sell the bottom N, equal rupees in each, and hold to the next expiry. Returns are per rupee of the long side. Trading futures makes the short side real: India allows no overnight short sale of shares, but a short future is ordinary.
+- **Five ideas, 16 grid points:** the call-put volatility spread (N 10 or 20), the put skew (N), open-interest build-up over 5 or 20 days (N), the gap between next month's and this month's future (direction, N), and the put-call ratio (direction, N). Implied volatilities use Black-76 with the same-expiry future as the forward.
+- **Costs at 2026 rates:** round 5's futures charges, and slippage of 0.05% each way on stock futures, five times Nifty's. Every position is bought and sold every month.
+- **Corporate actions:** where a future's daily move differs from the share's split-adjusted move (round 8) by more than 5 points, the share's move is used. 345 such days were replaced.
+- **Fit on July 2016 to December 2020 expiries** (54 months): a point qualifies with a Newey-West t of at least 2, more than half its years up and at most 10% of months skipped. **Test once on January 2021 to November 2026** (71 months). **Bar:** 62 tests in all, so p below 0.05 / 62 = 0.000806, a positive mean and more than half the calendar years up, beyond the frozen beta times Nifty futures.
+- **One amendment before the fit.** The first data check failed: 6.0% of held position-days had no share return to check against, above the 5% limit, because renamed stocks (TATAMOTORS, MCDOWELL-N, CADILAHC and others) were matched by their latest symbol. The fix matches each day's symbol to that day's share file, as round 8 does. After it, every position-day was matched.
+
+### Results
+
+<!-- begin:round10 -->
+| Idea | Grid points | Qualify on 2016-2020 | Fit Sharpe | Test return a year | Test Sharpe | Test years up | p (one-sided) | Makes money? |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| 58. Call-put volatility spread | 2 | 1 | 0.69 | −0.9% | −0.10 | 2 of 6 | 0.579 | no |
+| 59. Put skew | 2 | 0 | not tested | | | | | no |
+| 60. Open-interest build-up (desk rule) | 4 | 0 | not tested | | | | | no |
+| 61. Futures calendar spread (mine) | 4 | 0 | not tested | | | | | no |
+| 62. Put-call ratio (desk rule) | 4 | 0 | not tested | | | | | no |
+
+Returns are one per monthly expiry, per rupee of the long side of a long-short book in stock futures, net of every cost in the plan, and are what each rule earns beyond its frozen beta times Nifty futures. The bar is a positive mean, more than half the test years up and p below 0.05 / 62 = 0.000806.
+
+- Call-put volatility spread: in 2021 to 2023 1.4%, from 2024 −3.3%, at twice the costs −4.8%, long side against the market 3.4%, with no market adjustment −0.8%, short side against the market −4.2%.
+<!-- end:round10 -->
+
+![Growth of 1 per rupee of the long side for the tested round 10 rule](docs/figures/round10_test.png)
+
+[`results/round10/report.md`](results/round10/report.md) is written by [`scripts/round3/r10report.py`](scripts/round3/r10report.py) from the JSON files beside it.
+
+- **The US option signal did not carry over.** The call-put volatility spread earned 7.6% a year beyond the market on 2016 to 2020 with 4 of 5 years up, just enough to qualify. On 2021 to 2026 it lost 0.9% a year (p = 0.58) and made money in 2 of 6 years. Taken alone, its long side earned 3.4% a year against the market and its short side lost 4.2%.
+- **The put skew had no edge** even on the fit years: 1.8% a year at N = 10 (t = 0.23) and −3.4% at N = 20.
+- **The traders' long build-up rule lost heavily.** Buying the stocks whose price and open interest rose most over 5 days, and selling those whose price fell most as open interest rose, lost 22.5% a year on 2016 to 2020 and was down in all 5 years. On these years the move it chased reversed within the month.
+- **The calendar spread and the put-call ratio lost in both directions,** by 2% to 6% a year, which is about what a monthly long-short book of stock futures pays in costs. Neither signal tells the good stocks from the bad.
+
+### What round 10 does not show
+
+- **Closing prices are not fills.** Stock futures beyond the largest names trade thinly, so 0.05% slippage each way may be too low.
+- **Returns per rupee of the long side, not of margin.** A long-short book of stock futures needs margin on both sides, roughly 15% to 25% of each side's notional.
+- **Black-76 is used undiscounted,** with calendar days to expiry; at one month this barely moves the implied volatilities.
+- **One fit window of four and a half years.** The rules were tuned on 54 months, and a different window might have frozen a different point.
+
+---
+
 ## The core models on real AAPL
 
 Source: `python scripts/make_figures.py --source real --symbol AAPL` on 30 Jul 2019; every number is in [`results/real/aapl.json`](results/real/aapl.json). Notebooks 01 and 02 run the same code with more detail.
@@ -1109,7 +1159,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 186 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 198 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1126,6 +1176,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 7: reading both NSE bhavcopy formats, picking the monthly contract among weeklies, straddle and strangle strikes, every option charge, implied volatility, a delta hedge that earns nothing when the price never moves, and returns that use only the entry day's prices and the expiry close.
 - Round 8: reading NSE's share files with and without ISINs and its delivery files, Yahoo's split events applied near their date, a new ISIN after a split continuing the same stock, the universe's history and traded-value rules, ETFs left out, ties broken by ISIN, momentum skipping the latest month, a drifting basket, the delisting loss, a hedge that never counts futures carry as gain, and **no look-ahead** for every grid point of all six ideas.
 - Round 9: reading Nifty and Bank Nifty options from both bhavcopy formats, expiries counted only if they traded on their own day, the monthly contract listed on the entry day, a weekly re-dated for a holiday, weekly periods that skip long gaps, a hedge and straddle that match round 7's exactly, a missing close skipping its period, Bank Nifty's lot size, and weekly returns added up within a month.
+- Round 10: reading stock futures and options from both bhavcopy formats, expiries and periods, a corporate action replaced by the share's move and an unmatched jump zeroed, implied volatility round trips, each signal's direction, ties and thin months in the long-short book, costs on every buy and sale, no look-ahead, and matching futures to shares by each day's symbol.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1155,6 +1206,8 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 **NSE share and delivery files (round 8).** `make data-nsecm` downloads NSE's daily cash-market bhavcopy (old format to July 2024, NSE's new format after) and its daily delivery file (MTO) for every trading day from October 2007 to `data/nsecm/`, 9,424 files, then split and bonus events for every stock that is ever in the universe from Yahoo Finance's chart service. Their md5s are in [`results/round8/source_md5.json`](results/round8/source_md5.json) and [`results/round8/splits_md5.json`](results/round8/splits_md5.json). They are not committed.
 
 **NSE F&O files (round 9).** `make data-nsefo` downloads NSE's daily F&O bhavcopy for every trading day from 1 May 2016 to 16 Dec 2026 to `data/nsefo/`, reusing round 7's files where they exist: 2,620 days, one missing (30 Mar 2021). Only traded Nifty and Bank Nifty index options with a positive close are used. Their md5s are in [`results/round9/source_md5.json`](results/round9/source_md5.json). They are not committed.
+
+**Stock futures and options (round 10).** Round 10 downloads nothing new. `make round10` reads every stock future, and the stock options on each monthly expiry day, from round 9's F&O files, and uses round 8's share files to check futures moves. It caches them in `data/nsefo/stocks.pkl` and `data/nsefo/cash10.pkl`, which are not committed.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1268,7 +1321,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 9)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 10)**
 
 - Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. *Journal of Finance* 61(1), 259-299.
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
@@ -1281,6 +1334,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Brock, W., Lakonishok, J. and LeBaron, B. (1992). Simple technical trading rules and the stochastic properties of stock returns. *Journal of Finance* 47(5), 1731-1764.
 - Carr, P. and Wu, L. (2009). Variance risk premiums. *Review of Financial Studies* 22(3), 1311-1341.
 - Cliff, M., Cooper, M. J. and Gulen, H. (2008). Return differences between trading and non-trading hours: like night and day. Working paper.
+- Cremers, M. and Weinbaum, D. (2010). Deviations from put-call parity and stock return predictability. *Journal of Financial and Quantitative Analysis* 45(2), 335-367.
 - Cross, F. (1973). The behavior of stock prices on Fridays and Mondays. *Financial Analysts Journal* 29(6), 67-69.
 - George, T. J. and Hwang, C.-Y. (2004). The 52-week high and momentum investing. *Journal of Finance* 59(5), 2145-2176.
 - Heston, S. L. and Sadka, R. (2008). Seasonality in the cross-section of stock returns. *Journal of Financial Economics* 87(2), 418-445.
@@ -1294,6 +1348,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Shumway, T. (1997). The delisting bias in CRSP data. *Journal of Finance* 52(1), 327-340.
 - Stoll, H. R. and Whaley, R. E. (1987). Program trading and expiration-day effects. *Financial Analysts Journal* 43(2), 16-28.
 - Vipul (2005). Futures and options expiration-day effects: the Indian evidence. *Journal of Futures Markets* 25(11), 1045-1065.
+- Xing, Y., Zhang, X. and Zhao, R. (2010). What does the individual option volatility smirk tell us about future equity returns? *Journal of Financial and Quantitative Analysis* 45(3), 641-662.
 
 **Forecasting**
 

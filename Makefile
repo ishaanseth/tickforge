@@ -131,6 +131,7 @@ round9:           ## round 9: check the data and that round 7's rule is reproduc
 round10:          ## round 10: read stock futures and options from round 9's files, check them, tune five ideas on 2016-2020 expiries, then run the frozen rules once on 2021 onwards (needs make data-nsefo and make data-nsecm)
 	cd scripts/round3 && $(PY) r10.py parse && $(PY) r10.py check && $(PY) r10.py fit
 	cd scripts/round3 && $(PY) r10.py test
+	cd scripts/round3 && $(PY) r10report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
