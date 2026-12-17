@@ -1,0 +1,32 @@
+{
+ "facmom": {
+  "L": 1,
+  "beta": null,
+  "fit_sharpe": 0.8255829310685033,
+  "mode": "long",
+  "params": [
+   "L",
+   "mode"
+  ]
+ },
+ "gated": {
+  "G": 36,
+  "N": 63,
+  "beta": null,
+  "fit_sharpe": 0.6993800737399835,
+  "params": [
+   "G",
+   "N"
+  ]
+ },
+ "tsmom": {
+  "L": 12,
+  "N": 63,
+  "beta": 0.08909789813078044,
+  "fit_sharpe": 0.8252055566976848,
+  "params": [
+   "L",
+   "N"
+  ]
+ }
+}

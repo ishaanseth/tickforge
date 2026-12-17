@@ -53,3 +53,7 @@ Exactly as in round 3. Daily net returns are compounded to months. A grid point 
 
 - Ideas 15 and 16 come from papers whose authors saw data that overlaps these test years: time-series momentum's sample ends in 2009, and the factor momentum papers appeared from 2019. Their results will be shown again from 2010 and from 2019, as a check that does not change the verdict. Idea 17's paper ends in 1995, before the test.
 - French's regional factors are built from large and small stocks alike, so the trading costs above may be too low for small caps in Asia Pacific.
+
+## Changes after this commit
+
+1. **Data range.** Downloaded 17 Dec 2026. The daily momentum files start on 1 Nov 1990, so the common days run from 1 Nov 1990 to 30 Oct 2026; the fit years start there rather than in July. Nothing else changed.
