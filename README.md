@@ -6,6 +6,10 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 
 **Every number and figure below was produced by the scripts in this repo.** The real-data results use the full-day Nasdaq ITCH files for 30 Jul 2019 (used to fit) and 30 Aug 2019 (held out) for AAPL, MSFT, INTC and CSCO. Tables between `<!-- begin -->` / `<!-- end -->` markers are written by [`scripts/report_tables.py`](scripts/report_tables.py) from [`results/real/studies.json`](results/real/studies.json), and the strategy table by [`scripts/strategy_report.py`](scripts/strategy_report.py); nothing is typed in by hand. A separate, clearly labelled section uses the documented Hawkes-driven simulator as a test bed.
 
+### Status: paused until 1 January 2027
+
+The strategy search is paused after round 30: 94 ideas, none passed the luck bar, and GitHub Actions is blocked until the account has minutes again. [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for rounds 31 to 37, with the data each needs.
+
 ### What the real data says
 
 - **The book is exact.** 8.35 million messages over 8 symbol-days replay with zero invariant violations and every share conserved.
