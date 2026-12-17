@@ -3,7 +3,7 @@
 Round 10's monthly long-short book of stock futures, scored by round 18's volume ratio: each share's
 average rupees traded on NSE's cash market over the last 20 days against the 120 days before.
 
-Usage: python r19.py check | fit | test
+Usage: python r19.py check | fit | diag | test
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from typing import Any
 
 import numpy as np
 import r10
-from r3common import ROOT, Point, save
+from r3common import ROOT, Point, save, summarise
 from r9 import DATA9
 from r10 import FIT10, MAX_SKIP_FIT, MIN_MULT, Ctx10, Here, Idea10, Moves, Period10, grid
 
@@ -119,6 +119,17 @@ def main(stage: str) -> None:
             print(r["n"], round(r["ann_return"], 4), round(r["t_nw"], 2), r["years_up"], r["years"],
                   round(r["beta"], 2), r["skipped"])  # fmt: skip
         print("frozen", frozen)
+    elif stage == "diag":  # each side of the book on the fit years, a description only
+        fit_ps = [p for p in ps if FIT10[0] <= p.month <= FIT10[1]]
+        rows = []
+        for q in ideas["volume_ratio"].grid:
+            r = r10.run10(c, fit_ps, moves, ideas["volume_ratio"], q)
+            k = r.net != 0
+            rows.append({**q, "long_less_market": summarise(r.months[k], (r.long - r.mkt)[k])["ann_return"],
+                         "short_plus_market": summarise(r.months[k], (r.short + r.mkt)[k])["ann_return"],
+                         "book_raw": summarise(r.months[k], r.net[k])["ann_return"]})  # fmt: skip
+        save(OUT19 / "sides.json", rows)
+        print(json.dumps(rows, indent=1))
     elif stage == "test":
         rule = json.loads((OUT19 / "frozen.json").read_text())["volume_ratio"]
         if rule is None:
