@@ -1,0 +1,21 @@
+{
+ "coverage_at_n10": {
+  "against_beta": {
+   "median_stocks": 175.0,
+   "min_stocks": 0,
+   "share_below_40": 0.07407407407407407
+  },
+  "lottery": {
+   "median_stocks": 175.0,
+   "min_stocks": 135,
+   "share_below_40": 0.0
+  },
+  "steady": {
+   "median_stocks": 175.0,
+   "min_stocks": 0,
+   "share_below_40": 0.07407407407407407
+  }
+ },
+ "fit_periods": 54,
+ "passes_plan_check": true
+}
