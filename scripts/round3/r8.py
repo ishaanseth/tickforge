@@ -302,12 +302,18 @@ class Signals:
     index: np.ndarray  # (day, stock) adjusted price index, 1 at the start
     nprice: np.ndarray  # (day + 1, stock) cumulative count of days with a close
     elig: dict[int, np.ndarray]  # month end -> eligible stock indices
+    shares: np.ndarray = field(default_factory=lambda: np.zeros(0, bool))  # company shares, not ETFs or funds
+
+
+def is_share(key: str) -> bool:
+    """Indian company shares have ISINs starting INE; funds and ETFs (INF) trade in the EQ series too."""
+    return key.startswith(("INE", "SYM:"))
 
 
 def signals(p: Panel) -> Signals:
     index = np.cumprod(1.0 + np.nan_to_num(p.ret.astype(np.float64)), axis=0)
     nprice = np.vstack([np.zeros((1, len(p.isin)), np.int32), np.cumsum(np.isfinite(p.close), axis=0, dtype=np.int32)])
-    s = Signals(month_ends(p), index, nprice, {})
+    s = Signals(month_ends(p), index, nprice, {}, np.array([is_share(k) for k in p.isin], bool))
     for t in s.me:
         s.elig[int(t)] = eligible(p, s, int(t))
     return s
@@ -322,7 +328,7 @@ def count(s: Signals, t: int, days: int) -> np.ndarray:
 def eligible(p: Panel, s: Signals, t: int) -> np.ndarray:
     if t + 1 < HISTORY:
         return np.zeros(0, np.int64)
-    ok = p.eq[t] & (count(s, t, HISTORY) >= MIN_HISTORY)
+    ok = p.eq[t] & s.shares & (count(s, t, HISTORY) >= MIN_HISTORY)
     cand = np.flatnonzero(ok)
     if len(cand) == 0:
         return cand

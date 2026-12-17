@@ -126,6 +126,8 @@ def test_universe_needs_history_and_ranks_by_traded_value(monkeypatch: pytest.Mo
     s = r8.signals(p)
     t = int(s.me[-1])
     assert r8.eligible(p, s, t).tolist() == [1, 2]
+    p.isin[1] = "INF000A01011"  # an exchange-traded fund, not a company's shares
+    assert r8.eligible(p, r8.signals(p), t).tolist() == [0, 2]
 
 
 def test_pick_breaks_ties_by_isin() -> None:

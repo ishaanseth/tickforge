@@ -77,3 +77,7 @@ For each idea: the grid, the frozen point and its fit numbers. For each tested r
 ## Amendment before the fit (17 December 2026)
 
 NSE's share price files before late 2010 have no ISIN column. On those days a stock is followed by its symbol and joined to the ISIN that symbol carries on the first day the files have one. A stock that changed its symbol before then appears as two stocks, each with a shorter history, which the 230-day rule keeps out of the universe until it has enough prices. This was found from the files' column headers, before any return was computed or any rule was run.
+
+## Second amendment before the fit (17 December 2026)
+
+Exchange-traded funds also trade in NSE's EQ series, and some of them, such as liquid funds, trade a great deal and barely move. They are not company shares, so a stock is eligible only if its ISIN starts with INE (an Indian company's shares), or, before ISINs appear in the files, if its symbol was never joined to an ISIN of another kind. This was found from one file's first rows, before any return was computed or any rule was run.
