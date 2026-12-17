@@ -35,11 +35,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **Signals from the shares' own past: three more ideas, none qualifies.** Round 15 traded round 10's long-short stock-futures book on betting against beta, lottery stocks and steady winners. Betting against beta came close, earning 23.9% a year beyond the market on 2016 to 2020, but its t of 1.93 was just under the 2 needed, so nothing was tested on 2021 to 2026.
 - **Betting against beta at a beta of one: one more test, it fails.** Round 16 scaled each side of round 15's betting-against-beta book to a beta of one and tested that fixed rule once. It lost 6.1% a year beyond the market on 2021 to 2026, up in 2 of 6 years (p = 0.70), against a bar of 0.000641 that 78 tests set.
 - **The same calendar month a year or more ago: two more ideas, none qualifies.** Round 17 bought the NSE shares that had done best in the coming calendar month in past years. On 2009 to 2016 every setting lost money beyond the market, 6.1% to 8.4% a year, most of it the cost of trading the whole book each month, so nothing was tested from 2017.
+- **An unusual burst of trading: two more ideas, none qualifies.** Round 18 bought NSE shares whose trading had jumped, and, as my own idea, shares whose trading had dried up. A jump told nothing about the next month; shares nobody was trading lost 13% to 17% a year beyond the market on 2009 to 2016, so nothing was tested from 2017.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (233 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (237 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -74,6 +75,7 @@ make round14      # round 14: trade the Nifty future weekly on who holds index f
 make round15      # round 15: betting against beta, lottery stocks and steady winners in NSE stock futures, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round15/
 make round16      # round 16: betting against beta with each side held at a beta of one, one fixed rule, run once on 2021 onwards -> results/round16/
 make round17      # round 17: same-calendar-month seasonality in NSE shares, tuned on 2009-2016, then run once on 2017 onwards -> results/round17/
+make round18      # round 18: volume shocks in NSE shares, tuned on 2009-2016, then run once on 2017 onwards -> results/round18/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -108,6 +110,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 15: three stock-futures signals from the shares' own past](#round-15-three-stock-futures-signals-from-the-shares-own-past)
 - [Round 16: betting against beta, held at a beta of one](#round-16-betting-against-beta-held-at-a-beta-of-one)
 - [Round 17: the same calendar month, a year or more ago](#round-17-the-same-calendar-month-a-year-or-more-ago)
+- [Round 18: an unusual burst of trading](#round-18-an-unusual-burst-of-trading)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1322,6 +1325,39 @@ Fit years only (2009 to 2016; settings that look 5 years back start in November 
 - **Losing on the fit years is not a reverse signal.** A t of −1.7 is what one of 80 tries can produce by chance, and turning the rule round now would be chosen after seeing 2009 to 2016.
 - **Five years of history is short for this.** Heston and Sadka found the pattern up to twenty years back; the NSE files here start in 2007, so this round could look back at most five.
 
+## Round 18: an unusual burst of trading
+
+US shares traded unusually heavily over a day or a week tend to beat the market over the next month (Gervais, Kaniel and Mingelgrin 2001), which the authors read as attention drawing in new buyers. No earlier round ranked shares by a change in their own trading, so round 18 tried it on round 8's machine, with my own opposite case beside it: shares whose trading had dried up, which might be left cheap. The plan was committed first ([`docs/round18_plan.md`](docs/round18_plan.md), `36a7baf`), then the code and its tests (`5b119e4`), the data check (`17d2ea1`) and the fit (`5a37c45`).
+
+### The protocol
+
+- **Two ideas, 6 grid points:** 81, buy the N shares whose average rupees traded over the last 5 or 20 days rose most against the 120 days before; 82, my own, buy the N whose trading over the last 20 days fell most. N is 20 or 40.
+- **Bar:** 82 tests in all, so p below 0.05 / 82 = 0.000610 on the years from 2017. **The data check passed:** every fit month end had all 200 shares scored.
+
+### Results
+
+<!-- begin:round18 -->
+| Idea | Setting | Beyond the market a year | Before costs | Newey-West t | Years up | Qualifies? | Tested? |
+|---|---|---:|---:|---:|---:|:---:|:---:|
+| 81. Volume shock | last 5 days, N = 20 | −7.5% | −2.3% | −1.66 | 2 of 8 | no | no |
+| 81. Volume shock | last 5 days, N = 40 | −5.1% | −0.5% | −1.18 | 3 of 8 | no | no |
+| 81. Volume shock | last 20 days, N = 20 | −5.5% | −0.7% | −0.90 | 3 of 8 | no | no |
+| 81. Volume shock | last 20 days, N = 40 | −4.5% | −0.3% | −1.00 | 3 of 8 | no | no |
+| 82. Shares nobody is trading (mine) | last 20 days, N = 20 | −16.7% | −12.5% | −2.69 | 2 of 8 | no | no |
+| 82. Shares nobody is trading (mine) | last 20 days, N = 40 | −13.1% | −9.3% | −2.66 | 1 of 8 | no | no |
+
+Fit years only (2009 to 2016), round 8's book: the N chosen shares among the 200 most traded, bought in equal weights against a short in Nifty, net of round 8's costs. A setting qualifies with a Newey-West t of at least 2 and more than half its years up. No setting qualified, so no rule was run from 2017; the bar there would have been p below 0.05 / 82 = 0.000610.
+<!-- end:round18 -->
+
+[`results/round18/report.md`](results/round18/report.md) is written by [`scripts/round3/r18report.py`](scripts/round3/r18report.py) from the JSON files beside it.
+
+- **A burst of trading told nothing about the next month.** Before costs the volume-shock baskets earned between −2.3% and −0.3% a year beyond the market, and after costs they lost 4.5% to 7.5%.
+- **Shares nobody was trading did badly, the opposite of my guess.** They lost 13.1% to 16.7% a year beyond the market (t −2.7), up in at most 2 of 8 years, and 9.3% to 12.5% of that before costs.
+
+### What round 18 does not show
+
+- **The loss on neglected shares is not yet a rule.** It was found on 2009 to 2016, and it can be traded only by selling those shares, which round 8's long-only book cannot do. Testing it needs a fresh plan, a book that can sell (stock futures), and years it has not seen.
+
 ---
 
 ## The core models on real AAPL
@@ -1458,7 +1494,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 233 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 237 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1483,6 +1519,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 15: beta as the slope on the Nifty future using only days up to the signal day, the lottery and steady-winner scores and their minimum days, and the bar of 77 tests.
 - Round 16: shrunk betas, each side's size and its costs, a negative beta floored, a period with too few stocks skipped, and the bar of 78 tests.
 - Round 17: monthly returns and which months count, the same month a year and five years back, same month less the other months, no score looking past the signal month end, months with too few scores not traded, and the bar of 80 tests.
+- Round 18: the volume ratio against the 120 days before, the closes both windows need, no score looking past the month end, and the bar of 82 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1523,7 +1560,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 **Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
-**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** reads round 8's share files and downloads nothing.
+**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1637,7 +1674,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 17)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 18)**
 
 - Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. *Journal of Finance* 61(1), 259-299.
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
@@ -1659,6 +1696,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Driessen, J., Maenhout, P. J. and Vilkov, G. (2009). The price of correlation risk: evidence from equity options. *Journal of Finance* 64(3), 1377-1406.
 - Frazzini, A. and Pedersen, L. H. (2014). Betting against beta. *Journal of Financial Economics* 111(1), 1-25.
 - George, T. J. and Hwang, C.-Y. (2004). The 52-week high and momentum investing. *Journal of Finance* 59(5), 2145-2176.
+- Gervais, S., Kaniel, R. and Mingelgrin, D. H. (2001). The high-volume return premium. *Journal of Finance* 56(3), 877-919.
 - Goyal, A. and Saretto, A. (2009). Cross-section of option returns and volatility. *Journal of Financial Economics* 94(2), 310-326.
 - Heston, S. L. and Sadka, R. (2008). Seasonality in the cross-section of stock returns. *Journal of Financial Economics* 87(2), 418-445.
 - Jegadeesh, N. (1990). Evidence of predictable behavior of security returns. *Journal of Finance* 45(3), 881-898.
