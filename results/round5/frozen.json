@@ -1,0 +1,32 @@
+{
+ "bank_vs_nifty": {
+  "L": 20,
+  "beta": -0.10053552585229106,
+  "fit_sharpe": 0.6587962406355278,
+  "mode": "momentum",
+  "params": [
+   "L",
+   "mode"
+  ]
+ },
+ "big_fall": {
+  "beta": -0.018195652555045037,
+  "fit_sharpe": 0.7393438788594737,
+  "h": 5,
+  "k": 2.5,
+  "params": [
+   "k",
+   "h"
+  ]
+ },
+ "turn_of_month": {
+  "beta": 0.06023541323064677,
+  "fit_sharpe": 0.8521964069152829,
+  "m_first": 1,
+  "n_last": 2,
+  "params": [
+   "n_last",
+   "m_first"
+  ]
+ }
+}

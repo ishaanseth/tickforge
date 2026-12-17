@@ -1,0 +1,113 @@
+{
+ "fit": [
+  20070917,
+  20161231
+ ],
+ "frozen": null,
+ "grid": [
+  {
+   "ann_return": -0.05767661448766085,
+   "ann_vol": 0.0765392401799659,
+   "beta": 0.01320445327473258,
+   "first": 200709,
+   "last": 201612,
+   "leg": "overnight",
+   "max_drawdown": -0.5053820188217777,
+   "mean_month": -0.004806384540638404,
+   "months": 112,
+   "p_one_sided": 0.9784359127264918,
+   "pre_sample": {
+    "ann_return": 0.1489159630649175,
+    "beta": 0.3518813128028531,
+    "months": 123
+   },
+   "qualifies": false,
+   "sharpe": -0.7535561412949285,
+   "sign": 1,
+   "t_nw": -2.0459160496095645,
+   "worst_month": -0.07880859072497426,
+   "years": 10,
+   "years_up": 3
+  },
+  {
+   "ann_return": -0.32934638351483925,
+   "ann_vol": 0.07418536921029262,
+   "beta": -0.0073830954641080524,
+   "first": 200709,
+   "last": 201612,
+   "leg": "overnight",
+   "max_drawdown": -0.9568880592208397,
+   "mean_month": -0.027445531959569936,
+   "months": 112,
+   "p_one_sided": 1.0,
+   "pre_sample": {
+    "ann_return": -0.5202449810706328,
+    "beta": -0.33139987812814103,
+    "months": 123
+   },
+   "qualifies": false,
+   "sharpe": -4.439505889378859,
+   "sign": -1,
+   "t_nw": -11.740752796769316,
+   "worst_month": -0.08115442900931683,
+   "years": 10,
+   "years_up": 0
+  },
+  {
+   "ann_return": -0.3177511056111369,
+   "ann_vol": 0.07747904617037674,
+   "beta": 0.9535827205293009,
+   "first": 200709,
+   "last": 201612,
+   "leg": "intraday",
+   "max_drawdown": -0.9519279465575954,
+   "mean_month": -0.026479258800928076,
+   "months": 112,
+   "p_one_sided": 1.0,
+   "pre_sample": {
+    "ann_return": -0.5233688234835197,
+    "beta": 0.6188642377102908,
+    "months": 123
+   },
+   "qualifies": false,
+   "sharpe": -4.101123094783601,
+   "sign": 1,
+   "t_nw": -10.183793428429867,
+   "worst_month": -0.08353930468023656,
+   "years": 10,
+   "years_up": 0
+  },
+  {
+   "ann_return": -0.055959153974339454,
+   "ann_vol": 0.09003808332254411,
+   "beta": -0.9786463308150845,
+   "first": 200709,
+   "last": 201612,
+   "leg": "intraday",
+   "max_drawdown": -0.5005965310971674,
+   "mean_month": -0.0046632628311949545,
+   "months": 112,
+   "p_one_sided": 0.9673781463055738,
+   "pre_sample": {
+    "ann_return": 0.13078931157010731,
+    "beta": -0.6337032307550281,
+    "months": 123
+   },
+   "qualifies": false,
+   "sharpe": -0.6215053887128689,
+   "sign": -1,
+   "t_nw": -1.8620301574944766,
+   "worst_month": -0.0816689548090307,
+   "years": 10,
+   "years_up": 3
+  }
+ ],
+ "grid_points": 4,
+ "idea": "overnight_intraday",
+ "pre_sample_window": [
+  19970701,
+  20070914
+ ],
+ "qualifying": 0,
+ "valid_open_share_fit": 0.9902955447728276
+}
