@@ -1,0 +1,52 @@
+{
+ "fit": [
+  201607,
+  202012
+ ],
+ "frozen": null,
+ "grid": [
+  {
+   "ann_return": 0.10932744071421499,
+   "ann_vol": 0.26767607965298285,
+   "beta": -0.5822577078182046,
+   "first": 201607,
+   "last": 202012,
+   "max_drawdown": -0.27543701937827325,
+   "mean_month": 0.009110620059517916,
+   "months": 54,
+   "n": 10,
+   "p_one_sided": 0.10513874561839719,
+   "qualifies": false,
+   "sharpe": 0.40843186606718035,
+   "skipped": 0,
+   "skipped_share": 0.0,
+   "t_nw": 1.2681765541195282,
+   "worst_month": -0.1988937987917485,
+   "years": 5,
+   "years_up": 4
+  },
+  {
+   "ann_return": 0.06945379170407683,
+   "ann_vol": 0.16942379078794512,
+   "beta": -0.46135782845470696,
+   "first": 201607,
+   "last": 202012,
+   "max_drawdown": -0.17301243033934888,
+   "mean_month": 0.005787815975339735,
+   "months": 54,
+   "n": 20,
+   "p_one_sided": 0.07765597930646485,
+   "qualifies": false,
+   "sharpe": 0.4099411976385704,
+   "skipped": 0,
+   "skipped_share": 0.0,
+   "t_nw": 1.441551057163637,
+   "worst_month": -0.12336492137062444,
+   "years": 5,
+   "years_up": 3
+  }
+ ],
+ "grid_points": 2,
+ "idea": "lottery",
+ "qualifying": 0
+}
