@@ -168,7 +168,7 @@ round16:          ## round 16: betting against beta with each side held at a bet
 
 round17:          ## round 17: same-calendar-month seasonality in NSE shares on round 8's machine, tuned on 2009-2016, then run once on 2017 onwards (needs make round8's data)
 	cd scripts/round3 && $(PY) r17.py check && $(PY) r17.py fit
-	cd scripts/round3 && $(PY) r17.py test
+	cd scripts/round3 && $(PY) r17.py diag && $(PY) r17.py test
 	cd scripts/round3 && $(PY) r17report.py
 
 notebooks:

@@ -34,11 +34,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **Who holds Nifty futures: three more ideas, none qualifies.** Round 14 traded the Nifty future weekly on NSE's daily file of index-futures positions held by clients, institutions and foreign investors. Following the foreign investors, following their change and going against clients all lost money beyond the market on 2012 to 2018, and before costs they earned about nothing, so nothing was tested on 2019 to 2026.
 - **Signals from the shares' own past: three more ideas, none qualifies.** Round 15 traded round 10's long-short stock-futures book on betting against beta, lottery stocks and steady winners. Betting against beta came close, earning 23.9% a year beyond the market on 2016 to 2020, but its t of 1.93 was just under the 2 needed, so nothing was tested on 2021 to 2026.
 - **Betting against beta at a beta of one: one more test, it fails.** Round 16 scaled each side of round 15's betting-against-beta book to a beta of one and tested that fixed rule once. It lost 6.1% a year beyond the market on 2021 to 2026, up in 2 of 6 years (p = 0.70), against a bar of 0.000641 that 78 tests set.
+- **The same calendar month a year or more ago: two more ideas, none qualifies.** Round 17 bought the NSE shares that had done best in the coming calendar month in past years. On 2009 to 2016 every setting lost money beyond the market, 6.1% to 8.4% a year, most of it the cost of trading the whole book each month, so nothing was tested from 2017.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (227 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (233 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -72,6 +73,7 @@ make data-nseoi   # round 14: NSE's daily participant-wise open interest files s
 make round14      # round 14: trade the Nifty future weekly on who holds index futures, tuned on 2012-2018, then run once on 2019 onwards -> results/round14/
 make round15      # round 15: betting against beta, lottery stocks and steady winners in NSE stock futures, tuned on 2016-2020 expiries, then run once on 2021 onwards -> results/round15/
 make round16      # round 16: betting against beta with each side held at a beta of one, one fixed rule, run once on 2021 onwards -> results/round16/
+make round17      # round 17: same-calendar-month seasonality in NSE shares, tuned on 2009-2016, then run once on 2017 onwards -> results/round17/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -105,6 +107,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 14: who holds Nifty futures](#round-14-who-holds-nifty-futures)
 - [Round 15: three stock-futures signals from the shares' own past](#round-15-three-stock-futures-signals-from-the-shares-own-past)
 - [Round 16: betting against beta, held at a beta of one](#round-16-betting-against-beta-held-at-a-beta-of-one)
+- [Round 17: the same calendar month, a year or more ago](#round-17-the-same-calendar-month-a-year-or-more-ago)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1285,6 +1288,40 @@ One fixed rule: buy the 10 stock futures with the lowest 60-day beta to the Nift
 - **This is not the last word on betting against beta in India.** The shrinkage and the 60-day window were fixed before the run and left as they were; changing them now would be another try chosen after seeing 2021 to 2026.
 - **Round 15's equal-rupee book was never run on 2021 to 2026,** because it did not qualify on its fit years, and it stays untested.
 
+## Round 17: the same calendar month, a year or more ago
+
+A US stock's return in one calendar month tends to come back in the same month of later years (Heston and Sadka 2008), and the pattern shows up across countries and asset classes (Keloharju, Linnainmaa and Nyberg 2016). Nothing in rounds 1 to 16 used a stock's own calendar month, so round 17 asked whether it holds in Indian shares, on round 8's machine: the 200 most traded NSE shares, the top N bought each month end against a short in Nifty, round 8's costs, fit on 2009 to 2016 and tested once from 2017. The plan was committed first ([`docs/round17_plan.md`](docs/round17_plan.md), `3a35faa`), then the code and its tests (`7ed9930`), the data check with one amendment (`ab78960`) and the fit (`93f077e`).
+
+### The protocol
+
+- **Two ideas, 6 grid points:** 79, buy the N shares with the best average return in the coming calendar month over the last 1 year, or the last 5 with at least 3 counted; 80, my own, the same-month average over 5 years less the average of the other 55 months. N is 20 or 40.
+- **Bar:** 80 tests in all, so p below 0.05 / 80 = 0.000625 on the years from 2017.
+- **Idea 80 failed the data check and was dropped before the fit,** still counted. It needs about four years of history and the share files start in October 2007, so it scored too few stocks in late 2010 and 2011. The plan's check window was set for idea 79; the amendment says so.
+
+### Results
+
+<!-- begin:round17 -->
+| Idea | Setting | Beyond the market a year | Newey-West t | Years up | Qualifies? | Tested? |
+|---|---|---:|---:|---:|:---:|:---:|
+| 79. Same month (Heston and Sadka) | 1 year back, N = 20 | −8.4% | −1.67 | 1 of 8 | no | no |
+| 79. Same month (Heston and Sadka) | 1 year back, N = 40 | −6.4% | −1.69 | 1 of 8 | no | no |
+| 79. Same month (Heston and Sadka) | 5 years back, N = 20 | −7.8% | −1.60 | 2 of 7 | no | no |
+| 79. Same month (Heston and Sadka) | 5 years back, N = 40 | −6.1% | −1.21 | 2 of 7 | no | no |
+| 80. Same month less other months (mine) | dropped at the data check | | | | no | no |
+
+Fit years only (2009 to 2016; settings that look 5 years back start in November 2010), round 8's book: the N chosen shares among the 200 most traded, bought in equal weights against a short in Nifty, net of round 8's costs. A setting qualifies with a Newey-West t of at least 2 and more than half its years up. No setting qualified, so no rule was run from 2017; the bar there would have been p below 0.05 / 80 = 0.000625.
+<!-- end:round17 -->
+
+[`results/round17/report.md`](results/round17/report.md) is written by [`scripts/round3/r17report.py`](scripts/round3/r17report.py) from the JSON files beside it.
+
+- **In Indian shares the same month did not come back; if anything it went the other way.** Every setting lost money beyond the market on 2009 to 2016, between 6.1% and 8.4% a year, with t between −1.2 and −1.7 and at most 2 years up.
+- **Most of that loss is costs.** The book replaces almost all its holdings each month (about 10 times its capital a year each way). Before costs the settings lost between 1.0% and 3.0% a year, with t no further from zero than −0.6, so the shares' own calendar month said nothing about the coming month.
+
+### What round 17 does not show
+
+- **Losing on the fit years is not a reverse signal.** A t of −1.7 is what one of 80 tries can produce by chance, and turning the rule round now would be chosen after seeing 2009 to 2016.
+- **Five years of history is short for this.** Heston and Sadka found the pattern up to twenty years back; the NSE files here start in 2007, so this round could look back at most five.
+
 ---
 
 ## The core models on real AAPL
@@ -1421,7 +1458,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 227 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 233 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1445,6 +1482,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 14: reading each group's index-futures positions from NSE's file, signals that use only files dated before the trading day, each idea's direction in both modes, weekly positions set from the right file, and the bar of 74 tests.
 - Round 15: beta as the slope on the Nifty future using only days up to the signal day, the lottery and steady-winner scores and their minimum days, and the bar of 77 tests.
 - Round 16: shrunk betas, each side's size and its costs, a negative beta floored, a period with too few stocks skipped, and the bar of 78 tests.
+- Round 17: monthly returns and which months count, the same month a year and five years back, same month less the other months, no score looking past the signal month end, months with too few scores not traded, and the bar of 80 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1485,7 +1523,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 **Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
-**Round 15** reads round 10's cache and downloads nothing. So does **round 16**.
+**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** reads round 8's share files and downloads nothing.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -1599,7 +1637,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 16)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 17)**
 
 - Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. *Journal of Finance* 61(1), 259-299.
 - Ariel, R. A. (1987). A monthly effect in stock returns. *Journal of Financial Economics* 18(1), 161-174.
@@ -1626,6 +1664,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Jegadeesh, N. (1990). Evidence of predictable behavior of security returns. *Journal of Finance* 45(3), 881-898.
 - Jegadeesh, N. and Titman, S. (1993). Returns to buying winners and selling losers: implications for stock market efficiency. *Journal of Finance* 48(1), 65-91.
 - Kaniel, R., Saar, G. and Titman, S. (2008). Individual investor trading and stock returns. *Journal of Finance* 63(1), 273-310.
+- Keloharju, M., Linnainmaa, J. T. and Nyberg, P. (2016). Return seasonalities. *Journal of Finance* 71(4), 1557-1590.
 - Kumar, A. (2009). Who gambles in the stock market? *Journal of Finance* 64(4), 1889-1933.
 - Kumari, D. and Mahendra, R. (2006). Day-of-the-week and other market anomalies in the Indian stock market. *International Journal of Emerging Markets* 1(3).
 - Lakonishok, J. and Smidt, S. (1988). Are seasonal anomalies real? A ninety-year perspective. *Review of Financial Studies* 1(4), 403-425.

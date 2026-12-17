@@ -4,7 +4,7 @@ Round 8's machine (the 200 most traded NSE shares, the top N bought each month e
 Nifty, round 8's costs, fit 2009-2016, test from 2017) with two scores from each share's own past returns
 in the coming calendar month: Heston and Sadka's same-month average and my same-month less other-months.
 
-Usage: python r17.py check | fit | test
+Usage: python r17.py check | fit | diag | test
 """
 
 from __future__ import annotations
@@ -212,6 +212,15 @@ def main(stage: str) -> None:
                 print("  ", {k: r[k] for k in idea.grid[0]}, round(r["ann_return"], 4), round(r["t_nw"], 2),
                       r["years_up"], r["years"])  # fmt: skip
         save(OUT17 / "frozen.json", frozen)
+    elif stage == "diag":  # the fit years before costs, a description only
+        p0 = replace(p, cost_scale=0.0)
+        rows: list[dict[str, Any]] = []
+        for q in IDEAS17["same_month"].grid:
+            bk = book8(p0, picks17(p0, s, mo, IDEAS17["same_month"], q))
+            st = summarise(*beyond8(p0, bk.ret, *FIT8)[:2])
+            rows.append({**q, "ann_return_before_costs": st["ann_return"], "t_nw": st["t_nw"]})
+        save(OUT17 / "before_costs.json", rows)
+        print(json.dumps(rows, indent=1))
     elif stage == "test":
         for name, rule in json.loads((OUT17 / "frozen.json").read_text()).items():
             res = test17(name, rule, p, s, mo)
