@@ -73,3 +73,7 @@ For each idea: the grid, the frozen point and its fit numbers. For each tested r
 - **Closing prices are not fills.** 0.10% of slippage is fair for the 200 most traded stocks in normal markets but not in a crash.
 - **No dividends** in the share returns.
 - **The universe is the 200 most traded stocks.** Smaller stocks, where some of these effects are said to be larger, are left out because they cost more to trade.
+
+## Amendment before the fit (17 December 2026)
+
+NSE's share price files before late 2010 have no ISIN column. On those days a stock is followed by its symbol and joined to the ISIN that symbol carries on the first day the files have one. A stock that changed its symbol before then appears as two stocks, each with a shorter history, which the 230-day rule keeps out of the universe until it has enough prices. This was found from the files' column headers, before any return was computed or any rule was run.
