@@ -20,11 +20,12 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 - **Eight ideas, still no reliable edge.** Round 2 scanned every Nasdaq stock on 21 days, tuned five more ideas (auction imbalances, index lead-lag, intraday flow, late-day reversal) on 2019-20 and tested the two that qualified once on 13 days from 2021 to 2026. Both end ahead ($2,041 and $1,282), but each total comes from one day and neither is significant.
 - **Thirteen ideas, one near miss.** Round 3 moved to daily returns since 1926 so rules could be tested on 27 unseen years. A residual industry momentum rule of my own earned 4.2% a year after costs on 2000 to 2026 (Sharpe 0.40, p = 0.026), which is not enough once 13 tries are allowed for; three published ideas did worse.
 - **The near miss did not hold up outside the US.** Run once, unchanged, on 21 non-US country markets from 1979 to 2025, the same rule earned 2.3% a year after costs (p = 0.11) and lost money from 2000 on, so it is dropped.
+- **Eighteen ideas, still no reliable edge.** Round 4 tuned four more ideas on Europe, Japan and Asia Pacific from 1990 to 2006 and tested three once on 2007 to 2026. Momentum held only after a three-year market rise came closest, at 3.5% a year after costs (Sharpe 0.46, p = 0.016), short of a bar that allows for 18 tries; its verdict turns on an assumed cost of holding momentum.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (88 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (98 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -36,6 +37,8 @@ make data-french  # round 3: daily returns since 1926 from Kenneth French's data
 make round3       # round 3: tune five daily ideas on 1926-1999, test the frozen rules once on 2000 on -> results/round3/
 make data-intl    # non-US test: Kenneth French's 21 country market files (about 2 MB)
 make intl         # run round 3's rule 13 once on the country markets -> results/intl/
+make data-regions # round 4: daily factors for Europe, Japan, Asia Pacific and North America (about 3 MB)
+make round4       # round 4: tune four ideas on 1990-2006, test the frozen rules once on 2007 on -> results/round4/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -55,6 +58,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 2: more days, more ideas, the same test](#round-2-more-days-more-ideas-the-same-test)
 - [Round 3: daily data since 1926, 6,700 unseen days](#round-3-daily-data-since-1926-6700-unseen-days)
 - [The near miss outside the US: 21 country markets](#the-near-miss-outside-the-us-21-country-markets)
+- [Round 4: Europe, Japan and Asia Pacific, 20 unseen years](#round-4-europe-japan-and-asia-pacific-20-unseen-years)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -627,6 +631,59 @@ The country files are monthly, so three parts of the rule had to move from days 
 - **Monthly data changes the rule.** A 36-month beta and a 12-month volatility estimate react more slowly than the daily versions, which matters most in sharp rebounds like 2009.
 - **The returns are unhedged US dollars,** so currency moves are part of every country's return.
 
+## Round 4: Europe, Japan and Asia Pacific, 20 unseen years
+
+After the country test, the main data this project could reach that no round had used was Kenneth French's daily factors for Europe, Japan and Asia Pacific ex Japan: the market, size, value, profitability, investment and momentum, from November 1990. The plan was committed first ([`docs/round4_plan.md`](docs/round4_plan.md), `0b24684`), then the code and its tests (`62932eb`), and only then was the data downloaded. The chosen rules were frozen in `d15f279` and the test was run once (`54e858e`).
+
+### The protocol
+
+- **Fit:** 1 Nov 1990 to 31 Dec 2006. **Test:** 1 Jan 2007 to 30 Oct 2026, 238 months, used once.
+- Every idea trades the three regions at once with equal weight. North America's factors are read only as a signal for idea 18.
+- The rule for each idea is chosen exactly as in round 3, and the bar now allows for 18 ideas: p below 0.05 / 18 = 0.0028.
+- **Costs:** 2 bps per dollar traded for regional index futures. Factors are charged 10 bps per change in weight, plus an assumed cost of holding them: 0.15% a month for size, value, profitability and investment and 0.5% a month for momentum, as in round 3.
+
+### The ideas
+
+15. **Time-series momentum** (Moskowitz, Ooi and Pedersen 2012): each region's market, long or short by the sign of its past 3, 6 or 12 months, sized to 10% volatility. Judged on what it earns beyond its fit-year market beta.
+16. **Factor momentum** (Gupta and Kelly 2019; Ehsani and Linnainmaa 2022): each of the 15 regional factors held by the sign of its past 1, 6 or 12 months, long-short or long-only, with the book sized to 10% volatility.
+17. **State-gated momentum** (Cooper, Gutierrez and Hameed 2004; Barroso and Santa-Clara 2015): each region's momentum factor, held only when that region's market has risen over the past 12, 24 or 36 months, sized to 10% volatility.
+18. **US-led factor timing (my own):** each factor abroad held long or short by the sign of the same North American factor over the past 5, 21 or 63 days, with a one-day lag so that no US return after a region's close is used (Rapach, Strauss and Zhou 2013 find that US returns lead other markets).
+
+### Results on 2007 to 2026
+
+<!-- begin:round4 -->
+| Idea | Grid points | Qualify on 1990-2006 | Fit Sharpe | Test return a year | Test Sharpe | Test years up | p (one-sided) | Makes money? |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| Time-series momentum on regional markets (vs the market) | 6 | 5 | 0.83 | 0.6% | 0.06 | 8 of 20 | 0.3963 | no |
+| Factor momentum | 6 | 3 | 0.83 | 0.3% | 0.05 | 11 of 20 | 0.4140 | no |
+| State-gated momentum | 6 | 3 | 0.70 | 3.5% | 0.46 | 13 of 20 | 0.0159 | no |
+| US-led factor timing (mine) | 6 | 0 | not tested | | | | | no |
+
+Returns are net of every cost in the plan; for time-series momentum they are what it earns beyond the frozen beta times the equal-weighted regional market. The bar is a positive mean, more than half the test years up and p below 0.05 / 18 = 0.0028.
+
+- Time-series momentum on regional markets (vs the market), 2010 on (after the papers' samples): -0.1% a year, Sharpe -0.01, p 0.512.
+- Factor momentum, 2019 on (after the papers' samples): -0.4% a year, Sharpe -0.08, p 0.581.
+- Factor momentum at 0.5 times the assumed holding cost: 1.8% a year, p 0.0759.
+- Factor momentum at 2 times the assumed holding cost: -2.8% a year, p 0.9893.
+- State-gated momentum at 0.5 times the assumed holding cost: 6.3% a year, p 0.0002.
+- State-gated momentum at 2 times the assumed holding cost: -2.1% a year, p 0.9189.
+<!-- end:round4 -->
+
+![Growth of $1 in each frozen round 4 rule on the test years](docs/figures/round4_test.png)
+
+[`results/round4/report.md`](results/round4/report.md) is written by [`scripts/round3/r4report.py`](scripts/round3/r4report.py) from the `*_fit.json` and `*_test.json` files beside it; [`frozen.json`](results/round4/frozen.json) holds the rules exactly as committed before the test.
+
+- **State-gated momentum came closest.** Holding momentum only after a three-year rise in the market grew $1 to about $1.89 after costs, with 7.7% volatility a year and a worst fall of 13%. Its Sharpe ratio was 0.81 in 2007 to 2009, 0.48 in the 2010s and 0.27 from 2020, so it has weakened.
+- **Its verdict turns on the cost assumption.** At half the assumed cost of holding momentum it would have earned 6.3% a year (p = 0.0002), and at double it loses 2.1% a year. This data cannot say what momentum really costs to hold in these markets, and choosing the cost after seeing the result would break the test, so it does not pass.
+- **Time-series momentum paid off in 2008 and not since.** Beyond its market beta it earned 0.6% a year, and −0.1% a year from 2010, after its paper's sample.
+- **Factor momentum earned 0.3% a year,** and lost money from 2019, after the papers on it appeared.
+- **My US-led timing lost money on the fit years at five of six settings,** because the weekly versions paid more in trading costs than the signal earned, so it was never tested.
+
+### What round 4 does not show
+
+- **The holding costs are assumptions.** They decide the verdict on state-gated momentum, and real costs for small caps in Asia Pacific are likely higher than assumed.
+- **These are factor portfolios, not funds.** A single momentum fund for each region would track French's factor only loosely, and its fee and tracking error would replace the assumed cost.
+
 ---
 
 ## The core models on real AAPL
@@ -763,7 +820,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 88 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 98 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -773,6 +830,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - `tf_scan` on a hand-built ITCH day: the stock directory, imbalance messages with the book 1 ms and 100 ms later, the cross with the book before it, and signed volume in the snapshots; round 2's fees, trade walk, qualifying rule and auction trade arithmetic.
 - Round 3: reading the French library's files (zip or CSV, value-weighted block only), the holding engine's timing, trading costs and borrow fee, Newey-West t-statistics, the pass rule, and **no look-ahead**: changing returns after day $t$ changes no net return on or before $t$ for any round 3 idea.
 - The non-US test: reading French's country files (first table only, missing values), scaling K from 10 of 49, trading costs, and **no look-ahead**: changing returns after month $t$ leaves the weights chosen at $t$ unchanged.
+- Round 4: reading the regional factor files and keeping only common days, per-factor trading and holding costs, grid sizes, and **no look-ahead** for all four ideas, including a check that US-led timing never uses the US return of the decision day.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -788,6 +846,8 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 **Daily data (round 3).** `make data-french` downloads three files from Kenneth French's data library: the daily Fama-French three factors, the momentum factor and the 49 industry portfolios. Their md5s at download are in [`results/round3/source_md5.json`](results/round3/source_md5.json); the library updates them monthly, so a later download will differ slightly. They are not committed.
 
 **Country data (non-US test).** `make data-intl` downloads `F-F_International_Countries.zip` from the same library to `data/french/intl/`. Its md5 at download is in [`results/intl/countries_test.json`](results/intl/countries_test.json). It is not committed.
+
+**Regional factors (round 4).** `make data-regions` downloads the daily five factors and momentum factor for Europe, Japan, Asia Pacific ex Japan and North America from the same library to `data/french/regions/`. Their md5s at download are in [`results/round4/source_md5.json`](results/round4/source_md5.json). They are not committed.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -880,21 +940,26 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 
 - Alfonsi, A., Schied, A. and Slynko, A. (2012). Order book resilience, price manipulation, and the positive portfolio problem. *SIAM Journal on Financial Mathematics*.
 - Almgren, R. and Chriss, N. (2001). Optimal execution of portfolio transactions. *Journal of Risk*.
-- Avellaneda, M. and Stoikov, S. (2008). High-frequency trading in a limit order book. *Quantitative Finance*.
 - Asness, C. S., Moskowitz, T. J. and Pedersen, L. H. (2013). Value and momentum everywhere. *Journal of Finance* 68(3), 929-985.
+- Avellaneda, M. and Stoikov, S. (2008). High-frequency trading in a limit order book. *Quantitative Finance*.
 - Barroso, P. and Santa-Clara, P. (2015). Momentum has its moments. *Journal of Financial Economics* 116(1), 111-120.
 - Barzykin, A., Bergault, P., Guéant, O. and Lemmel, M. (2025). Optimal quoting under adverse selection and price reading. arXiv:2508.20225.
 - Blitz, D., Huij, J. and Martens, M. (2011). Residual momentum. *Journal of Empirical Finance* 18(3), 506-521.
-- Chan, K., Hameed, A. and Tong, W. (2000). Profitability of momentum strategies in the international equity markets. *Journal of Financial and Quantitative Analysis* 35(2), 153-172.
 - Cederburg, S., O'Doherty, M. S., Wang, F. and Yan, X. (2020). On the performance of volatility-managed portfolios. *Journal of Financial Economics* 138(1), 95-117.
+- Chan, K., Hameed, A. and Tong, W. (2000). Profitability of momentum strategies in the international equity markets. *Journal of Financial and Quantitative Analysis* 35(2), 153-172.
+- Cooper, M. J., Gutierrez, R. C. and Hameed, A. (2004). Market states and momentum. *Journal of Finance* 59(3), 1345-1365.
 - Daniel, K. and Moskowitz, T. J. (2016). Momentum crashes. *Journal of Financial Economics* 122(2), 221-247.
+- Ehsani, S. and Linnainmaa, J. T. (2022). Factor momentum and the momentum factor. *Journal of Finance* 77(3), 1877-1919.
 - Gao, L., Han, Y., Li, S. Z. and Zhou, G. (2018). Market intraday momentum. *Journal of Financial Economics* 129(2), 394-414.
 - Gatheral, J. (2010). No-dynamic-arbitrage and market impact. *Quantitative Finance*.
 - Guéant, O., Lehalle, C.-A. and Fernandez-Tapia, J. (2013). Dealing with the inventory risk: a solution to the market making problem. *Mathematics and Financial Economics*.
+- Gupta, T. and Kelly, B. (2019). Factor momentum everywhere. *Journal of Portfolio Management* 45(3), 13-36.
 - Moreira, A. and Muir, T. (2017). Volatility-managed portfolios. *Journal of Finance* 72(4), 1611-1644.
 - Moskowitz, T. J. and Grinblatt, M. (1999). Do industries explain momentum? *Journal of Finance* 54(4), 1249-1290.
+- Moskowitz, T. J., Ooi, Y. H. and Pedersen, L. H. (2012). Time series momentum. *Journal of Financial Economics* 104(2), 228-250.
 - Novy-Marx, R. and Velikov, M. (2016). A taxonomy of anomalies and their trading costs. *Review of Financial Studies* 29(1), 104-147.
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
+- Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
 **Forecasting**
 
