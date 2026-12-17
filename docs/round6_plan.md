@@ -83,3 +83,7 @@ Ideas 34 to 38 choose among the ten sectors, hold the chosen ones in equal amoun
 - **Indices, not baskets.** A real basket or sector ETF tracks its index with some error, and most sector ETFs started trading only after 2019.
 - **Price indices.** Dividend yields differ across sectors (FMCG and PSU banks against IT), and the hedge assumes they do not.
 - **Short history.** Eight sectors start in 2010 or 2011, so the fit has about 7 years and the test 8.
+
+## Amendment before the fit (17 Dec 2026)
+
+Yahoo Finance returned no daily history for Nifty Media (`^CNXMEDIA`): one monthly bar, whichever way the dates were asked for. The sector ideas therefore choose among **nine** sectors, without Media. Nothing else changes: the fit still starts on 5 Aug 2011, and no grid, cost or date was revisited. This was decided after counting the bars in each file and before any return was computed.

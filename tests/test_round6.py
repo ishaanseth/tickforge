@@ -120,7 +120,7 @@ def test_switching_sectors_pays_cash_costs_but_not_the_hedge() -> None:
 
 def test_pick_top_needs_every_sector() -> None:
     score = {k: float(i) for i, k in enumerate(r6.SECTORS)}
-    assert r6.pick_top(score, 2) == {"media": 0.5, "psubank": 0.5}
+    assert r6.pick_top(score, 2) == {"psubank": 0.5, "energy": 0.5}
     assert r6.pick_top(score, 2, low=True) == {"it": 0.5, "bank": 0.5}
     score["it"] = np.nan
     assert r6.pick_top(score, 2) is None

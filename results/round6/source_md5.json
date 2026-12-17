@@ -1,0 +1,14 @@
+{
+ "auto.json": "b6be19634e73e7d1d2b5358511285803",
+ "bank.json": "ab687502383572c27b7a7df67f4bbb30",
+ "energy.json": "e4e66862182f88f849da448c80bad381",
+ "fmcg.json": "dba96f65f0a2a1e38531e859cd8d4385",
+ "it.json": "2696adcc0c56135a87b1e37d1e54e6c7",
+ "metal.json": "4cb8240d1f4488bdcfc9a9d86f0f3972",
+ "mid50.json": "0fbacf9e4d8a6816c2c29ed44dd081f0",
+ "next50.json": "c480647a87b7d02e2f42257d8e866811",
+ "pharma.json": "404e3f406039e2c7e482c48a296cadc3",
+ "psubank.json": "edf3b8cd3a4093ebe49654e536e2bf88",
+ "realty.json": "4ff8910ba81da5bba70056738ff9bbe7",
+ "usdinr.json": "d81f2466810457a8c85b921213c6134c"
+}

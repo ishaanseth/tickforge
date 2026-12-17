@@ -23,7 +23,7 @@ from r5common import CHART_URL, LAST_DAY5, Mkt, align, build, market, parse_ohlc
 
 DATA6 = ROOT / "data" / "india6"
 OUT6 = ROOT / "results" / "round6"
-SECTORS = ("it", "bank", "auto", "fmcg", "pharma", "metal", "realty", "energy", "psubank", "media")
+SECTORS = ("it", "bank", "auto", "fmcg", "pharma", "metal", "realty", "energy", "psubank")
 TICKERS6 = {
     "it": "^CNXIT",
     "bank": "^NSEBANK",
@@ -34,7 +34,6 @@ TICKERS6 = {
     "realty": "^CNXREALTY",
     "energy": "^CNXENERGY",
     "psubank": "^CNXPSUBANK",
-    "media": "^CNXMEDIA",
     "mid50": "^NSEMDCP50",
     "next50": "^NSMIDCP",
     "usdinr": "INR=X",
