@@ -1,0 +1,13 @@
+{
+ "files": 3669,
+ "first_file": 20120103,
+ "fit": [
+  20120103,
+  20181231
+ ],
+ "fit_cover": 0.9982456140350877,
+ "fit_years": 6.992470910335387,
+ "last_file": 20261216,
+ "passes_plan_check": true,
+ "test_cover": 1.0
+}

@@ -5,7 +5,7 @@ desks, domestic institutions and foreign investors. Three ideas trade round 5's 
 follow the foreign investors' net share, follow the change in their net contracts, and go against
 clients' net share.
 
-Usage: python r14.py download | check | fit | test
+Usage: python r14.py download [first yyyymmdd to try, to resume] | check | fit | test
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ def file_path(d: int, data_dir: Path = DATA14) -> Path:
     return data_dir / f"{d}.csv"
 
 
-def download(nifty: Mkt, data_dir: Path = DATA14) -> None:
+def download(nifty: Mkt, data_dir: Path = DATA14, start: int = FIRST_TRY) -> None:
     import urllib.error
     import urllib.request
 
@@ -87,7 +87,7 @@ def download(nifty: Mkt, data_dir: Path = DATA14) -> None:
     got = 0
     for d in nifty.dates:
         d = int(d)
-        if d < FIRST_TRY or file_path(d, data_dir).exists():
+        if d < start or file_path(d, data_dir).exists():
             continue
         body = get(URL.format(dmy=to_date(d).strftime("%d%m%Y")))
         if body is not None and b"Future Index Long" in body:
@@ -275,7 +275,7 @@ def main(stage: str) -> None:
     OUT14.mkdir(parents=True, exist_ok=True)
     m = build("nifty")
     if stage == "download":
-        download(m)
+        download(m, start=int(sys.argv[2]) if len(sys.argv) > 2 else FIRST_TRY)
         return
     b = load14()
     if stage == "check":
