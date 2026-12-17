@@ -1,0 +1,22 @@
+{
+ "hedged_straddle": {
+  "beta": -0.04483462558429704,
+  "every": "daily",
+  "fit_sharpe": 0.8475434957479351,
+  "params": [
+   "every",
+   "when"
+  ],
+  "when": "after"
+ },
+ "put_write": {
+  "beta": 0.1653180153973188,
+  "fit_sharpe": 0.8988876040557675,
+  "otm": 0.05,
+  "params": [
+   "otm",
+   "when"
+  ],
+  "when": "after"
+ }
+}
