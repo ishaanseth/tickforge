@@ -479,12 +479,14 @@ def window(r: Run10, lo: int, hi: int) -> Run10:
     return Run10(r.months[k], r.net[k], r.long[k], r.short[k], r.mkt[k], r.skipped)
 
 
-def passes10(s: dict[str, Any]) -> bool:
-    return bool(s["mean_month"] > 0 and s["years_up"] * 2 > s["years"] and s["p_one_sided"] < ALPHA10)
+def passes10(s: dict[str, Any], alpha: float = ALPHA10) -> bool:
+    return bool(s["mean_month"] > 0 and s["years_up"] * 2 > s["years"] and s["p_one_sided"] < alpha)
 
 
-def fit10(name: str, c: Ctx10, ps: list[Period10], moves: Moves, cache: dict[Any, Any]) -> dict[str, Any]:
-    idea = IDEAS10[name]
+def fit10(
+    name: str, c: Ctx10, ps: list[Period10], moves: Moves, cache: dict[Any, Any], ideas: dict[str, Idea10] | None = None
+) -> dict[str, Any]:
+    idea = (ideas or IDEAS10)[name]
     fit_ps = [p for p in ps if FIT10[0] <= p.month <= FIT10[1]]
     rows = []
     for q in idea.grid:
@@ -500,8 +502,16 @@ def fit10(name: str, c: Ctx10, ps: list[Period10], moves: Moves, cache: dict[Any
             "grid": rows}  # fmt: skip
 
 
-def test10(name: str, rule: dict[str, Any], c: Ctx10, ps: list[Period10], moves: Moves) -> dict[str, Any]:
-    idea = IDEAS10[name]
+def test10(
+    name: str,
+    rule: dict[str, Any],
+    c: Ctx10,
+    ps: list[Period10],
+    moves: Moves,
+    ideas: dict[str, Idea10],
+    alpha: float,
+) -> dict[str, Any]:
+    idea = ideas[name]
     q = {k: rule[k] for k in rule["params"]}
     test_ps = [p for p in ps if TEST10[0] <= p.month <= TEST10[1]]
     beta = float(rule["beta"])
@@ -529,8 +539,8 @@ def test10(name: str, rule: dict[str, Any], c: Ctx10, ps: list[Period10], moves:
         "monthly": [[int(a), float(v)] for a, v in zip(r.months, x, strict=True)],
         "worst_period": [int(r.months[worst]), float(x[worst])],
         "skipped": r.skipped,
-        "bar": ALPHA10,
-        "passes": passes10(main),
+        "bar": alpha,
+        "passes": passes10(main, alpha),
         "checks": {
             "double_costs": {k: stats(r2)[k] for k in keep},
             "2021_2023": {k: stats(window(r, 202101, 202312))[k] for k in keep},
@@ -712,7 +722,7 @@ def main(stage: str) -> None:
         for name, rule in frozen.items():
             if rule is None:
                 continue
-            res = test10(name, rule, c, ps, moves)
+            res = test10(name, rule, c, ps, moves, IDEAS10, ALPHA10)
             save(OUT10 / f"{name}_test.json", res)
             print(name, {k: res[k] for k in ("ann_return", "sharpe", "p_one_sided", "years_up", "years", "passes")})
     else:
