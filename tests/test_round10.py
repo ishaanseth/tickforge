@@ -203,3 +203,14 @@ def test_no_look_ahead_in_any_signal() -> None:
     for idea in r10.IDEAS10.values():
         for q in idea.grid:
             assert r10.scores(base, p, idea, q) == r10.scores(later, p, idea, q)
+
+
+def test_share_returns_follow_the_column_each_day_names() -> None:
+    src = np.array([20200102, 20200103, 20200106, 20200107])
+    ret = np.array([[0.0, 0.0], [0.01, 0.5], [0.02, 0.03], [0.04, 0.05]])
+    days = np.array([20200102, 20200103, 20200107])  # 6 Jan has no F&O file
+    cols = {"OLD": np.array([0, 0, -1]), "NEW": np.array([-1, -1, 1])}  # renamed between the 3rd and the 7th
+    out = r10.by_day_symbol(days, src, ret, cols)
+    assert out["OLD"][1] == pytest.approx(0.01)
+    assert math.isnan(out["OLD"][2])
+    assert out["NEW"][2] == pytest.approx(1.03 * 1.05 - 1)  # compounded over the missing day

@@ -557,16 +557,64 @@ def spans(days: np.ndarray, src_dates: np.ndarray, src_ret: np.ndarray) -> np.nd
     return out
 
 
-def cash_by_symbol(days: np.ndarray) -> dict[str, np.ndarray]:
-    """Round 8's split-adjusted share returns by each share's latest NSE symbol, over each file day's span."""
+def by_day_symbol(
+    days: np.ndarray, src_dates: np.ndarray, ret: np.ndarray, cols: dict[str, np.ndarray]
+) -> dict[str, np.ndarray]:
+    """For each symbol, the return over each day's span of the share column that symbol named in that day's share
+    file (-1: none); NaN where there is none."""
+    span: dict[int, np.ndarray] = {}
+    out = {}
+    for sym, col in cols.items():
+        x = np.full(len(days), np.nan)
+        for j in np.unique(col[col >= 0]).tolist():
+            if j not in span:
+                span[j] = spans(days, src_dates, ret[:, j].astype(np.float64))
+            x[col == j] = span[j][col == j]
+        out[sym] = x
+    return out
+
+
+def cash_by_symbol(days: np.ndarray, fno: set[str]) -> dict[str, np.ndarray]:
+    """Round 8's split-adjusted share returns, matched by the symbol each share carries in that day's share file
+    (plan amendment 1), with round 8's own way of following a share across ISIN changes."""
     import r8
 
+    cache = DATA9 / "cash10.pkl"
+    if cache.exists():
+        out: dict[str, np.ndarray] = pickle.loads(cache.read_bytes())  # noqa: S301 - written by this script
+        return out
     panel = r8.load()
-    best: dict[str, int] = {}
-    for j, sym in enumerate(panel.symbol):
-        if sym and (sym not in best or panel.last_traded[j] > panel.last_traded[best[sym]]):
-            best[sym] = j
-    return {s: spans(days, panel.dates, panel.ret[:, j].astype(np.float64)) for s, j in best.items()}
+    cm_days = panel.dates
+    rows = [r8.read_cm(int(d)) for d in cm_days.tolist()]
+    link: dict[str, str] = {}
+    for rs in rows:
+        for r in rs or []:
+            if r.isin:
+                link.setdefault(r.symbol, r.isin)
+
+    def base(r: r8.Row) -> str:
+        return r.isin or link.get(r.symbol, "SYM:" + r.symbol)
+
+    parent = r8.chain_isins(rows, base)
+
+    def root(k: str) -> str:
+        while k in parent:
+            k = parent[k]
+        return k
+
+    col = {k: j for j, k in enumerate(panel.isin)}
+    pos = {int(d): i for i, d in enumerate(days.tolist())}
+    cols = {s: np.full(len(days), -1, np.int64) for s in fno}
+    for d, rs in zip(cm_days.tolist(), rows, strict=True):
+        i = pos.get(int(d))
+        if i is None:
+            continue
+        for r in rs or []:
+            if r.symbol in cols and r.series in r8.SERIES:
+                cols[r.symbol][i] = col.get(root(base(r)), -1)
+    out = by_day_symbol(days, panel.dates, panel.ret, cols)
+    cache.write_bytes(pickle.dumps(out))
+    return out
 
 
 def load10() -> Ctx10:
@@ -587,7 +635,8 @@ def load10() -> Ctx10:
                 print(f"read {d}", file=sys.stderr)
         CACHE10.write_bytes(pickle.dumps((fut, opt)))
     mkt = spans(days, nifty.dates, np.nan_to_num(market(nifty)))
-    return Ctx10(days, fut, opt, cash_by_symbol(days), np.nan_to_num(mkt))
+    fno = {s for day in fut for s in day}
+    return Ctx10(days, fut, opt, cash_by_symbol(days, fno), np.nan_to_num(mkt))
 
 
 # ------------------------------------------------------------------ check, fit, test

@@ -67,3 +67,9 @@ That is 16 grid points across 5 ideas.
 4. Fit and freeze, committed.
 5. Test once, committed as run.
 6. Write-up in the README, with the results whatever they are.
+
+## Amendment 1, before the fit: match futures to shares by each day's symbol
+
+The first data check failed: 6.0% of held position-days had no matched share return, above the 5% limit. The code matched an F&O symbol to round 8's share columns by each share's latest symbol, so every stock that was later renamed (TATAMOTORS, MCDOWELL-N, CADILAHC, L&TFH, SRTRANSFIN, MOTHERSUMI, AMARAJABAT and 19 others) went unmatched. No return, signal or rule was looked at; only the list of unmatched symbols and their day counts.
+
+The fix matches each futures symbol on each day to the share that carries that symbol in the same day's NSE share file, following a share across ISIN changes exactly as round 8 does. Nothing else changes: the same ideas, grid, costs, periods, limits and bar.
