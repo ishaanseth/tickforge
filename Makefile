@@ -126,6 +126,7 @@ data-nsefo:       ## round 9: NSE's daily F&O bhavcopy for every trading day, Ma
 
 round9:           ## round 9: check the data and that round 7's rule is reproduced, then run the four frozen tests once
 	cd scripts/round3 && $(PY) r9.py check && $(PY) r9.py test
+	cd scripts/round3 && $(PY) r9report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
