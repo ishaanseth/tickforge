@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 notebooks clean
 
 all: build test
 
@@ -194,6 +194,11 @@ round21:          ## round 21: the moon and Nifty futures, tuned on 2007-2016, t
 round22:          ## round 22: the moon study's own rule (7 days each way), fixed after round 21 and run once on 2017 onwards (needs make round21)
 	cd scripts/round3 && $(PY) r22.py freeze
 	cd scripts/round3 && $(PY) r22.py test
+	cd scripts/round3 && $(PY) r22report.py
+
+round23:          ## round 23: frog-in-the-pan momentum on NSE shares, tuned on 2009-2016, then run once on 2017 onwards if anything qualifies (needs make round8)
+	cd scripts/round3 && $(PY) r23.py check && $(PY) r23.py fit
+	cd scripts/round3 && $(PY) r23.py test
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
