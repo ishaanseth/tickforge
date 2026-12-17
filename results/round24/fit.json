@@ -1,0 +1,34 @@
+{
+ "fit": [
+  20090101,
+  20161231
+ ],
+ "frozen": null,
+ "grid": [
+  {
+   "ann_return": -0.05799858104461296,
+   "ann_vol": 0.1506691369794932,
+   "before_costs": -0.007893981232286521,
+   "beta": 0.3381794430154042,
+   "first": 200901,
+   "held": 39.986270537924824,
+   "last": 201612,
+   "max_drawdown": -0.5335643950037923,
+   "mean_month": -0.00483321508705108,
+   "months": 96,
+   "n": 40,
+   "p_one_sided": 0.8900227713612042,
+   "qualifies": false,
+   "sharpe": -0.38494002293586405,
+   "t_nw": -1.234788958198756,
+   "turnover": 9.801245539456819,
+   "worst_month": -0.12569490339677325,
+   "years": 8,
+   "years_up": 3
+  }
+ ],
+ "grid_points": 1,
+ "idea": "winners",
+ "note": "description only; the rule is frozen whatever it shows",
+ "qualifying": 0
+}
