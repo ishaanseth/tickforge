@@ -162,6 +162,13 @@ def exit_value(opts: np.ndarray | None, strike: float, call: bool, f: float) -> 
     return (max(f - strike, 0.0) if call else max(strike - f, 0.0)), "future"
 
 
+def week_last(days: np.ndarray) -> list[bool]:
+    """For each yyyymmdd day, whether it is the last of the list's days in its calendar week."""
+    wk = [np.datetime64(f"{int(d) // 10000:04d}-{int(d) // 100 % 100:02d}-{int(d) % 100:02d}") for d in days]
+    weeks = [int((w - np.datetime64("1970-01-05")).astype(np.int64)) // 7 for w in wk]  # Monday-based weeks
+    return [i == len(weeks) - 1 or weeks[i + 1] != weeks[i] for i in range(len(weeks))]
+
+
 def path(c: Ctx10, sym: str, p: Period10) -> list[float] | None:
     """The period future's prices from entry to exit (a missing day keeps the last price), or None when the
     stock has a corporate-action adjustment in the period (round 10's rule) or no entry price."""
@@ -183,7 +190,10 @@ def path(c: Ctx10, sym: str, p: Period10) -> list[float] | None:
     return out
 
 
-def straddle(c: Ctx10, book: Book12, sym: str, p: Period10, short: bool, costs: Costs) -> Trade | None:
+def straddle(
+    c: Ctx10, book: Book12, sym: str, p: Period10, short: bool, costs: Costs, hedge_mode: str = "daily"
+) -> Trade | None:
+    """hedge_mode: "daily" (re-set at every close), "weekly" (at entry and each week's last close) or "none"."""
     px = path(c, sym, p)
     if px is None:
         return None
@@ -203,11 +213,13 @@ def straddle(c: Ctx10, book: Book12, sym: str, p: Period10, short: bool, costs: 
     legs = sign * (prem - cv - pv)
     legs -= sum(costs.opt(float(o[2]), f0, sell=short) for o in pair)
     legs -= costs.opt(cv, f0, sell=not short) + costs.opt(pv, f0, sell=not short)
+    weeks = week_last(c.days[p.entry : p.exit + 1])
     hedge, h = 0.0, 0.0
     for j in range(len(px) - 1):
-        new = sign * (2.0 * b76(px[j], k, sig, float(t[j]))[1] - 1.0)  # futures against the straddle's delta
-        hedge -= costs.fut(abs(new - h) * px[j], buy=new > h)
-        h = new
+        if hedge_mode != "none" and (j == 0 or hedge_mode == "daily" or weeks[j]):
+            new = sign * (2.0 * b76(px[j], k, sig, float(t[j]))[1] - 1.0)  # futures against the straddle's delta
+            hedge -= costs.fut(abs(new - h) * px[j], buy=new > h)
+            h = new
         hedge += h * (px[j + 1] - px[j])
     hedge -= costs.fut(abs(h) * px[-1], buy=h < 0)
     return Trade((legs + hedge) / f0, legs / f0, hedge / f0, (cs, ps_))
@@ -260,15 +272,15 @@ class Run12:
     costs: Costs
     cache: dict[Any, Trade | None]
 
-    def trade(self, sym: str, p: Period10, short: bool) -> Trade | None:
-        key = (sym, p.month, short, self.costs.scale)
+    def trade(self, sym: str, p: Period10, short: bool, hedge: str = "daily") -> Trade | None:
+        key = (sym, p.month, short, self.costs.scale, hedge)
         if key not in self.cache:
-            self.cache[key] = straddle(self.c, self.book, sym, p, short, self.costs)
+            self.cache[key] = straddle(self.c, self.book, sym, p, short, self.costs, hedge)
         return self.cache[key]
 
 
-def _short_book(r: Run12, p: Period10, chosen: list[str], k: int) -> Row | None:
-    ts = [t for t in (r.trade(s, p, True) for s in chosen) if t is not None]
+def _short_book(r: Run12, p: Period10, chosen: list[str], k: int, hedge: str = "daily") -> Row | None:
+    ts = [t for t in (r.trade(s, p, True, hedge) for s in chosen) if t is not None]
     if len(ts) * 2 < k:
         return None
     net = float(np.mean([t.ret for t in ts]))
@@ -278,14 +290,14 @@ def _short_book(r: Run12, p: Period10, chosen: list[str], k: int) -> Row | None:
 
 def short_straddles(r: Run12, p: Period10, q: Point) -> Row | None:
     k = int(q["k"])
-    return _short_book(r, p, universe(r.c, p)[:k], k)
+    return _short_book(r, p, universe(r.c, p)[:k], k, str(q.get("hedge", "daily")))
 
 
 def dearest(r: Run12, p: Period10, q: Point) -> Row | None:
     k = int(q["k"])
     iv = {s: atm_iv(r.c, s, p) for s in universe(r.c, p)}
     ranked = sorted(((v, s) for s, v in iv.items() if math.isfinite(v)), key=lambda x: (-x[0], x[1]))
-    return _short_book(r, p, [s for _, s in ranked[:k]], k)
+    return _short_book(r, p, [s for _, s in ranked[:k]], k, str(q.get("hedge", "daily")))
 
 
 def vol_gap(r: Run12, p: Period10, q: Point) -> Row | None:
@@ -363,12 +375,12 @@ def window(ps: list[Period10], lo: int, hi: int) -> list[Period10]:
     return [p for p in ps if lo <= p.month <= hi]
 
 
-def passes12(s: dict[str, Any]) -> bool:
-    return bool(s["mean_month"] > 0 and s["years_up"] * 2 > s["years"] and s["p_one_sided"] < ALPHA12)
+def passes12(s: dict[str, Any], alpha: float = ALPHA12) -> bool:
+    return bool(s["mean_month"] > 0 and s["years_up"] * 2 > s["years"] and s["p_one_sided"] < alpha)
 
 
-def fit12(name: str, r: Run12, ps: list[Period10]) -> dict[str, Any]:
-    idea = IDEAS12[name]
+def fit12(name: str, r: Run12, ps: list[Period10], ideas: dict[str, Idea12] | None = None) -> dict[str, Any]:
+    idea = (ideas or IDEAS12)[name]
     fps = window(ps, *FIT10)
     rows = []
     for q in idea.grid:
@@ -384,8 +396,10 @@ def fit12(name: str, r: Run12, ps: list[Period10]) -> dict[str, Any]:
             "grid": rows}  # fmt: skip
 
 
-def test12(name: str, rule: dict[str, Any], r: Run12, ps: list[Period10]) -> dict[str, Any]:
-    idea = IDEAS12[name]
+def test12(
+    name: str, rule: dict[str, Any], r: Run12, ps: list[Period10], ideas: dict[str, Idea12], alpha: float
+) -> dict[str, Any]:
+    idea = ideas[name]
     q = {k: rule[k] for k in rule["params"]}
     tps = window(ps, *TEST10)
     beta = float(rule["beta"])
@@ -415,7 +429,7 @@ def test12(name: str, rule: dict[str, Any], r: Run12, ps: list[Period10]) -> dic
         "idea": name, "rule": q, "beta": beta, "test": list(TEST10), **main,
         "monthly": [[int(a), float(v)] for a, v in zip(res.months, x, strict=True)],
         "worst_period": [int(res.months[worst]), float(x[worst])], "skipped": res.skipped,
-        "bar": ALPHA12, "passes": passes12(main), "checks": checks,
+        "bar": alpha, "passes": passes12(main, alpha), "checks": checks,
     }  # fmt: skip
 
 
@@ -492,7 +506,7 @@ def main(stage: str) -> None:
         for name, rule in frozen.items():
             if rule is None:
                 continue
-            res = test12(name, rule, run, ps)
+            res = test12(name, rule, run, ps, IDEAS12, ALPHA12)
             save(OUT12 / f"{name}_test.json", res)
             print(name, {k: res[k] for k in ("ann_return", "sharpe", "p_one_sided", "years_up", "years", "passes")})
     else:
