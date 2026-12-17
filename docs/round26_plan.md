@@ -31,3 +31,9 @@ As in rounds 19 and 25:
 4. Fit, and the frozen rule if any, committed.
 5. Test once, committed as run, if anything was frozen.
 6. Write-up.
+
+## Amendment 1 (before the fit, after the data check)
+
+The data check failed: 11 of 54 fit periods (July 2016 to May 2017) had no scored stock at all. The code counted the 250 days of history on round 10's own calendar, which starts in 2016, so no stock had 250 days behind it until mid-2017. No return was looked at; the check counts stocks only (`results/round26/data_check.json`, committed as run).
+
+The score is unchanged in meaning, but its days now come from round 8's calendar of NSE share files, which starts in October 2007: the 20 and 250 trading days are those ending on the signal day in round 8's files. The data check is run again on this code before the fit, under the same rule. If it fails again, the N = 20 point is dropped as the plan says.
