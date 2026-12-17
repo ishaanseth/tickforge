@@ -1550,6 +1550,7 @@ One fixed rule: at each month end, buy the 40 of NSE's 200 most traded shares th
 
 - **It fails.** On 2017 to 2026 it lost 7.0% a year beyond the market (p = 0.93), up in 4 of 10 years. 2017 to 2021 lost 15.2% a year; 2022 on made 1.1%.
 - **Both ends lagged.** Even on the fit years, the winners lost 5.8% a year beyond the market, so round 8's losing losers did not mean the winners won. Before costs the winners were about flat (−0.8% a year), and trading the whole book about ten times a year cost the rest.
+- **A baseline for round 8's machine, which reframes rounds 8, 17, 18, 23 and 24.** Holding all 200 eligible shares in equal rupees against Nifty futures lost 5.7% a year beyond the market on 2009 to 2016 (4.3% before costs, t −1.52), and about nothing from 2017 (−0.6%). Every long-only pick on this machine started about 5% a year behind on its fit years. Against that baseline, last month's winners were about level on 2009 to 2016 and lagged by about 6% a year on 2017 to 2026, while round 8's losers lagged by 9% to 15% a year. This is a description (`python r24.py baseline`, [`results/round24/baseline.json`](results/round24/baseline.json)), not a test, and nothing was re-judged against it.
 
 ---
 
