@@ -229,6 +229,7 @@ round28:          ## round 28: shares' overnight moves on round 10's long-short 
 round29:          ## round 29: stock futures rollover against its usual on round 10's long-short book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies (needs round10's data)
 	cd scripts/round3 && $(PY) r29.py check && $(PY) r29.py fit
 	cd scripts/round3 && $(PY) r29.py gross && $(PY) r29.py test
+	cd scripts/round3 && $(PY) r29report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
