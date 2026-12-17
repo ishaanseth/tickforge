@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 notebooks clean
 
 all: build test
 
@@ -155,6 +155,10 @@ round14:          ## round 14: trade the Nifty future weekly on who holds index 
 	cd scripts/round3 && $(PY) r14.py check && $(PY) r14.py fit
 	cd scripts/round3 && $(PY) r14.py test
 	cd scripts/round3 && $(PY) r14report.py
+
+round15:          ## round 15: betting against beta, lottery stocks and steady winners in NSE stock futures, tuned on 2016-2020 expiries, then run once on 2021 onwards (needs make round10's cache)
+	cd scripts/round3 && $(PY) r15.py check && $(PY) r15.py fit
+	cd scripts/round3 && $(PY) r15.py test
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
