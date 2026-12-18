@@ -1,0 +1,26 @@
+[
+ {
+  "ann_return_before_costs": 0.10655196110139732,
+  "lookback": 6,
+  "t_nw": 2.0136928059001984,
+  "top": 1
+ },
+ {
+  "ann_return_before_costs": 0.06864656641939054,
+  "lookback": 6,
+  "t_nw": 1.5684009934735237,
+  "top": 2
+ },
+ {
+  "ann_return_before_costs": 0.035918125435365336,
+  "lookback": 12,
+  "t_nw": 0.7123755838940442,
+  "top": 1
+ },
+ {
+  "ann_return_before_costs": 0.02950074039976496,
+  "lookback": 12,
+  "t_nw": 0.6531909390825733,
+  "top": 2
+ }
+]
