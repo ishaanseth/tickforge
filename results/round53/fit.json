@@ -1,0 +1,47 @@
+{
+ "grid": [
+  {
+   "ann_return": 0.028731709338491465,
+   "ann_vol": 0.17766209233900712,
+   "first": 201612,
+   "held_share": 0.4683333333333333,
+   "last": 202012,
+   "lookback": 6,
+   "max_drawdown": -0.2576291115454634,
+   "mean_month": 0.0023943091115409556,
+   "months": 49,
+   "p_one_sided": 0.34857601892580115,
+   "qualifies": false,
+   "sharpe": 0.16172110189756664,
+   "t_nw": 0.39151130606729967,
+   "worst_month": -0.14047323156828076,
+   "years": 5,
+   "years_up": 4
+  },
+  {
+   "ann_return": 0.06267614740722927,
+   "ann_vol": 0.19443638869141144,
+   "first": 201706,
+   "held_share": 0.512280701754386,
+   "last": 202012,
+   "lookback": 12,
+   "max_drawdown": -0.2543033488677682,
+   "mean_month": 0.0052230122839357716,
+   "months": 43,
+   "p_one_sided": 0.22495678144529827,
+   "qualifies": false,
+   "sharpe": 0.3223478271173926,
+   "t_nw": 0.7626853720983587,
+   "worst_month": -0.1876328916285727,
+   "years": 4,
+   "years_up": 2
+  }
+ ],
+ "signals": [
+  "against_beta",
+  "lottery",
+  "resid_mom",
+  "resid_rev",
+  "momentum"
+ ]
+}
