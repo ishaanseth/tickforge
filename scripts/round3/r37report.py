@@ -1,6 +1,6 @@
 """Table for round 37 (docs/round37_plan.md).
 
-    python scripts/round3/r36report.py
+    python scripts/round3/r37report.py
 
 Reads results/round37/index_deletions_fit.json, gross.json and data_check.json; writes results/round37/report.md
 and refreshes the table between the `<!-- begin:round37 -->` and `<!-- end:round37 -->` markers in README.md.
