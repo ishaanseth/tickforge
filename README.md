@@ -2135,7 +2135,7 @@ Fit years only (expiries July 2016 to December 2020), round 10's machine: on the
 
 [`results/round44/report.md`](results/round44/report.md) is written by [`scripts/round3/r44report.py`](scripts/round3/r44report.py) from the JSON files beside it.
 
-- **Measuring the gap where the book trades made it worse, not better.** The gap at entry was wider (2.4% at N = 10), and the futures still closed it, but the shares of the cheap futures then fell about 1% a month behind the dear ones' shares, which took back most of it. Some of that lag is likely the share's own closing price bouncing back, since the same close sets the gap and starts the share's return, so it is not a signal to trade either. After costs the t was 1.41 at best, so nothing was tested.
+- **Measuring the gap where the book trades made it worse, not better.** The gap at entry was 2.4% at N = 10 and 1.7% at N = 20, and the futures still closed it, but the shares of the cheap futures then fell about 1% a month behind the dear ones' shares, which took back most of it. Some of that lag is likely the share's own closing price bouncing back, since the same close sets the gap and starts the share's return, so it is not a signal to trade either. After costs the t was 1.41 at best, so nothing was tested.
 
 ---
 
