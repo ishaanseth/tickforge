@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 round26 round27 round28 round29 round30 round31 round32 data-fomc round33 data-rbi round34 data-niftyidx round35 data-nseban round36 round37 round38 round39 round40 round41 round42 round43 round44 round45 round46 round47 round48 round49 round50 round51 round52 round53 round54 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 round26 round27 round28 round29 round30 round31 round32 data-fomc round33 data-rbi round34 data-niftyidx round35 data-nseban round36 round37 round38 round39 round40 round41 round42 round43 round44 round45 round46 round47 round48 round49 round50 round51 round52 round53 round54 round55 notebooks clean
 
 all: build test
 
@@ -351,6 +351,10 @@ round53:          ## round 53: rotation among five stock-futures signals, tuned 
 round54:          ## round 54: futures of shares expected to pay a dividend that month, tuned on 2016-2020 (needs make data-nsefo; downloads Yahoo dividend dates)
 	cd scripts/round3 && $(PY) r54.py download && $(PY) r54.py check && $(PY) r54.py fit && $(PY) r54.py gross
 	cd scripts/round3 && $(PY) r54report.py
+
+round55:          ## round 55: four stock-futures signals weighted by past regression slopes, tuned on 2016-2020 (needs make data-nsefo data-nsecm)
+	cd scripts/round3 && $(PY) r55.py check && $(PY) r55.py fit && $(PY) r55.py gross
+	cd scripts/round3 && $(PY) r55report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
