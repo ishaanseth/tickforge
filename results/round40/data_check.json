@@ -1,0 +1,98 @@
+{
+ "by_year": {
+  "2009": {
+   "in_universe": 10,
+   "placed": 10
+  },
+  "2010": {
+   "in_universe": 19,
+   "placed": 18
+  },
+  "2011": {
+   "in_universe": 14,
+   "placed": 11
+  },
+  "2012": {
+   "in_universe": 4,
+   "placed": 4
+  },
+  "2013": {
+   "in_universe": 8,
+   "placed": 8
+  },
+  "2014": {
+   "in_universe": 8,
+   "placed": 8
+  },
+  "2015": {
+   "in_universe": 17,
+   "placed": 16
+  },
+  "2016": {
+   "in_universe": 12,
+   "placed": 11
+  },
+  "2017": {
+   "in_universe": 29,
+   "placed": 29
+  },
+  "2018": {
+   "in_universe": 12,
+   "placed": 12
+  },
+  "2019": {
+   "in_universe": 9,
+   "placed": 9
+  },
+  "2020": {
+   "in_universe": 2,
+   "placed": 2
+  },
+  "2021": {
+   "in_universe": 6,
+   "placed": 6
+  },
+  "2022": {
+   "in_universe": 15,
+   "placed": 13
+  },
+  "2023": {
+   "in_universe": 5,
+   "placed": 5
+  },
+  "2024": {
+   "in_universe": 18,
+   "placed": 18
+  },
+  "2025": {
+   "in_universe": 16,
+   "placed": 15
+  },
+  "2026": {
+   "in_universe": 7,
+   "placed": 6
+  }
+ },
+ "fit": {
+  "dropped": {
+   "no ex-date found": 6
+  },
+  "in_universe": 92,
+  "left_over_moves": 36,
+  "left_over_share": 0.4186046511627907,
+  "missing_share": 0.06521739130434778,
+  "placed": 86
+ },
+ "passes": false,
+ "test": {
+  "dropped": {
+   "after the data": 1,
+   "no ex-date found": 3
+  },
+  "in_universe": 119,
+  "left_over_moves": 25,
+  "left_over_share": 0.21739130434782608,
+  "missing_share": 0.03361344537815125,
+  "placed": 115
+ }
+}
