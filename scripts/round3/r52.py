@@ -61,8 +61,8 @@ def main(stage: str) -> None:
         print(json.dumps(out, indent=1))
         return
     if not json.loads((OUT52 / "data_check.json").read_text())["passes_plan_check"]:
-        print("the data check failed, so nothing is fitted")
-        return
+        # the plan: a failed data check drops the N = 20 point, which is still counted
+        ideas["momentum"] = replace(ideas["momentum"], grid=[q for q in ideas["momentum"].grid if q["n"] != 20])
     if stage == "fit":
         res = r10.fit10("momentum", c, ps, moves, {}, ideas)
         save(OUT52 / "momentum_fit.json", res)
