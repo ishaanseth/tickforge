@@ -1,0 +1,19 @@
+{
+ "D1": {
+  "dropped": 9,
+  "fit_months": 54,
+  "median_found": 141.0,
+  "min_found": 75,
+  "months_short": 1,
+  "ok": true
+ },
+ "D3": {
+  "dropped": 49,
+  "fit_months": 54,
+  "median_found": 144.5,
+  "min_found": 37,
+  "months_short": 1,
+  "ok": true
+ },
+ "passes_plan_check": true
+}
