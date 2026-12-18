@@ -53,11 +53,12 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **How much of each stock future was rolled over: one more idea, it qualifies and fails.** Round 29 bought the stock futures rolled over most above their usual at expiry and sold those rolled over least. With 10 a side it earned 10.1% a year beyond the market on 2016 to 2020 expiries (t 3.07), then lost 1.3% a year on 2021 to 2026 (p = 0.59), against a bar of 0.000538 that 93 tests set.
 - **Shares that are hard to trade: one more idea, it does not qualify.** Round 30 bought the stock futures whose shares moved most per rupee traded and sold those that moved least. It lost 15.2% to 21.7% a year beyond the market on 2016 to 2020 expiries, so nothing was tested. The bar is now 0.000532, set by 94 tests.
 - **Shares near their 52-week high: one more idea, it does not qualify.** Round 31 bought the stock futures whose shares were nearest their 52-week high and sold those furthest below it. With 10 a side it earned 23.7% a year beyond the market on 2016 to 2020 expiries, but its t of 1.40 fell short of 2, so nothing was tested. The bar is now 0.000526, set by 95 tests.
+- **Option volatility across expiries: one more idea, the data cannot test it.** Round 32 meant to sell hedged straddles where the near month's options were dear against the next month's. Second-month stock options barely traded before 2021, so the data check failed and nothing was fitted. The bar is now 0.000521, set by 96 tests.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (278 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (282 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -106,6 +107,7 @@ make round28      # round 28: shares' overnight moves on round 10's long-short s
 make round29      # round 29: stock futures rollover against its usual on round 10's long-short book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies -> results/round29/
 make round30      # round 30: the least liquid stock futures against the most liquid on round 10's long-short book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies -> results/round30/
 make round31      # round 31: stock futures near their 52-week high against those far below it on round 10's long-short book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies -> results/round31/
+make round32      # round 32: sell hedged straddles where the option volatility curve is most inverted, on round 12's machine; the data check failed, so it stops there -> results/round32/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -154,6 +156,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 29: how much of each stock future was rolled over](#round-29-how-much-of-each-stock-future-was-rolled-over)
 - [Round 30: shares that are hard to trade](#round-30-shares-that-are-hard-to-trade)
 - [Round 31: shares near their 52-week high](#round-31-shares-near-their-52-week-high)
+- [Round 32: option volatility across expiries](#round-32-option-volatility-across-expiries)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1776,6 +1779,42 @@ Fit years only (expiries July 2016 to December 2020), round 10's book: buy the N
 
 ---
 
+## Round 32: option volatility across expiries
+
+Vasquez (2017) found that US delta-hedged straddles earn less when the near month's implied volatility is above the next month's (an inverted curve), often because the near month holds results that the market fears. Round 32 planned to sell round 12's hedged straddles on the stocks with the most inverted curve, selling only because round 12 showed that buying straddles loses most of the premium to costs. The plan was committed first ([`docs/round32_plan.md`](docs/round32_plan.md), `33cb34e`), then the code and its tests (`06774f2`) and the data check.
+
+### The protocol
+
+- **One idea, 2 grid points (96):** each stock's slope, the at-the-money implied volatility of the expiry after the period expiry less that of the period expiry, both from options traded on the signal day; sell delta-hedged straddles on the K = 10 or 20 with the lowest slope, on round 12's machine.
+- **Bar:** 96 tests in all, so p below 0.05 / 96 = 0.000521.
+
+### Results
+
+<!-- begin:round32 -->
+| Year | Stocks with a slope and a straddle, median a period | Fewest in a period |
+|---|---:|---:|
+| 2016 | 0 | 0 |
+| 2017 | 0 | 0 |
+| 2018 | 1 | 0 |
+| 2019 | 2 | 0 |
+| 2020 | 4 | 0 |
+| 2021 | 14 | 3 |
+| 2022 | 19 | 12 |
+| 2023 | 20 | 14 |
+| 2024 | 18 | 12 |
+| 2025 | 22 | 14 |
+| 2026 | 22 | 4 |
+
+Of round 12's 100 stocks with the most option open interest, those whose options of both the period expiry and the next one traded at one strike (call and put) on the signal day, and which had a straddle at entry. The plan needed at least 40 in 90% of fit periods (July 2016 to December 2020 expiries); 100% of fit periods fell short, so the check failed and nothing was fitted or tested. Idea 96 still counts: the bar is now p below 0.05 / 96 = 0.000521.
+<!-- end:round32 -->
+
+[`results/round32/report.md`](results/round32/report.md) is written by [`scripts/round3/r32report.py`](scripts/round3/r32report.py) from the JSON file beside it.
+
+- **The data cannot carry it.** Indian stock options of the second month barely traded before 2021: in the fit years a median of 0 to 5 stocks a period had a traded call and put at one strike in both months. Even in 2022 to 2026 it is about 20, too few for a book of 10 that needs 40 to rank. The plan's check failed, so nothing was fitted or tested.
+- **Why not use settlement prices?** NSE sets the settlement price of an option that did not trade from a model, so a slope built from it would measure NSE's model, not traders' prices.
+
+---
+
 ## The core models on real AAPL
 
 Source: `python scripts/make_figures.py --source real --symbol AAPL` on 30 Jul 2019; every number is in [`results/real/aapl.json`](results/real/aapl.json). Notebooks 01 and 02 run the same code with more detail.
@@ -1910,7 +1949,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 278 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 282 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -1949,6 +1988,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 29: rollover as the later contracts' share of open interest, the 3 earlier expiries it needs, and the bar of 93 tests.
 - Round 30: the illiquidity score on a made-up share, the 200 traded days it needs, and the bar of 94 tests.
 - Round 31: the price over its 250-day high on a made-up share, days with no return, the 200 days it needs, and the bar of 95 tests.
+- Round 32: the far expiry skipping the near one, implied volatility recovered from a priced chain with a leg that did not trade, the most inverted K needing 4K ranked, and the bar of 96 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -1989,7 +2029,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 **Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
-**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing. **Round 26** and **round 27** read round 8's share and delivery files and round 10's cache, and download nothing. So does **round 28**. **Round 29** reads round 10's cache and downloads nothing. **Round 30** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 31**.
+**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing. **Round 26** and **round 27** read round 8's share and delivery files and round 10's cache, and download nothing. So does **round 28**. **Round 29** reads round 10's cache and downloads nothing. **Round 30** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 31**. **Round 32** reads round 9's F&O files and round 10's cache, and downloads nothing.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -2104,7 +2144,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 31)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 32)**
 
 - Aboody, D., Even-Tov, O., Lehavy, R. and Trueman, B. (2018). Overnight returns and firm-specific investor sentiment. *Journal of Financial and Quantitative Analysis* 53(2), 485-505.
 - Amihud, Y. (2002). Illiquidity and stock returns: cross-section and time-series effects. *Journal of Financial Markets* 5(1), 31-56.
@@ -2145,6 +2185,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Sehgal, S. and Balakrishnan, I. (2002). Contrarian and momentum strategies in the Indian capital market. *Vikalpa* 27(1), 13-19.
 - Shumway, T. (1997). The delisting bias in CRSP data. *Journal of Finance* 52(1), 327-340.
 - Stoll, H. R. and Whaley, R. E. (1987). Program trading and expiration-day effects. *Financial Analysts Journal* 43(2), 16-28.
+- Vasquez, A. (2017). Equity volatility term structures and the cross-section of option returns. *Journal of Financial and Quantitative Analysis* 52(6), 2727-2754.
 - Vipul (2005). Futures and options expiration-day effects: the Indian evidence. *Journal of Futures Markets* 25(11), 1045-1065.
 - Xing, Y., Zhang, X. and Zhao, R. (2010). What does the individual option volatility smirk tell us about future equity returns? *Journal of Financial and Quantitative Analysis* 45(3), 641-662.
 
