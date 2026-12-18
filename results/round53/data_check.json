@@ -1,0 +1,22 @@
+{
+ "against_beta": {
+  "kept": true,
+  "traded_share": 0.9814814814814815
+ },
+ "lottery": {
+  "kept": true,
+  "traded_share": 1.0
+ },
+ "momentum": {
+  "kept": true,
+  "traded_share": 0.7962962962962963
+ },
+ "resid_mom": {
+  "kept": true,
+  "traded_share": 1.0
+ },
+ "resid_rev": {
+  "kept": true,
+  "traded_share": 1.0
+ }
+}
