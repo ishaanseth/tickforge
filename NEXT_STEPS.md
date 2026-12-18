@@ -44,6 +44,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 42 (done) | Cheap stock futures against their share (106), chosen after round 41 | Round 10's long-short futures book | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | None |
 | 43 (done) | Futures trading against share trading (107) | Round 10's long-short futures book | 2016-20 / 2021-26 | Round 9 F&O files, round 8 share files | None |
 | 44 (done) | Cheap against dear futures, gap at the trading close (108), chosen after round 42 | Round 10's long-short futures book | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | None |
+| 45 (done) | Nifty Next 50 additions (109) | Round 35's index-change book | 2009-16 / 2017-26 | Round 35 notices, round 8 share files | None |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
