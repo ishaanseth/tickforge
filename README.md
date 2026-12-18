@@ -59,11 +59,12 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Shares added to the Nifty 50: one more idea, nothing there.** Round 35 bought each share announced for the Nifty 50 and sold it to index funds at the close where they buy, against a short Nifty position. It earned 1.1% a year on 2009 to 2016 with a t of 0.26, so nothing was tested. The bar is now 0.000505, set by 99 tests.
 - **Shares entering the F&O ban: one more idea, nothing there.** Round 36 bought each share on the first day of its F&O ban and held it for a week or two against a short Nifty position. Before costs it earned up to 16.2% a year on 2009 to 2016, but costs turned every setting into a loss, so nothing was tested. The bar is now 0.000500, set by 100 tests.
 - **Shares dropped from the Nifty 50: one more idea, nothing there.** Round 37 bought each share dropped from the Nifty 50 at the close where index funds sell it and held it for 10 or 20 days against a short Nifty position. It earned at most 2.5% a year on 2009 to 2016 with a t of 0.62, so nothing was tested. The bar is now 0.000495, set by 101 tests.
+- **Long-term losers: one more idea, and they kept losing.** Round 38 bought the shares with the worst returns over the two years before the last one, expecting them to recover. They lost 22.3% a year beyond the market on late 2010 to 2016 (t −2.11), so nothing was tested. The bar is now 0.000490, set by 102 tests.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (301 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (305 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -120,6 +121,7 @@ make round34      # round 34: Bank Nifty futures held into RBI policy announceme
 make round35      # round 35: shares added to the Nifty 50, bought after the announcement and sold at the funds' close against Nifty, tuned on 2009-2016, then run once on 2017 onwards if anything qualifies -> results/round35/
 make round36      # round 36: shares entering NSE's F&O ban, bought at the close and held 5 or 10 days against Nifty, tuned on 2009-2016, then run once on 2017 onwards if anything qualifies -> results/round36/
 make round37      # round 37: shares dropped from the Nifty 50, bought at the funds' selling close and held 10 or 20 days against Nifty, tuned on 2009-2016, then run once on 2017 onwards if anything qualifies -> results/round37/
+make round38      # round 38: the 200 most traded shares with the worst return over months t-35 to t-12, bought against Nifty each month end, tuned on 2009-2016, then run once on 2017 onwards if anything qualifies -> results/round38/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -174,6 +176,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 35: shares added to the Nifty 50](#round-35-shares-added-to-the-nifty-50)
 - [Round 36: shares entering the F&O ban](#round-36-shares-entering-the-fo-ban)
 - [Round 37: shares dropped from the Nifty 50](#round-37-shares-dropped-from-the-nifty-50)
+- [Round 38: long-term losers](#round-38-long-term-losers)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -1965,6 +1968,31 @@ Fit years only (2009 to 2016), round 8's share prices and costs: buy each share 
 
 - **Nothing there.** Holding for 10 days earned 2.5% a year beyond Nifty on 2009 to 2016 (t 0.62, up in 3 of 8 years); holding for 20 days lost 1.1%. Before costs it was 3.5% and 0.0%. Nothing qualified, so nothing was tested.
 
+## Round 38: long-term losers
+
+De Bondt and Thaler (1985) found that US shares with the worst returns over the previous three to five years beat the best ones over the next few years, as investors overreact to a long run of bad news. Nothing earlier used a share's return two to three years back, and a rule that slow trades little. The plan was committed first ([`docs/round38_plan.md`](docs/round38_plan.md), `6755d2d`), then the code and its tests, the data check and the fit.
+
+### The protocol
+
+- **One idea, 2 grid points (102):** round 8's machine through round 17's monthly returns. Each month end, the score is minus a share's return over months t−35 to t−12 (skipping the last 12, where momentum works the other way), with at least 20 of those 24 months valid; buy the N = 20 or 40 shares with the highest score among the 200 most traded, against a short Nifty position of the same value.
+- **Bar:** 102 tests in all, so p below 0.05 / 102 = 0.000490.
+- **The data check passed.** The first score is at the end of October 2010; from December 2010 to November 2016 at least 184 of the 200 shares had a score every month.
+
+### Results
+
+<!-- begin:round38 -->
+| Idea | Setting | Beyond Nifty a year | Before costs | Newey-West t | Years up | Qualifies? |
+|---|---|---:|---:|---:|---:|:---:|
+| 102. Long-term losers | N = 20 | −22.3% | −20.1% | −2.11 | 0 of 7 | no |
+| 102. Long-term losers | N = 40 | −16.2% | −14.1% | −2.06 | 0 of 7 | no |
+
+Fit years only (November 2010 to 2016, the first month end with three years of share files behind it), round 8's machine: each month end, buy in equal weights the N of the 200 most traded shares with the worst return over months t−35 to t−12, against a short Nifty position of the same value, beyond the market. A setting qualifies with a Newey-West t of at least 2 and more than half its years up. No setting qualified, so round 38 ran nothing from 2017; the bar there would have been p below 0.05 / 102 = 0.000490.
+<!-- end:round38 -->
+
+[`results/round38/report.md`](results/round38/report.md) is written by [`scripts/round3/r38report.py`](scripts/round3/r38report.py) from the JSON files beside it.
+
+- **The losers kept losing.** Buying the 20 worst shares of the last two to three years lost 22.3% a year beyond the market from November 2010 to 2016 (t −2.11, down in all 7 years); with 40 shares it lost 16.2% (t −2.06). Before costs the losses were 20.1% and 14.1%. In India over these years, long-term losers went on falling rather than recovering. A rule that buys them can't qualify, so nothing was tested. The opposite rule is a new idea, and round 39 tests it as one.
+
 ---
 
 ## The core models on real AAPL
@@ -2101,7 +2129,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 301 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 305 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -2146,6 +2174,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 35: finding the Nifty 50's section in a notice under its old and new names, the effective date (also split over lines), the table of additions with its header split over three lines, merging a share announced twice, matching old names to symbols, dropping additions that cannot be placed, the book's returns and costs, and the bar of 99 tests.
 - Round 36: reading the ban list's header in its old and new date forms and its NIL days, entries against the last list read, placing entries and dropping those that cannot be placed, the fall filter, and the bar of 100 tests.
 - Round 37: reading only the Nifty 50's exclusions, merging a share announced twice, placing deletions with their exit days, dropping a share that stops trading under its own reason, and the bar of 101 tests.
+- Round 38: the score over months t−35 to t−12, too few valid months, no look-ahead into the skipped year, picking the biggest losers, months with fewer than 2N scores left untraded, and the bar of 102 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -2186,7 +2215,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 **Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
-**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing. **Round 26** and **round 27** read round 8's share and delivery files and round 10's cache, and download nothing. So does **round 28**. **Round 29** reads round 10's cache and downloads nothing. **Round 30** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 31**. **Round 32** reads round 9's F&O files and round 10's cache, and downloads nothing. **Round 33** reads round 5's Yahoo files and downloads the Fed's 25 meeting pages (one a year for 1997 to 2020, and the current calendar) from `www.federalreserve.gov`; their md5s are in `results/round33/source_md5.json`. **Round 34** reads round 5's Yahoo files and downloads the RBI's 20 yearly monetary policy pages from `www.rbi.org.in`; their md5s are in `results/round34/source_md5.json`. **Round 35** reads round 8's share files and downloads NSE Indices' press release list and 666 of its notices from `www.niftyindices.com`, read with `pdftotext`; their md5s are in `results/round35/source_md5.json`. **Round 36** reads round 8's share files and downloads NSE's 4,425 daily F&O ban lists from `nsearchives.nseindia.com`; their md5s are in `results/round36/source_md5.json`. **Round 37** reads round 8's share files and round 35's notices, and downloads nothing.
+**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing. **Round 26** and **round 27** read round 8's share and delivery files and round 10's cache, and download nothing. So does **round 28**. **Round 29** reads round 10's cache and downloads nothing. **Round 30** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 31**. **Round 32** reads round 9's F&O files and round 10's cache, and downloads nothing. **Round 33** reads round 5's Yahoo files and downloads the Fed's 25 meeting pages (one a year for 1997 to 2020, and the current calendar) from `www.federalreserve.gov`; their md5s are in `results/round33/source_md5.json`. **Round 34** reads round 5's Yahoo files and downloads the RBI's 20 yearly monetary policy pages from `www.rbi.org.in`; their md5s are in `results/round34/source_md5.json`. **Round 35** reads round 8's share files and downloads NSE Indices' press release list and 666 of its notices from `www.niftyindices.com`, read with `pdftotext`; their md5s are in `results/round35/source_md5.json`. **Round 36** reads round 8's share files and downloads NSE's 4,425 daily F&O ban lists from `nsearchives.nseindia.com`; their md5s are in `results/round36/source_md5.json`. **Round 37** reads round 8's share files and round 35's notices, and downloads nothing. **Round 38** reads round 8's share files and downloads nothing.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -2301,7 +2330,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 37)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 38)**
 
 - Aboody, D., Even-Tov, O., Lehavy, R. and Trueman, B. (2018). Overnight returns and firm-specific investor sentiment. *Journal of Financial and Quantitative Analysis* 53(2), 485-505.
 - Amihud, Y. (2002). Illiquidity and stock returns: cross-section and time-series effects. *Journal of Financial Markets* 5(1), 31-56.
@@ -2324,7 +2353,9 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Cremers, M. and Weinbaum, D. (2010). Deviations from put-call parity and stock return predictability. *Journal of Financial and Quantitative Analysis* 45(2), 335-367.
 - Cross, F. (1973). The behavior of stock prices on Fridays and Mondays. *Financial Analysts Journal* 29(6), 67-69.
 - Da, Z., Gurun, U. G. and Warachka, M. (2014). Frog in the pan: continuous information and momentum. *Review of Financial Studies* 27(7), 2171-2218.
+- De Bondt, W. F. M. and Thaler, R. (1985). Does the stock market overreact? *Journal of Finance* 40(3), 793-805.
 - Driessen, J., Maenhout, P. J. and Vilkov, G. (2009). The price of correlation risk: evidence from equity options. *Journal of Finance* 64(3), 1377-1406.
+- Fama, E. F. and French, K. R. (1996). Multifactor explanations of asset pricing anomalies. *Journal of Finance* 51(1), 55-84.
 - Frazzini, A. and Pedersen, L. H. (2014). Betting against beta. *Journal of Financial Economics* 111(1), 1-25.
 - Da, Z., Gurun, U. G. and Warachka, M. (2014). Frog in the pan: continuous information and momentum. *Review of Financial Studies* 27(7), 2171-2218.
 - Dichev, I. D. and Janes, T. D. (2003). Lunar cycle effects in stock returns. *Journal of Private Equity* 6(4), 8-29.
