@@ -1,6 +1,6 @@
 # Next rounds
 
-The search restarted on 18 December 2026, when the repo went public and GitHub Actions ran again. Round 31 is done. The state of play and the lessons so far are in [`docs/SUMMARY.md`](docs/SUMMARY.md).
+The search restarted on 18 December 2026, when the repo went public and GitHub Actions ran again. Rounds 31 to 62 are done, and round 62's four-part book passed its one test. The next step for it is paper trading with real quotes, not more searching on the same data. The state of play and the lessons so far are in [`docs/SUMMARY.md`](docs/SUMMARY.md).
 
 ## Setting up a fresh machine
 
@@ -61,6 +61,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 59 (done) | Stocks and max pain (123) | Long-short stock futures toward or away from each share's max pain, 1 or 3 days before the monthly expiry | 2016-20 / 2021-26 | Round 9 F&O files | Nothing qualified; away on the last day made 6.6% a year before costs (t 4.07), 2.8% after (t 1.74) |
 | 60 (done) | Away from max pain, fewer shares (124) | Round 59's away book with 5, 10 or 20 shares a side | seen / 2021-26 | Round 59's cache | Nothing qualified; every book made about 6.5% a year before costs, so fewer shares only added noise |
 | 61 (done) | The month's winners, last day (125) | Long the month's winning stock futures, short its losers, on the day before the monthly expiry | seen / 2021-26 | Round 10's caches | Nothing qualified; 8.0% a year before costs, 4.1% after (t 1.50) with 20 a side |
+| 62 (done) | Four weak edges held together (126) | Rounds 12, 59, 61 and 56 in one book, weighted by fit-year volatility | seen / 2021-26 | Earlier rounds' caches | **Passed**: 5.9% a year after costs, Sharpe 1.70, p 0.0003 against 0.0004, 6 of 6 years up; fails at twice the costs (p 0.17) |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 

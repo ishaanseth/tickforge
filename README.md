@@ -8,7 +8,7 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 
 ### Status
 
-The strategy search restarted on 18 December 2026 after a short pause for CI minutes: 95 ideas so far, none passed the luck bar. [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for the next rounds, with the data each needs.
+The strategy search restarted on 18 December 2026 after a short pause for CI minutes. After 125 ideas that did not pass, round 62's book of four weak Indian edges passed its one test on 2021 to 2026 against a bar of p < 0.0004 set by all 126 tries; it is thin against costs and needs paper trading before any money goes in. [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for the next rounds, with the data each needs.
 
 ### What the real data says
 
@@ -82,11 +82,12 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Stocks and max pain: the strongest pattern before costs so far.** Round 59 found shares move away from their own max pain on the day before the monthly expiry, 6.6% a year before costs with t 4.07 on 2016 to 2020, but only 2.8% (t 1.74) after them, so nothing was frozen. The bar is now 0.000407, set by 123 tests.
 - **Fewer shares away from max pain: no better.** Round 60 tried 5 and 10 shares a side instead of 20. Each book made about 6.5% a year before costs, so the smaller ones were only noisier, and none qualified. The bar is now 0.000403, set by 124 tests.
 - **The month's winners on the last day: the same pattern, the same costs.** Round 61 bought the month's winning shares on the day before expiry: 8.0% a year before costs, 4.1% after, not enough to qualify. The bar is now 0.0004, set by 125 tests.
+- **Round 62: the first rule to pass.** Four weak Indian edges held in one book (selling the dearest stock options, two last-day stock-futures rules and an ETF switch), weighted on 2016 to 2020 and tested once on 2021 to 2026, earned 5.9% a year after costs (Sharpe 1.70, p 0.0003 against a bar of 0.0004, 6 of 6 years up). It is thin: at twice the costs it fails (p 0.17), and two of its parts were 0.91 correlated in the test.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (381 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (385 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -167,6 +168,7 @@ make round58      # round 58: index futures away from max pain on the day before
 make round59      # round 59: stock futures toward or away from max pain before the monthly expiry, tuned on 2016-2020 (nothing qualified, so no test) -> results/round59/
 make round60      # round 60: round 59's book away from max pain with 5, 10 or 20 shares a side (nothing qualified, so no test) -> results/round60/
 make round61      # round 61: the month's winning stock futures bought on the day before the monthly expiry (nothing qualified, so no test) -> results/round61/
+make round62      # round 62: four weak edges in one book, weighted on 2016-20 and tested once on 2021-26 (passes) -> results/round62/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -244,6 +246,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 59: stock futures and max pain](#round-59-stock-futures-and-max-pain)
 - [Round 60: away from max pain with fewer shares](#round-60-away-from-max-pain-with-fewer-shares)
 - [Round 61: the month's winners on the last day](#round-61-the-months-winners-on-the-last-day)
+- [Round 62: four weak edges held together](#round-62-four-weak-edges-held-together)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -2644,6 +2647,54 @@ Fit years only (monthly stock expiries July 2016 to December 2020, 54 months). O
 
 - **The month's winners do keep winning on the last day, before costs.** Ranked by the whole month, 20 shares a side made 8.0% a year before costs and 4.1% after (t 1.50); 40 a side had a t of 2.52 after costs but too few shares in 15 of 54 months, so it could not qualify. The same cost of about 0.32% a month stops it.
 
+## Round 62: four weak edges held together
+
+Rounds 12, 56, 59 and 61 each found returns that were real before costs or modest after them, but none was strong enough alone. Their trades barely overlap: one sells option premium over the month, two trade stock futures on the last day before expiry, and one holds an ETF or gold. Round 62 held all four in one book, each run by its own round's code with its setting fixed, weighted by its fit-year volatility. The four were picked after their fit years had been seen, so the book counts as a new idea and pays for its place in the bar ([`docs/round62_plan.md`](docs/round62_plan.md), `3456b21`).
+
+### The protocol
+
+- **One idea, no grid (126):** A, round 12's short delta-hedged straddles on the 20 stocks with the dearest options; B, round 59's stock futures away from max pain on the day before expiry, 20 a side; C, round 61's month's winners on the day before expiry, 20 a side; D, round 56's switch among Nifty, Junior, Bank and Gold BeES (6-month look-back, the top one), over cash. Each part keeps its own round's costs.
+- **Weights:** the inverse of each part's monthly volatility on July 2016 to December 2020, adding up to 1. The book qualified there (4.1% a year, Sharpe 1.21, t 2.79, 4 of 5 years up) and its weights were frozen in `55903d5` before the test ran.
+- **Bar:** 126 tests in all, so p below 0.05 / 126 = 0.000397. One test, January 2021 to November 2026.
+
+### Results
+
+<!-- begin:round62 -->
+| Part | Weight | Fit: return a year | Fit: Sharpe | Test: return a year | Test: Sharpe | Test: years up |
+|---|---:|---:|---:|---:|---:|---:|
+| A. Selling the dearest stock straddles (round 12) | 0.14 | 7.3% | 0.63 | 4.0% | 0.73 | 3 of 6 |
+| B. Away from max pain, last day (round 59) | 0.46 | 2.8% | 0.78 | 4.6% | 1.16 | 5 of 6 |
+| C. The month's winners, last day (round 61) | 0.30 | 4.1% | 0.74 | 6.4% | 1.50 | 6 of 6 |
+| D. Switching among Indian ETFs and gold (round 56) | 0.10 | 5.7% | 0.34 | 13.1% | 0.73 | 4 of 6 |
+| **The book** | 1.00 | **4.1%** | **1.21** | **5.9%** | **1.70** | **6 of 6** |
+
+The book by calendar year, after costs:
+
+| 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---:|---:|---:|---:|---:|---:|
+| 10.5% | 3.6% | 5.6% | 1.4% | 7.2% | 7.4% |
+
+| Check | Return a year | Sharpe | One-sided p | Years up |
+|---|---:|---:|---:|---:|
+| **The test, as frozen** | **5.9%** | **1.70** | **0.0003** | **6 of 6** |
+| 2021 to 2023 only | 6.4% | 1.82 | 0.0022 | 3 of 3 |
+| 2024 on only | 5.4% | 1.56 | 0.0211 | 3 of 3 |
+| Costs 1.25 times | 4.8% | 1.39 | 0.0023 | 6 of 6 |
+| Costs 1.5 times | 3.7% | 1.08 | 0.0130 | 5 of 6 |
+| Costs twice | 1.6% | 0.45 | 0.1707 | 4 of 6 |
+| B and C ranked a day earlier | 5.8% | 1.63 | 0.0006 | 6 of 6 |
+
+Weights are each part's inverse volatility on the fit years (July 2016 to December 2020), frozen in `results/round62/frozen.json` before the test ran. The test is January 2021 to November 2026, 71 months, after each part's own costs. It passes with a positive mean, more than half its years up and a one-sided Newey-West p (6 lags) below 0.05 / 126 = 0.000397. The book's worst month lost 1.9% and its deepest fall was 3.4%. Returns are per rupee of notional; margin is not modelled. Every row but the first is a description run after the test; B and C's returns were 0.91 correlated on the test months (0.45 on the fit years).
+<!-- end:round62 -->
+
+[`results/round62/report.md`](results/round62/report.md) is written by [`scripts/round3/r62report.py`](scripts/round3/r62report.py) from the JSON files beside it; the cost and timing rows come from [`scripts/round3/r62diag.py`](scripts/round3/r62diag.py).
+
+- **The book passes its one test, the first rule in 62 rounds to do so.** It earned 5.9% a year after costs on 2021 to 2026, with a Sharpe of 1.70 and a one-sided p of 0.0003 against a bar of 0.0004, and rose in all six years. Both halves of the test made money.
+- **It is thin against costs.** At 1.5 times the costs it still earns 3.7% a year (p 0.013), but at twice the costs it earns 1.6% (p 0.17). Most of its trading is in stock futures, where a round trip costs about 0.32% a month for the long-short book, so real fills matter more than anything else.
+- **Two of the parts are close to one bet.** B and C were 0.45 correlated on the fit years and 0.91 on the test: a share far above its max pain is usually a share that rose that month. Together they gave about two thirds of the book's return on the test, so the book is less diversified than its four names suggest.
+- **The last-day signal does not need the last close.** B and C rank shares at the close of the day before expiry, the same close they trade at. Ranked a day earlier and traded from the next close, the book still earns 5.8% a year (p 0.0006), so the result does not hang on seeing a price before acting on it.
+- **What it is not.** Returns are per rupee of notional, with no margin, financing or capacity limit modelled; the parts were chosen after their own fits; and 6 years is a short test. The next step is to trade it on paper, with real quotes, before any money goes in.
+
 ---
 
 ## The core models on real AAPL
@@ -2780,7 +2831,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 381 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 385 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -2848,6 +2899,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 59: stock option rows of the coming expiry in both F&O file formats, max pain needing strikes on both sides, the book's direction and costs, and the bar of 123 tests.
 - Round 60: the book buys shares with max pain below, skips thin months, and the bar of 124 tests.
 - Round 61: the look-back needs every day, the corporate-action rule on the last day, the book buys winners, and the bar of 125 tests.
+- Round 62: inverse-volatility weights add up to 1, a missing part adds nothing to a month, the correlations, and the bar of 126 tests.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -2888,7 +2940,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 **Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
-**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing. **Round 26** and **round 27** read round 8's share and delivery files and round 10's cache, and download nothing. So does **round 28**. **Round 29** reads round 10's cache and downloads nothing. **Round 30** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 31**. **Round 32** reads round 9's F&O files and round 10's cache, and downloads nothing. **Round 33** reads round 5's Yahoo files and downloads the Fed's 25 meeting pages (one a year for 1997 to 2020, and the current calendar) from `www.federalreserve.gov`; their md5s are in `results/round33/source_md5.json`. **Round 34** reads round 5's Yahoo files and downloads the RBI's 20 yearly monetary policy pages from `www.rbi.org.in`; their md5s are in `results/round34/source_md5.json`. **Round 35** reads round 8's share files and downloads NSE Indices' press release list and 666 of its notices from `www.niftyindices.com`, read with `pdftotext`; their md5s are in `results/round35/source_md5.json`. **Round 36** reads round 8's share files and downloads NSE's 4,425 daily F&O ban lists from `nsearchives.nseindia.com`; their md5s are in `results/round36/source_md5.json`. **Round 37** reads round 8's share files and round 35's notices, and downloads nothing. **Round 38** and **round 39** read round 8's share files and download nothing. **Round 40** reads round 8's share files and its Yahoo split events, and downloads nothing. **Round 41** and **round 42** read round 10's cache and round 8's share files, and download nothing. **Round 43** rereads round 9's F&O files for the rupees traded in stock futures, keeps them in `data/nsefo/futval43.pkl`, and downloads nothing. **Round 44** reads round 10's cache and round 8's share files, and downloads nothing. **Round 45** reads round 8's share files and round 35's notices, and downloads nothing. **Round 46** reads round 8's share files and downloads nothing. **Round 47** reads round 10's cache and round 8's share files, and downloads nothing. **Round 48** reads round 10's cache and round 8's share files, and downloads nothing. **Round 49** does the same. So does **round 50**. **Round 51** reads round 9's cache of index options and downloads nothing. **Round 52** reads round 10's cache and downloads nothing. **Round 53** reads round 10's cache and round 8's share files, and downloads nothing. **Round 54** reads round 10's cache and downloads Yahoo's dividend events for each of 370 futures symbols from `query1.finance.yahoo.com` into `data/nsefo/dividends/`. **Round 55** reads round 10's cache and round 8's share files, and downloads nothing. **Round 56** downloads Yahoo's daily prices for four ETFs from `query1.finance.yahoo.com` into `data/etf56/`; their md5s are in `results/round56/source_md5.json`. **Round 57** rereads round 9's F&O files for the Nifty's and Bank Nifty's option open interest and futures, keeps them in `data/nsefo/idx57.pkl`, and downloads nothing. **Round 58** uses the same cache. **Round 59** rereads round 9's F&O files for stock option open interest on the 1 and 3 trading days before each monthly expiry, keeps them in `data/nsefo/stockopt59.pkl`, and downloads nothing. **Round 60** uses the same cache. **Round 61** uses only round 10's caches.
+**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing. **Round 26** and **round 27** read round 8's share and delivery files and round 10's cache, and download nothing. So does **round 28**. **Round 29** reads round 10's cache and downloads nothing. **Round 30** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 31**. **Round 32** reads round 9's F&O files and round 10's cache, and downloads nothing. **Round 33** reads round 5's Yahoo files and downloads the Fed's 25 meeting pages (one a year for 1997 to 2020, and the current calendar) from `www.federalreserve.gov`; their md5s are in `results/round33/source_md5.json`. **Round 34** reads round 5's Yahoo files and downloads the RBI's 20 yearly monetary policy pages from `www.rbi.org.in`; their md5s are in `results/round34/source_md5.json`. **Round 35** reads round 8's share files and downloads NSE Indices' press release list and 666 of its notices from `www.niftyindices.com`, read with `pdftotext`; their md5s are in `results/round35/source_md5.json`. **Round 36** reads round 8's share files and downloads NSE's 4,425 daily F&O ban lists from `nsearchives.nseindia.com`; their md5s are in `results/round36/source_md5.json`. **Round 37** reads round 8's share files and round 35's notices, and downloads nothing. **Round 38** and **round 39** read round 8's share files and download nothing. **Round 40** reads round 8's share files and its Yahoo split events, and downloads nothing. **Round 41** and **round 42** read round 10's cache and round 8's share files, and download nothing. **Round 43** rereads round 9's F&O files for the rupees traded in stock futures, keeps them in `data/nsefo/futval43.pkl`, and downloads nothing. **Round 44** reads round 10's cache and round 8's share files, and downloads nothing. **Round 45** reads round 8's share files and round 35's notices, and downloads nothing. **Round 46** reads round 8's share files and downloads nothing. **Round 47** reads round 10's cache and round 8's share files, and downloads nothing. **Round 48** reads round 10's cache and round 8's share files, and downloads nothing. **Round 49** does the same. So does **round 50**. **Round 51** reads round 9's cache of index options and downloads nothing. **Round 52** reads round 10's cache and downloads nothing. **Round 53** reads round 10's cache and round 8's share files, and downloads nothing. **Round 54** reads round 10's cache and downloads Yahoo's dividend events for each of 370 futures symbols from `query1.finance.yahoo.com` into `data/nsefo/dividends/`. **Round 55** reads round 10's cache and round 8's share files, and downloads nothing. **Round 56** downloads Yahoo's daily prices for four ETFs from `query1.finance.yahoo.com` into `data/etf56/`; their md5s are in `results/round56/source_md5.json`. **Round 57** rereads round 9's F&O files for the Nifty's and Bank Nifty's option open interest and futures, keeps them in `data/nsefo/idx57.pkl`, and downloads nothing. **Round 58** uses the same cache. **Round 59** rereads round 9's F&O files for stock option open interest on the 1 and 3 trading days before each monthly expiry, keeps them in `data/nsefo/stockopt59.pkl`, and downloads nothing. **Round 60** uses the same cache. **Round 61** uses only round 10's caches. **Round 62** reads the caches of rounds 10, 12, 56 and 59; its timing check rereads round 9's F&O files for stock option open interest two trading days before each expiry and keeps them in `data/nsefo/stockopt62lag.pkl`.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -3004,7 +3056,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 61)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 62)**
 
 - Aboody, D., Even-Tov, O., Lehavy, R. and Trueman, B. (2018). Overnight returns and firm-specific investor sentiment. *Journal of Financial and Quantitative Analysis* 53(2), 485-505.
 - Amihud, Y. (2002). Illiquidity and stock returns: cross-section and time-series effects. *Journal of Financial Markets* 5(1), 31-56.

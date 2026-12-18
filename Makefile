@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 round26 round27 round28 round29 round30 round31 round32 data-fomc round33 data-rbi round34 data-niftyidx round35 data-nseban round36 round37 round38 round39 round40 round41 round42 round43 round44 round45 round46 round47 round48 round49 round50 round51 round52 round53 round54 round55 round56 round57 round58 round59 round60 round61 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 round26 round27 round28 round29 round30 round31 round32 data-fomc round33 data-rbi round34 data-niftyidx round35 data-nseban round36 round37 round38 round39 round40 round41 round42 round43 round44 round45 round46 round47 round48 round49 round50 round51 round52 round53 round54 round55 round56 round57 round58 round59 round60 round61 round62 notebooks clean
 
 all: build test
 
@@ -379,6 +379,10 @@ round60:          ## round 60: away from max pain with 5, 10 or 20 shares a side
 round61:          ## round 61: the month's winning stock futures on the day before expiry (needs make data-nsefo)
 	cd scripts/round3 && $(PY) r61.py fit && $(PY) r61.py gross
 	cd scripts/round3 && $(PY) r61report.py
+
+round62:          ## round 62: four weak edges in one book, fit on 2016-20 and tested once on 2021-26 (needs make round12 round56 round59 round61)
+	cd scripts/round3 && $(PY) r62.py fit && $(PY) r62.py test
+	cd scripts/round3 && $(PY) r62diag.py && $(PY) r62report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
