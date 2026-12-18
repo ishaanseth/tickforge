@@ -40,6 +40,8 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 38 (done) | Long-term losers (102) | Round 8's monthly baskets against Nifty | 2010-16 / 2017-26 | Round 8 share files | None |
 | 39 (done) | Long-term winners (103), chosen after round 38 | Round 8's monthly baskets against Nifty | 2010-16 / 2017-26 | Round 8 share files | None |
 | 40 (done, data check failed) | After a split or bonus (104) | Round 35's share book against Nifty | 2009-16 / 2017-26 | Round 8 share files and Yahoo split events | None |
+| 41 (done) | Dear stock futures against their share (105) | Round 10's long-short futures book | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | None |
+| 42 (done) | Cheap stock futures against their share (106), chosen after round 41 | Round 10's long-short futures book | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | None |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
