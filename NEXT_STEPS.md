@@ -57,6 +57,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 55 (done) | Weights learned from past months (119) | Four futures signals weighted by the mean of past cross-sectional slopes | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | Nothing qualified on the fit |
 | 56 (done) | Dual momentum among ETFs and gold (120) | Hold the best of four NSE ETFs by past return if it beats cash | 2008-16 / 2017-26 | Yahoo ETF prices | Best fit t 1.90; nothing qualified |
 | 57 (done) | Toward max pain (121) | Index futures toward the max pain strike, 1 or 3 days before each option expiry | 2016-20 / 2021-26 | Round 9 F&O files, round 5 index | Nothing qualified; on the last day the index moved away from max pain (t −3.88) |
+| 58 (done) | Away from max pain (122) | Round 57's day-before setting reversed, frozen and tested once | seen / 2021-26 | Round 57's cache | Did not pass: 0.3% a year after costs (t 0.16), 3.7% before them, up every year |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
