@@ -132,13 +132,13 @@
   },
   {
    "announced": 20090904,
-   "dropped": "no symbol",
+   "dropped": "",
    "effective": 20091022,
    "entry": 20090907,
    "exit_rebalance": 20091021,
    "name": "Infrastructure Development Finance Co. Ltd.",
    "notice": "ind_prs04092009.pdf",
-   "symbol": null
+   "symbol": "IDFC"
   },
   {
    "announced": 20100224,
@@ -172,13 +172,13 @@
   },
   {
    "announced": 20100818,
-   "dropped": "no symbol",
+   "dropped": "",
    "effective": 20101001,
    "entry": 20100819,
    "exit_rebalance": 20100930,
    "name": "Sesa Goa Ltd.",
    "notice": "ind_prs18082010.pdf",
-   "symbol": null
+   "symbol": "SESAGOA"
   },
   {
    "announced": 20110210,
@@ -672,11 +672,11 @@
   },
   "2009": {
    "additions": 5,
-   "placed": 3
+   "placed": 4
   },
   "2010": {
    "additions": 4,
-   "placed": 3
+   "placed": 4
   },
   "2011": {
    "additions": 2,
@@ -745,10 +745,10 @@
  },
  "fit": {
   "additions": 29,
-  "missing_share": 0.10344827586206895,
-  "placed": 26
+  "missing_share": 0.03448275862068961,
+  "placed": 28
  },
- "passes": false,
+ "passes": true,
  "test": {
   "additions": 28,
   "missing_share": 0.0,

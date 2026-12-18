@@ -39,6 +39,10 @@ Rounds 1 to 34 made 98 tests. Round 35 adds 1 idea, so **99 tests**, and a froze
 
 The additions per year, how many were placed in the panel, and every addition with its dates and symbol, so they can be read against NSE Indices' own record. **The check fails** if fewer than 10 additions are placed in either the fit or the test years, or if more than 10% of the additions in either can't be placed. Any fix is a committed amendment before the fit.
 
+## Amendment after the first data check (18 December 2026, before any return was read)
+
+The first check failed: 3 of the 29 additions announced in the fit years could not be placed (10.3%, over the 10% limit). One is Reliance Capital in January 2009, announced five days before it joined, so its entry falls after its exit under the rule; that drop stands. The other two are names that no later notice prints with a symbol: Infrastructure Development Finance Co. (2009) and Sesa Goa (2010). They are entered by hand as IDFC and SESAGOA, each found in NSE's share file on its announcement day. Reliance Petroleum (2007) is before the fit years and stays unmatched. The first check's output is kept as `results/round35/data_check_first.json`.
+
 ## Order of work
 
 1. This plan, committed.

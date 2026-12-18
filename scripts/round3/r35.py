@@ -41,6 +41,9 @@ MIN_PRIOR = 60
 MIN_EVENTS = 10
 MAX_MISSING = 0.10
 EXITS = ("rebalance", "early")
+# Amendment of 18 December 2026, after the first data check and before any return was read: two old names that no
+# later notice prints with a symbol, each checked against the NSE share file on its announcement day.
+BY_HAND = {"infrastructure development finance": "IDFC", "sesa goa": "SESAGOA"}
 
 KEEP = re.compile(
     r"(?i)replac|change|inclusion|exclusion|revision|semi-annual|maintenance|rebalanc|merger|demerger|amalgamation|scheme"
@@ -215,7 +218,8 @@ def additions(docs: Iterable[tuple[int, str, str]]) -> list[Addition]:
 
 
 def with_symbols(adds: list[Addition], names: dict[str, str]) -> list[Addition]:
-    return [replace(a, symbol=a.symbol or names.get(norm(a.name))) for a in adds]
+    found = {**{norm(k): v for k, v in BY_HAND.items()}, **names}
+    return [replace(a, symbol=a.symbol or found.get(norm(a.name))) for a in adds]
 
 
 def load_additions(data_dir: Path = DATA35) -> list[Addition]:
