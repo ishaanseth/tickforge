@@ -1,0 +1,20 @@
+{
+ "BANKNIFTY": {
+  "passes_plan_check": true,
+  "unpriced": 0,
+  "unpriced_share": 0.0,
+  "weeks": 240
+ },
+ "NIFTY": {
+  "passes_plan_check": true,
+  "unpriced": 0,
+  "unpriced_share": 0.0,
+  "weeks": 98
+ },
+ "both": {
+  "passes_plan_check": true,
+  "unpriced": 0,
+  "unpriced_share": 0.0,
+  "weeks": 338
+ }
+}
