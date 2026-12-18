@@ -1,0 +1,91 @@
+{
+ "BANKBEES": {
+  "big_moves": [
+   {
+    "action": "kept",
+    "date": 20090518,
+    "index": 0.18814585240642967,
+    "move": 0.1928408730442146
+   },
+   {
+    "action": "replaced by the index",
+    "date": 20191219,
+    "index": -8.686141715186224e-05,
+    "move": -0.8997520513564699
+   },
+   {
+    "action": "replaced by the index",
+    "date": 20191223,
+    "index": -0.0014049736404606605,
+    "move": 8.993955922153015
+   }
+  ],
+  "close_share_in_fit": 1.0,
+  "first_day": 20090102,
+  "ok": true
+ },
+ "GOLDBEES": {
+  "big_moves": [
+   {
+    "action": "set to zero",
+    "date": 20191219,
+    "index": null,
+    "move": -0.9900136922489977
+   },
+   {
+    "action": "set to zero",
+    "date": 20191223,
+    "index": null,
+    "move": 99.00000779377253
+   }
+  ],
+  "close_share_in_fit": 1.0,
+  "first_day": 20090102,
+  "ok": true
+ },
+ "JUNIORBEES": {
+  "big_moves": [
+   {
+    "action": "replaced by the index",
+    "date": 20090519,
+    "index": 0.027336492890995157,
+    "move": 0.19778913637782947
+   }
+  ],
+  "close_share_in_fit": 1.0,
+  "first_day": 20090102,
+  "ok": true
+ },
+ "NIFTYBEES": {
+  "big_moves": [
+   {
+    "action": "replaced by the index",
+    "date": 20101006,
+    "index": 0.006614336932028841,
+    "move": -0.1545893512078217
+   },
+   {
+    "action": "replaced by the index",
+    "date": 20101007,
+    "index": -0.01069278641815019,
+    "move": 0.17371426536923362
+   },
+   {
+    "action": "replaced by the index",
+    "date": 20191219,
+    "index": 0.003113311498149862,
+    "move": -0.8992681025028362
+   },
+   {
+    "action": "replaced by the index",
+    "date": 20191223,
+    "index": -0.0007374472230261553,
+    "move": 8.968542943146847
+   }
+  ],
+  "close_share_in_fit": 1.0,
+  "first_day": 20090102,
+  "ok": true
+ },
+ "passes_plan_check": true
+}
