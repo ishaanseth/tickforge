@@ -1,0 +1,17 @@
+[
+ {
+  "ann_return_before_costs": 0.0010194883735659688,
+  "point": "NIFTY",
+  "t_nw": 0.0403971157939727
+ },
+ {
+  "ann_return_before_costs": 0.02201835648453501,
+  "point": "BANKNIFTY",
+  "t_nw": 0.9794530376555671
+ },
+ {
+  "ann_return_before_costs": 0.00775571084123732,
+  "point": "both",
+  "t_nw": 0.4590543302671768
+ }
+]
