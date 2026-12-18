@@ -1,0 +1,693 @@
+{
+ "by_year": {
+  "2007": {
+   "deletions": 6,
+   "placed": 0
+  },
+  "2008": {
+   "deletions": 3,
+   "placed": 2
+  },
+  "2009": {
+   "deletions": 5,
+   "placed": 3
+  },
+  "2010": {
+   "deletions": 4,
+   "placed": 4
+  },
+  "2011": {
+   "deletions": 2,
+   "placed": 2
+  },
+  "2012": {
+   "deletions": 4,
+   "placed": 4
+  },
+  "2013": {
+   "deletions": 3,
+   "placed": 3
+  },
+  "2014": {
+   "deletions": 3,
+   "placed": 3
+  },
+  "2015": {
+   "deletions": 4,
+   "placed": 4
+  },
+  "2016": {
+   "deletions": 3,
+   "placed": 3
+  },
+  "2017": {
+   "deletions": 7,
+   "placed": 7
+  },
+  "2018": {
+   "deletions": 4,
+   "placed": 4
+  },
+  "2019": {
+   "deletions": 2,
+   "placed": 2
+  },
+  "2020": {
+   "deletions": 4,
+   "placed": 4
+  },
+  "2021": {
+   "deletions": 1,
+   "placed": 1
+  },
+  "2022": {
+   "deletions": 2,
+   "placed": 2
+  },
+  "2023": {
+   "deletions": 1,
+   "placed": 0
+  },
+  "2024": {
+   "deletions": 3,
+   "placed": 3
+  },
+  "2025": {
+   "deletions": 4,
+   "placed": 4
+  },
+  "2026": {
+   "deletions": 1,
+   "placed": 1
+  }
+ },
+ "deletions": [
+  {
+   "announced": 20070220,
+   "dropped": "after the data",
+   "effective": 20070404,
+   "entry": null,
+   "name": "Oriental Bank Of Commerce",
+   "notice": "ind_prs20022007.pdf",
+   "symbol": "ORIENTBANK"
+  },
+  {
+   "announced": 20070220,
+   "dropped": "after the data",
+   "effective": 20070404,
+   "entry": null,
+   "name": "Jet Airways (India) Ltd.",
+   "notice": "ind_prs20022007.pdf",
+   "symbol": "JETAIRWAYS"
+  },
+  {
+   "announced": 20070810,
+   "dropped": "after the data",
+   "effective": 20070924,
+   "entry": null,
+   "name": "Dabur India Ltd.",
+   "notice": "ind_prs10082007.pdf",
+   "symbol": "DABUR"
+  },
+  {
+   "announced": 20070912,
+   "dropped": "no symbol",
+   "effective": 20071005,
+   "entry": 20071004,
+   "name": "Indian Petrochemicals Corporation Limited",
+   "notice": "ind_prs12092007.pdf",
+   "symbol": null
+  },
+  {
+   "announced": 20071030,
+   "dropped": "too little trading before",
+   "effective": 20071212,
+   "entry": 20071211,
+   "name": "Mahanagar Telephone Nigam Ltd.",
+   "notice": "ind_prs30102007.pdf",
+   "symbol": "MTNL"
+  },
+  {
+   "announced": 20071030,
+   "dropped": "too little trading before",
+   "effective": 20071212,
+   "entry": 20071211,
+   "name": "Hindustan Petroleum Corporation Ltd.",
+   "notice": "ind_prs30102007.pdf",
+   "symbol": "HINDPETRO"
+  },
+  {
+   "announced": 20080131,
+   "dropped": "",
+   "effective": 20080314,
+   "entry": 20080313,
+   "name": "Glaxosmithkline Pharmaceuticals Ltd.",
+   "notice": "ind_prs31012008_2.pdf",
+   "symbol": "GLAXO"
+  },
+  {
+   "announced": 20080226,
+   "dropped": "not in the share files",
+   "effective": 20080314,
+   "entry": 20080313,
+   "name": "Bajaj Auto Ltd.",
+   "notice": "ind_prs26022008.pdf",
+   "symbol": "BAJAJ-AUTO"
+  },
+  {
+   "announced": 20080729,
+   "dropped": "",
+   "effective": 20080910,
+   "entry": 20080909,
+   "name": "Dr. Reddy\u2019s Laboratories Ltd.",
+   "notice": "ind_prs29072008.pdf",
+   "symbol": "DRREDDY"
+  },
+  {
+   "announced": 20090107,
+   "dropped": "no symbol",
+   "effective": 20090112,
+   "entry": 20090109,
+   "name": "Satyam Computer Services Ltd.",
+   "notice": "ind_prs07012009.pdf",
+   "symbol": null
+  },
+  {
+   "announced": 20090210,
+   "dropped": "",
+   "effective": 20090327,
+   "entry": 20090326,
+   "name": "Zee Entertainment Enterprises Ltd.",
+   "notice": "ind_prs10022009.pdf",
+   "symbol": "ZEEL"
+  },
+  {
+   "announced": 20090519,
+   "dropped": "no symbol",
+   "effective": 20090617,
+   "entry": 20090616,
+   "name": "Reliance Petroleum Ltd.",
+   "notice": "ind_prs19052009.pdf",
+   "symbol": null
+  },
+  {
+   "announced": 20090904,
+   "dropped": "",
+   "effective": 20091022,
+   "entry": 20091021,
+   "name": "National Aluminium Co. Ltd.",
+   "notice": "ind_prs04092009.pdf",
+   "symbol": "NATIONALUM"
+  },
+  {
+   "announced": 20090904,
+   "dropped": "",
+   "effective": 20091022,
+   "entry": 20091021,
+   "name": "Tata Communications Ltd.",
+   "notice": "ind_prs04092009.pdf",
+   "symbol": "TATACOMM"
+  },
+  {
+   "announced": 20100224,
+   "dropped": "",
+   "effective": 20100408,
+   "entry": 20100407,
+   "name": "Grasim Industries Ltd.",
+   "notice": "ind_prs24022010.pdf",
+   "symbol": "GRASIM"
+  },
+  {
+   "announced": 20100818,
+   "dropped": "",
+   "effective": 20101001,
+   "entry": 20100930,
+   "name": "ABB Ltd.",
+   "notice": "ind_prs18082010.pdf",
+   "symbol": "ABB"
+  },
+  {
+   "announced": 20100818,
+   "dropped": "",
+   "effective": 20101001,
+   "entry": 20100930,
+   "name": "Idea Cellular Ltd.",
+   "notice": "ind_prs18082010.pdf",
+   "symbol": "IDEA"
+  },
+  {
+   "announced": 20100818,
+   "dropped": "",
+   "effective": 20101001,
+   "entry": 20100930,
+   "name": "Unitech Ltd.",
+   "notice": "ind_prs18082010.pdf",
+   "symbol": "UNITECH"
+  },
+  {
+   "announced": 20110210,
+   "dropped": "",
+   "effective": 20110325,
+   "entry": 20110324,
+   "name": "Suzlon Energy Ltd.",
+   "notice": "ind_prs10022011.pdf",
+   "symbol": "SUZLON"
+  },
+  {
+   "announced": 20110825,
+   "dropped": "",
+   "effective": 20111010,
+   "entry": 20111007,
+   "name": "Reliance Capital Ltd.",
+   "notice": "ind_prs25082011.pdf",
+   "symbol": "RELCAPITAL"
+  },
+  {
+   "announced": 20120314,
+   "dropped": "",
+   "effective": 20120427,
+   "entry": 20120426,
+   "name": "Reliance Communications Ltd.",
+   "notice": "ind_prs14032012.pdf",
+   "symbol": "RCOM"
+  },
+  {
+   "announced": 20120314,
+   "dropped": "",
+   "effective": 20120427,
+   "entry": 20120426,
+   "name": "Reliance Power Ltd.",
+   "notice": "ind_prs14032012.pdf",
+   "symbol": "RPOWER"
+  },
+  {
+   "announced": 20120816,
+   "dropped": "",
+   "effective": 20120928,
+   "entry": 20120927,
+   "name": "Steel Authority of India Ltd.",
+   "notice": "ind_prs16082012.pdf",
+   "symbol": "SAIL"
+  },
+  {
+   "announced": 20120816,
+   "dropped": "",
+   "effective": 20120928,
+   "entry": 20120927,
+   "name": "Sterlite Industries (India) Ltd.",
+   "notice": "ind_prs16082012.pdf",
+   "symbol": "STER"
+  },
+  {
+   "announced": 20130213,
+   "dropped": "",
+   "effective": 20130401,
+   "entry": 20130328,
+   "name": "Siemens Ltd.",
+   "notice": "ind_prs13022013.pdf",
+   "symbol": "SIEMENS"
+  },
+  {
+   "announced": 20130213,
+   "dropped": "",
+   "effective": 20130401,
+   "entry": 20130328,
+   "name": "Wipro Ltd.",
+   "notice": "ind_prs13022013.pdf",
+   "symbol": "WIPRO"
+  },
+  {
+   "announced": 20130827,
+   "dropped": "",
+   "effective": 20130927,
+   "entry": 20130926,
+   "name": "Reliance Infrastructure Ltd.",
+   "notice": "ind_prs27082013.pdf",
+   "symbol": "RELINFRA"
+  },
+  {
+   "announced": 20140227,
+   "dropped": "",
+   "effective": 20140328,
+   "entry": 20140327,
+   "name": "Jaiprakash Associates Ltd.",
+   "notice": "ind_prs27022014.pdf",
+   "symbol": "JPASSOCIAT"
+  },
+  {
+   "announced": 20140227,
+   "dropped": "",
+   "effective": 20140328,
+   "entry": 20140327,
+   "name": "Ranbaxy Laboratories Ltd.",
+   "notice": "ind_prs27022014.pdf",
+   "symbol": "RANBAXY"
+  },
+  {
+   "announced": 20140820,
+   "dropped": "",
+   "effective": 20140919,
+   "entry": 20140918,
+   "name": "United Spirits Ltd.",
+   "notice": "ind_prs20082014.pdf",
+   "symbol": "MCDOWELL-N"
+  },
+  {
+   "announced": 20150220,
+   "dropped": "",
+   "effective": 20150327,
+   "entry": 20150326,
+   "name": "DLF Ltd.",
+   "notice": "ind_prs20022015.pdf",
+   "symbol": "DLF"
+  },
+  {
+   "announced": 20150220,
+   "dropped": "",
+   "effective": 20150327,
+   "entry": 20150326,
+   "name": "Jindal Steel & Power Ltd.",
+   "notice": "ind_prs20022015.pdf",
+   "symbol": "JINDALSTEL"
+  },
+  {
+   "announced": 20150429,
+   "dropped": "",
+   "effective": 20150529,
+   "entry": 20150528,
+   "name": "IDFC Ltd.",
+   "notice": "ind_prs29042015.pdf",
+   "symbol": "IDFC"
+  },
+  {
+   "announced": 20150812,
+   "dropped": "",
+   "effective": 20150928,
+   "entry": 20150924,
+   "name": "NMDC Ltd.",
+   "notice": "ind_prs12082015.pdf",
+   "symbol": "NMDC"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160331,
+   "name": "Cairn India Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "CAIRN"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160331,
+   "name": "Punjab National Bank",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "PNB"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160331,
+   "name": "Vedanta Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "VEDL"
+  },
+  {
+   "announced": 20170216,
+   "dropped": "",
+   "effective": 20170331,
+   "entry": 20170330,
+   "name": "Bharat Heavy Electricals Ltd.",
+   "notice": "ind_prs16022017.pdf",
+   "symbol": "BHEL"
+  },
+  {
+   "announced": 20170216,
+   "dropped": "",
+   "effective": 20170331,
+   "entry": 20170330,
+   "name": "Idea Cellular Ltd.",
+   "notice": "ind_prs16022017.pdf",
+   "symbol": "IDEA"
+  },
+  {
+   "announced": 20170427,
+   "dropped": "",
+   "effective": 20170526,
+   "entry": 20170525,
+   "name": "Grasim Industries Ltd.",
+   "notice": "ind_prs27042017.pdf",
+   "symbol": "GRASIM"
+  },
+  {
+   "announced": 20170828,
+   "dropped": "",
+   "effective": 20170929,
+   "entry": 20170928,
+   "name": "ACC Ltd.",
+   "notice": "ind_prs28082017.pdf",
+   "symbol": "ACC"
+  },
+  {
+   "announced": 20170828,
+   "dropped": "",
+   "effective": 20170929,
+   "entry": 20170928,
+   "name": "Bank of Baroda",
+   "notice": "ind_prs28082017.pdf",
+   "symbol": "BANKBARODA"
+  },
+  {
+   "announced": 20170828,
+   "dropped": "",
+   "effective": 20170929,
+   "entry": 20170928,
+   "name": "Tata Power Co. Ltd.",
+   "notice": "ind_prs28082017.pdf",
+   "symbol": "TATAPOWER"
+  },
+  {
+   "announced": 20170828,
+   "dropped": "",
+   "effective": 20170929,
+   "entry": 20170928,
+   "name": "Tata Motors Ltd DVR",
+   "notice": "ind_prs28082017.pdf",
+   "symbol": "TATAMTRDVR"
+  },
+  {
+   "announced": 20180221,
+   "dropped": "",
+   "effective": 20180402,
+   "entry": 20180328,
+   "name": "Ambuja Cements Ltd.",
+   "notice": "ind_prs21022018.pdf",
+   "symbol": "AMBUJACEM"
+  },
+  {
+   "announced": 20180221,
+   "dropped": "",
+   "effective": 20180402,
+   "entry": 20180328,
+   "name": "Aurobindo Pharma Ltd.",
+   "notice": "ind_prs21022018.pdf",
+   "symbol": "AUROPHARMA"
+  },
+  {
+   "announced": 20180221,
+   "dropped": "",
+   "effective": 20180402,
+   "entry": 20180328,
+   "name": "Bosch Ltd.",
+   "notice": "ind_prs21022018.pdf",
+   "symbol": "BOSCHLTD"
+  },
+  {
+   "announced": 20180828,
+   "dropped": "",
+   "effective": 20180928,
+   "entry": 20180927,
+   "name": "Lupin Ltd.",
+   "notice": "ind_prs28082018.pdf",
+   "symbol": "LUPIN"
+  },
+  {
+   "announced": 20190225,
+   "dropped": "",
+   "effective": 20190329,
+   "entry": 20190328,
+   "name": "Hindustan Petroleum Corporation Ltd.",
+   "notice": "ind_prs25022019.pdf",
+   "symbol": "HINDPETRO"
+  },
+  {
+   "announced": 20190828,
+   "dropped": "",
+   "effective": 20190927,
+   "entry": 20190926,
+   "name": "Indiabulls Housing Finance Ltd.",
+   "notice": "ind_prs28082019.pdf",
+   "symbol": "IBULHSGFIN"
+  },
+  {
+   "announced": 20200218,
+   "dropped": "",
+   "effective": 20200319,
+   "entry": 20200318,
+   "name": "Yes Bank Ltd.",
+   "notice": "ind_prs18022020.pdf",
+   "symbol": "YESBANK"
+  },
+  {
+   "announced": 20200702,
+   "dropped": "",
+   "effective": 20200731,
+   "entry": 20200730,
+   "name": "Vedanta Ltd.",
+   "notice": "ind_prs02072020_1.pdf",
+   "symbol": "VEDL"
+  },
+  {
+   "announced": 20200820,
+   "dropped": "",
+   "effective": 20200925,
+   "entry": 20200924,
+   "name": "Bharti Infratel Ltd.",
+   "notice": "ind_prs20082020.pdf",
+   "symbol": "INFRATEL"
+  },
+  {
+   "announced": 20200820,
+   "dropped": "",
+   "effective": 20200925,
+   "entry": 20200924,
+   "name": "Zee Entertainment Enterprises Ltd.",
+   "notice": "ind_prs20082020.pdf",
+   "symbol": "ZEEL"
+  },
+  {
+   "announced": 20210223,
+   "dropped": "",
+   "effective": 20210331,
+   "entry": 20210330,
+   "name": "GAIL (India) Ltd.",
+   "notice": "ind_prs23022021.pdf",
+   "symbol": "GAIL"
+  },
+  {
+   "announced": 20220224,
+   "dropped": "",
+   "effective": 20220331,
+   "entry": 20220330,
+   "name": "Indian Oil Corporation Ltd.",
+   "notice": "ind_prs24022022_1.pdf",
+   "symbol": "IOC"
+  },
+  {
+   "announced": 20220901,
+   "dropped": "",
+   "effective": 20220930,
+   "entry": 20220929,
+   "name": "Shree Cement Ltd.",
+   "notice": "ind_prs01092022.pdf",
+   "symbol": "SHREECEM"
+  },
+  {
+   "announced": 20230704,
+   "dropped": "stopped trading",
+   "effective": 20230713,
+   "entry": 20230712,
+   "name": "Housing Development Finance Corporation Ltd.",
+   "notice": "ind_prs04072023.pdf",
+   "symbol": "HDFC"
+  },
+  {
+   "announced": 20240228,
+   "dropped": "",
+   "effective": 20240328,
+   "entry": 20240327,
+   "name": "UPL Ltd.",
+   "notice": "ind_prs28022024.pdf",
+   "symbol": "UPL"
+  },
+  {
+   "announced": 20240823,
+   "dropped": "",
+   "effective": 20240930,
+   "entry": 20240927,
+   "name": "Divi's Laboratories Ltd.",
+   "notice": "ind_prs23082024.pdf",
+   "symbol": "DIVISLAB"
+  },
+  {
+   "announced": 20240823,
+   "dropped": "",
+   "effective": 20240930,
+   "entry": 20240927,
+   "name": "LTIMindtree Ltd.",
+   "notice": "ind_prs23082024.pdf",
+   "symbol": "LTIM"
+  },
+  {
+   "announced": 20250221,
+   "dropped": "",
+   "effective": 20250328,
+   "entry": 20250327,
+   "name": "Bharat Petroleum Corporation Ltd.",
+   "notice": "ind_prs21022025.pdf",
+   "symbol": "BPCL"
+  },
+  {
+   "announced": 20250221,
+   "dropped": "",
+   "effective": 20250328,
+   "entry": 20250327,
+   "name": "Britannia Industries Ltd.",
+   "notice": "ind_prs21022025.pdf",
+   "symbol": "BRITANNIA"
+  },
+  {
+   "announced": 20250822,
+   "dropped": "",
+   "effective": 20250930,
+   "entry": 20250929,
+   "name": "Hero MotoCorp Ltd.",
+   "notice": "ind_prs22082025.pdf",
+   "symbol": "HEROMOTOCO"
+  },
+  {
+   "announced": 20250822,
+   "dropped": "",
+   "effective": 20250930,
+   "entry": 20250929,
+   "name": "IndusInd Bank Ltd.",
+   "notice": "ind_prs22082025.pdf",
+   "symbol": "INDUSINDBK"
+  },
+  {
+   "announced": 20260810,
+   "dropped": "",
+   "effective": 20260930,
+   "entry": 20260929,
+   "name": "Wipro Ltd.",
+   "notice": "ind_prs10082026.pdf",
+   "symbol": "WIPRO"
+  }
+ ],
+ "fit": {
+  "deletions": 28,
+  "missing_share": 0.0714285714285714,
+  "placed": 26,
+  "stopped_trading": 0
+ },
+ "passes": true,
+ "test": {
+  "deletions": 29,
+  "missing_share": 0.0,
+  "placed": 28,
+  "stopped_trading": 1
+ }
+}
