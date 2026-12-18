@@ -1,0 +1,10 @@
+{
+ "checked_month_ends": 72,
+ "consecutive_months": true,
+ "first_scored_month": 201010,
+ "median_scored": 196.0,
+ "min_scored": 184,
+ "month_ends": 231,
+ "passes_plan_check": true,
+ "share_80_or_more": 1.0
+}
