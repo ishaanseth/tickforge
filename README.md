@@ -8,7 +8,7 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 
 ### Status
 
-The strategy search restarted on 18 December 2026 after a short pause for CI minutes. After 125 ideas that did not pass, round 62's book of four weak Indian edges passed its one test on 2021 to 2026 against a bar of p < 0.0004 set by all 126 tries; it is thin against costs and needs paper trading before any money goes in. [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for the next rounds, with the data each needs.
+The strategy search restarted on 18 December 2026 after a short pause for CI minutes. After 125 ideas that did not pass, round 62's book of four weak Indian edges passed its one test on 2021 to 2026 against a bar of p < 0.0004 set by all 126 tries; it is thin against costs, so it now keeps a paper record from January 2027 in [`paper/round62/`](paper/round62/), with no money in. [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for the next rounds, with the data each needs.
 
 ### What the real data says
 
@@ -87,7 +87,7 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (385 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (391 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -169,6 +169,7 @@ make round59      # round 59: stock futures toward or away from max pain before 
 make round60      # round 60: round 59's book away from max pain with 5, 10 or 20 shares a side (nothing qualified, so no test) -> results/round60/
 make round61      # round 61: the month's winning stock futures bought on the day before the monthly expiry (nothing qualified, so no test) -> results/round61/
 make round62      # round 62: four weak edges in one book, weighted on 2016-20 and tested once on 2021-26 (passes) -> results/round62/
+make paper        # the paper record for round 62's book: the latest NSE and ETF files -> paper/round62/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -2693,7 +2694,7 @@ Weights are each part's inverse volatility on the fit years (July 2016 to Decemb
 - **It is thin against costs.** At 1.5 times the costs it still earns 3.7% a year (p 0.013), but at twice the costs it earns 1.6% (p 0.17). Most of its trading is in stock futures, where a round trip costs about 0.32% a month for the long-short book, so real fills matter more than anything else.
 - **Two of the parts are close to one bet.** B and C were 0.45 correlated on the fit years and 0.91 on the test: a share far above its max pain is usually a share that rose that month. Together they gave about two thirds of the book's return on the test, so the book is less diversified than its four names suggest.
 - **The last-day signal does not need the last close.** B and C rank shares at the close of the day before expiry, the same close they trade at. Ranked a day earlier and traded from the next close, the book still earns 5.8% a year (p 0.0006), so the result does not hang on seeing a price before acting on it.
-- **What it is not.** Returns are per rupee of notional, with no margin, financing or capacity limit modelled; the parts were chosen after their own fits; and 6 years is a short test. The next step is to trade it on paper, with real quotes, before any money goes in.
+- **What it is not.** Returns are per rupee of notional, with no margin, financing or capacity limit modelled; the parts were chosen after their own fits; and 6 years is a short test. So it now runs on paper: each weekday evening a GitHub workflow downloads NSE's files, rebuilds the four parts with the research code and commits the ledger and the day's orders to [`paper/round62/`](paper/round62/), counting from January 2027 ([`docs/paper62.md`](docs/paper62.md)). Replayed on January to November 2026, the paper code matches the research to within 0.2% in any month.
 
 ---
 
@@ -2831,7 +2832,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 385 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 391 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -2900,6 +2901,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 60: the book buys shares with max pain below, skips thin months, and the bar of 124 tests.
 - Round 61: the look-back needs every day, the corporate-action rule on the last day, the book buys winners, and the bar of 125 tests.
 - Round 62: inverse-volatility weights add up to 1, a missing part adds nothing to a month, the correlations, and the bar of 126 tests.
+- Paper record: weekdays and month ends, a month counts only when all four parts have finished it, NSE's previous close for share returns, and the context cut at a day keeps only what was known that day.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
