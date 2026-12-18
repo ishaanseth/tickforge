@@ -2555,7 +2555,7 @@ Round 57 found that on the day before an option expiry the Nifty and Bank Nifty 
 
 [`results/round58/report.md`](results/round58/report.md) is written by [`scripts/round3/r58report.py`](scripts/round3/r58report.py) from the JSON files beside it.
 
-- **The pattern held before costs but costs ate it.** From 2021 the rule made 3.7% a year before costs, up in all 6 years with p 0.022, but after costs only 0.3% a year (t 0.16), because with weekly expiries it trades about 80 times a year and each round trip costs around 0.04%. It came nowhere near the bar.
+- **The pattern held before costs but costs ate it.** From 2021 the rule made 3.7% a year before costs, up in all 6 years with p 0.022, but after costs only 0.3% a year (t 0.16), because with weekly expiries it trades about 80 times a year and each round trip costs about 0.08% to 0.09%. It came nowhere near the bar.
 
 ---
 
