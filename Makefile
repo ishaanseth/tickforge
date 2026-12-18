@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 round26 round27 round28 round29 round30 round31 round32 data-fomc round33 data-rbi round34 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 round26 round27 round28 round29 round30 round31 round32 data-fomc round33 data-rbi round34 data-niftyidx round35 notebooks clean
 
 all: build test
 
@@ -261,6 +261,14 @@ round34:          ## round 34: Bank Nifty futures held into RBI policy announcem
 	cd scripts/round3 && $(PY) r34.py check && $(PY) r34.py fit
 	cd scripts/round3 && $(PY) r34.py gross && $(PY) r34.py test
 	cd scripts/round3 && $(PY) r34report.py
+
+data-niftyidx:    ## NSE Indices' press release list and its index change notices, 2007 to 2026, from www.niftyindices.com (needs that host allowed)
+	cd scripts/round3 && $(PY) r35.py download
+
+round35:          ## round 35: shares added to the Nifty 50, bought after the announcement and sold at the funds' close against Nifty, tuned on 2009-2016, then run once on 2017 onwards if anything qualifies (needs make data-nsecm, data-niftyidx and pdftotext)
+	cd scripts/round3 && $(PY) r35.py check && $(PY) r35.py fit
+	cd scripts/round3 && $(PY) r35.py gross && $(PY) r35.py test
+	cd scripts/round3 && $(PY) r35report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
