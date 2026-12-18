@@ -1,0 +1,64 @@
+{
+ "ann_return": 0.041191080509436276,
+ "ann_vol": 0.033949417276278725,
+ "correlations": {
+  "away_from_max_pain~etf_switching": -0.18291246515083195,
+  "away_from_max_pain~month_winners": 0.4546756728609238,
+  "dearest_options~away_from_max_pain": -0.18023859249256444,
+  "dearest_options~etf_switching": 0.24497861300541748,
+  "dearest_options~month_winners": 0.024134426138449,
+  "month_winners~etf_switching": -0.25888549516618936
+ },
+ "first": 201607,
+ "last": 202012,
+ "max_drawdown": -0.03212064673655657,
+ "mean_month": 0.003432590042453023,
+ "months": 54,
+ "p_one_sided": 0.0036135825710183803,
+ "parts": {
+  "away_from_max_pain": {
+   "ann_return": 0.027964995495143384,
+   "p_one_sided": 0.04354573254854135,
+   "sharpe": 0.7751737570252529,
+   "t_nw": 1.7432356865376057,
+   "years": 5,
+   "years_up": 4
+  },
+  "dearest_options": {
+   "ann_return": 0.07335872986024469,
+   "p_one_sided": 0.07316404883205112,
+   "sharpe": 0.6325161870141871,
+   "t_nw": 1.4742561920451571,
+   "years": 5,
+   "years_up": 4
+  },
+  "etf_switching": {
+   "ann_return": 0.0570888269516667,
+   "p_one_sided": 0.2542807098014107,
+   "sharpe": 0.3386309434146519,
+   "t_nw": 0.6655872320343132,
+   "years": 5,
+   "years_up": 2
+  },
+  "month_winners": {
+   "ann_return": 0.040913048472489236,
+   "p_one_sided": 0.07008187403588167,
+   "sharpe": 0.7412565500166968,
+   "t_nw": 1.4976226539706232,
+   "years": 5,
+   "years_up": 4
+  }
+ },
+ "qualifies": true,
+ "sharpe": 1.213307438364118,
+ "t_nw": 2.794169060725471,
+ "weights": {
+  "away_from_max_pain": 0.45899809506791045,
+  "dearest_options": 0.14277310882265573,
+  "etf_switching": 0.09822049002668717,
+  "month_winners": 0.30000830608274665
+ },
+ "worst_month": -0.02970623596070251,
+ "years": 5,
+ "years_up": 4
+}
