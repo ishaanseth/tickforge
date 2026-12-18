@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 round26 round27 round28 round29 round30 round31 round32 data-fomc round33 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 round26 round27 round28 round29 round30 round31 round32 data-fomc round33 data-rbi round34 notebooks clean
 
 all: build test
 
@@ -253,6 +253,14 @@ round33:          ## round 33: Nifty futures held into scheduled Fed announcemen
 	cd scripts/round3 && $(PY) r33.py check && $(PY) r33.py fit
 	cd scripts/round3 && $(PY) r33.py gross && $(PY) r33.py test
 	cd scripts/round3 && $(PY) r33report.py
+
+data-rbi:         ## the RBI's monetary policy listing, one page per financial year 2007-08 to 2026-27, from www.rbi.org.in (needs that host allowed)
+	cd scripts/round3 && $(PY) r34.py download
+
+round34:          ## round 34: Bank Nifty futures held into RBI policy announcements on round 5's machine, tuned on 2007-2016, then run once on 2017 onwards if anything qualifies (needs make data-india and data-rbi)
+	cd scripts/round3 && $(PY) r34.py check && $(PY) r34.py fit
+	cd scripts/round3 && $(PY) r34.py gross && $(PY) r34.py test
+	cd scripts/round3 && $(PY) r34report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py

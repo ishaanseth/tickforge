@@ -33,7 +33,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 31 (done) | 52-week high (95) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 8 share files, round 10 cache | None |
 | 32 (done, data check failed) | Option volatility term structure (96) | Round 12's delta-hedged straddles | 2016-20 / 2021-26 | Round 9's F&O files | None |
 | 33 (done) | Pre-Fed-announcement drift on Nifty (97) | Round 5's Nifty futures | 2007-16 / 2017-26 | Round 5 Nifty data, Fed meeting dates | `www.federalreserve.gov` (allowed) |
-| 34 | RBI policy days on Bank Nifty (98) | Round 5's index futures | 2011-18 / 2019-26 | Round 5 data, RBI policy dates | `www.rbi.org.in` (allowed) |
+| 34 (done) | RBI policy days on Bank Nifty (98) | Round 5's index futures | 2011-18 / 2019-26 | Round 5 data, RBI policy dates | `www.rbi.org.in` (allowed) |
 | 35 | Nifty 50 additions (99) | Round 8's share baskets against Nifty | 2009-16 / 2017-26 | Round 8 share files, index change dates | `www.niftyindices.com` (allowed) |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
