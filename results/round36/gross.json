@@ -1,0 +1,26 @@
+[
+ {
+  "ann_return_before_costs": 0.16175308210491393,
+  "filter": "all",
+  "hold": 5,
+  "t_nw": 1.4634726775547873
+ },
+ {
+  "ann_return_before_costs": 0.10687256312135154,
+  "filter": "fell",
+  "hold": 5,
+  "t_nw": 1.1226851481130633
+ },
+ {
+  "ann_return_before_costs": 0.1011216228970988,
+  "filter": "all",
+  "hold": 10,
+  "t_nw": 0.7577187581155967
+ },
+ {
+  "ann_return_before_costs": 0.021462044058282528,
+  "filter": "fell",
+  "hold": 10,
+  "t_nw": 0.1730923537720389
+ }
+]
