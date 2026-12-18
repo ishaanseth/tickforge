@@ -63,11 +63,12 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Long-term winners: one more idea, nothing there.** Round 39 flipped round 38 and bought the shares that rose most over the same window, an idea picked after seeing round 38's fit. It earned −1.6% to 0.3% a year on late 2010 to 2016, so nothing was tested. The bar is now 0.000485, set by 103 tests.
 - **After a split or bonus issue: one more idea, data check failed.** Round 40 planned to buy shares after a split or bonus, but Yahoo's list of Indian splits misses many, including some of large companies still listed, so nothing was fitted. The bar is now 0.000481, set by 104 tests.
 - **Stock futures against their share: two more ideas, nothing qualified.** Futures dear against their share lagged cheap ones in 2016 to 2020, the opposite of what hard short selling suggests. The cheap side, tried after seeing that, earned 11% to 14% a year after costs but fell just short of the fit bar (t 1.94 at best), so nothing was tested. The bar is now 0.000472, set by 106 tests.
+- **Futures trading against share trading: one more idea, nothing qualified.** Buying the stock futures traded least against their share and selling those traded most made between −7% and 0% a year after costs in 2016 to 2020, so nothing was tested. The bar is now 0.000467, set by 107 tests.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (317 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (320 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -129,6 +130,7 @@ make round39      # round 39: the 200 most traded shares with the best return ov
 make round40      # round 40: shares bought after a split or bonus and held 60 or 120 days against Nifty, tuned on 2009-2016 if the data check passes -> results/round40/
 make round41      # round 41: stock futures dear against their share bought, cheap ones sold, each month, tuned on 2016-2020 -> results/round41/
 make round42      # round 42: the same score reversed, chosen after round 41's fit, tested once on 2021 onwards only if anything qualifies -> results/round42/
+make round43      # round 43: stock futures traded least against their share bought, most sold, each month, tuned on 2016-2020 -> results/round43/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
@@ -187,6 +189,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 39: long-term winners](#round-39-long-term-winners)
 - [Round 40: after a split or bonus issue](#round-40-after-a-split-or-bonus-issue)
 - [Rounds 41 and 42: stock futures against their share](#rounds-41-and-42-stock-futures-against-their-share)
+- [Round 43: how much a stock's futures trade against its share](#round-43-how-much-a-stocks-futures-trade-against-its-share)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -2081,6 +2084,30 @@ Fit years only (expiries July 2016 to December 2020), round 10's machine: on eac
 
 - **The gap between a future and its share does carry information, but it points away from Miller's argument, and not strongly enough to pass.** Dear futures lagged cheap ones by about 15% a year before costs in 2016 to 2020. Flipped, after costs, the cheap side made 11% to 14% a year beyond the market with 4 of 5 years up, but its t of 1.54 and 1.94 fell short of 2. So neither round ran anything from 2021. A likely reading is that a dear future reflects crowded leveraged buying, and that these bets do badly, but that is a guess, not something these rounds tested.
 
+## Round 43: how much a stock's futures trade against its share
+
+Far more rupees change hands in most Indian stock futures than in the shares themselves, and most of that trading is short-term and leveraged. Round 43 asked whether the stocks where that trading is heaviest, against the share's own trading, do worse. The side, buying the least traded and selling the most, was chosen with rounds 41 and 42 in mind, whose dear futures lagged in the same fit years; the plan says so ([`docs/round43_plan.md`](docs/round43_plan.md), `205532c`). The futures values come from the same NSE files as round 10, reread for the rupees traded (`VAL_INLAKH` in the old files and `TtlTrfVal`, in rupees, in the new ones; the two agree on RELIANCE across the July 2024 change).
+
+### The protocol
+
+- **One idea, 2 grid points (107):** round 10's monthly long-short book of stock futures. The score is minus the log of the rupees traded in a symbol's stock futures over the 20 F&O file days up to the expiry day, over the rupees traded in its share over the same days (round 8's files, at least 15 days with trading). Buy the N highest, sell the N lowest, N = 10 or 20.
+- **Bar:** 107 tests in all, so p below 0.05 / 107 = 0.000467.
+
+### Results
+
+<!-- begin:round43 -->
+| Idea | Setting | Beyond Nifty a year | Before costs | Newey-West t | Years up | Qualifies? |
+|---|---|---:|---:|---:|---:|:---:|
+| 107. Little futures trading against the share's | N = 10 | −7.3% | −3.4% | −0.62 | 2 of 5 | no |
+| 107. Little futures trading against the share's | N = 20 | 0.3% | 4.2% | 0.05 | 2 of 5 | no |
+
+Fit years only (expiries July 2016 to December 2020), round 10's machine: on each monthly expiry day, buy the N stock futures with the least rupees traded in the futures over the last 20 days against the rupees traded in the share, sell the N with the most, until the next expiry, beyond the market. The data check scored 99.9% of the futures. A setting qualifies with a Newey-West t of at least 2 and more than half its years up. No setting qualified, so round 43 ran nothing from 2021; the bar there would have been p below 0.05 / 107 = 0.000467.
+<!-- end:round43 -->
+
+[`results/round43/report.md`](results/round43/report.md) is written by [`scripts/round3/r43report.py`](scripts/round3/r43report.py) from the JSON files beside it.
+
+- **How heavily a stock's futures trade says nothing useful about it.** Before costs the two settings made −3.4% and 4.2% a year, with t below 1, and only 2 of 5 years up after costs. So the pattern in rounds 41 and 42 is about where the future is priced, not how busy it is.
+
 ---
 
 ## The core models on real AAPL
@@ -2217,7 +2244,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 317 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 320 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).
@@ -2266,6 +2293,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - Round 39: the score is round 38's flipped, picking the biggest winners, months with fewer than 2N scores left untraded, and the bar of 103 tests.
 - Round 40: finding the ex-date by round 8's rule, the universe at the month end before, events too late for their exit, the delisting loss charged on the sixth day after the last close, and the bar of 104 tests.
 - Round 41: the score as the log of the future over its share, the ±5% mismatch rule and the data check's counts. Round 42: the reversed score, the futures-only returns with their fallback for split adjustments, and the pass needing both.
+- Round 43: reading the futures' rupees traded from both file formats, and the score over its window, with the share days it needs.
 - Ten tests run on the real AAPL, MSFT, INTC and CSCO streams: the invariant audit for both days, and the maker's inventory cap on a full day. They are skipped until `make data-study` has run.
 
 Static checks: `ruff` (lint and format) and `mypy --strict` over the package, tests and scripts.
@@ -2306,7 +2334,7 @@ Static checks: `ruff` (lint and format) and `mypy --strict` over the package, te
 
 **Participant open interest (round 14).** `make data-nseoi` downloads NSE's daily participant-wise open interest file for every Nifty trading day to `data/nseoi/`. NSE has none before 3 Jan 2012; 3,669 files run to 16 Dec 2026. Their md5s are in [`results/round14/source_md5.json`](results/round14/source_md5.json). They are not committed.
 
-**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing. **Round 26** and **round 27** read round 8's share and delivery files and round 10's cache, and download nothing. So does **round 28**. **Round 29** reads round 10's cache and downloads nothing. **Round 30** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 31**. **Round 32** reads round 9's F&O files and round 10's cache, and downloads nothing. **Round 33** reads round 5's Yahoo files and downloads the Fed's 25 meeting pages (one a year for 1997 to 2020, and the current calendar) from `www.federalreserve.gov`; their md5s are in `results/round33/source_md5.json`. **Round 34** reads round 5's Yahoo files and downloads the RBI's 20 yearly monetary policy pages from `www.rbi.org.in`; their md5s are in `results/round34/source_md5.json`. **Round 35** reads round 8's share files and downloads NSE Indices' press release list and 666 of its notices from `www.niftyindices.com`, read with `pdftotext`; their md5s are in `results/round35/source_md5.json`. **Round 36** reads round 8's share files and downloads NSE's 4,425 daily F&O ban lists from `nsearchives.nseindia.com`; their md5s are in `results/round36/source_md5.json`. **Round 37** reads round 8's share files and round 35's notices, and downloads nothing. **Round 38** and **round 39** read round 8's share files and download nothing. **Round 40** reads round 8's share files and its Yahoo split events, and downloads nothing. **Round 41** and **round 42** read round 10's cache and round 8's share files, and download nothing.
+**Round 15** reads round 10's cache and downloads nothing. So does **round 16**. **Round 17** and **round 18** read round 8's share files and download nothing. **Round 19** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 20**. **Round 21** and **round 22** read round 5's Yahoo files and download nothing. **Round 23** and **round 24** read round 8's share files and download nothing. **Round 25** reads round 10's cache and downloads nothing. **Round 26** and **round 27** read round 8's share and delivery files and round 10's cache, and download nothing. So does **round 28**. **Round 29** reads round 10's cache and downloads nothing. **Round 30** reads round 8's share files and round 10's cache, and downloads nothing. So does **round 31**. **Round 32** reads round 9's F&O files and round 10's cache, and downloads nothing. **Round 33** reads round 5's Yahoo files and downloads the Fed's 25 meeting pages (one a year for 1997 to 2020, and the current calendar) from `www.federalreserve.gov`; their md5s are in `results/round33/source_md5.json`. **Round 34** reads round 5's Yahoo files and downloads the RBI's 20 yearly monetary policy pages from `www.rbi.org.in`; their md5s are in `results/round34/source_md5.json`. **Round 35** reads round 8's share files and downloads NSE Indices' press release list and 666 of its notices from `www.niftyindices.com`, read with `pdftotext`; their md5s are in `results/round35/source_md5.json`. **Round 36** reads round 8's share files and downloads NSE's 4,425 daily F&O ban lists from `nsearchives.nseindia.com`; their md5s are in `results/round36/source_md5.json`. **Round 37** reads round 8's share files and round 35's notices, and downloads nothing. **Round 38** and **round 39** read round 8's share files and download nothing. **Round 40** reads round 8's share files and its Yahoo split events, and downloads nothing. **Round 41** and **round 42** read round 10's cache and round 8's share files, and download nothing. **Round 43** rereads round 9's F&O files for the rupees traded in stock futures, keeps them in `data/nsefo/futval43.pkl`, and downloads nothing.
 
 **Why not LOBSTER.** LOBSTER's free sample files are no longer offered, and its academic trial terms forbid publishing results derived from the data, which a repo with figures would do. ITCH covers the same ground at the message level.
 
@@ -2422,7 +2450,7 @@ Build requirements: CMake ≥ 3.24, a C++20 compiler, zlib, GoogleTest and Googl
 - Obizhaeva, A. A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics. *Journal of Financial Markets*.
 - Rapach, D. E., Strauss, J. K. and Zhou, G. (2013). International stock return predictability: what is the role of the United States? *Journal of Finance* 68(4), 1633-1662.
 
-**Calendar rules, sectors, options and Indian markets (rounds 5 to 42)**
+**Calendar rules, sectors, options and Indian markets (rounds 5 to 43)**
 
 - Aboody, D., Even-Tov, O., Lehavy, R. and Trueman, B. (2018). Overnight returns and firm-specific investor sentiment. *Journal of Financial and Quantitative Analysis* 53(2), 485-505.
 - Amihud, Y. (2002). Illiquidity and stock returns: cross-section and time-series effects. *Journal of Financial Markets* 5(1), 31-56.
