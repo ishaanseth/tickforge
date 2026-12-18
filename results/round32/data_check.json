@@ -1,0 +1,58 @@
+{
+ "fit_periods": 54,
+ "median_slope_median": -0.004641942564984736,
+ "passes_plan_check": false,
+ "periods_below_40": 1.0,
+ "periods_with_far_options": 54,
+ "ranked_median": 1.0,
+ "ranked_min": 0,
+ "ranked_with_straddle_by_year": {
+  "2016": {
+   "median": 0.0,
+   "min": 0
+  },
+  "2017": {
+   "median": 0.0,
+   "min": 0
+  },
+  "2018": {
+   "median": 1.0,
+   "min": 0
+  },
+  "2019": {
+   "median": 2.0,
+   "min": 0
+  },
+  "2020": {
+   "median": 4.5,
+   "min": 0
+  },
+  "2021": {
+   "median": 14.0,
+   "min": 3
+  },
+  "2022": {
+   "median": 19.0,
+   "min": 12
+  },
+  "2023": {
+   "median": 20.0,
+   "min": 14
+  },
+  "2024": {
+   "median": 18.0,
+   "min": 12
+  },
+  "2025": {
+   "median": 21.5,
+   "min": 14
+  },
+  "2026": {
+   "median": 22.0,
+   "min": 4
+  }
+ },
+ "ranked_with_straddle_median": 1.0,
+ "ranked_with_straddle_min": 0,
+ "share_of_periods_with_negative_median_slope": 0.5675675675675675
+}

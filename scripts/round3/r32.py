@@ -118,6 +118,10 @@ def check32(run: Run12, far: Far, ps: list[Period10]) -> dict[str, Any]:
         if sl:
             med.append(float(np.median(list(sl.values()))))
     bad = sum(1 for n in both if n < CHECK_MIN) / max(len(both), 1)
+    years: dict[int, list[int]] = {}
+    for p in ps:  # availability only, every period: how many stocks could be ranked and held
+        sl = slopes(run.c, far, p)
+        years.setdefault(p.month // 100, []).append(sum(1 for s in sl if run.trade(s, p, True) is not None))
     return {
         "fit_periods": len(fps),
         "periods_with_far_options": sum(1 for p in fps if p.month in far),
@@ -129,7 +133,9 @@ def check32(run: Run12, far: Far, ps: list[Period10]) -> dict[str, Any]:
         "median_slope_median": float(np.median(med)) if med else math.nan,
         "share_of_periods_with_negative_median_slope": float(np.mean([m < 0 for m in med])) if med else math.nan,
         "passes_plan_check": bool(bad <= MAX_BAD),
-    }
+        "ranked_with_straddle_by_year": {str(y): {"median": float(np.median(v)), "min": int(min(v))}
+                                         for y, v in sorted(years.items())},
+    }  # fmt: skip
 
 
 def main(stage: str) -> None:
@@ -143,7 +149,12 @@ def main(stage: str) -> None:
         out = check32(run, far, ps)
         save(OUT32 / "data_check.json", out)
         print(json.dumps(out, indent=1))
+        if not out["passes_plan_check"]:
+            print("the data check failed: no fit (docs/round32_plan.md)")
     elif stage == "fit":
+        if not json.loads((OUT32 / "data_check.json").read_text())["passes_plan_check"]:
+            print("the data check failed, so the plan allows no fit")
+            return
         res = r12.fit12("inverted", run, ps, ideas)
         save(OUT32 / "inverted_fit.json", res)
         fz = res["frozen"]
@@ -153,13 +164,16 @@ def main(stage: str) -> None:
         for g in res["grid"]:
             print({k: g[k] for k in ("k", "ann_return", "t_nw", "years_up", "years", "skipped", "beta", "qualifies")})
     elif stage == "gross":  # the fit years with no costs, a description only
+        if not json.loads((OUT32 / "data_check.json").read_text())["passes_plan_check"]:
+            return
         gross = Run12(c, run.book, Costs(0.0), {})
         res = r12.fit12("inverted", gross, ps, ideas)
         rows = [{k: g[k] for k in ("k", "ann_return", "t_nw", "raw_ann_return")} for g in res["grid"]]
         save(OUT32 / "gross.json", rows)
         print(rows)
     elif stage == "test":
-        rule = json.loads((OUT32 / "frozen.json").read_text())["inverted"]
+        fz_path = OUT32 / "frozen.json"
+        rule = json.loads(fz_path.read_text())["inverted"] if fz_path.exists() else None
         if rule is None:
             print("nothing frozen")
             return
