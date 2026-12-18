@@ -1,0 +1,13 @@
+{
+ "dropped": 34,
+ "dropped_share": 0.0035193044198323156,
+ "fit_periods": 54,
+ "found": 9661,
+ "found_share": 1.0,
+ "median_stocks": 175.0,
+ "min_stocks": 136,
+ "n20_allowed": true,
+ "passes_plan_check": true,
+ "share_below_80": 0.0,
+ "universe": 9661
+}
