@@ -47,6 +47,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 45 (done) | Nifty Next 50 additions (109) | Round 35's index-change book | 2009-16 / 2017-26 | Round 35 notices, round 8 share files | None |
 | 46 (done) | Residual momentum (110) | Round 8's long-against-Nifty book | 2009-16 / 2017-26 | Round 8 share files | None |
 | 47 (done) | Residual momentum in stock futures (111), chosen after round 46 | Round 10's long-short futures book | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | None |
+| 48 (done) | Pairs trading in stock futures (112) | Distance method, six monthly portfolios | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | Frozen n = 10, failed the test |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
