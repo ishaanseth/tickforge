@@ -35,6 +35,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 33 (done) | Pre-Fed-announcement drift on Nifty (97) | Round 5's Nifty futures | 2007-16 / 2017-26 | Round 5 Nifty data, Fed meeting dates | `www.federalreserve.gov` (allowed) |
 | 34 (done) | RBI policy days on Bank Nifty (98) | Round 5's index futures | 2011-18 / 2019-26 | Round 5 data, RBI policy dates | `www.rbi.org.in` (allowed) |
 | 35 (done) | Nifty 50 additions (99) | Round 8's share baskets against Nifty | 2009-16 / 2017-26 | Round 8 share files, index change dates | `www.niftyindices.com` (allowed) |
+| 36 (done) | Shares entering the F&O ban (100) | Round 35's share book against Nifty | 2009-16 / 2017-26 | Round 8 share files, NSE ban lists | None (`nsearchives` already allowed) |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
