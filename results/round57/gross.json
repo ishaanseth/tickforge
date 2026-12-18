@@ -1,0 +1,30 @@
+[
+ {
+  "ann_return_before_costs": -0.0693650939723465,
+  "days_before": 1,
+  "t_nw": -2.7239867121992956,
+  "threshold": 0.0,
+  "won_share": 0.43478260869565216
+ },
+ {
+  "ann_return_before_costs": -0.03622570790367091,
+  "days_before": 1,
+  "t_nw": -2.5142390178060303,
+  "threshold": 0.005,
+  "won_share": 0.3783783783783784
+ },
+ {
+  "ann_return_before_costs": -0.012883717894900622,
+  "days_before": 3,
+  "t_nw": -0.20285069491608768,
+  "threshold": 0.0,
+  "won_share": 0.43788819875776397
+ },
+ {
+  "ann_return_before_costs": 0.017319077998987693,
+  "days_before": 3,
+  "t_nw": 0.3206719068193651,
+  "threshold": 0.005,
+  "won_share": 0.4528301886792453
+ }
+]
