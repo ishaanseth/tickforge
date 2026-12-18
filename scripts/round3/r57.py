@@ -183,10 +183,19 @@ def monthly57(ts: dict[str, list[Trade]], threshold: float, lo: int, hi: int, sc
     return np.array(months, dtype=np.int64), np.array(x), taken, won
 
 
+class _Cache(pickle.Unpickler):
+    """Our own cache; Day57 is found here even if the cache was written with r57 run as a script."""
+
+    def find_class(self, module: str, name: str) -> Any:
+        if name == "Day57":
+            return Day57
+        return super().find_class(module, name)
+
+
 def read_all() -> tuple[list[int], dict[int, Day57]]:
     if CACHE57.exists():
         with CACHE57.open("rb") as fh:
-            days, book = pickle.load(fh)  # noqa: S301 - our own cache
+            days, book = _Cache(fh).load()
         return days, book
     book = {}
     for path in sorted(DATA9.glob("*.zip")):
