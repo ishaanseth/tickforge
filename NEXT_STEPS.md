@@ -59,6 +59,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 57 (done) | Toward max pain (121) | Index futures toward the max pain strike, 1 or 3 days before each option expiry | 2016-20 / 2021-26 | Round 9 F&O files, round 5 index | Nothing qualified; on the last day the index moved away from max pain (t −3.88) |
 | 58 (done) | Away from max pain (122) | Round 57's day-before setting reversed, frozen and tested once | seen / 2021-26 | Round 57's cache | Did not pass: 0.3% a year after costs (t 0.16), 3.7% before them, up every year |
 | 59 (done) | Stocks and max pain (123) | Long-short stock futures toward or away from each share's max pain, 1 or 3 days before the monthly expiry | 2016-20 / 2021-26 | Round 9 F&O files | Nothing qualified; away on the last day made 6.6% a year before costs (t 4.07), 2.8% after (t 1.74) |
+| 60 (done) | Away from max pain, fewer shares (124) | Round 59's away book with 5, 10 or 20 shares a side | seen / 2021-26 | Round 59's cache | Nothing qualified; every book made about 6.5% a year before costs, so fewer shares only added noise |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
