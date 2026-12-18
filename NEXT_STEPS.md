@@ -38,6 +38,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 36 (done) | Shares entering the F&O ban (100) | Round 35's share book against Nifty | 2009-16 / 2017-26 | Round 8 share files, NSE ban lists | None (`nsearchives` already allowed) |
 | 37 (done) | Nifty 50 deletions (101) | Round 35's share book against Nifty | 2009-16 / 2017-26 | Round 8 share files, round 35's notices | None |
 | 38 (done) | Long-term losers (102) | Round 8's monthly baskets against Nifty | 2010-16 / 2017-26 | Round 8 share files | None |
+| 39 (done) | Long-term winners (103), chosen after round 38 | Round 8's monthly baskets against Nifty | 2010-16 / 2017-26 | Round 8 share files | None |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
