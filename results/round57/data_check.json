@@ -1,0 +1,27 @@
+{
+ "BANKNIFTY_D1": {
+  "expiries_in_fit": 208,
+  "found": 206,
+  "ok": true,
+  "share": 0.9903846153846154
+ },
+ "BANKNIFTY_D3": {
+  "expiries_in_fit": 208,
+  "found": 206,
+  "ok": true,
+  "share": 0.9903846153846154
+ },
+ "NIFTY_D1": {
+  "expiries_in_fit": 116,
+  "found": 116,
+  "ok": true,
+  "share": 1.0
+ },
+ "NIFTY_D3": {
+  "expiries_in_fit": 116,
+  "found": 116,
+  "ok": true,
+  "share": 1.0
+ },
+ "passes_plan_check": true
+}
