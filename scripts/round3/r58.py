@@ -60,11 +60,18 @@ def main(stage: str) -> None:
             checks[sym] = {k: run58(ts, *TEST57, only=sym)[k] for k in KEEP}
         checks["before_costs"] = {k: run58(ts, *TEST57, scale=0.0)[k] for k in KEEP}
         passes = bool(s["mean_month"] > 0 and s["years_up"] * 2 > s["years"] and s["p_one_sided"] < ALPHA58)
-        res = {"rule": {"days_before": DAYS58, "threshold": THRESHOLD58, "direction": "away from max pain"}, **s,
-               "bar": ALPHA58, "passes": passes, "checks": checks,
-               "monthly": [[int(a), float(b)] for a, b in zip(r["months"], r["x"], strict=True)]}  # fmt: skip
-        save(OUT58 / "test.json", res)
-        print({k: res[k] for k in ("ann_return", "sharpe", "t_nw", "p_one_sided", "years_up", "years", "passes")})
+        rule = {"days_before": DAYS58, "threshold": THRESHOLD58, "direction": "away from max pain"}
+        monthly = [[int(a), float(b)] for a, b in zip(r["months"], r["x"], strict=True)]
+        out: dict[str, Any] = {
+            "rule": rule,
+            **s,
+            "bar": ALPHA58,
+            "passes": passes,
+            "checks": checks,
+            "monthly": monthly,
+        }
+        save(OUT58 / "test.json", out)
+        print({k: out[k] for k in ("ann_return", "sharpe", "t_nw", "p_one_sided", "years_up", "years", "passes")})
         print(json.dumps(checks, indent=1))
     else:
         raise SystemExit(__doc__)
