@@ -239,6 +239,7 @@ round30:          ## round 30: the least liquid stock futures against the most l
 round31:          ## round 31: stock futures near their 52-week high against those far below it on round 10's long-short book, tuned on 2016-2020 expiries, then run once on 2021 onwards if anything qualifies (needs make round8 and round10's data)
 	cd scripts/round3 && $(PY) r31.py check && $(PY) r31.py fit
 	cd scripts/round3 && $(PY) r31.py gross && $(PY) r31.py test
+	cd scripts/round3 && $(PY) r31report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
