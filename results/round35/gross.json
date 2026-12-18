@@ -1,0 +1,12 @@
+[
+ {
+  "ann_return_before_costs": 0.024638165676642537,
+  "exit": "rebalance",
+  "t_nw": 0.5594988197907902
+ },
+ {
+  "ann_return_before_costs": 0.0029977442697397168,
+  "exit": "early",
+  "t_nw": 0.07779115838690032
+ }
+]
