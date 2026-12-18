@@ -1,0 +1,26 @@
+[
+ {
+  "ann_return_before_costs": -0.06595417060625451,
+  "days_before": 1,
+  "direction": "toward",
+  "t_nw": -4.073917913435994
+ },
+ {
+  "ann_return_before_costs": 0.06595417060625448,
+  "days_before": 1,
+  "direction": "away",
+  "t_nw": 4.073917913435993
+ },
+ {
+  "ann_return_before_costs": -0.03921415631909166,
+  "days_before": 3,
+  "direction": "toward",
+  "t_nw": -1.2335144160392821
+ },
+ {
+  "ann_return_before_costs": 0.03921415631909166,
+  "days_before": 3,
+  "direction": "away",
+  "t_nw": 1.2335144160392821
+ }
+]
