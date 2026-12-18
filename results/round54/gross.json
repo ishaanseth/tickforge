@@ -1,0 +1,12 @@
+[
+ {
+  "ann_return_before_costs": -0.012944411551262688,
+  "t_nw": -0.35348570317416617,
+  "variant": "last_year"
+ },
+ {
+  "ann_return_before_costs": -0.04261381539376967,
+  "t_nw": -1.4647588672784178,
+  "variant": "two_years"
+ }
+]
