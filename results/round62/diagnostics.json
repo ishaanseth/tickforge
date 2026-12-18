@@ -1,0 +1,44 @@
+{
+ "costs_x1.25": {
+  "ann_return": 0.04812419218723146,
+  "p_one_sided": 0.002264439920943783,
+  "sharpe": 1.3890974712558275,
+  "years": 6,
+  "years_up": 6
+ },
+ "costs_x1.5": {
+  "ann_return": 0.0373251403192876,
+  "p_one_sided": 0.012994412493420418,
+  "sharpe": 1.0772022979718965,
+  "years": 6,
+  "years_up": 5
+ },
+ "note": "diagnostics after the test, description only",
+ "signal_a_day_earlier": {
+  "book": {
+   "ann_return": 0.05819532721937107,
+   "p_one_sided": 0.0005535220719420797,
+   "sharpe": 1.6306311869766745,
+   "years": 6,
+   "years_up": 6
+  },
+  "parts": {
+   "away_from_max_pain": {
+    "ann_return": 0.052174441826437754,
+    "p_one_sided": 0.0053589295742409865,
+    "sharpe": 1.3152698028718,
+    "t_nw": 2.6219868049732,
+    "years": 6,
+    "years_up": 5
+   },
+   "month_winners": {
+    "ann_return": 0.05220196930705856,
+    "p_one_sided": 0.0023425280622606285,
+    "sharpe": 1.2448409175890978,
+    "t_nw": 2.921567869336878,
+    "years": 6,
+    "years_up": 6
+   }
+  }
+ }
+}
