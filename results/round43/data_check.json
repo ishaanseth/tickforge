@@ -1,0 +1,11 @@
+{
+ "fit_periods": 54,
+ "median_stocks": 175.0,
+ "min_stocks": 135,
+ "n20_allowed": true,
+ "passes_plan_check": true,
+ "scored": 9656,
+ "scored_share": 0.9994824552323776,
+ "share_below_80": 0.0,
+ "universe": 9661
+}
