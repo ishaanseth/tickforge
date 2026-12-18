@@ -1,0 +1,2119 @@
+{
+ "additions": [
+  {
+   "announced": 20070220,
+   "dropped": "not in the share files",
+   "effective": 20070404,
+   "entry": 20071001,
+   "exit_rebalance": null,
+   "name": "Tech Mahindra Ltd.",
+   "notice": "ind_prs20022007.pdf",
+   "symbol": "TECHM"
+  },
+  {
+   "announced": 20070220,
+   "dropped": "no symbol",
+   "effective": 20070404,
+   "entry": 20071001,
+   "exit_rebalance": null,
+   "name": "Ultra Tech Cement Ltd.",
+   "notice": "ind_prs20022007.pdf",
+   "symbol": null
+  },
+  {
+   "announced": 20070517,
+   "dropped": "not in the share files",
+   "effective": 20070604,
+   "entry": 20071001,
+   "exit_rebalance": null,
+   "name": "GMR Infrastructure Ltd.",
+   "notice": "ind_prs17052007.pdf",
+   "symbol": "GMRINFRA"
+  },
+  {
+   "announced": 20071030,
+   "dropped": "too little trading before",
+   "effective": 20071212,
+   "entry": 20071031,
+   "exit_rebalance": 20071211,
+   "name": "Aditya Birla Nuvo Ltd.",
+   "notice": "ind_prs30102007.pdf",
+   "symbol": "ABIRLANUVO"
+  },
+  {
+   "announced": 20071030,
+   "dropped": "too little trading before",
+   "effective": 20071212,
+   "entry": 20071031,
+   "exit_rebalance": 20071211,
+   "name": "Power Finance Corporation Ltd.",
+   "notice": "ind_prs30102007.pdf",
+   "symbol": "PFC"
+  },
+  {
+   "announced": 20071030,
+   "dropped": "not in the share files",
+   "effective": 20071212,
+   "entry": 20071031,
+   "exit_rebalance": 20071211,
+   "name": "United Spirits Ltd.",
+   "notice": "ind_prs30102007.pdf",
+   "symbol": "UNITDSPR"
+  },
+  {
+   "announced": 20080131,
+   "dropped": "",
+   "effective": 20080215,
+   "entry": 20080201,
+   "exit_rebalance": 20080214,
+   "name": "Jindal Steel & Power Ltd.",
+   "notice": "ind_prs31012008_1.pdf",
+   "symbol": "JINDALSTEL"
+  },
+  {
+   "announced": 20080131,
+   "dropped": "",
+   "effective": 20080314,
+   "entry": 20080201,
+   "exit_rebalance": 20080313,
+   "name": "Reliance Natural Resources Ltd.",
+   "notice": "ind_prs31012008_2.pdf",
+   "symbol": "RNRL"
+  },
+  {
+   "announced": 20080509,
+   "dropped": "",
+   "effective": 20080623,
+   "entry": 20080512,
+   "exit_rebalance": 20080620,
+   "name": "Housing Development and Infrastructure Ltd.",
+   "notice": "ind_prs09052008.pdf",
+   "symbol": "HDIL"
+  },
+  {
+   "announced": 20080509,
+   "dropped": "",
+   "effective": 20080623,
+   "entry": 20080512,
+   "exit_rebalance": 20080620,
+   "name": "JSW Steel Ltd.",
+   "notice": "ind_prs09052008.pdf",
+   "symbol": "JSWSTEEL"
+  },
+  {
+   "announced": 20080729,
+   "dropped": "no symbol",
+   "effective": 20080910,
+   "entry": 20080730,
+   "exit_rebalance": 20080909,
+   "name": "Mundra Port & SEZ Ltd.",
+   "notice": "ind_prs29072008.pdf",
+   "symbol": null
+  },
+  {
+   "announced": 20090107,
+   "dropped": "entry after exit",
+   "effective": 20090112,
+   "entry": 20090109,
+   "exit_rebalance": 20090109,
+   "name": "Glenmark Pharmaceuticals Ltd.",
+   "notice": "ind_prs07012009.pdf",
+   "symbol": "GLENMARK"
+  },
+  {
+   "announced": 20090210,
+   "dropped": "",
+   "effective": 20090327,
+   "entry": 20090211,
+   "exit_rebalance": 20090326,
+   "name": "Adani Enterprises Ltd.",
+   "notice": "ind_prs10022009.pdf",
+   "symbol": "ADANIENT"
+  },
+  {
+   "announced": 20090210,
+   "dropped": "",
+   "effective": 20090327,
+   "entry": 20090211,
+   "exit_rebalance": 20090326,
+   "name": "Glaxosmithkline Pharmaceuticals Ltd.",
+   "notice": "ind_prs10022009.pdf",
+   "symbol": "GLAXO"
+  },
+  {
+   "announced": 20090210,
+   "dropped": "",
+   "effective": 20090327,
+   "entry": 20090211,
+   "exit_rebalance": 20090326,
+   "name": "Mangalore Refinery & Petrochemicals Ltd.",
+   "notice": "ind_prs10022009.pdf",
+   "symbol": "MRPL"
+  },
+  {
+   "announced": 20090210,
+   "dropped": "",
+   "effective": 20090327,
+   "entry": 20090211,
+   "exit_rebalance": 20090326,
+   "name": "Sesa Goa Ltd.",
+   "notice": "ind_prs10022009.pdf",
+   "symbol": "SESAGOA"
+  },
+  {
+   "announced": 20090519,
+   "dropped": "",
+   "effective": 20090617,
+   "entry": 20090520,
+   "exit_rebalance": 20090616,
+   "name": "Hindustan Petroleum Corporation Ltd.",
+   "notice": "ind_prs19052009.pdf",
+   "symbol": "HINDPETRO"
+  },
+  {
+   "announced": 20090904,
+   "dropped": "",
+   "effective": 20091022,
+   "entry": 20090907,
+   "exit_rebalance": 20091021,
+   "name": "Bajaj Auto Ltd.",
+   "notice": "ind_prs04092009.pdf",
+   "symbol": "BAJAJ-AUTO"
+  },
+  {
+   "announced": 20090904,
+   "dropped": "",
+   "effective": 20091020,
+   "entry": 20090907,
+   "exit_rebalance": 20091016,
+   "name": "Colgate Palmolive (India) Ltd.",
+   "notice": "ind_prs04092009.pdf",
+   "symbol": "COLPAL"
+  },
+  {
+   "announced": 20090904,
+   "dropped": "",
+   "effective": 20091022,
+   "entry": 20090907,
+   "exit_rebalance": 20091021,
+   "name": "Crompton Greaves Ltd.",
+   "notice": "ind_prs04092009.pdf",
+   "symbol": "CROMPGREAV"
+  },
+  {
+   "announced": 20090904,
+   "dropped": "",
+   "effective": 20091020,
+   "entry": 20090907,
+   "exit_rebalance": 20091016,
+   "name": "Federal Bank Ltd.",
+   "notice": "ind_prs04092009.pdf",
+   "symbol": "FEDERALBNK"
+  },
+  {
+   "announced": 20090904,
+   "dropped": "",
+   "effective": 20091020,
+   "entry": 20090907,
+   "exit_rebalance": 20091016,
+   "name": "Indiabulls Real Estate Ltd.",
+   "notice": "ind_prs04092009.pdf",
+   "symbol": "IBREALEST"
+  },
+  {
+   "announced": 20090904,
+   "dropped": "no symbol",
+   "effective": 20091022,
+   "entry": 20090907,
+   "exit_rebalance": 20091021,
+   "name": "United Phosphorous Ltd.",
+   "notice": "ind_prs04092009.pdf",
+   "symbol": null
+  },
+  {
+   "announced": 20090904,
+   "dropped": "",
+   "effective": 20091020,
+   "entry": 20090907,
+   "exit_rebalance": 20091016,
+   "name": "Zee Entertainment Enterprises Ltd.",
+   "notice": "ind_prs04092009.pdf",
+   "symbol": "ZEEL"
+  },
+  {
+   "announced": 20100224,
+   "dropped": "",
+   "effective": 20100408,
+   "entry": 20100225,
+   "exit_rebalance": 20100407,
+   "name": "Punj Lloyd Ltd.",
+   "notice": "ind_prs24022010.pdf",
+   "symbol": "PUNJLLOYD"
+  },
+  {
+   "announced": 20100224,
+   "dropped": "",
+   "effective": 20100408,
+   "entry": 20100225,
+   "exit_rebalance": 20100407,
+   "name": "Torrent Power Ltd.",
+   "notice": "ind_prs24022010.pdf",
+   "symbol": "TORNTPOWER"
+  },
+  {
+   "announced": 20100818,
+   "dropped": "",
+   "effective": 20101001,
+   "entry": 20100819,
+   "exit_rebalance": 20100930,
+   "name": "Grasim Industries Ltd.",
+   "notice": "ind_prs18082010.pdf",
+   "symbol": "GRASIM"
+  },
+  {
+   "announced": 20100818,
+   "dropped": "",
+   "effective": 20101001,
+   "entry": 20100819,
+   "exit_rebalance": 20100930,
+   "name": "Rural Electrification Corporation Ltd.",
+   "notice": "ind_prs18082010.pdf",
+   "symbol": "RECLTD"
+  },
+  {
+   "announced": 20100818,
+   "dropped": "",
+   "effective": 20101001,
+   "entry": 20100819,
+   "exit_rebalance": 20100930,
+   "name": "Shriram Transport Finance Co. Ltd.",
+   "notice": "ind_prs18082010.pdf",
+   "symbol": "SRTRANSFIN"
+  },
+  {
+   "announced": 20100818,
+   "dropped": "",
+   "effective": 20101001,
+   "entry": 20100819,
+   "exit_rebalance": 20100930,
+   "name": "Yes Bank Ltd.",
+   "notice": "ind_prs18082010.pdf",
+   "symbol": "YESBANK"
+  },
+  {
+   "announced": 20101001,
+   "dropped": "",
+   "effective": 20101007,
+   "entry": 20101004,
+   "exit_rebalance": 20101006,
+   "name": "Exide Industries Ltd.",
+   "notice": "ind_prs01102010.pdf",
+   "symbol": "EXIDEIND"
+  },
+  {
+   "announced": 20101001,
+   "dropped": "",
+   "effective": 20101007,
+   "entry": 20101004,
+   "exit_rebalance": 20101006,
+   "name": "Tata Chemicals Ltd.",
+   "notice": "ind_prs01102010.pdf",
+   "symbol": "TATACHEM"
+  },
+  {
+   "announced": 20110210,
+   "dropped": "",
+   "effective": 20110325,
+   "entry": 20110211,
+   "exit_rebalance": 20110324,
+   "name": "IndusInd Bank Ltd.",
+   "notice": "ind_prs10022011.pdf",
+   "symbol": "INDUSINDBK"
+  },
+  {
+   "announced": 20110210,
+   "dropped": "",
+   "effective": 20110325,
+   "entry": 20110211,
+   "exit_rebalance": 20110324,
+   "name": "Titan Industries Ltd.",
+   "notice": "ind_prs10022011.pdf",
+   "symbol": "TITAN"
+  },
+  {
+   "announced": 20110210,
+   "dropped": "",
+   "effective": 20110325,
+   "entry": 20110211,
+   "exit_rebalance": 20110324,
+   "name": "Zee Entertainment Enterprises Ltd.",
+   "notice": "ind_prs10022011.pdf",
+   "symbol": "ZEEL"
+  },
+  {
+   "announced": 20110419,
+   "dropped": "entry after exit",
+   "effective": 20110421,
+   "entry": 20110420,
+   "exit_rebalance": 20110420,
+   "name": "Coal India Limited",
+   "notice": "ind_prs19042011.pdf",
+   "symbol": "COALINDIA"
+  },
+  {
+   "announced": 20110825,
+   "dropped": "",
+   "effective": 20111010,
+   "entry": 20110826,
+   "exit_rebalance": 20111007,
+   "name": "Bosch Ltd.",
+   "notice": "ind_prs25082011.pdf",
+   "symbol": "BOSCHLTD"
+  },
+  {
+   "announced": 20110825,
+   "dropped": "",
+   "effective": 20111010,
+   "entry": 20110826,
+   "exit_rebalance": 20111007,
+   "name": "Dabur India Ltd.",
+   "notice": "ind_prs25082011.pdf",
+   "symbol": "DABUR"
+  },
+  {
+   "announced": 20110825,
+   "dropped": "",
+   "effective": 20111010,
+   "entry": 20110826,
+   "exit_rebalance": 20111007,
+   "name": "Idea Cellular Ltd.",
+   "notice": "ind_prs25082011.pdf",
+   "symbol": "IDEA"
+  },
+  {
+   "announced": 20110825,
+   "dropped": "left the Nifty 50",
+   "effective": 20111010,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Reliance Capital Ltd.",
+   "notice": "ind_prs25082011.pdf",
+   "symbol": "RELCAPITAL"
+  },
+  {
+   "announced": 20120314,
+   "dropped": "",
+   "effective": 20120427,
+   "entry": 20120315,
+   "exit_rebalance": 20120426,
+   "name": "Divi's Laboratories Ltd.",
+   "notice": "ind_prs14032012.pdf",
+   "symbol": "DIVISLAB"
+  },
+  {
+   "announced": 20120314,
+   "dropped": "",
+   "effective": 20120427,
+   "entry": 20120315,
+   "exit_rebalance": 20120426,
+   "name": "GlaxoSmithkline Consumer Healthcare Ltd.",
+   "notice": "ind_prs14032012.pdf",
+   "symbol": "GSKCONS"
+  },
+  {
+   "announced": 20120314,
+   "dropped": "",
+   "effective": 20120427,
+   "entry": 20120315,
+   "exit_rebalance": 20120426,
+   "name": "Petronet LNG Ltd.",
+   "notice": "ind_prs14032012.pdf",
+   "symbol": "PETRONET"
+  },
+  {
+   "announced": 20120314,
+   "dropped": "left the Nifty 50",
+   "effective": 20120427,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Reliance Communications Ltd.",
+   "notice": "ind_prs14032012.pdf",
+   "symbol": "RCOM"
+  },
+  {
+   "announced": 20120314,
+   "dropped": "left the Nifty 50",
+   "effective": 20120427,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Reliance Power Ltd.",
+   "notice": "ind_prs14032012.pdf",
+   "symbol": "RPOWER"
+  },
+  {
+   "announced": 20120816,
+   "dropped": "",
+   "effective": 20120928,
+   "entry": 20120817,
+   "exit_rebalance": 20120927,
+   "name": "Apollo Hospitals Enterprises Ltd.",
+   "notice": "ind_prs16082012.pdf",
+   "symbol": "APOLLOHOSP"
+  },
+  {
+   "announced": 20120816,
+   "dropped": "",
+   "effective": 20120928,
+   "entry": 20120817,
+   "exit_rebalance": 20120927,
+   "name": "Bajaj Holdings & Investment Ltd.",
+   "notice": "ind_prs16082012.pdf",
+   "symbol": "BAJAJHLDNG"
+  },
+  {
+   "announced": 20120816,
+   "dropped": "",
+   "effective": 20120928,
+   "entry": 20120817,
+   "exit_rebalance": 20120927,
+   "name": "Godrej Consumer Products Ltd.",
+   "notice": "ind_prs16082012.pdf",
+   "symbol": "GODREJCP"
+  },
+  {
+   "announced": 20120816,
+   "dropped": "left the Nifty 50",
+   "effective": 20120928,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Steel Authority of India Ltd.",
+   "notice": "ind_prs16082012.pdf",
+   "symbol": "SAIL"
+  },
+  {
+   "announced": 20130213,
+   "dropped": "",
+   "effective": 20130401,
+   "entry": 20130214,
+   "exit_rebalance": 20130328,
+   "name": "Bajaj Finserv Ltd.",
+   "notice": "ind_prs13022013.pdf",
+   "symbol": "BAJAJFINSV"
+  },
+  {
+   "announced": 20130213,
+   "dropped": "left the Nifty 50",
+   "effective": 20130401,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Siemens Ltd.",
+   "notice": "ind_prs13022013.pdf",
+   "symbol": "SIEMENS"
+  },
+  {
+   "announced": 20130213,
+   "dropped": "",
+   "effective": 20130401,
+   "entry": 20130214,
+   "exit_rebalance": 20130328,
+   "name": "Tata Global Beverages Ltd.",
+   "notice": "ind_prs13022013.pdf",
+   "symbol": "TATAGLOBAL"
+  },
+  {
+   "announced": 20130213,
+   "dropped": "",
+   "effective": 20130401,
+   "entry": 20130214,
+   "exit_rebalance": 20130328,
+   "name": "United Breweries Ltd.",
+   "notice": "ind_prs13022013.pdf",
+   "symbol": "UBL"
+  },
+  {
+   "announced": 20130827,
+   "dropped": "no symbol",
+   "effective": 20130927,
+   "entry": 20130828,
+   "exit_rebalance": 20130926,
+   "name": "Mahindra & Mahindra Financial Services Ltd. M&MFIN",
+   "notice": "ind_prs27082013.pdf",
+   "symbol": null
+  },
+  {
+   "announced": 20130827,
+   "dropped": "",
+   "effective": 20130927,
+   "entry": 20130828,
+   "exit_rebalance": 20130926,
+   "name": "Oil India Ltd.",
+   "notice": "ind_prs27082013.pdf",
+   "symbol": "OIL"
+  },
+  {
+   "announced": 20140227,
+   "dropped": "",
+   "effective": 20140328,
+   "entry": 20140228,
+   "exit_rebalance": 20140327,
+   "name": "Bharti Infratel Ltd.",
+   "notice": "ind_prs27022014.pdf",
+   "symbol": "INFRATEL"
+  },
+  {
+   "announced": 20140227,
+   "dropped": "",
+   "effective": 20140328,
+   "entry": 20140228,
+   "exit_rebalance": 20140327,
+   "name": "ING Vysya Bank Ltd.",
+   "notice": "ind_prs27022014.pdf",
+   "symbol": "INGVYSYABK"
+  },
+  {
+   "announced": 20140227,
+   "dropped": "left the Nifty 50",
+   "effective": 20140328,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Ranbaxy Laboratories Ltd.",
+   "notice": "ind_prs27022014.pdf",
+   "symbol": "RANBAXY"
+  },
+  {
+   "announced": 20140820,
+   "dropped": "",
+   "effective": 20140919,
+   "entry": 20140821,
+   "exit_rebalance": 20140918,
+   "name": "Aurobindo Pharma Ltd.",
+   "notice": "ind_prs20082014.pdf",
+   "symbol": "AUROPHARMA"
+  },
+  {
+   "announced": 20140820,
+   "dropped": "",
+   "effective": 20140919,
+   "entry": 20140821,
+   "exit_rebalance": 20140918,
+   "name": "Motherson Sumi Systems Ltd.",
+   "notice": "ind_prs20082014.pdf",
+   "symbol": "MOTHERSUMI"
+  },
+  {
+   "announced": 20141118,
+   "dropped": "",
+   "effective": 20141128,
+   "entry": 20141119,
+   "exit_rebalance": 20141127,
+   "name": "Reliance Infrastructure Ltd.",
+   "notice": "ind_prs18112014.pdf",
+   "symbol": "RELINFRA"
+  },
+  {
+   "announced": 20150121,
+   "dropped": "",
+   "effective": 20150202,
+   "entry": 20150122,
+   "exit_rebalance": 20150130,
+   "name": "Eicher Motors Ltd.",
+   "notice": "ind_prs21012015.pdf",
+   "symbol": "EICHERMOT"
+  },
+  {
+   "announced": 20150220,
+   "dropped": "",
+   "effective": 20150327,
+   "entry": 20150223,
+   "exit_rebalance": 20150326,
+   "name": "Indiabulls Housing Finance Ltd.",
+   "notice": "ind_prs20022015.pdf",
+   "symbol": "IBULHSGFIN"
+  },
+  {
+   "announced": 20150220,
+   "dropped": "",
+   "effective": 20150327,
+   "entry": 20150223,
+   "exit_rebalance": 20150326,
+   "name": "United Spirits Ltd.",
+   "notice": "ind_prs20022015.pdf",
+   "symbol": "MCDOWELL-N"
+  },
+  {
+   "announced": 20150429,
+   "dropped": "",
+   "effective": 20150529,
+   "entry": 20150430,
+   "exit_rebalance": 20150528,
+   "name": "Britannia Industries Ltd.",
+   "notice": "ind_prs29042015.pdf",
+   "symbol": "BRITANNIA"
+  },
+  {
+   "announced": 20150429,
+   "dropped": "",
+   "effective": 20150529,
+   "entry": 20150430,
+   "exit_rebalance": 20150528,
+   "name": "MRF Ltd.",
+   "notice": "ind_prs29042015.pdf",
+   "symbol": "MRF"
+  },
+  {
+   "announced": 20150812,
+   "dropped": "",
+   "effective": 20150928,
+   "entry": 20150813,
+   "exit_rebalance": 20150924,
+   "name": "Marico Ltd.",
+   "notice": "ind_prs12082015.pdf",
+   "symbol": "MARICO"
+  },
+  {
+   "announced": 20150812,
+   "dropped": "left the Nifty 50",
+   "effective": 20150928,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "NMDC Ltd.",
+   "notice": "ind_prs12082015.pdf",
+   "symbol": "NMDC"
+  },
+  {
+   "announced": 20150812,
+   "dropped": "",
+   "effective": 20150928,
+   "entry": 20150813,
+   "exit_rebalance": 20150924,
+   "name": "Sundaram Finance Ltd.",
+   "notice": "ind_prs12082015.pdf",
+   "symbol": "SUNDARMFIN"
+  },
+  {
+   "announced": 20150824,
+   "dropped": "",
+   "effective": 20150928,
+   "entry": 20150825,
+   "exit_rebalance": 20150924,
+   "name": "Ashok Leyland Ltd.",
+   "notice": "ind_prs24082015.pdf",
+   "symbol": "ASHOKLEY"
+  },
+  {
+   "announced": 20150918,
+   "dropped": "",
+   "effective": 20151019,
+   "entry": 20150921,
+   "exit_rebalance": 20151016,
+   "name": "Indian Oil Corporation Ltd.",
+   "notice": "ind_prs18092015.pdf",
+   "symbol": "IOC"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160223,
+   "exit_rebalance": 20160331,
+   "name": "ABB India Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "ABB"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160223,
+   "exit_rebalance": 20160331,
+   "name": "Bajaj Finance Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "BAJFINANCE"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160223,
+   "exit_rebalance": 20160331,
+   "name": "Bharat Electronics Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "BEL"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160223,
+   "exit_rebalance": 20160331,
+   "name": "Cadila Healthcare Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "CADILAHC"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "left the Nifty 50",
+   "effective": 20160401,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Cairn India Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "CAIRN"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160223,
+   "exit_rebalance": 20160331,
+   "name": "Castrol India Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "CASTROLIND"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160223,
+   "exit_rebalance": 20160331,
+   "name": "DLF Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "DLF"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160223,
+   "exit_rebalance": 20160331,
+   "name": "Emami Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "EMAMILTD"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160223,
+   "exit_rebalance": 20160331,
+   "name": "Hindustan Zinc Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "HINDZINC"
+  },
+  {
+   "announced": 20160222,
+   "dropped": "",
+   "effective": 20160401,
+   "entry": 20160223,
+   "exit_rebalance": 20160331,
+   "name": "NHPC Ltd.",
+   "notice": "ind_prs22022016_2.pdf",
+   "symbol": "NHPC"
+  },
+  {
+   "announced": 20160812,
+   "dropped": "",
+   "effective": 20160930,
+   "entry": 20160816,
+   "exit_rebalance": 20160929,
+   "name": "InterGlobe Aviation Ltd.",
+   "notice": "ind_prs12082016.pdf",
+   "symbol": "INDIGO"
+  },
+  {
+   "announced": 20160812,
+   "dropped": "",
+   "effective": 20160930,
+   "entry": 20160816,
+   "exit_rebalance": 20160929,
+   "name": "Piramal Enterprises Ltd.",
+   "notice": "ind_prs12082016.pdf",
+   "symbol": "PEL"
+  },
+  {
+   "announced": 20161017,
+   "dropped": "",
+   "effective": 20161115,
+   "entry": 20161018,
+   "exit_rebalance": 20161111,
+   "name": "Havells India Ltd.",
+   "notice": "ind_prs17102016.pdf",
+   "symbol": "HAVELLS"
+  },
+  {
+   "announced": 20170216,
+   "dropped": "left the Nifty 50",
+   "effective": 20170331,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Bharat Heavy Electricals Ltd.",
+   "notice": "ind_prs16022017.pdf",
+   "symbol": "BHEL"
+  },
+  {
+   "announced": 20170216,
+   "dropped": "",
+   "effective": 20170331,
+   "entry": 20170217,
+   "exit_rebalance": 20170330,
+   "name": "ICICI Prudential Life Insurance Company Ltd.",
+   "notice": "ind_prs16022017.pdf",
+   "symbol": "ICICIPRULI"
+  },
+  {
+   "announced": 20170216,
+   "dropped": "left the Nifty 50",
+   "effective": 20170331,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Idea Cellular Ltd.",
+   "notice": "ind_prs16022017.pdf",
+   "symbol": "IDEA"
+  },
+  {
+   "announced": 20170216,
+   "dropped": "",
+   "effective": 20170331,
+   "entry": 20170217,
+   "exit_rebalance": 20170330,
+   "name": "Petronet LNG Ltd.",
+   "notice": "ind_prs16022017.pdf",
+   "symbol": "PETRONET"
+  },
+  {
+   "announced": 20170216,
+   "dropped": "",
+   "effective": 20170331,
+   "entry": 20170217,
+   "exit_rebalance": 20170330,
+   "name": "Rural Electrification Corporation Ltd.",
+   "notice": "ind_prs16022017.pdf",
+   "symbol": "RECLTD"
+  },
+  {
+   "announced": 20170427,
+   "dropped": "",
+   "effective": 20170526,
+   "entry": 20170428,
+   "exit_rebalance": 20170525,
+   "name": "Sun TV Network Ltd.",
+   "notice": "ind_prs27042017.pdf",
+   "symbol": "SUNTV"
+  },
+  {
+   "announced": 20170828,
+   "dropped": "left the Nifty 50",
+   "effective": 20170929,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "ACC Ltd.",
+   "notice": "ind_prs28082017.pdf",
+   "symbol": "ACC"
+  },
+  {
+   "announced": 20170828,
+   "dropped": "",
+   "effective": 20170929,
+   "entry": 20170829,
+   "exit_rebalance": 20170928,
+   "name": "Avenue Supermarts Ltd.",
+   "notice": "ind_prs28082017.pdf",
+   "symbol": "DMART"
+  },
+  {
+   "announced": 20170828,
+   "dropped": "left the Nifty 50",
+   "effective": 20170929,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Bank of Baroda",
+   "notice": "ind_prs28082017.pdf",
+   "symbol": "BANKBARODA"
+  },
+  {
+   "announced": 20170828,
+   "dropped": "",
+   "effective": 20170929,
+   "entry": 20170829,
+   "exit_rebalance": 20170928,
+   "name": "MRF Ltd.",
+   "notice": "ind_prs28082017.pdf",
+   "symbol": "MRF"
+  },
+  {
+   "announced": 20170828,
+   "dropped": "left the Nifty 50",
+   "effective": 20170929,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Tata Power Co. Ltd.",
+   "notice": "ind_prs28082017.pdf",
+   "symbol": "TATAPOWER"
+  },
+  {
+   "announced": 20180221,
+   "dropped": "",
+   "effective": 20180402,
+   "entry": 20180222,
+   "exit_rebalance": 20180328,
+   "name": "Aditya Birla Capital Ltd.",
+   "notice": "ind_prs21022018.pdf",
+   "symbol": "ABCAPITAL"
+  },
+  {
+   "announced": 20180221,
+   "dropped": "left the Nifty 50",
+   "effective": 20180402,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Ambuja Cements Ltd.",
+   "notice": "ind_prs21022018.pdf",
+   "symbol": "AMBUJACEM"
+  },
+  {
+   "announced": 20180221,
+   "dropped": "left the Nifty 50",
+   "effective": 20180402,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Aurobindo Pharma Ltd.",
+   "notice": "ind_prs21022018.pdf",
+   "symbol": "AUROPHARMA"
+  },
+  {
+   "announced": 20180221,
+   "dropped": "left the Nifty 50",
+   "effective": 20180402,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Bosch Ltd.",
+   "notice": "ind_prs21022018.pdf",
+   "symbol": "BOSCHLTD"
+  },
+  {
+   "announced": 20180221,
+   "dropped": "",
+   "effective": 20180402,
+   "entry": 20180222,
+   "exit_rebalance": 20180328,
+   "name": "General Insurance Corporation of India",
+   "notice": "ind_prs21022018.pdf",
+   "symbol": "GICRE"
+  },
+  {
+   "announced": 20180221,
+   "dropped": "",
+   "effective": 20180402,
+   "entry": 20180222,
+   "exit_rebalance": 20180328,
+   "name": "L&T Finance Holdings Ltd.",
+   "notice": "ind_prs21022018.pdf",
+   "symbol": "L&TFH"
+  },
+  {
+   "announced": 20180221,
+   "dropped": "",
+   "effective": 20180402,
+   "entry": 20180222,
+   "exit_rebalance": 20180328,
+   "name": "SBI Life Insurance Company Ltd.",
+   "notice": "ind_prs21022018.pdf",
+   "symbol": "SBILIFE"
+  },
+  {
+   "announced": 20180828,
+   "dropped": "",
+   "effective": 20180928,
+   "entry": 20180829,
+   "exit_rebalance": 20180927,
+   "name": "Bandhan Bank Ltd.",
+   "notice": "ind_prs28082018.pdf",
+   "symbol": "BANDHANBNK"
+  },
+  {
+   "announced": 20180828,
+   "dropped": "",
+   "effective": 20180928,
+   "entry": 20180829,
+   "exit_rebalance": 20180927,
+   "name": "Biocon Ltd.",
+   "notice": "ind_prs28082018.pdf",
+   "symbol": "BIOCON"
+  },
+  {
+   "announced": 20180828,
+   "dropped": "",
+   "effective": 20180928,
+   "entry": 20180829,
+   "exit_rebalance": 20180927,
+   "name": "HDFC Standard Life Insurance Company Ltd.",
+   "notice": "ind_prs28082018.pdf",
+   "symbol": "HDFCLIFE"
+  },
+  {
+   "announced": 20180828,
+   "dropped": "",
+   "effective": 20180928,
+   "entry": 20180829,
+   "exit_rebalance": 20180927,
+   "name": "ICICI Lombard General Insurance Company Ltd.",
+   "notice": "ind_prs28082018.pdf",
+   "symbol": "ICICIGI"
+  },
+  {
+   "announced": 20180828,
+   "dropped": "left the Nifty 50",
+   "effective": 20180928,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Lupin Ltd.",
+   "notice": "ind_prs28082018.pdf",
+   "symbol": "LUPIN"
+  },
+  {
+   "announced": 20180828,
+   "dropped": "",
+   "effective": 20180928,
+   "entry": 20180829,
+   "exit_rebalance": 20180927,
+   "name": "The New India Assurance Company Ltd.",
+   "notice": "ind_prs28082018.pdf",
+   "symbol": "NIACL"
+  },
+  {
+   "announced": 20190225,
+   "dropped": "",
+   "effective": 20190329,
+   "entry": 20190226,
+   "exit_rebalance": 20190328,
+   "name": "Bajaj Holdings & Investment Ltd.",
+   "notice": "ind_prs25022019.pdf",
+   "symbol": "BAJAJHLDNG"
+  },
+  {
+   "announced": 20190225,
+   "dropped": "",
+   "effective": 20190329,
+   "entry": 20190226,
+   "exit_rebalance": 20190328,
+   "name": "Divi's Laboratories Ltd.",
+   "notice": "ind_prs25022019.pdf",
+   "symbol": "DIVISLAB"
+  },
+  {
+   "announced": 20190225,
+   "dropped": "",
+   "effective": 20190329,
+   "entry": 20190226,
+   "exit_rebalance": 20190328,
+   "name": "HDFC Asset Management Company Ltd.",
+   "notice": "ind_prs25022019.pdf",
+   "symbol": "HDFCAMC"
+  },
+  {
+   "announced": 20190225,
+   "dropped": "left the Nifty 50",
+   "effective": 20190329,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Hindustan Petroleum Corporation Ltd.",
+   "notice": "ind_prs25022019.pdf",
+   "symbol": "HINDPETRO"
+  },
+  {
+   "announced": 20190225,
+   "dropped": "",
+   "effective": 20190329,
+   "entry": 20190226,
+   "exit_rebalance": 20190328,
+   "name": "Page Industries Ltd.",
+   "notice": "ind_prs25022019.pdf",
+   "symbol": "PAGEIND"
+  },
+  {
+   "announced": 20190225,
+   "dropped": "",
+   "effective": 20190329,
+   "entry": 20190226,
+   "exit_rebalance": 20190328,
+   "name": "United Breweries Ltd.",
+   "notice": "ind_prs25022019.pdf",
+   "symbol": "UBL"
+  },
+  {
+   "announced": 20190828,
+   "dropped": "",
+   "effective": 20190927,
+   "entry": 20190829,
+   "exit_rebalance": 20190926,
+   "name": "Berger Paints India Ltd.",
+   "notice": "ind_prs28082019.pdf",
+   "symbol": "BERGEPAINT"
+  },
+  {
+   "announced": 20190828,
+   "dropped": "left the Nifty 50",
+   "effective": 20190927,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Indiabulls Housing Finance Ltd.",
+   "notice": "ind_prs28082019.pdf",
+   "symbol": "IBULHSGFIN"
+  },
+  {
+   "announced": 20190828,
+   "dropped": "",
+   "effective": 20190927,
+   "entry": 20190829,
+   "exit_rebalance": 20190926,
+   "name": "Power Finance Corporation Ltd.",
+   "notice": "ind_prs28082019.pdf",
+   "symbol": "PFC"
+  },
+  {
+   "announced": 20190828,
+   "dropped": "",
+   "effective": 20190927,
+   "entry": 20190829,
+   "exit_rebalance": 20190926,
+   "name": "Punjab National Bank",
+   "notice": "ind_prs28082019.pdf",
+   "symbol": "PNB"
+  },
+  {
+   "announced": 20200218,
+   "dropped": "",
+   "effective": 20200319,
+   "entry": 20200219,
+   "exit_rebalance": 20200318,
+   "name": "Adani Transmission Ltd.",
+   "notice": "ind_prs18022020.pdf",
+   "symbol": "ADANITRANS"
+  },
+  {
+   "announced": 20200218,
+   "dropped": "",
+   "effective": 20200327,
+   "entry": 20200219,
+   "exit_rebalance": 20200326,
+   "name": "IDBI Bank Ltd.",
+   "notice": "ind_prs18022020.pdf",
+   "symbol": "IDBI"
+  },
+  {
+   "announced": 20200218,
+   "dropped": "",
+   "effective": 20200327,
+   "entry": 20200219,
+   "exit_rebalance": 20200326,
+   "name": "Info Edge (India) Ltd.",
+   "notice": "ind_prs18022020.pdf",
+   "symbol": "NAUKRI"
+  },
+  {
+   "announced": 20200218,
+   "dropped": "",
+   "effective": 20200327,
+   "entry": 20200219,
+   "exit_rebalance": 20200326,
+   "name": "Larsen & Toubro Infotech Ltd.",
+   "notice": "ind_prs18022020.pdf",
+   "symbol": "LTI"
+  },
+  {
+   "announced": 20200218,
+   "dropped": "",
+   "effective": 20200327,
+   "entry": 20200219,
+   "exit_rebalance": 20200326,
+   "name": "Torrent Pharmaceuticals Ltd.",
+   "notice": "ind_prs18022020.pdf",
+   "symbol": "TORNTPHARM"
+  },
+  {
+   "announced": 20200610,
+   "dropped": "",
+   "effective": 20200626,
+   "entry": 20200611,
+   "exit_rebalance": 20200625,
+   "name": "Abbott India Ltd.",
+   "notice": "ind_prs10062020.pdf",
+   "symbol": "ABBOTINDIA"
+  },
+  {
+   "announced": 20200610,
+   "dropped": "",
+   "effective": 20200626,
+   "entry": 20200611,
+   "exit_rebalance": 20200625,
+   "name": "Indraprastha Gas Ltd.",
+   "notice": "ind_prs10062020.pdf",
+   "symbol": "IGL"
+  },
+  {
+   "announced": 20200610,
+   "dropped": "",
+   "effective": 20200626,
+   "entry": 20200611,
+   "exit_rebalance": 20200625,
+   "name": "Info Edge (India) Ltd.",
+   "notice": "ind_prs10062020.pdf",
+   "symbol": "NAUKRI"
+  },
+  {
+   "announced": 20200610,
+   "dropped": "",
+   "effective": 20200626,
+   "entry": 20200611,
+   "exit_rebalance": 20200625,
+   "name": "Muthoot Finance Ltd.",
+   "notice": "ind_prs10062020.pdf",
+   "symbol": "MUTHOOTFIN"
+  },
+  {
+   "announced": 20200610,
+   "dropped": "",
+   "effective": 20200626,
+   "entry": 20200611,
+   "exit_rebalance": 20200625,
+   "name": "Torrent Pharmaceuticals Ltd.",
+   "notice": "ind_prs10062020.pdf",
+   "symbol": "TORNTPHARM"
+  },
+  {
+   "announced": 20200702,
+   "dropped": "",
+   "effective": 20200731,
+   "entry": 20200703,
+   "exit_rebalance": 20200730,
+   "name": "SBI Cards and Payment Services Ltd.",
+   "notice": "ind_prs02072020_1.pdf",
+   "symbol": "SBICARD"
+  },
+  {
+   "announced": 20200820,
+   "dropped": "",
+   "effective": 20200925,
+   "entry": 20200821,
+   "exit_rebalance": 20200924,
+   "name": "Adani Green Energy Ltd.",
+   "notice": "ind_prs20082020.pdf",
+   "symbol": "ADANIGREEN"
+  },
+  {
+   "announced": 20200820,
+   "dropped": "",
+   "effective": 20200925,
+   "entry": 20200821,
+   "exit_rebalance": 20200924,
+   "name": "Alkem Laboratories Ltd.",
+   "notice": "ind_prs20082020.pdf",
+   "symbol": "ALKEM"
+  },
+  {
+   "announced": 20200820,
+   "dropped": "left the Nifty 50",
+   "effective": 20200925,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Bharti Infratel Ltd.",
+   "notice": "ind_prs20082020.pdf",
+   "symbol": "INFRATEL"
+  },
+  {
+   "announced": 20200820,
+   "dropped": "",
+   "effective": 20200925,
+   "entry": 20200821,
+   "exit_rebalance": 20200924,
+   "name": "Larsen & Toubro Infotech Ltd.",
+   "notice": "ind_prs20082020.pdf",
+   "symbol": "LTI"
+  },
+  {
+   "announced": 20200820,
+   "dropped": "",
+   "effective": 20200925,
+   "entry": 20200821,
+   "exit_rebalance": 20200924,
+   "name": "Tata Consumer Products Ltd.",
+   "notice": "ind_prs20082020.pdf",
+   "symbol": "TATACONSUM"
+  },
+  {
+   "announced": 20210223,
+   "dropped": "",
+   "effective": 20210331,
+   "entry": 20210224,
+   "exit_rebalance": 20210330,
+   "name": "Adani Enterprises Ltd.",
+   "notice": "ind_prs23022021.pdf",
+   "symbol": "ADANIENT"
+  },
+  {
+   "announced": 20210223,
+   "dropped": "",
+   "effective": 20210331,
+   "entry": 20210224,
+   "exit_rebalance": 20210330,
+   "name": "Apollo Hospitals Enterprise Ltd.",
+   "notice": "ind_prs23022021.pdf",
+   "symbol": "APOLLOHOSP"
+  },
+  {
+   "announced": 20210223,
+   "dropped": "left the Nifty 50",
+   "effective": 20210331,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "GAIL (India) Ltd.",
+   "notice": "ind_prs23022021.pdf",
+   "symbol": "GAIL"
+  },
+  {
+   "announced": 20210223,
+   "dropped": "",
+   "effective": 20210331,
+   "entry": 20210224,
+   "exit_rebalance": 20210330,
+   "name": "Jubilant Foodworks Ltd.",
+   "notice": "ind_prs23022021.pdf",
+   "symbol": "JUBLFOOD"
+  },
+  {
+   "announced": 20210223,
+   "dropped": "",
+   "effective": 20210331,
+   "entry": 20210224,
+   "exit_rebalance": 20210330,
+   "name": "MRF Ltd.",
+   "notice": "ind_prs23022021.pdf",
+   "symbol": "MRF"
+  },
+  {
+   "announced": 20210223,
+   "dropped": "",
+   "effective": 20210331,
+   "entry": 20210224,
+   "exit_rebalance": 20210330,
+   "name": "Vedanta Ltd.",
+   "notice": "ind_prs23022021.pdf",
+   "symbol": "VEDL"
+  },
+  {
+   "announced": 20210223,
+   "dropped": "",
+   "effective": 20210331,
+   "entry": 20210224,
+   "exit_rebalance": 20210330,
+   "name": "Yes Bank Ltd.",
+   "notice": "ind_prs23022021.pdf",
+   "symbol": "YESBANK"
+  },
+  {
+   "announced": 20210615,
+   "dropped": "",
+   "effective": 20210630,
+   "entry": 20210616,
+   "exit_rebalance": 20210629,
+   "name": "Gland Pharma Ltd.",
+   "notice": "ind_prs15062021.pdf",
+   "symbol": "GLAND"
+  },
+  {
+   "announced": 20220224,
+   "dropped": "",
+   "effective": 20220331,
+   "entry": 20220225,
+   "exit_rebalance": 20220330,
+   "name": "FSN E-Commerce Ventures Ltd.",
+   "notice": "ind_prs24022022_1.pdf",
+   "symbol": "NYKAA"
+  },
+  {
+   "announced": 20220224,
+   "dropped": "left the Nifty 50",
+   "effective": 20220331,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Indian Oil Corporation Ltd.",
+   "notice": "ind_prs24022022_1.pdf",
+   "symbol": "IOC"
+  },
+  {
+   "announced": 20220224,
+   "dropped": "",
+   "effective": 20220331,
+   "entry": 20220225,
+   "exit_rebalance": 20220330,
+   "name": "MindTree Ltd.",
+   "notice": "ind_prs24022022_1.pdf",
+   "symbol": "MINDTREE"
+  },
+  {
+   "announced": 20220224,
+   "dropped": "",
+   "effective": 20220331,
+   "entry": 20220225,
+   "exit_rebalance": 20220330,
+   "name": "One 97 Communications Ltd.",
+   "notice": "ind_prs24022022_1.pdf",
+   "symbol": "PAYTM"
+  },
+  {
+   "announced": 20220224,
+   "dropped": "",
+   "effective": 20220331,
+   "entry": 20220225,
+   "exit_rebalance": 20220330,
+   "name": "SRF Ltd.",
+   "notice": "ind_prs24022022_1.pdf",
+   "symbol": "SRF"
+  },
+  {
+   "announced": 20220224,
+   "dropped": "",
+   "effective": 20220331,
+   "entry": 20220225,
+   "exit_rebalance": 20220330,
+   "name": "Zomato Ltd.",
+   "notice": "ind_prs24022022_1.pdf",
+   "symbol": "ZOMATO"
+  },
+  {
+   "announced": 20220711,
+   "dropped": "too little trading before",
+   "effective": 20220808,
+   "entry": 20220712,
+   "exit_rebalance": 20220805,
+   "name": "Life Insurance Corporation of India",
+   "notice": "ind_prs11072022.pdf",
+   "symbol": "LICI"
+  },
+  {
+   "announced": 20220711,
+   "dropped": "",
+   "effective": 20220808,
+   "entry": 20220712,
+   "exit_rebalance": 20220805,
+   "name": "Tata Power Co. Ltd.",
+   "notice": "ind_prs11072022.pdf",
+   "symbol": "TATAPOWER"
+  },
+  {
+   "announced": 20220901,
+   "dropped": "",
+   "effective": 20220930,
+   "entry": 20220902,
+   "exit_rebalance": 20220929,
+   "name": "Adani Total Gas Ltd.",
+   "notice": "ind_prs01092022.pdf",
+   "symbol": "ATGL"
+  },
+  {
+   "announced": 20220901,
+   "dropped": "",
+   "effective": 20220930,
+   "entry": 20220902,
+   "exit_rebalance": 20220929,
+   "name": "Bharat Electronics Ltd.",
+   "notice": "ind_prs01092022.pdf",
+   "symbol": "BEL"
+  },
+  {
+   "announced": 20220901,
+   "dropped": "",
+   "effective": 20220930,
+   "entry": 20220902,
+   "exit_rebalance": 20220929,
+   "name": "Hindustan Aeronautics Ltd.",
+   "notice": "ind_prs01092022.pdf",
+   "symbol": "HAL"
+  },
+  {
+   "announced": 20220901,
+   "dropped": "",
+   "effective": 20220930,
+   "entry": 20220902,
+   "exit_rebalance": 20220929,
+   "name": "Indian Railway Catering and Tourism Corporation Ltd.",
+   "notice": "ind_prs01092022.pdf",
+   "symbol": "IRCTC"
+  },
+  {
+   "announced": 20220901,
+   "dropped": "",
+   "effective": 20220930,
+   "entry": 20220902,
+   "exit_rebalance": 20220929,
+   "name": "MphasiS Ltd.",
+   "notice": "ind_prs01092022.pdf",
+   "symbol": "MPHASIS"
+  },
+  {
+   "announced": 20220901,
+   "dropped": "",
+   "effective": 20220930,
+   "entry": 20220902,
+   "exit_rebalance": 20220929,
+   "name": "Samvardhana Motherson International Ltd.",
+   "notice": "ind_prs01092022.pdf",
+   "symbol": "MOTHERSON"
+  },
+  {
+   "announced": 20220901,
+   "dropped": "left the Nifty 50",
+   "effective": 20220930,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Shree Cement Ltd.",
+   "notice": "ind_prs01092022.pdf",
+   "symbol": "SHREECEM"
+  },
+  {
+   "announced": 20230217,
+   "dropped": "",
+   "effective": 20230331,
+   "entry": 20230220,
+   "exit_rebalance": 20230329,
+   "name": "ABB India Ltd.",
+   "notice": "ind_prs17022023_1.pdf",
+   "symbol": "ABB"
+  },
+  {
+   "announced": 20230217,
+   "dropped": "",
+   "effective": 20230331,
+   "entry": 20230220,
+   "exit_rebalance": 20230329,
+   "name": "Adani Wilmar Ltd.",
+   "notice": "ind_prs17022023_1.pdf",
+   "symbol": "AWL"
+  },
+  {
+   "announced": 20230217,
+   "dropped": "",
+   "effective": 20230331,
+   "entry": 20230220,
+   "exit_rebalance": 20230329,
+   "name": "Canara Bank",
+   "notice": "ind_prs17022023_1.pdf",
+   "symbol": "CANBK"
+  },
+  {
+   "announced": 20230217,
+   "dropped": "",
+   "effective": 20230331,
+   "entry": 20230220,
+   "exit_rebalance": 20230329,
+   "name": "Page Industries Ltd.",
+   "notice": "ind_prs17022023_1.pdf",
+   "symbol": "PAGEIND"
+  },
+  {
+   "announced": 20230217,
+   "dropped": "",
+   "effective": 20230331,
+   "entry": 20230220,
+   "exit_rebalance": 20230329,
+   "name": "Varun Beverages Ltd.",
+   "notice": "ind_prs17022023_1.pdf",
+   "symbol": "VBL"
+  },
+  {
+   "announced": 20230704,
+   "dropped": "",
+   "effective": 20230713,
+   "entry": 20230705,
+   "exit_rebalance": 20230712,
+   "name": "Jindal Steel & Power Ltd.",
+   "notice": "ind_prs04072023.pdf",
+   "symbol": "JINDALSTEL"
+  },
+  {
+   "announced": 20230817,
+   "dropped": "",
+   "effective": 20230929,
+   "entry": 20230818,
+   "exit_rebalance": 20230928,
+   "name": "Punjab National Bank",
+   "notice": "ind_prs17082023.pdf",
+   "symbol": "PNB"
+  },
+  {
+   "announced": 20230817,
+   "dropped": "",
+   "effective": 20230929,
+   "entry": 20230818,
+   "exit_rebalance": 20230928,
+   "name": "Shriram Finance Ltd.",
+   "notice": "ind_prs17082023.pdf",
+   "symbol": "SHRIRAMFIN"
+  },
+  {
+   "announced": 20230817,
+   "dropped": "",
+   "effective": 20230929,
+   "entry": 20230818,
+   "exit_rebalance": 20230928,
+   "name": "TVS Motor Company Ltd.",
+   "notice": "ind_prs17082023.pdf",
+   "symbol": "TVSMOTOR"
+  },
+  {
+   "announced": 20230817,
+   "dropped": "",
+   "effective": 20230929,
+   "entry": 20230818,
+   "exit_rebalance": 20230928,
+   "name": "Trent Ltd.",
+   "notice": "ind_prs17082023.pdf",
+   "symbol": "TRENT"
+  },
+  {
+   "announced": 20230817,
+   "dropped": "",
+   "effective": 20230929,
+   "entry": 20230818,
+   "exit_rebalance": 20230928,
+   "name": "Zydus Lifesciences Ltd.",
+   "notice": "ind_prs17082023.pdf",
+   "symbol": "ZYDUSLIFE"
+  },
+  {
+   "announced": 20240228,
+   "dropped": "",
+   "effective": 20240328,
+   "entry": 20240229,
+   "exit_rebalance": 20240327,
+   "name": "Adani Power Ltd.",
+   "notice": "ind_prs28022024.pdf",
+   "symbol": "ADANIPOWER"
+  },
+  {
+   "announced": 20240228,
+   "dropped": "",
+   "effective": 20240328,
+   "entry": 20240229,
+   "exit_rebalance": 20240327,
+   "name": "Indian Railway Finance Corporation Ltd.",
+   "notice": "ind_prs28022024.pdf",
+   "symbol": "IRFC"
+  },
+  {
+   "announced": 20240228,
+   "dropped": "",
+   "effective": 20240328,
+   "entry": 20240229,
+   "exit_rebalance": 20240327,
+   "name": "Jio Financial Services Ltd.",
+   "notice": "ind_prs28022024.pdf",
+   "symbol": "JIOFIN"
+  },
+  {
+   "announced": 20240228,
+   "dropped": "",
+   "effective": 20240328,
+   "entry": 20240229,
+   "exit_rebalance": 20240327,
+   "name": "Power Finance Corporation Ltd.",
+   "notice": "ind_prs28022024.pdf",
+   "symbol": "PFC"
+  },
+  {
+   "announced": 20240228,
+   "dropped": "",
+   "effective": 20240328,
+   "entry": 20240229,
+   "exit_rebalance": 20240327,
+   "name": "REC Ltd.",
+   "notice": "ind_prs28022024.pdf",
+   "symbol": "RECLTD"
+  },
+  {
+   "announced": 20240823,
+   "dropped": "",
+   "effective": 20240930,
+   "entry": 20240826,
+   "exit_rebalance": 20240927,
+   "name": "Bharat Heavy Electricals Ltd.",
+   "notice": "ind_prs23082024.pdf",
+   "symbol": "BHEL"
+  },
+  {
+   "announced": 20240823,
+   "dropped": "left the Nifty 50",
+   "effective": 20240930,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Divi's Laboratories Ltd.",
+   "notice": "ind_prs23082024.pdf",
+   "symbol": "DIVISLAB"
+  },
+  {
+   "announced": 20240823,
+   "dropped": "",
+   "effective": 20240930,
+   "entry": 20240826,
+   "exit_rebalance": 20240927,
+   "name": "JSW Energy Ltd.",
+   "notice": "ind_prs23082024.pdf",
+   "symbol": "JSWENERGY"
+  },
+  {
+   "announced": 20240823,
+   "dropped": "left the Nifty 50",
+   "effective": 20240930,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "LTIMindtree Ltd.",
+   "notice": "ind_prs23082024.pdf",
+   "symbol": "LTIM"
+  },
+  {
+   "announced": 20240823,
+   "dropped": "",
+   "effective": 20240930,
+   "entry": 20240826,
+   "exit_rebalance": 20240927,
+   "name": "Macrotech Developers Ltd.",
+   "notice": "ind_prs23082024.pdf",
+   "symbol": "LODHA"
+  },
+  {
+   "announced": 20240823,
+   "dropped": "",
+   "effective": 20240930,
+   "entry": 20240826,
+   "exit_rebalance": 20240927,
+   "name": "NHPC Ltd.",
+   "notice": "ind_prs23082024.pdf",
+   "symbol": "NHPC"
+  },
+  {
+   "announced": 20240823,
+   "dropped": "",
+   "effective": 20240930,
+   "entry": 20240826,
+   "exit_rebalance": 20240927,
+   "name": "Union Bank of India",
+   "notice": "ind_prs23082024.pdf",
+   "symbol": "UNIONBANK"
+  },
+  {
+   "announced": 20250221,
+   "dropped": "",
+   "effective": 20250328,
+   "entry": 20250224,
+   "exit_rebalance": 20250327,
+   "name": "Bajaj Housing Finance Ltd.",
+   "notice": "ind_prs21022025.pdf",
+   "symbol": "BAJAJHFL"
+  },
+  {
+   "announced": 20250221,
+   "dropped": "left the Nifty 50",
+   "effective": 20250328,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Bharat Petroleum Corporation Ltd.",
+   "notice": "ind_prs21022025.pdf",
+   "symbol": "BPCL"
+  },
+  {
+   "announced": 20250221,
+   "dropped": "left the Nifty 50",
+   "effective": 20250328,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Britannia Industries Ltd.",
+   "notice": "ind_prs21022025.pdf",
+   "symbol": "BRITANNIA"
+  },
+  {
+   "announced": 20250221,
+   "dropped": "",
+   "effective": 20250328,
+   "entry": 20250224,
+   "exit_rebalance": 20250327,
+   "name": "CG Power and Industrial Solutions Ltd.",
+   "notice": "ind_prs21022025.pdf",
+   "symbol": "CGPOWER"
+  },
+  {
+   "announced": 20250221,
+   "dropped": "",
+   "effective": 20250328,
+   "entry": 20250224,
+   "exit_rebalance": 20250327,
+   "name": "Hyundai Motor India Ltd.",
+   "notice": "ind_prs21022025.pdf",
+   "symbol": "HYUNDAI"
+  },
+  {
+   "announced": 20250221,
+   "dropped": "",
+   "effective": 20250328,
+   "entry": 20250224,
+   "exit_rebalance": 20250327,
+   "name": "Indian Hotels Co. Ltd.",
+   "notice": "ind_prs21022025.pdf",
+   "symbol": "INDHOTEL"
+  },
+  {
+   "announced": 20250221,
+   "dropped": "",
+   "effective": 20250328,
+   "entry": 20250224,
+   "exit_rebalance": 20250327,
+   "name": "Swiggy Ltd.",
+   "notice": "ind_prs21022025.pdf",
+   "symbol": "SWIGGY"
+  },
+  {
+   "announced": 20250822,
+   "dropped": "",
+   "effective": 20250930,
+   "entry": 20250825,
+   "exit_rebalance": 20250929,
+   "name": "Hindustan Zinc Ltd.",
+   "notice": "ind_prs22082025.pdf",
+   "symbol": "HINDZINC"
+  },
+  {
+   "announced": 20250822,
+   "dropped": "",
+   "effective": 20250930,
+   "entry": 20250825,
+   "exit_rebalance": 20250929,
+   "name": "Mazagoan Dock Shipbuilders Ltd.",
+   "notice": "ind_prs22082025.pdf",
+   "symbol": "MAZDOCK"
+  },
+  {
+   "announced": 20250822,
+   "dropped": "too little trading before",
+   "effective": 20250930,
+   "entry": 20250825,
+   "exit_rebalance": 20250929,
+   "name": "Siemens Energy India Ltd.",
+   "notice": "ind_prs22082025.pdf",
+   "symbol": "ENRIN"
+  },
+  {
+   "announced": 20250822,
+   "dropped": "",
+   "effective": 20250930,
+   "entry": 20250825,
+   "exit_rebalance": 20250929,
+   "name": "Solar Industries India Ltd.",
+   "notice": "ind_prs22082025.pdf",
+   "symbol": "SOLARINDS"
+  },
+  {
+   "announced": 20260223,
+   "dropped": "",
+   "effective": 20260330,
+   "entry": 20260224,
+   "exit_rebalance": 20260327,
+   "name": "Cummins India Ltd.",
+   "notice": "ind_prs23022026.pdf",
+   "symbol": "CUMMINSIND"
+  },
+  {
+   "announced": 20260223,
+   "dropped": "",
+   "effective": 20260330,
+   "entry": 20260224,
+   "exit_rebalance": 20260327,
+   "name": "HDFC Asset Management Company Ltd.",
+   "notice": "ind_prs23022026.pdf",
+   "symbol": "HDFCAMC"
+  },
+  {
+   "announced": 20260223,
+   "dropped": "",
+   "effective": 20260330,
+   "entry": 20260224,
+   "exit_rebalance": 20260327,
+   "name": "Muthoot Finance Ltd.",
+   "notice": "ind_prs23022026.pdf",
+   "symbol": "MUTHOOTFIN"
+  },
+  {
+   "announced": 20260223,
+   "dropped": "",
+   "effective": 20260330,
+   "entry": 20260224,
+   "exit_rebalance": 20260327,
+   "name": "Tata Capital Ltd.",
+   "notice": "ind_prs23022026.pdf",
+   "symbol": "TATACAP"
+  },
+  {
+   "announced": 20260223,
+   "dropped": "",
+   "effective": 20260330,
+   "entry": 20260224,
+   "exit_rebalance": 20260327,
+   "name": "Tata Motors Ltd.",
+   "notice": "ind_prs23022026.pdf",
+   "symbol": "TMCV"
+  },
+  {
+   "announced": 20260223,
+   "dropped": "",
+   "effective": 20260330,
+   "entry": 20260224,
+   "exit_rebalance": 20260327,
+   "name": "Union Bank of India",
+   "notice": "ind_prs23022026.pdf",
+   "symbol": "UNIONBANK"
+  },
+  {
+   "announced": 20260810,
+   "dropped": "",
+   "effective": 20260930,
+   "entry": 20260811,
+   "exit_rebalance": 20260929,
+   "name": "Hitachi Energy India Ltd.",
+   "notice": "ind_prs10082026.pdf",
+   "symbol": "POWERINDIA"
+  },
+  {
+   "announced": 20260810,
+   "dropped": "",
+   "effective": 20260930,
+   "entry": 20260811,
+   "exit_rebalance": 20260929,
+   "name": "Polycab India Ltd.",
+   "notice": "ind_prs10082026.pdf",
+   "symbol": "POLYCAB"
+  },
+  {
+   "announced": 20260810,
+   "dropped": "too little trading before",
+   "effective": 20260930,
+   "entry": 20260811,
+   "exit_rebalance": 20260929,
+   "name": "Vedanta Aluminium Metal Ltd.",
+   "notice": "ind_prs10082026.pdf",
+   "symbol": "VAML"
+  },
+  {
+   "announced": 20260810,
+   "dropped": "",
+   "effective": 20260930,
+   "entry": 20260811,
+   "exit_rebalance": 20260929,
+   "name": "Vodafone Idea Ltd.",
+   "notice": "ind_prs10082026.pdf",
+   "symbol": "IDEA"
+  },
+  {
+   "announced": 20260810,
+   "dropped": "left the Nifty 50",
+   "effective": 20260930,
+   "entry": null,
+   "exit_rebalance": null,
+   "name": "Wipro Ltd.",
+   "notice": "ind_prs10082026.pdf",
+   "symbol": "WIPRO"
+  }
+ ],
+ "by_year": {
+  "2007": {
+   "additions": 6,
+   "placed": 0
+  },
+  "2008": {
+   "additions": 5,
+   "placed": 4
+  },
+  "2009": {
+   "additions": 13,
+   "placed": 11
+  },
+  "2010": {
+   "additions": 8,
+   "placed": 8
+  },
+  "2011": {
+   "additions": 7,
+   "placed": 6
+  },
+  "2012": {
+   "additions": 6,
+   "placed": 6
+  },
+  "2013": {
+   "additions": 5,
+   "placed": 4
+  },
+  "2014": {
+   "additions": 5,
+   "placed": 5
+  },
+  "2015": {
+   "additions": 9,
+   "placed": 9
+  },
+  "2016": {
+   "additions": 12,
+   "placed": 12
+  },
+  "2017": {
+   "additions": 6,
+   "placed": 6
+  },
+  "2018": {
+   "additions": 9,
+   "placed": 9
+  },
+  "2019": {
+   "additions": 8,
+   "placed": 8
+  },
+  "2020": {
+   "additions": 15,
+   "placed": 15
+  },
+  "2021": {
+   "additions": 7,
+   "placed": 7
+  },
+  "2022": {
+   "additions": 13,
+   "placed": 12
+  },
+  "2023": {
+   "additions": 11,
+   "placed": 11
+  },
+  "2024": {
+   "additions": 10,
+   "placed": 10
+  },
+  "2025": {
+   "additions": 9,
+   "placed": 8
+  },
+  "2026": {
+   "additions": 10,
+   "placed": 9
+  }
+ },
+ "fit": {
+  "additions": 65,
+  "missing_share": 0.06153846153846154,
+  "nifty50_leavers": 8,
+  "placed": 61
+ },
+ "passes": true,
+ "test": {
+  "additions": 98,
+  "missing_share": 0.030612244897959218,
+  "nifty50_leavers": 20,
+  "placed": 95
+ }
+}
