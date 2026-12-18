@@ -1,0 +1,8 @@
+{
+ "formations": 50,
+ "median_shares": 195.0,
+ "min_shares": 140,
+ "passes_plan_check": true,
+ "share_100_or_more": 1.0,
+ "trades_opened_fit_n20": 1714
+}
