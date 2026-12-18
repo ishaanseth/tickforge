@@ -4,7 +4,7 @@ BUILD ?= build
 DATE ?= 07302019
 SYMBOLS ?= AAPL MSFT INTC CSCO
 
-.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 round26 round27 round28 round29 round30 round31 round32 data-fomc round33 data-rbi round34 data-niftyidx round35 data-nseban round36 round37 round38 round39 round40 round41 round42 round43 round44 round45 round46 notebooks clean
+.PHONY: all build test cpptest pytest lint bench data data-study data-strategy figures real-figures studies forecast strategy scan round2 data-french round3 data-intl intl data-regions round4 data-funds fund data-india round5 data-india6 round6 data-nseopt round7 data-nsecm round8 data-nsefo round9 round10 round11 round12 round13 data-nseoi round14 round15 round16 round17 round18 round19 round20 round21 round22 round23 round24 round25 round26 round27 round28 round29 round30 round31 round32 data-fomc round33 data-rbi round34 data-niftyidx round35 data-nseban round36 round37 round38 round39 round40 round41 round42 round43 round44 round45 round46 round47 notebooks clean
 
 all: build test
 
@@ -319,6 +319,10 @@ round45:          ## round 45: shares added to the Nifty Next 50, bought after t
 round46:          ## round 46: residual momentum bought each month against Nifty, tuned on 2009-2016 (needs make data-nsecm)
 	cd scripts/round3 && $(PY) r46.py check && $(PY) r46.py fit && $(PY) r46.py gross
 	cd scripts/round3 && $(PY) r46report.py
+
+round47:          ## round 47: round 46's residual momentum on round 10's long-short stock futures book, tuned on 2016-2020 (needs make data-nsefo data-nsecm)
+	cd scripts/round3 && $(PY) r47.py check && $(PY) r47.py fit && $(PY) r47.py gross
+	cd scripts/round3 && $(PY) r47report.py
 
 notebooks:
 	$(PY) scripts/run_notebooks.py
