@@ -52,6 +52,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 50 (done) | Four stock-futures signals combined (114) | Average rank of rounds 15, 47 and 49's scores | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | Frozen N = 20, failed the test |
 | 51 (done) | Selling index options on their last day (115) | One-day short straddles before each weekly expiry | to 2020 / 2021-26 | Round 9 option cache | Nothing qualified on the fit |
 | 52 (done) | Plain momentum in stock futures (116) | Round 10's book, twelve-month momentum | 2016-20 / 2021-26 | Round 10 cache | Data check failed (short history); nothing qualified |
+| 53 (done) | Rotating among the futures signals (117) | Hold signals whose recent returns were positive | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | Nothing qualified on the fit |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
