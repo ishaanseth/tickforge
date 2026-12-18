@@ -1,0 +1,12 @@
+[
+ {
+  "ann_return_before_costs": 0.1033632183781303,
+  "lookback": 6,
+  "t_nw": 1.352862678597687
+ },
+ {
+  "ann_return_before_costs": 0.08250743596779891,
+  "lookback": 12,
+  "t_nw": 0.984216696142989
+ }
+]
