@@ -1,0 +1,19 @@
+{
+ "futures_symbols_in_fit": 232,
+ "last_year": {
+  "can_qualify": false,
+  "fit_periods": 54,
+  "median_held_when_traded": 21.5,
+  "skipped": 14,
+  "skipped_share": 0.25925925925925924
+ },
+ "share_with_history": 0.8060344827586207,
+ "two_years": {
+  "can_qualify": false,
+  "fit_periods": 54,
+  "median_held_when_traded": 16.0,
+  "skipped": 21,
+  "skipped_share": 0.3888888888888889
+ },
+ "with_yahoo_history": 187
+}
