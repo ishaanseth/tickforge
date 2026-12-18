@@ -1,0 +1,28 @@
+[
+ {
+  "ann_return_before_costs": 0.1702092273317828,
+  "beta": -0.3258137190973934,
+  "n": 10,
+  "split": {
+   "futures_cheap_minus_dear_month": 0.012145548200966756,
+   "gap_at_entry": 0.023589518489142362,
+   "n": 10,
+   "periods": 54,
+   "shares_cheap_minus_dear_month": -0.010367580496693793
+  },
+  "t_nw": 1.8245450281493694
+ },
+ {
+  "ann_return_before_costs": 0.10342955377293842,
+  "beta": -0.21068966206885031,
+  "n": 20,
+  "split": {
+   "futures_cheap_minus_dear_month": 0.007300884593431896,
+   "gap_at_entry": 0.017246039441285946,
+   "n": 20,
+   "periods": 54,
+   "shares_cheap_minus_dear_month": -0.009214914118832577
+  },
+  "t_nw": 1.6814751332380644
+ }
+]
