@@ -50,6 +50,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 48 (done) | Pairs trading in stock futures (112) | Distance method, six monthly portfolios | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | Frozen n = 10, failed the test |
 | 49 (done) | Residual reversal in stock futures (113) | Round 10's book, residual one-month reversal | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | Nothing qualified on the fit |
 | 50 (done) | Four stock-futures signals combined (114) | Average rank of rounds 15, 47 and 49's scores | 2016-20 / 2021-26 | Round 10 cache, round 8 share files | Frozen N = 20, failed the test |
+| 51 (done) | Selling index options on their last day (115) | One-day short straddles before each weekly expiry | to 2020 / 2021-26 | Round 9 option cache | Nothing qualified on the fit |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
