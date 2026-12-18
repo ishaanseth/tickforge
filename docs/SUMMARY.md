@@ -1,6 +1,8 @@
 # tickforge: where things stand (17 December 2026)
 
-The search for a strategy is **paused after round 30, until 1 January 2027**. GitHub Actions stopped running on 17 December because the account's included minutes for private repos ran out and its budget is $0 (see "CI" below). Nothing is broken in the code: on this machine `ruff`, `mypy` and all 276 pytest tests pass at commit `86da8b9`, and the last green CI run was `dab8b9c`.
+Update, 18 December 2026: the search restarted from round 31. The repo is now public, so GitHub Actions runs for free again. The text below was written at the pause after round 30 (17 December) and its tables stop there; round 31 is in the README.
+
+The search for a strategy was **paused after round 30**. GitHub Actions had stopped running on 17 December because the account's included minutes for private repos ran out and its budget is $0 (see "CI" below). Nothing is broken in the code: on this machine `ruff`, `mypy` and all 276 pytest tests pass at commit `86da8b9`, and the last green CI run was `dab8b9c`.
 
 The restart plan is [`NEXT_STEPS.md`](../NEXT_STEPS.md).
 

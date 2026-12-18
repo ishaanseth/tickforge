@@ -6,9 +6,9 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 
 **Every number and figure below was produced by the scripts in this repo.** The real-data results use the full-day Nasdaq ITCH files for 30 Jul 2019 (used to fit) and 30 Aug 2019 (held out) for AAPL, MSFT, INTC and CSCO. Tables between `<!-- begin -->` / `<!-- end -->` markers are written by [`scripts/report_tables.py`](scripts/report_tables.py) from [`results/real/studies.json`](results/real/studies.json), and the strategy table by [`scripts/strategy_report.py`](scripts/strategy_report.py); nothing is typed in by hand. A separate, clearly labelled section uses the documented Hawkes-driven simulator as a test bed.
 
-### Status: paused until 1 January 2027
+### Status
 
-The strategy search is paused after round 30: 94 ideas, none passed the luck bar, and GitHub Actions is blocked until the account has minutes again. [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for rounds 31 to 37, with the data each needs.
+The strategy search restarted on 18 December 2026 after a short pause for CI minutes: 95 ideas so far, none passed the luck bar. [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for the next rounds, with the data each needs.
 
 ### What the real data says
 
@@ -1751,7 +1751,7 @@ Fit years only (expiries July 2016 to December 2020), round 10's book: buy the N
 
 ## Round 31: shares near their 52-week high
 
-George and Hwang (2004) found that US shares close to their 52-week high kept beating those far below it, because traders anchor to the high. The signal moves slowly, so the book trades little. The plan was committed first ([`docs/round31_plan.md`](docs/round31_plan.md), `7f37d63`), then the code and its tests (`e540f63`), the data check and the fit.
+George and Hwang (2004) found that US shares close to their 52-week high kept beating those far below it, because traders anchor to the high. The signal moves slowly, so the book trades little. It had been tried twice before on other books, on sector indices in round 6 (idea 38) and on buy-only share baskets in round 8 (idea 52); neither qualified. This round is the first on round 10's long-short stock futures, which can sell the shares far below their high. The plan was committed first ([`docs/round31_plan.md`](docs/round31_plan.md), `7f37d63`), then the code and its tests (`e540f63`), the data check and the fit.
 
 ### The protocol
 

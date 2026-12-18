@@ -4,6 +4,8 @@ Written and committed before this score was run on any stock future.
 
 George and Hwang (2004) found that US shares trading close to their 52-week high kept beating shares far below theirs, and that this explained much of momentum: traders anchor to the high and are slow to believe good news that would carry a share through it. The signal changes slowly, so the book trades little. No round has used it: rounds 8, 23 and 24 sorted on past returns, not on the distance from a high.
 
+*Correction, 18 December 2026, after the fit:* that sentence is wrong. Round 6 (idea 38) tested nearness to the 52-week high on sector indices and round 8 (idea 52) on buy-only share baskets; neither qualified. This round is still a separate idea, on a long-short book that neither used, and it counts toward the bar as idea 95 either way.
+
 ## The bar
 
 Rounds 1 to 30 and the fund test made 94 tests. Round 31 adds 1 idea, so **95 tests**, and a rule passes only if, on the test years, its mean monthly return beyond the market is positive, it makes money in more than half the calendar years, and its one-sided Newey-West p-value (6 lags) is below **0.05 / 95 = 0.000526**.
