@@ -1,0 +1,100 @@
+{
+ "grid": [
+  {
+   "ann_return": 0.10039515355280366,
+   "ann_vol": 0.1720190131997861,
+   "first": 200804,
+   "held_share": {
+    "BANKBEES": 0.2697038724373576,
+    "GOLDBEES": 0.25876993166287016,
+    "JUNIORBEES": 0.220501138952164,
+    "NIFTYBEES": 0.0
+   },
+   "last": 201612,
+   "lookback": 6,
+   "max_drawdown": -0.22938753044392912,
+   "mean_month": 0.008366262796066972,
+   "months": 105,
+   "p_one_sided": 0.03007178660951185,
+   "qualifies": false,
+   "sharpe": 0.5836282378634671,
+   "t_nw": 1.9004469604607148,
+   "top": 1,
+   "worst_month": -0.10795785105225875,
+   "years": 9,
+   "years_up": 6
+  },
+  {
+   "ann_return": 0.06457861574976652,
+   "ann_vol": 0.13149280172673553,
+   "first": 200804,
+   "held_share": {
+    "BANKBEES": 0.23540190606514305,
+    "GOLDBEES": 0.13952734242033643,
+    "JUNIORBEES": 0.22164604469961716,
+    "NIFTYBEES": 0.04129309887317247
+   },
+   "last": 201612,
+   "lookback": 6,
+   "max_drawdown": -0.22474534907169885,
+   "mean_month": 0.005381551312480543,
+   "months": 105,
+   "p_one_sided": 0.0719690946930451,
+   "qualifies": false,
+   "sharpe": 0.4911190186970987,
+   "t_nw": 1.4723799201395789,
+   "top": 2,
+   "worst_month": -0.1079927530293271,
+   "years": 9,
+   "years_up": 5
+  },
+  {
+   "ann_return": 0.030822693879024934,
+   "ann_vol": 0.1545065299623766,
+   "first": 200810,
+   "held_share": {
+    "BANKBEES": 0.24009111617312073,
+    "GOLDBEES": 0.25785876993166285,
+    "JUNIORBEES": 0.17995444191343962,
+    "NIFTYBEES": 0.03553530751708428
+   },
+   "last": 201612,
+   "lookback": 12,
+   "max_drawdown": -0.2666686761094621,
+   "mean_month": 0.002568557823252078,
+   "months": 99,
+   "p_one_sided": 0.27039067831873986,
+   "qualifies": false,
+   "sharpe": 0.19949120523598884,
+   "t_nw": 0.6137822489823628,
+   "top": 1,
+   "worst_month": -0.10795785105225875,
+   "years": 9,
+   "years_up": 4
+  },
+  {
+   "ann_return": 0.027250522943096187,
+   "ann_vol": 0.11787984430449112,
+   "first": 200810,
+   "held_share": {
+    "BANKBEES": 0.21878739871092254,
+    "GOLDBEES": 0.14804211658632613,
+    "JUNIORBEES": 0.2189009467189894,
+    "NIFTYBEES": 0.027053999068830083
+   },
+   "last": 201612,
+   "lookback": 12,
+   "max_drawdown": -0.22073676365416406,
+   "mean_month": 0.0022708769119246823,
+   "months": 99,
+   "p_one_sided": 0.27457603832862815,
+   "qualifies": false,
+   "sharpe": 0.23117203033205874,
+   "t_nw": 0.6011137872537891,
+   "top": 2,
+   "worst_month": -0.08553700955241905,
+   "years": 9,
+   "years_up": 3
+  }
+ ]
+}
