@@ -1,0 +1,221 @@
+{
+ "by_year": {
+  "2008": {
+   "entries": 0,
+   "files": 21,
+   "placed": 0,
+   "trading_days": 21
+  },
+  "2009": {
+   "entries": 29,
+   "files": 241,
+   "placed": 29,
+   "trading_days": 241
+  },
+  "2010": {
+   "entries": 106,
+   "files": 250,
+   "placed": 106,
+   "trading_days": 250
+  },
+  "2011": {
+   "entries": 63,
+   "files": 242,
+   "placed": 63,
+   "trading_days": 242
+  },
+  "2012": {
+   "entries": 95,
+   "files": 242,
+   "placed": 95,
+   "trading_days": 242
+  },
+  "2013": {
+   "entries": 48,
+   "files": 247,
+   "placed": 48,
+   "trading_days": 247
+  },
+  "2014": {
+   "entries": 87,
+   "files": 238,
+   "placed": 87,
+   "trading_days": 240
+  },
+  "2015": {
+   "entries": 69,
+   "files": 244,
+   "placed": 69,
+   "trading_days": 244
+  },
+  "2016": {
+   "entries": 136,
+   "files": 244,
+   "placed": 136,
+   "trading_days": 244
+  },
+  "2017": {
+   "entries": 287,
+   "files": 248,
+   "placed": 287,
+   "trading_days": 248
+  },
+  "2018": {
+   "entries": 162,
+   "files": 245,
+   "placed": 162,
+   "trading_days": 245
+  },
+  "2019": {
+   "entries": 85,
+   "files": 241,
+   "placed": 85,
+   "trading_days": 241
+  },
+  "2020": {
+   "entries": 178,
+   "files": 250,
+   "placed": 178,
+   "trading_days": 250
+  },
+  "2021": {
+   "entries": 162,
+   "files": 248,
+   "placed": 162,
+   "trading_days": 248
+  },
+  "2022": {
+   "entries": 100,
+   "files": 248,
+   "placed": 100,
+   "trading_days": 248
+  },
+  "2023": {
+   "entries": 193,
+   "files": 245,
+   "placed": 193,
+   "trading_days": 245
+  },
+  "2024": {
+   "entries": 289,
+   "files": 246,
+   "placed": 289,
+   "trading_days": 246
+  },
+  "2025": {
+   "entries": 93,
+   "files": 248,
+   "placed": 93,
+   "trading_days": 249
+  },
+  "2026": {
+   "entries": 41,
+   "files": 235,
+   "placed": 37,
+   "trading_days": 235
+  }
+ },
+ "fit": {
+  "dropped": {},
+  "entries": 633,
+  "files": 1948,
+  "missing_files": 0.0010256410256410664,
+  "missing_share": 0.0,
+  "placed": 633,
+  "trading_days": 1950
+ },
+ "most_entries": [
+  [
+   "HDIL",
+   80
+  ],
+  [
+   "SAIL",
+   77
+  ],
+  [
+   "IBREALEST",
+   70
+  ],
+  [
+   "PNB",
+   62
+  ],
+  [
+   "IBULHSGFIN",
+   54
+  ],
+  [
+   "JETAIRWAYS",
+   49
+  ],
+  [
+   "BALRAMCHIN",
+   48
+  ],
+  [
+   "BHEL",
+   47
+  ],
+  [
+   "JPASSOCIAT",
+   46
+  ],
+  [
+   "INDIACEM",
+   45
+  ],
+  [
+   "IDEA",
+   45
+  ],
+  [
+   "JINDALSTEL",
+   43
+  ],
+  [
+   "RBLBANK",
+   43
+  ],
+  [
+   "HINDCOPPER",
+   42
+  ],
+  [
+   "WOCKPHARMA",
+   38
+  ],
+  [
+   "MANAPPURAM",
+   37
+  ],
+  [
+   "NATIONALUM",
+   36
+  ],
+  [
+   "CANBK",
+   35
+  ],
+  [
+   "DELTACORP",
+   35
+  ],
+  [
+   "RCOM",
+   31
+  ]
+ ],
+ "passes": true,
+ "test": {
+  "dropped": {
+   "no share file on the entry or exit day": 4
+  },
+  "entries": 1590,
+  "files": 2454,
+  "missing_files": 0.00040733197556008793,
+  "missing_share": 0.002515723270440251,
+  "placed": 1586,
+  "trading_days": 2455
+ }
+}
