@@ -1,0 +1,11 @@
+{
+ "BANKNIFTY": {
+  "median_premium": 0.05164602604409729,
+  "share_with_reading": 1.0
+ },
+ "NIFTY": {
+  "median_premium": 0.05026234895660782,
+  "share_with_reading": 1.0
+ },
+ "passes_plan_check": true
+}
