@@ -1,0 +1,651 @@
+{
+ "excluded_as_ambiguous": [
+  "arvind",
+  "bombay stock exchange",
+  "cairn",
+  "castrol",
+  "cements",
+  "container",
+  "energy exchange",
+  "engineers",
+  "federal bank",
+  "hotels",
+  "housing urban development",
+  "life insurance",
+  "nestl",
+  "overseas bank",
+  "power finance",
+  "power grid",
+  "railway finance",
+  "renewable energy development agency",
+  "south bank",
+  "state bank",
+  "steel authority",
+  "titan",
+  "union bank"
+ ],
+ "names": {
+  "AARTIIND": [
+   "aarti industries"
+  ],
+  "ABCAPITAL": [
+   "aditya birla capital"
+  ],
+  "ABFRL": [
+   "aditya birla fashion retail"
+  ],
+  "ABIRLANUVO": [
+   "aditya birla nuvo"
+  ],
+  "ADANIENT": [
+   "adani enterprises"
+  ],
+  "ADANIGREEN": [
+   "adani green energy"
+  ],
+  "ADANIPOWER": [
+   "adani power"
+  ],
+  "AJANTPHARM": [
+   "ajanta pharma"
+  ],
+  "ALBK": [
+   "allahabad bank"
+  ],
+  "ALKEM": [
+   "alkem laboratories"
+  ],
+  "AMBUJACEM": [
+   "ambuja cements"
+  ],
+  "ANDHRABANK": [
+   "andhra bank"
+  ],
+  "APOLLOTYRE": [
+   "apollo tyres"
+  ],
+  "ASHOKLEY": [
+   "ashok leyland"
+  ],
+  "ASIANPAINT": [
+   "asian paints"
+  ],
+  "ATHERENERG": [
+   "ather energy"
+  ],
+  "AUBANK": [
+   "au small finance bank"
+  ],
+  "AUROPHARMA": [
+   "aurobindo pharma"
+  ],
+  "AXISBANK": [
+   "axis bank"
+  ],
+  "BAJAJ-AUTO": [
+   "bajaj auto"
+  ],
+  "BAJAJFINSV": [
+   "bajaj finserv"
+  ],
+  "BAJFINANCE": [
+   "bajaj finance"
+  ],
+  "BALKRISIND": [
+   "balkrishna industries"
+  ],
+  "BANDHANBNK": [
+   "bandhan bank"
+  ],
+  "BANKBARODA": [
+   "bank baroda"
+  ],
+  "BDL": [
+   "bharat dynamics"
+  ],
+  "BEL": [
+   "bharat electronics"
+  ],
+  "BERGEPAINT": [
+   "berger paints"
+  ],
+  "BHARATFIN": [
+   "bharat financial inclusion"
+  ],
+  "BHARATFORG": [
+   "bharat forge"
+  ],
+  "BHARTIARTL": [
+   "bharti airtel"
+  ],
+  "BHEL": [
+   "bharat heavy electricals"
+  ],
+  "BIOCON": [
+   "biocon"
+  ],
+  "BLUESTARCO": [
+   "blue star"
+  ],
+  "BPCL": [
+   "bharat petroleum"
+  ],
+  "BRITANNIA": [
+   "britannia industries"
+  ],
+  "BSOFT": [
+   "birlasoft"
+  ],
+  "CADILAHC": [
+   "cadila healthcare"
+  ],
+  "CAMS": [
+   "computer age management services"
+  ],
+  "CANBK": [
+   "canara bank"
+  ],
+  "CGPOWER": [
+   "cg power industrial solutions"
+  ],
+  "CHENNPETRO": [
+   "chennai petroleum"
+  ],
+  "CHOLAFIN": [
+   "cholamandalam investment finance"
+  ],
+  "CIPLA": [
+   "cipla"
+  ],
+  "COCHINSHIP": [
+   "cochin shipyard"
+  ],
+  "COFORGE": [
+   "coforge"
+  ],
+  "COROMANDEL": [
+   "coromandel international"
+  ],
+  "CROMPGREAV": [
+   "crompton greaves"
+  ],
+  "CUB": [
+   "city union bank"
+  ],
+  "CYIENT": [
+   "cyient"
+  ],
+  "DABUR": [
+   "dabur"
+  ],
+  "DCBBANK": [
+   "dcb bank"
+  ],
+  "DELHIVERY": [
+   "delhivery"
+  ],
+  "DHFL": [
+   "dewan housing finance"
+  ],
+  "DIXON": [
+   "dixon technologies"
+  ],
+  "DMART": [
+   "avenue supermarts"
+  ],
+  "DRREDDY": [
+   "dr reddy s laboratories"
+  ],
+  "EICHERMOT": [
+   "eicher motors"
+  ],
+  "ETERNAL": [
+   "zomato"
+  ],
+  "EXIDEIND": [
+   "exide industries"
+  ],
+  "FORCEMOT": [
+   "force motors"
+  ],
+  "FORTIS": [
+   "fortis healthcare"
+  ],
+  "GLENMARK": [
+   "glenmark pharmaceuticals"
+  ],
+  "GODFRYPHLP": [
+   "godfrey phillips"
+  ],
+  "GODREJCP": [
+   "godrej consumer products"
+  ],
+  "GODREJIND": [
+   "godrej industries"
+  ],
+  "GODREJPROP": [
+   "godrej properties"
+  ],
+  "GRASIM": [
+   "grasim industries"
+  ],
+  "GSFC": [
+   "gujarat state fertilizers chemicals"
+  ],
+  "GUJGASLTD": [
+   "gujarat gas"
+  ],
+  "HAL": [
+   "hindustan aeronautics"
+  ],
+  "HAVELLS": [
+   "havells"
+  ],
+  "HCC": [
+   "hindustan construction"
+  ],
+  "HCLTECH": [
+   "hcl technologies"
+  ],
+  "HDFC": [
+   "housing development finance"
+  ],
+  "HDFCBANK": [
+   "hdfc bank"
+  ],
+  "HEROMOTOCO": [
+   "hero motocorp"
+  ],
+  "HEXAWARE": [
+   "hexaware technologies"
+  ],
+  "HINDALCO": [
+   "hindalco",
+   "hindalco industries"
+  ],
+  "HINDCOPPER": [
+   "hindustan copper"
+  ],
+  "HINDPETRO": [
+   "hindustan petroleum"
+  ],
+  "HINDUNILVR": [
+   "hindustan unilever"
+  ],
+  "HINDZINC": [
+   "hindustan zinc"
+  ],
+  "IBULHSGFIN": [
+   "indiabulls housing finance"
+  ],
+  "ICICIBANK": [
+   "icici bank"
+  ],
+  "IDBI": [
+   "idbi bank"
+  ],
+  "IDEA": [
+   "vodafone idea"
+  ],
+  "IDFCBANK": [
+   "idfc bank"
+  ],
+  "IDFCFIRSTB": [
+   "idfc first bank"
+  ],
+  "IGL": [
+   "indraprastha gas"
+  ],
+  "INDUSINDBK": [
+   "indusind bank"
+  ],
+  "INDUSTOWER": [
+   "indus towers"
+  ],
+  "INFRATEL": [
+   "bharti infratel"
+  ],
+  "INFY": [
+   "infosys"
+  ],
+  "INOXWIND": [
+   "inox wind"
+  ],
+  "IPCALAB": [
+   "ipca laboratories"
+  ],
+  "IRCTC": [
+   "railway catering tourism"
+  ],
+  "JETAIRWAYS": [
+   "jet airways"
+  ],
+  "JINDALSTEL": [
+   "jindal steel"
+  ],
+  "JISLJALEQS": [
+   "jain irrigation systems"
+  ],
+  "JPASSOCIAT": [
+   "jaiprakash associates"
+  ],
+  "JSL": [
+   "jindal stainless"
+  ],
+  "JSWENERGY": [
+   "jsw energy"
+  ],
+  "JSWSTEEL": [
+   "jsw steel"
+  ],
+  "JUBLFOOD": [
+   "jubilant foodworks"
+  ],
+  "JUSTDIAL": [
+   "just dial"
+  ],
+  "KARURVYSYA": [
+   "karur vysya bank"
+  ],
+  "KEI": [
+   "kei industries"
+  ],
+  "KOTAKBANK": [
+   "kotak mahindra bank"
+  ],
+  "KPIT": [
+   "kpit technologies"
+  ],
+  "KPITTECH": [
+   "kpit technologies"
+  ],
+  "KTKBANK": [
+   "karnataka bank"
+  ],
+  "LALPATHLAB": [
+   "dr lal pathlabs"
+  ],
+  "LAURUSLABS": [
+   "laurus labs"
+  ],
+  "LICHSGFIN": [
+   "lic housing finance"
+  ],
+  "LT": [
+   "larsen toubro"
+  ],
+  "LTI": [
+   "larsen toubro infotech"
+  ],
+  "LTTS": [
+   "l t technology services"
+  ],
+  "LUPIN": [
+   "lupin"
+  ],
+  "M&M": [
+   "mahindra mahindra"
+  ],
+  "MAHABANK": [
+   "bank maharashtra"
+  ],
+  "MANKIND": [
+   "mankind pharma"
+  ],
+  "MARICO": [
+   "marico"
+  ],
+  "MARUTI": [
+   "maruti suzuki"
+  ],
+  "MAXHEALTH": [
+   "max healthcare"
+  ],
+  "MAZDOCK": [
+   "mazagon dock shipbuilders"
+  ],
+  "MCDOWELL-N": [
+   "united spirits"
+  ],
+  "MCLEODRUSS": [
+   "mcleod russel"
+  ],
+  "MCX": [
+   "multi commodity exchange"
+  ],
+  "MFSL": [
+   "max financial services"
+  ],
+  "MGL": [
+   "mahanagar gas"
+  ],
+  "MINDTREE": [
+   "mindtree"
+  ],
+  "MOTHERSUMI": [
+   "motherson sumi systems"
+  ],
+  "MOTILALOFS": [
+   "motilal oswal financial services"
+  ],
+  "MPHASIS": [
+   "mphasis"
+  ],
+  "MRPL": [
+   "mangalore refinery petrochemicals"
+  ],
+  "MUTHOOTFIN": [
+   "muthoot finance"
+  ],
+  "NATIONALUM": [
+   "national aluminium"
+  ],
+  "NAUKRI": [
+   "info edge"
+  ],
+  "NIITTECH": [
+   "niit technologies"
+  ],
+  "OBEROIRLTY": [
+   "oberoi realty"
+  ],
+  "OFSS": [
+   "oracle financial services software"
+  ],
+  "ONGC": [
+   "oil natural gas"
+  ],
+  "ORIENTBANK": [
+   "oriental bank commerce"
+  ],
+  "PAGEIND": [
+   "page industries"
+  ],
+  "PCJEWELLER": [
+   "pc jeweller"
+  ],
+  "PEL": [
+   "piramal enterprises"
+  ],
+  "PERSISTENT": [
+   "persistent systems"
+  ],
+  "PETRONET": [
+   "petronet lng"
+  ],
+  "PHOENIXLTD": [
+   "phoenix mills"
+  ],
+  "PIDILITIND": [
+   "pidilite industries"
+  ],
+  "PNB": [
+   "punjab national bank"
+  ],
+  "RADICO": [
+   "radico khaitan"
+  ],
+  "RAMCOCEM": [
+   "ramco cements"
+  ],
+  "RBLBANK": [
+   "rbl bank"
+  ],
+  "RCOM": [
+   "reliance communications"
+  ],
+  "RDEL": [
+   "reliance defence engineering"
+  ],
+  "RELCAPITAL": [
+   "reliance capital"
+  ],
+  "RELIANCE": [
+   "reliance industries"
+  ],
+  "RELINFRA": [
+   "reliance infrastructure"
+  ],
+  "RNAVAL": [
+   "reliance naval engineering"
+  ],
+  "RPOWER": [
+   "reliance power"
+  ],
+  "RVNL": [
+   "rail vikas nigam"
+  ],
+  "SBILIFE": [
+   "sbi life insurance"
+  ],
+  "SHREECEM": [
+   "shree cement"
+  ],
+  "SINTEX": [
+   "sintex industries"
+  ],
+  "SKSMICRO": [
+   "sks microfinance"
+  ],
+  "SUNPHARMA": [
+   "sun pharma",
+   "sun pharmaceutical industries"
+  ],
+  "SUNTV": [
+   "sun tv network"
+  ],
+  "SUPREMEIND": [
+   "supreme industries"
+  ],
+  "SUZLON": [
+   "suzlon",
+   "suzlon energy"
+  ],
+  "SWIGGY": [
+   "swiggy"
+  ],
+  "SYNDIBANK": [
+   "syndicate bank"
+  ],
+  "SYNGENE": [
+   "syngene international"
+  ],
+  "TATACHEM": [
+   "tata chemicals"
+  ],
+  "TATACOMM": [
+   "tata communications"
+  ],
+  "TATACONSUM": [
+   "tata consumer products"
+  ],
+  "TATAELXSI": [
+   "tata elxsi"
+  ],
+  "TATAGLOBAL": [
+   "tata global beverages"
+  ],
+  "TATAMOTORS": [
+   "tata motors"
+  ],
+  "TATAMTRDVR": [
+   "tata motors"
+  ],
+  "TATAPOWER": [
+   "tata power"
+  ],
+  "TATASTEEL": [
+   "tata steel"
+  ],
+  "TATATECH": [
+   "tata technologies"
+  ],
+  "TCS": [
+   "tata consultancy services"
+  ],
+  "TECHM": [
+   "tech mahindra"
+  ],
+  "TIINDIA": [
+   "tube investments"
+  ],
+  "TORNTPHARM": [
+   "torrent pharmaceuticals"
+  ],
+  "TORNTPOWER": [
+   "torrent power"
+  ],
+  "TVSMOTOR": [
+   "tvs motor"
+  ],
+  "UBL": [
+   "united breweries"
+  ],
+  "UCOBANK": [
+   "uco bank"
+  ],
+  "UJJIVAN": [
+   "ujjivan financial services"
+  ],
+  "UJJIVANSFB": [
+   "ujjivan small finance bank"
+  ],
+  "ULTRACEMCO": [
+   "ultratech cement"
+  ],
+  "UNITDSPR": [
+   "united spirits"
+  ],
+  "UNITECH": [
+   "unitech"
+  ],
+  "VBL": [
+   "varun beverages"
+  ],
+  "VEDL": [
+   "vedanta resources"
+  ],
+  "VGUARD": [
+   "v guard industries"
+  ],
+  "VOLTAS": [
+   "voltas"
+  ],
+  "WIPRO": [
+   "wipro"
+  ],
+  "WOCKPHARMA": [
+   "wockhardt"
+  ],
+  "YESBANK": [
+   "yes bank"
+  ],
+  "ZEEL": [
+   "zee entertainment",
+   "zee entertainment enterprises"
+  ],
+  "ZOMATO": [
+   "zomato"
+  ]
+ }
+}
