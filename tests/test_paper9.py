@@ -9,8 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "round3"))
 
 import paper9  # noqa: E402
+from r5common import TICKERS  # noqa: E402
 
 
-def test_the_record_starts_in_2027_and_needs_round_5s_five_series() -> None:
+def test_the_record_starts_in_2027_and_reads_round_5s_five_series() -> None:
     assert paper9.PAPER_START == 20270101
-    assert set(paper9.TICKERS) == {"nifty", "bank", "sensex", "vix", "spx"}
+    assert set(TICKERS) == {"nifty", "bank", "sensex", "vix", "spx"}
