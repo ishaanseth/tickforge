@@ -63,6 +63,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 61 (done) | The month's winners, last day (125) | Long the month's winning stock futures, short its losers, on the day before the monthly expiry | seen / 2021-26 | Round 10's caches | Nothing qualified; 8.0% a year before costs, 4.1% after (t 1.50) with 20 a side |
 | 62 (done) | Four weak edges held together (126) | Rounds 12, 59, 61 and 56 in one book, weighted by fit-year volatility | seen / 2021-26 | Earlier rounds' caches | **Passed**: 5.9% a year after costs, Sharpe 1.70, p 0.0003 against 0.0004, 6 of 6 years up; fails at twice the costs (p 0.17) |
 | 63 (done) | Implied volatility changes (127) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | Round 10's caches | Nothing qualified; best before costs 8.5% a year (t 1.12) |
+| 64 (done) | Realised less implied volatility (128) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | Round 10's caches | Qualified (15.5% a year, t 2.14); test lost 6.1% a year, fails |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 

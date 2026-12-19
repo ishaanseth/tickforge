@@ -85,3 +85,64 @@ def run(stage: str, out: Path, name: str, idea: Idea10, alpha: float, c: Ctx10 |
         save(out / "test.json", res)
         return res
     raise SystemExit("stage: check | fit | gross | test")
+
+
+# ------------------------------------------------------------------ reports
+
+
+def _pct(x: float) -> str:
+    return f"{100 * x:.1f}%".replace("-", "−")
+
+
+def _num(x: float) -> str:
+    return f"{x:.2f}".replace("-", "−")
+
+
+def report(n: int, out: Path, label: str, cols: dict[str, str], n_tests: int, readme: Path) -> str:
+    """The fit grid (with fit years before costs) and the test if one ran, as Markdown; written to out/report.md and
+    between the round's markers in the README."""
+    import re
+
+    gross = json.loads((out / "gross.json").read_text())
+    fit = json.loads((out / "fit.json").read_text())["grid"]
+    head = "| Idea | " + " | ".join(cols.values()) + " | Beyond the market a year | Before costs | Newey-West t | " \
+        "Years up | Qualifies? |"  # fmt: skip
+    rows = [head, "|---|" + "---:|" * len(cols) + "---:|---:|---:|---:|:---:|"]
+    for r, g in zip(fit, gross, strict=True):
+        rows.append(f"| {label} | " + " | ".join(str(r[k]) for k in cols) + f" | {_pct(r['ann_return'])} | "
+                    f"{_pct(g['ann_return'])} | {_num(r['t_nw'])} | {r['years_up']} of {r['years']} | "
+                    f"{'yes' if r['qualifies'] else 'no'} |")  # fmt: skip
+    alpha = 0.05 / n_tests
+    note = ("Fit years: monthly stock expiries July 2016 to December 2020, beyond the market as round 10 measures it, "
+            "with signals read at an expiry day's close and traded at the next day's close (docs/METHOD.md rule 1). A "
+            "setting qualifies with a Newey-West t of at least 2, more than half its years up and at most 10% of "
+            "months skipped.")  # fmt: skip
+    body = "\n".join(rows) + "\n\n" + note
+    tpath = out / "test.json"
+    if tpath.exists():
+        t = json.loads(tpath.read_text())
+        rep = t["reported"]
+        trows = [
+            "| Test, January 2021 to November 2026 | Beyond the market a year | Sharpe | One-sided p | Years up |",
+            "|---|---:|---:|---:|---:|",
+            f"| **The frozen rule** | **{_pct(t['ann_return'])}** | **{_num(t['sharpe'])}** | "
+            f"**{t['p_one_sided']:.4f}** | **{t['years_up']} of {t['years']}** |",
+        ]
+        for k, lab in (("double_costs", "Twice the costs"), ("2021_2023", "2021 to 2023"), ("2024_on", "2024 on"),
+                       ("long_side_vs_market", "Long side"), ("short_side_vs_market", "Short side")):  # fmt: skip
+            v = rep[k]
+            trows.append(f"| {lab} | {_pct(v['ann_return'])} | {_num(v['sharpe'])} | {v['p_one_sided']:.4f} | "
+                         f"{v['years_up']} of {v['years']} |")  # fmt: skip
+        verdict = "passes" if t["passes"] else "fails"
+        body += ("\n\n" + "\n".join(trows) + f"\n\nThe bar is p below 0.05 / {n_tests} = {alpha:.6f} by both "
+                 f"Newey-West and a block bootstrap (p {t['p_bootstrap']:.4f}), with a positive mean at 1.5 times "
+                 f"the costs; the rule {verdict}.")  # fmt: skip
+    else:
+        body += f" Nothing qualified, so nothing was tested; the bar would have been p below {alpha:.6f}."
+    (out / "report.md").write_text(f"# Round {n} results\n\n{body}\n")
+    text = readme.read_text()
+    block = f"<!-- begin:round{n} -->\n{body}\n<!-- end:round{n} -->"
+    new = re.sub(rf"<!-- begin:round{n} -->.*?<!-- end:round{n} -->", lambda _: block, text, flags=re.DOTALL)
+    if new != text:
+        readme.write_text(new)
+    return body
