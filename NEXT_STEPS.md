@@ -87,6 +87,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 85 (done) | Put skew, inverted term structure (166-167) | Round 77's Nifty near future, traded at the next close | 2011-20 / 2021-26 | NSE F&O files from 2010 | Nothing qualified; best t 0.91 |
 | 86 (done) | Oil, the dollar (168-169) | Round 77's Nifty near future, traded at the next close | 2010-20 / 2021-26 | Yahoo Brent and dollar index | Nothing qualified; mostly backwards (t −2.69) |
 | 87 (done) | Signed rollover, signed build-up (170-171) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | Round 66's caches | Nothing qualified; build-up t 1.56 |
+| 88 (done) | Learned combination of 28 scores (172) | Ridge or boosted trees refitted monthly on 36 past months | 2014-20 / 2021-26 | Caches of rounds 66, 81, 82 | Nothing qualified; trees 15.6% a year but t 1.34 |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
