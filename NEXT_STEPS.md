@@ -69,6 +69,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 67 (done) | Put skew, futures carry (133-134) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | Round 66's caches | Nothing qualified; carry 4.0% a year before costs (t 0.98) |
 | 68 (done) | Put-call ratio, frog in the pan (135-136) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | Round 66's caches | Nothing qualified; frog in the pan t 1.10 |
 | 69 (done) | Seasonality, long-term reversal (137-138) | Round 10's long-short stock futures, fitted on 2013-20 | 2013-20 / 2021-26 | Round 66's caches | Nothing qualified; long-term losers lost 28% a year (t −3.5) |
+| 70 (done) | Futures volume shock, open-interest growth (139-140) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | Round 66's caches | Nothing qualified; volume shock t 1.64 |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
