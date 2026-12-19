@@ -72,6 +72,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 70 (done) | Futures volume shock, open-interest growth (139-140) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | Round 66's caches | Nothing qualified; volume shock t 1.64 |
 | 71 (done) | Residual and intermediate momentum (141-142) | Round 10's long-short stock futures, fitted on 2011-20 | 2011-20 / 2021-26 | Round 66's caches | Nothing qualified; residual momentum t 1.77 |
 | 72 (done) | Downside beta, coskewness (143-144) | Round 10's long-short stock futures, fitted on 2011-20 | 2011-20 / 2021-26 | Round 66's caches | Nothing qualified; high downside beta lost 26% a year (t −3.2) |
+| 73 (done) | Basis momentum (145) | Round 10's long-short stock futures, fitted on 2011-20 | 2011-20 / 2021-26 | Round 66's caches | Nothing qualified; t 1.01 at best |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
