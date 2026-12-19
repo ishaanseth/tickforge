@@ -76,6 +76,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 74 (done) | Price acceleration, return skewness (146-147) | Round 10's long-short stock futures, fitted on 2011-20 | 2011-20 / 2021-26 | Round 66's caches | Nothing qualified |
 | 75 (done) | Futures churn, news-day drift (148-149) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | Round 66's caches | Nothing qualified; churn score mixed contracts with shares |
 | 76 (done) | Dear against cheap (150) | Round 10's long-short stock futures, chosen from round 75's fit | 2010-20 / 2021-26 | Round 66's caches | Fit 24.0% a year (t 3.69); test lost 6.2% a year, fails |
+| 77 (done) | Put-call ratio, open-interest build-up, rollover (151-153) | Nifty and Bank Nifty near futures, traded at the next close | 2010-20 / 2021-26 | NSE F&O files from 2010 | Nothing qualified; put-call ratio t 1.76 |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
