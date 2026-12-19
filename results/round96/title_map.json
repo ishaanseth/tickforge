@@ -1,0 +1,796 @@
+{
+ "AARTIIND": [
+  "Aarti_Industries"
+ ],
+ "ABCAPITAL": [
+  "Aditya_Birla_Capital"
+ ],
+ "ABFRL": [
+  "Aditya_Birla_Fashion_and_Retail"
+ ],
+ "ABIRLANUVO": [
+  "Aditya_Birla_Nuvo"
+ ],
+ "ACC": [
+  "ACC_(company)"
+ ],
+ "ADANIENT": [
+  "Adani_Enterprises"
+ ],
+ "ADANIGREEN": [
+  "Adani_Green_Energy"
+ ],
+ "ADANIPOWER": [
+  "Adani_Power"
+ ],
+ "AJANTPHARM": [
+  "Ajanta_Pharma"
+ ],
+ "ALBK": [
+  "Allahabad_Bank"
+ ],
+ "ALKEM": [
+  "Alkem_Laboratories"
+ ],
+ "AMBUJACEM": [
+  "Ambuja_Cements"
+ ],
+ "ANDHRABANK": [
+  "Andhra_Bank"
+ ],
+ "ANGELONE": [
+  "Angel_One"
+ ],
+ "APOLLOTYRE": [
+  "Apollo_Tyres"
+ ],
+ "ARVIND": [
+  "Arvind_(company)"
+ ],
+ "ASHOKLEY": [
+  "Ashok_Leyland"
+ ],
+ "ASIANPAINT": [
+  "Asian_Paints"
+ ],
+ "ATHERENERG": [
+  "Ather_Energy"
+ ],
+ "ATUL": [
+  "Atul_(company)"
+ ],
+ "AUBANK": [
+  "AU_Small_Finance_Bank"
+ ],
+ "AUROPHARMA": [
+  "Aurobindo_Pharma"
+ ],
+ "AXISBANK": [
+  "Axis_Bank"
+ ],
+ "BAJAJ-AUTO": [
+  "Bajaj_Auto"
+ ],
+ "BAJAJFINSV": [
+  "Bajaj_Finserv"
+ ],
+ "BAJFINANCE": [
+  "Bajaj_Finance"
+ ],
+ "BALKRISIND": [
+  "Balkrishna_Industries"
+ ],
+ "BANDHANBNK": [
+  "Bandhan_Bank"
+ ],
+ "BANKBARODA": [
+  "Bank_of_Baroda"
+ ],
+ "BANKINDIA": [
+  "Bank_of_India",
+  "Corporation_Bank"
+ ],
+ "BDL": [
+  "Bharat_Dynamics"
+ ],
+ "BEL": [
+  "Bharat_Electronics"
+ ],
+ "BEML": [
+  "BEML"
+ ],
+ "BERGEPAINT": [
+  "Berger_Paints",
+  "Berger_Paints_India"
+ ],
+ "BHARATFIN": [
+  "Bharat_Financial_Inclusion"
+ ],
+ "BHARATFORG": [
+  "Bharat_Forge"
+ ],
+ "BHARTIARTL": [
+  "Bharti_Airtel"
+ ],
+ "BHEL": [
+  "BHEL",
+  "Bharat_Heavy_Electricals"
+ ],
+ "BIOCON": [
+  "Biocon"
+ ],
+ "BLUESTARCO": [
+  "Blue_Star",
+  "Blue_Star_(company)"
+ ],
+ "BPCL": [
+  "Bharat_Petroleum",
+  "Bharat_Petroleum_Corporation"
+ ],
+ "BRITANNIA": [
+  "Britannia_Industries"
+ ],
+ "BSE": [
+  "Bombay_Stock_Exchange"
+ ],
+ "BSOFT": [
+  "Birlasoft"
+ ],
+ "CADILAHC": [
+  "Cadila_Healthcare"
+ ],
+ "CAIRN": [
+  "Cairn_India"
+ ],
+ "CAMS": [
+  "Computer_Age_Management_Services"
+ ],
+ "CANBK": [
+  "Canara_Bank"
+ ],
+ "CASTROLIND": [
+  "Castrol_India"
+ ],
+ "CEATLTD": [
+  "CEAT"
+ ],
+ "CGPOWER": [
+  "CG_Power_and_Industrial_Solutions"
+ ],
+ "CHENNPETRO": [
+  "Chennai_Petroleum_Corporation"
+ ],
+ "CHOLAFIN": [
+  "Cholamandalam_Investment_and_Finance_Company"
+ ],
+ "CIPLA": [
+  "Cipla"
+ ],
+ "COALINDIA": [
+  "Coal_India"
+ ],
+ "COCHINSHIP": [
+  "Cochin_Shipyard"
+ ],
+ "COFORGE": [
+  "Coforge"
+ ],
+ "CONCOR": [
+  "Container_Corporation_of_India"
+ ],
+ "COROMANDEL": [
+  "Coromandel_International"
+ ],
+ "CROMPGREAV": [
+  "Crompton_Greaves"
+ ],
+ "CUB": [
+  "City_Union_Bank"
+ ],
+ "CYIENT": [
+  "Cyient"
+ ],
+ "DABUR": [
+  "Dabur"
+ ],
+ "DCBBANK": [
+  "DCB_Bank"
+ ],
+ "DELHIVERY": [
+  "Delhivery"
+ ],
+ "DHFL": [
+  "Dewan_Housing_Finance_Corporation"
+ ],
+ "DIVISLAB": [
+  "Divi's_Laboratories"
+ ],
+ "DIXON": [
+  "Dixon_Technologies"
+ ],
+ "DLF": [
+  "DLF_(company)"
+ ],
+ "DMART": [
+  "Avenue_Supermarts"
+ ],
+ "DRREDDY": [
+  "Dr._Reddy's_Laboratories"
+ ],
+ "EICHERMOT": [
+  "Eicher_Motors"
+ ],
+ "ENGINERSIN": [
+  "Engineers_India"
+ ],
+ "ETERNAL": [
+  "Zomato"
+ ],
+ "EXIDEIND": [
+  "Exide_Industries"
+ ],
+ "FEDERALBNK": [
+  "Federal_Bank"
+ ],
+ "FORCEMOT": [
+  "Force_Motors"
+ ],
+ "FORTIS": [
+  "Fortis_Healthcare"
+ ],
+ "GAIL": [
+  "GAIL_India"
+ ],
+ "GLENMARK": [
+  "Glenmark_Pharmaceuticals"
+ ],
+ "GODFRYPHLP": [
+  "Godfrey_Phillips_India"
+ ],
+ "GODREJCP": [
+  "Godrej_Consumer_Products"
+ ],
+ "GODREJIND": [
+  "Godrej_Industries"
+ ],
+ "GODREJPROP": [
+  "Godrej_Properties"
+ ],
+ "GRASIM": [
+  "Grasim_Industries"
+ ],
+ "GSFC": [
+  "Gujarat_State_Fertilizers_and_Chemicals"
+ ],
+ "GUJGASLTD": [
+  "Gujarat_Gas"
+ ],
+ "HAL": [
+  "Hindustan_Aeronautics",
+  "Hindustan_Aeronautics_Limited"
+ ],
+ "HAVELLS": [
+  "Havells"
+ ],
+ "HCC": [
+  "Hindustan_Construction_Company"
+ ],
+ "HCLTECH": [
+  "HCL_Technologies"
+ ],
+ "HDFC": [
+  "Housing_Development_Finance_Corporation"
+ ],
+ "HDFCBANK": [
+  "HDFC_Bank"
+ ],
+ "HEROMOTOCO": [
+  "Hero_MotoCorp"
+ ],
+ "HEXAWARE": [
+  "Hexaware_Technologies"
+ ],
+ "HFCL": [
+  "HFCL"
+ ],
+ "HINDALCO": [
+  "Hindalco",
+  "Hindalco_Industries"
+ ],
+ "HINDCOPPER": [
+  "Hindustan_Copper"
+ ],
+ "HINDPETRO": [
+  "Hindustan_Petroleum",
+  "Hindustan_Petroleum_Corporation"
+ ],
+ "HINDUNILVR": [
+  "Hindustan_Unilever"
+ ],
+ "HINDZINC": [
+  "Hindustan_Zinc"
+ ],
+ "HUDCO": [
+  "Housing_and_Urban_Development_Corporation"
+ ],
+ "IBULHSGFIN": [
+  "Indiabulls_Housing_Finance"
+ ],
+ "ICICIBANK": [
+  "ICICI_Bank"
+ ],
+ "IDBI": [
+  "IDBI_Bank"
+ ],
+ "IDEA": [
+  "Vodafone_Idea"
+ ],
+ "IDFCBANK": [
+  "IDFC_Bank"
+ ],
+ "IDFCFIRSTB": [
+  "IDFC_First_Bank"
+ ],
+ "IEX": [
+  "Indian_Energy_Exchange"
+ ],
+ "IFCI": [
+  "IFCI"
+ ],
+ "IGL": [
+  "Indraprastha_Gas"
+ ],
+ "INDHOTEL": [
+  "Indian_Hotels_Company",
+  "The_Indian_Hotels_Company"
+ ],
+ "INDIACEM": [
+  "India_Cements"
+ ],
+ "INDIANB": [
+  "Indian_Bank"
+ ],
+ "INDUSINDBK": [
+  "IndusInd_Bank"
+ ],
+ "INDUSTOWER": [
+  "Indus_Towers"
+ ],
+ "INFRATEL": [
+  "Bharti_Infratel"
+ ],
+ "INFY": [
+  "Infosys"
+ ],
+ "INOXWIND": [
+  "Inox_Wind"
+ ],
+ "IOB": [
+  "Indian_Overseas_Bank"
+ ],
+ "IOC": [
+  "Indian_Oil_Corporation"
+ ],
+ "IPCALAB": [
+  "Ipca_Laboratories"
+ ],
+ "IRCTC": [
+  "Indian_Railway_Catering_and_Tourism_Corporation"
+ ],
+ "IREDA": [
+  "Indian_Renewable_Energy_Development_Agency"
+ ],
+ "IRFC": [
+  "Indian_Railway_Finance_Corporation"
+ ],
+ "ITC": [
+  "ITC_(company)",
+  "ITC_Limited"
+ ],
+ "JETAIRWAYS": [
+  "Jet_Airways_India"
+ ],
+ "JINDALSTEL": [
+  "Jindal_Steel"
+ ],
+ "JISLJALEQS": [
+  "Jain_Irrigation_Systems"
+ ],
+ "JPASSOCIAT": [
+  "Jaiprakash_Associates"
+ ],
+ "JSL": [
+  "Jindal_Stainless"
+ ],
+ "JSWENERGY": [
+  "JSW_Energy"
+ ],
+ "JSWSTEEL": [
+  "JSW_Steel"
+ ],
+ "JUBLFOOD": [
+  "Jubilant_FoodWorks"
+ ],
+ "JUSTDIAL": [
+  "Just_Dial"
+ ],
+ "KALYANKJIL": [
+  "Kalyan_Jewellers"
+ ],
+ "KARURVYSYA": [
+  "Karur_Vysya_Bank"
+ ],
+ "KEI": [
+  "KEI_Industries"
+ ],
+ "KOTAKBANK": [
+  "Kotak_Mahindra_Bank"
+ ],
+ "KPIT": [
+  "KPIT_Technologies"
+ ],
+ "KPITTECH": [
+  "KPIT_Technologies"
+ ],
+ "KTKBANK": [
+  "Karnataka_Bank"
+ ],
+ "LALPATHLAB": [
+  "Dr_Lal_PathLabs"
+ ],
+ "LAURUSLABS": [
+  "Laurus_Labs"
+ ],
+ "LICHSGFIN": [
+  "LIC_Housing_Finance"
+ ],
+ "LICI": [
+  "Life_Insurance_Corporation",
+  "Life_Insurance_Corporation_of_India"
+ ],
+ "LT": [
+  "Larsen_&_Toubro",
+  "Larsen_and_Toubro"
+ ],
+ "LTI": [
+  "Larsen_&_Toubro_Infotech"
+ ],
+ "LTTS": [
+  "L&T_Technology_Services"
+ ],
+ "LUPIN": [
+  "Lupin",
+  "Lupin_Limited"
+ ],
+ "M&M": [
+  "Mahindra_&_Mahindra",
+  "Mahindra_and_Mahindra"
+ ],
+ "MAHABANK": [
+  "Bank_of_Maharashtra"
+ ],
+ "MANKIND": [
+  "Mankind_Pharma"
+ ],
+ "MARICO": [
+  "Marico"
+ ],
+ "MARUTI": [
+  "Maruti_Suzuki",
+  "Maruti_Suzuki_India"
+ ],
+ "MAXHEALTH": [
+  "Max_Healthcare"
+ ],
+ "MAZDOCK": [
+  "Mazagon_Dock_Shipbuilders"
+ ],
+ "MCDOWELL-N": [
+  "United_Spirits"
+ ],
+ "MCLEODRUSS": [
+  "McLeod_Russel",
+  "McLeod_Russel_India"
+ ],
+ "MCX": [
+  "Multi_Commodity_Exchange",
+  "Multi_Commodity_Exchange_of_India"
+ ],
+ "MFSL": [
+  "Max_Financial_Services"
+ ],
+ "MGL": [
+  "Mahanagar_Gas"
+ ],
+ "MINDTREE": [
+  "Mindtree"
+ ],
+ "MOTHERSUMI": [
+  "Motherson_Sumi_Systems"
+ ],
+ "MOTILALOFS": [
+  "Motilal_Oswal_Financial_Services"
+ ],
+ "MPHASIS": [
+  "Mphasis"
+ ],
+ "MRF": [
+  "MRF_(company)"
+ ],
+ "MRPL": [
+  "Mangalore_Refinery_and_Petrochemicals",
+  "Mangalore_Refinery_and_Petrochemicals_Limited"
+ ],
+ "MUTHOOTFIN": [
+  "Muthoot_Finance"
+ ],
+ "NATIONALUM": [
+  "National_Aluminium_Company"
+ ],
+ "NAUKRI": [
+  "Info_Edge",
+  "Info_Edge_(India)",
+  "Info_Edge_India"
+ ],
+ "NCC": [
+  "NCC_(company)"
+ ],
+ "NESTLEIND": [
+  "Nestlé_India"
+ ],
+ "NHPC": [
+  "NHPC"
+ ],
+ "NIITTECH": [
+  "NIIT_Technologies"
+ ],
+ "NMDC": [
+  "NMDC"
+ ],
+ "NTPC": [
+  "NTPC"
+ ],
+ "OBEROIRLTY": [
+  "Oberoi_Realty"
+ ],
+ "OFSS": [
+  "Oracle_Financial_Services_Software"
+ ],
+ "OIL": [
+  "Oil_India"
+ ],
+ "ONGC": [
+  "Oil_&_Natural_Gas_Corporation",
+  "Oil_and_Natural_Gas_Corporation"
+ ],
+ "ORIENTBANK": [
+  "Oriental_Bank_of_Commerce"
+ ],
+ "PAGEIND": [
+  "Page_Industries"
+ ],
+ "PAYTM": [
+  "One97_Communications"
+ ],
+ "PCJEWELLER": [
+  "PC_Jeweller"
+ ],
+ "PEL": [
+  "Piramal_Enterprises"
+ ],
+ "PERSISTENT": [
+  "Persistent_Systems"
+ ],
+ "PETRONET": [
+  "Petronet_LNG"
+ ],
+ "PFC": [
+  "Power_Finance_Corporation"
+ ],
+ "PHOENIXLTD": [
+  "Phoenix_Mills"
+ ],
+ "PIDILITIND": [
+  "Pidilite_Industries"
+ ],
+ "PNB": [
+  "Punjab_National_Bank"
+ ],
+ "POWERGRID": [
+  "Power_Grid_Corporation_of_India"
+ ],
+ "PTC": [
+  "PTC_India"
+ ],
+ "PVR": [
+  "PVR_Cinemas"
+ ],
+ "RADICO": [
+  "Radico_Khaitan"
+ ],
+ "RAMCOCEM": [
+  "Ramco_Cements"
+ ],
+ "RBLBANK": [
+  "RBL_Bank"
+ ],
+ "RCOM": [
+  "Reliance_Communications"
+ ],
+ "RDEL": [
+  "Reliance_Defence_and_Engineering"
+ ],
+ "RELCAPITAL": [
+  "Reliance_Capital"
+ ],
+ "RELIANCE": [
+  "Reliance_Industries"
+ ],
+ "RELINFRA": [
+  "Reliance_Infrastructure"
+ ],
+ "RNAVAL": [
+  "Reliance_Naval_and_Engineering"
+ ],
+ "RPOWER": [
+  "Reliance_Power"
+ ],
+ "RVNL": [
+  "Rail_Vikas_Nigam"
+ ],
+ "SAIL": [
+  "Steel_Authority_of_India"
+ ],
+ "SBILIFE": [
+  "SBI_Life_Insurance_Company"
+ ],
+ "SBIN": [
+  "State_Bank_of_India"
+ ],
+ "SHREECEM": [
+  "Shree_Cement"
+ ],
+ "SINTEX": [
+  "Sintex_Industries"
+ ],
+ "SJVN": [
+  "SJVN"
+ ],
+ "SKSMICRO": [
+  "SKS_Microfinance"
+ ],
+ "SOUTHBANK": [
+  "South_Indian_Bank"
+ ],
+ "SUNPHARMA": [
+  "Sun_Pharma",
+  "Sun_Pharmaceutical_Industries"
+ ],
+ "SUNTV": [
+  "Sun_TV_Network"
+ ],
+ "SUPREMEIND": [
+  "Supreme_Industries"
+ ],
+ "SUZLON": [
+  "Suzlon",
+  "Suzlon_Energy"
+ ],
+ "SWIGGY": [
+  "Swiggy"
+ ],
+ "SYNDIBANK": [
+  "Syndicate_Bank"
+ ],
+ "SYNGENE": [
+  "Syngene_International"
+ ],
+ "TATACHEM": [
+  "Tata_Chemicals"
+ ],
+ "TATACOMM": [
+  "Tata_Communications"
+ ],
+ "TATACONSUM": [
+  "Tata_Consumer_Products"
+ ],
+ "TATAELXSI": [
+  "Tata_Elxsi"
+ ],
+ "TATAGLOBAL": [
+  "Tata_Global_Beverages"
+ ],
+ "TATAMOTORS": [
+  "Tata_Motors",
+  "Tata_Motors_Limited"
+ ],
+ "TATAMTRDVR": [
+  "Tata_Motors",
+  "Tata_Motors_Limited"
+ ],
+ "TATAPOWER": [
+  "Tata_Power"
+ ],
+ "TATASTEEL": [
+  "Tata_Steel"
+ ],
+ "TATATECH": [
+  "Tata_Technologies"
+ ],
+ "TCS": [
+  "Tata_Consultancy_Services"
+ ],
+ "TECHM": [
+  "Tech_Mahindra"
+ ],
+ "TIINDIA": [
+  "Tube_Investments_of_India"
+ ],
+ "TITAN": [
+  "Titan_Company"
+ ],
+ "TORNTPHARM": [
+  "Torrent_Pharmaceuticals"
+ ],
+ "TORNTPOWER": [
+  "Torrent_Power"
+ ],
+ "TVSMOTOR": [
+  "TVS_Motor_Company"
+ ],
+ "UBL": [
+  "United_Breweries"
+ ],
+ "UCOBANK": [
+  "UCO_Bank"
+ ],
+ "UJJIVAN": [
+  "Ujjivan_Financial_Services"
+ ],
+ "UJJIVANSFB": [
+  "Ujjivan_Small_Finance_Bank"
+ ],
+ "ULTRACEMCO": [
+  "UltraTech_Cement"
+ ],
+ "UNIONBANK": [
+  "Union_Bank_of_India"
+ ],
+ "UNITDSPR": [
+  "United_Spirits"
+ ],
+ "UNITECH": [
+  "Unitech"
+ ],
+ "UPL": [
+  "UPL_(company)"
+ ],
+ "VBL": [
+  "Varun_Beverages"
+ ],
+ "VEDL": [
+  "Vedanta_Resources"
+ ],
+ "VGUARD": [
+  "V-Guard_Industries"
+ ],
+ "VOLTAS": [
+  "Voltas"
+ ],
+ "WIPRO": [
+  "Wipro"
+ ],
+ "WOCKPHARMA": [
+  "Wockhardt"
+ ],
+ "YESBANK": [
+  "Yes_Bank"
+ ],
+ "ZEEL": [
+  "Zee_Entertainment",
+  "Zee_Entertainment_Enterprises"
+ ],
+ "ZOMATO": [
+  "Zomato"
+ ]
+}
