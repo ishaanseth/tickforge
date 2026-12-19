@@ -1,0 +1,11 @@
+{
+ "conflict": {
+  "median": 0.1547675805074967,
+  "share_with_reading": 1.0
+ },
+ "passes_plan_check": true,
+ "tone": {
+  "median": -2.231598454962649,
+  "share_with_reading": 1.0
+ }
+}
