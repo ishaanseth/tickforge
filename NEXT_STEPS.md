@@ -96,6 +96,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 94 (done) | News tone, conflict (178-179) | Round 77's Nifty near future, traded at the next close | 2014-20 / 2021-26 | GDELT daily events from 2013 | Nothing qualified; all lost after costs |
 | 95 (done) | US 10-year yield (180) | Round 77's Nifty near future, traded at the next close | 2010-20 / 2021-26 | Yahoo's ^TNX closes | Nothing qualified; both settings lost after costs |
 | 96 (done) | Wikipedia attention (181-182) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | Wikipedia page views via BigQuery | Nothing qualified; buying attention shocks lost (t −2.18) |
+| 97 (done) | GDELT company news (183-184) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | GDELT GKG via BigQuery | Nothing qualified; rising tone lost (t −2.17) |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 

@@ -67,9 +67,9 @@ def load_news(names: dict[str, list[str]], src: Path = GDELT) -> dict[str, tuple
     for sym, ns in names.items():
         cnt, wt = np.zeros(last + 1), np.zeros(last + 1)
         for nm in ns:
-            for k, (c, w) in per_name.get(nm, {}).items():
-                cnt[k] += c
-                wt[k] += w
+            for k, (n_art, w_tone) in per_name.get(nm, {}).items():
+                cnt[k] += n_art
+                wt[k] += w_tone
         out[sym] = (cnt, wt)
     return out
 
@@ -125,12 +125,12 @@ def main(stage: str, name: str) -> None:
         # the plan checks both N, so count the scored shares that could be held against 4 x 20
         ps = [p for p in r10.periods10(c) if r10.FIT10[0] <= p.month <= r10.FIT10[1]]
         counts = [len(r10.scores(c, p, idea, idea.grid[0])) for p in ps]
-        res = {"fit_periods": len(ps), "stocks_median": float(np.median(counts)), "stocks_min": int(min(counts)),
+        chk = {"fit_periods": len(ps), "stocks_median": float(np.median(counts)), "stocks_min": int(min(counts)),
                "periods_below_40": sum(1 for n in counts if n < 40),
                "periods_below_80": sum(1 for n in counts if n < 80)}  # fmt: skip
         out.mkdir(parents=True, exist_ok=True)
-        (out / "data_check.json").write_text(json.dumps(res, indent=1) + "\n")
-        print(res)
+        (out / "data_check.json").write_text(json.dumps(chk, indent=1) + "\n")
+        print(chk)
         return
     res = futbook.run(stage, out, name, idea, ALPHA97, c)
     rows = res.get("grid", [])
