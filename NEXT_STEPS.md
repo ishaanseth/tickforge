@@ -94,6 +94,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 92 (done) | Light open interest (176) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | Round 66's caches, round 81's share turnover | Nothing qualified; under 1% a year before costs |
 | 93 (done) | Following foreign flows (177) | Round 77's Nifty near future, read monthly | 2010-20 / 2021-26 | NSDL monthly FPI flows | Nothing qualified; following net buying backwards (t −1.99) |
 | 94 (done) | News tone, conflict (178-179) | Round 77's Nifty near future, traded at the next close | 2014-20 / 2021-26 | GDELT daily events from 2013 | Nothing qualified; all lost after costs |
+| 95 (done) | US 10-year yield (180) | Round 77's Nifty near future, traded at the next close | 2010-20 / 2021-26 | Yahoo's ^TNX closes | Nothing qualified; both settings lost after costs |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
