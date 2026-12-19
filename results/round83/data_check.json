@@ -1,0 +1,16 @@
+{
+ "W3": {
+  "median_entrants": 1.0,
+  "ok": false,
+  "periods": 124,
+  "share_with_3": 0.3387096774193548
+ },
+ "W6": {
+  "median_entrants": 4.0,
+  "ok": false,
+  "periods": 124,
+  "share_with_3": 0.6290322580645161
+ },
+ "entrants": 287,
+ "passes_plan_check": false
+}
