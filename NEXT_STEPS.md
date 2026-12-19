@@ -80,6 +80,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 78 (done) | Weekly reversal, residual weekly reversal (154-155) | Long-short stock futures rebalanced every 5 or 10 days | 2010-20 / 2021-26 | Round 66's caches | Nothing qualified; losers kept losing (t −3.4 to −4.3) |
 | 79 (done) | FII long share, its change, clients read the other way (156-158) | Round 77's Nifty near future, traded at the next close | 2012-20 / 2021-26 | NSE participant open interest files | Nothing qualified; fading clients backwards (t −3.78) |
 | 80 (done) | Following clients (159), chosen from round 79's fit | Round 79's Nifty book | 2012-20 / 2021-26 | Round 79's files | Fit 11.6% a year (t 2.40); test lost 7.0% a year, fails |
+| 81 (done) | Option to share trading, put to call trading (160-161) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | NSE F&O files from 2010, round 8's share files | Nothing qualified; put to call backwards (t −2.05) |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
