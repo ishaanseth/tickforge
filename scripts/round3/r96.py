@@ -59,8 +59,8 @@ def load_views(title_map: dict[str, list[str]], wiki: Path = WIKI) -> tuple[dict
     for sym, titles in title_map.items():
         a = np.zeros(n)
         for t in titles:
-            for i, v in per_title.get(t, {}).items():
-                a[i] += v
+            for k, n_views in per_title.get(t, {}).items():
+                a[k] += n_views
         out[sym] = a
     return out, n
 
