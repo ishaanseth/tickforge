@@ -1,0 +1,16 @@
+{
+ "client_follow": [
+  {
+   "ann_return_before_costs": 0.10238604197269616,
+   "hold": 1,
+   "lookback": 20,
+   "t_nw": 2.8732206370445716
+  },
+  {
+   "ann_return_before_costs": 0.13707250700267165,
+   "hold": 5,
+   "lookback": 20,
+   "t_nw": 2.809484019821198
+  }
+ ]
+}
