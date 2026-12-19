@@ -60,3 +60,12 @@ only on rule 4.
 
 The fit years scanned about 0.2 TiB of GDELT in the owner's own Google Cloud project, about $1 at on-demand prices,
 each query estimated with a dry run first.
+
+## Amendment before the fit
+
+The first data check counted days from April 2016, so the 180- and 365-day look-backs left the early fit months
+short. GDELT's 2015 news (from February, when this version of GDELT begins) was downloaded and days are now counted
+from January 2015; no returns had been looked at. With it, every fit month has at least 79 scored shares for idea 183
+(one month under 80) and 95 for idea 184, so both N pass the check
+([`results/round97/tone/data_check.json`](../results/round97/tone/data_check.json),
+[`results/round97/quiet/data_check.json`](../results/round97/quiet/data_check.json)).
