@@ -1,0 +1,11 @@
+{
+ "passes_plan_check": true,
+ "skew": {
+  "median_reading": 0.03768091088693572,
+  "share_with_reading": 1.0
+ },
+ "term": {
+  "median_reading": -0.0008330804589612439,
+  "share_with_reading": 0.999587118084228
+ }
+}
