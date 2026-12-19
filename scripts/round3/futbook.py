@@ -55,13 +55,14 @@ def run(stage: str, out: Path, name: str, idea: Idea10, alpha: float, c: Ctx10 |
             share = r.skipped / max(len(fit_ps), 1)
             ok = bool(st["t_nw"] >= 2 and st["years_up"] * 2 > st["years"] and share <= r10.MAX_SKIP_FIT)
             rows.append({**q, **{k: st[k] for k in (*KEEP, "t_nw", "mean_month")}, "beta": b, "skipped": r.skipped,
-                         "qualifies": ok})  # fmt: skip
+                         "qualifies": ok,
+                         "monthly": [[int(a), float(v)] for a, v in zip(r.months, x, strict=True)]})  # fmt: skip
         if stage == "gross":
             save(out / "gross.json", rows)
             return {"grid": rows}
         best = max((w for w in rows if w["qualifies"]), key=lambda w: w["sharpe"], default=None)
         save(out / "fit.json", {"grid": rows})
-        save(out / "frozen.json", {name: best})
+        save(out / "frozen.json", {name: None if best is None else {k: v for k, v in best.items() if k != "monthly"}})
         return {"grid": rows, "frozen": best}
     if stage == "test":
         rule = json.loads((out / "frozen.json").read_text())[name]
