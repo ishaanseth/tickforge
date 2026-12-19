@@ -79,6 +79,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 77 (done) | Put-call ratio, open-interest build-up, rollover (151-153) | Nifty and Bank Nifty near futures, traded at the next close | 2010-20 / 2021-26 | NSE F&O files from 2010 | Nothing qualified; put-call ratio t 1.76 |
 | 78 (done) | Weekly reversal, residual weekly reversal (154-155) | Long-short stock futures rebalanced every 5 or 10 days | 2010-20 / 2021-26 | Round 66's caches | Nothing qualified; losers kept losing (t −3.4 to −4.3) |
 | 79 (done) | FII long share, its change, clients read the other way (156-158) | Round 77's Nifty near future, traded at the next close | 2012-20 / 2021-26 | NSE participant open interest files | Nothing qualified; fading clients backwards (t −3.78) |
+| 80 (done) | Following clients (159), chosen from round 79's fit | Round 79's Nifty book | 2012-20 / 2021-26 | Round 79's files | Fit 11.6% a year (t 2.40); test lost 7.0% a year, fails |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
