@@ -3430,7 +3430,7 @@ Fit years: monthly stock expiries February 2010 to December 2020, beyond the mar
 [`results/round81/report.md`](results/round81/report.md) is written by [`scripts/round3/r81report.py`](scripts/round3/r81report.py) from the JSON files beside it.
 
 - **Option trading carried little about Indian shares.** Buying the stocks with the least option trading against share trading earned 3.7% a year beyond the market on 2010 to 2020 with 20 a side, a t of 1.11.
-- **Heavy put trading was a good sign, not a bad one.** Buying the lowest put-to-call trading lost 8.5% a year with 20 a side (t −2.05). In India most stock option trading is in calls, and heavy put trading may more often be hedging or put selling than informed selling. Nothing qualified, so nothing was tested.
+- **Heavy put trading was a good sign, not a bad one.** Buying the lowest put-to-call trading lost 8.5% a year with 20 a side (t −2.05). About 68% of the notional traded in Indian stock options from 2010 to 2026 was in calls, and heavy put trading may more often be hedging or put selling than informed selling. Nothing qualified, so nothing was tested.
 
 ---
 
