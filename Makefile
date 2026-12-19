@@ -469,7 +469,7 @@ round82:          ## round 82: price delay and steady trading in stock futures, 
 	cd scripts/round3 && $(PY) r82report.py
 
 round83:          ## round 83: sell stock futures new to the F&O segment; the data check failed, so it stops there -> results/round83/
-	cd scripts/round3 && $(PY) r83.py check && $(PY) r83.py fit && $(PY) r83.py gross && $(PY) r83.py test
+	cd scripts/round3 && $(PY) r83.py check
 	cd scripts/round3 && $(PY) r83report.py
 
 notebooks:
