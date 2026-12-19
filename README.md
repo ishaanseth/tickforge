@@ -8,7 +8,7 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 
 ### Status
 
-The strategy search restarted on 18 December 2026 after a short pause for CI minutes. After 125 ideas that did not pass, round 62's book of four weak Indian edges passed its one test on 2021 to 2026 against a bar of p < 0.0004 set by all 126 tries; it is thin against costs, so it now keeps a paper record from January 2027 in [`paper/round62/`](paper/round62/), with no money in. [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for the next rounds, with the data each needs.
+The strategy search restarted on 18 December 2026 after a short pause for CI minutes. Round 62's book of four weak Indian edges passed its one test as run, but not once it trades at the close after each signal (p 0.00055 against a bar of 0.0004), so no rule has passed under the point-in-time rules in [`docs/METHOD.md`](docs/METHOD.md), which every round from 63 follows. Round 62 keeps a paper record from January 2027 in [`paper/round62/`](paper/round62/), with no money in. The rounds are also on a [dashboard](https://ishaanseth.github.io/tickforge/). [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for the next rounds, with the data each needs.
 
 ### What the real data says
 
@@ -82,12 +82,12 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Stocks and max pain: the strongest pattern before costs so far.** Round 59 found shares move away from their own max pain on the day before the monthly expiry, 6.6% a year before costs with t 4.07 on 2016 to 2020, but only 2.8% (t 1.74) after them, so nothing was frozen. The bar is now 0.000407, set by 123 tests.
 - **Fewer shares away from max pain: no better.** Round 60 tried 5 and 10 shares a side instead of 20. Each book made about 6.5% a year before costs, so the smaller ones were only noisier, and none qualified. The bar is now 0.000403, set by 124 tests.
 - **The month's winners on the last day: the same pattern, the same costs.** Round 61 bought the month's winning shares on the day before expiry: 8.0% a year before costs, 4.1% after, not enough to qualify. The bar is now 0.0004, set by 125 tests.
-- **Round 62: the first rule to pass.** Four weak Indian edges held in one book (selling the dearest stock options, two last-day stock-futures rules and an ETF switch), weighted on 2016 to 2020 and tested once on 2021 to 2026, earned 5.9% a year after costs (Sharpe 1.70, p 0.0003 against a bar of 0.0004, 6 of 6 years up). It is thin: at twice the costs it fails (p 0.17), and two of its parts were 0.91 correlated in the test.
+- **Round 62: passed as run, not under the stricter rules.** Four weak Indian edges held in one book (selling the dearest stock options, two last-day stock-futures rules and an ETF switch), weighted on 2016 to 2020 and tested once on 2021 to 2026, earned 5.9% a year after costs (Sharpe 1.70, p 0.0003 against a bar of 0.0004, 6 of 6 years up). It is thin: at twice the costs it fails (p 0.17), two of its parts were 0.91 correlated in the test, and traded at the close after each signal, as the method now requires, its p is 0.00055, above the bar.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (391 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (394 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -2690,7 +2690,8 @@ Weights are each part's inverse volatility on the fit years (July 2016 to Decemb
 
 [`results/round62/report.md`](results/round62/report.md) is written by [`scripts/round3/r62report.py`](scripts/round3/r62report.py) from the JSON files beside it; the cost and timing rows come from [`scripts/round3/r62diag.py`](scripts/round3/r62diag.py).
 
-- **The book passes its one test, the first rule in 62 rounds to do so.** It earned 5.9% a year after costs on 2021 to 2026, with a Sharpe of 1.70 and a one-sided p of 0.0003 against a bar of 0.0004, and rose in all six years. Both halves of the test made money.
+- **Judged again under the stricter rules, it does not pass.** After round 62, [`docs/METHOD.md`](docs/METHOD.md) made every round trade at the close after its signal, since daily closing prices cannot fill a trade at the close they are read from. B and C broke that rule. Traded at the next close, the book earns 5.8% a year with a p of 0.00055, above the bar of 0.000397 ([`results/round62/rejudged.json`](results/round62/rejudged.json)). Part B's idea also came from rounds 57 and 58, and round 58 had already tested max pain on these test years.
+- **As run, the book passed its one test, the first rule in 62 rounds to do so.** It earned 5.9% a year after costs on 2021 to 2026, with a Sharpe of 1.70 and a one-sided p of 0.0003 against a bar of 0.0004, and rose in all six years. Both halves of the test made money.
 - **It is thin against costs.** At 1.5 times the costs it still earns 3.7% a year (p 0.013), but at twice the costs it earns 1.6% (p 0.17). Most of its trading is in stock futures, where a round trip costs about 0.32% a month for the long-short book, so real fills matter more than anything else.
 - **Two of the parts are close to one bet.** B and C were 0.45 correlated on the fit years and 0.91 on the test: a share far above its max pain is usually a share that rose that month. Together they gave about two thirds of the book's return on the test, so the book is less diversified than its four names suggest.
 - **The last-day signal does not need the last close.** B and C rank shares at the close of the day before expiry, the same close they trade at. Ranked a day earlier and traded from the next close, the book still earns 5.8% a year (p 0.0006), so the result does not hang on seeing a price before acting on it.
@@ -2832,7 +2833,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 391 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 394 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).

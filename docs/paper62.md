@@ -45,6 +45,10 @@ The ETF picks match the research's at each of the 13 month ends from November 20
 C's order lists match the research's picks for the November 2026 expiry, except that B's research book later drops a
 share that moved more than 20% on expiry day, which no one can know at the time.
 
+## The next-close book
+
+Under the stricter rules in [`METHOD.md`](METHOD.md), B and C trade at the close after their signal: ranked two trading days before expiry, held from the close one day before. Round 62 does not pass its test that way (p 0.00055 against 0.000397). The ledger shows this next-close book in its own column, and the order lists for it come two trading days before each expiry, so it is the column to judge the record by.
+
 ## Reading the orders
 
 The research trades B and C at the same close it ranks them on. A person following the orders would have to rank

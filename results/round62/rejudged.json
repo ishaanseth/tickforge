@@ -1,0 +1,21 @@
+{
+ "as_run": {
+  "ann_return": 0.05892324405517531,
+  "p_one_sided": 0.000302536557225853,
+  "passes": true,
+  "sharpe": 1.7010718924003512,
+  "years": 6,
+  "years_up": 6
+ },
+ "bar": 0.0003968253968253968,
+ "next_close": {
+  "ann_return": 0.05819532721937107,
+  "p_one_sided": 0.0005535220719420797,
+  "passes": false,
+  "sharpe": 1.6306311869766745,
+  "years": 6,
+  "years_up": 6
+ },
+ "test_years_reused": "Part B's idea came from rounds 57 and 58; round 58 had already tested max pain on index futures on 2021 to 2026, so B's selection was not blind to the test years.",
+ "verdict": "fails under next-close trading"
+}

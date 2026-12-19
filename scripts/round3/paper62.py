@@ -37,6 +37,7 @@ import r12
 import r56
 import r59
 import r61
+import r62diag
 from r3common import ROOT, monthly, save, summarise
 from r7 import urls as fo_urls
 from r9 import file_for
@@ -50,6 +51,8 @@ PAPER_START = 202701  # the first month counted
 WINDOW_FROM = 20261101  # one full period before the first counted month
 ORDERS_FROM = 20261218  # the day the record started; orders are written for this day and each one after
 PARTS = ("dearest_options", "away_from_max_pain", "month_winners", "etf_switching")
+NEXT_CLOSE = {"away_from_max_pain": "away_next_close", "month_winners": "winners_next_close"}  # docs/METHOD.md rule 1
+SERIES = (*PARTS, *NEXT_CLOSE.values())
 LATE_DAYS = 4  # a weekday with no file this many days later is taken as a holiday
 KEEP = ("ann_return", "sharpe", "p_one_sided", "years_up", "years", "months")
 
@@ -251,6 +254,18 @@ def month_done(d: int) -> bool:
     return nxt.month != d // 100 % 100
 
 
+def part_away_next(c: Ctx10, data_dir: Path, scale: float = 1.0) -> Series:
+    """B under docs/METHOD.md rule 1: ranked two trading days before expiry, traded from the next close."""
+    ms = r62diag.lagged_b(c, opts59(c, data_dir, 2))
+    return {int(m): float(v) for m, v in r59.run59(ms, -1, 0, 999999, scale)["series"]} if ms else {}
+
+
+def part_winners_next(c: Ctx10, scale: float = 1.0) -> Series:
+    """C under docs/METHOD.md rule 1, as r62diag.py ran it."""
+    ms = r62diag.lagged_c(c)
+    return {int(m): float(v) for m, v in r61.run61(ms, 20, 0, 999999, scale)["series"]} if ms else {}
+
+
 def all_parts(c: Ctx10, data_dir: Path, scale: float = 1.0) -> dict[str, Series]:
     last = int(c.days[-1]) if len(c.days) else None
     return {
@@ -258,6 +273,8 @@ def all_parts(c: Ctx10, data_dir: Path, scale: float = 1.0) -> dict[str, Series]
         "away_from_max_pain": part_away(c, data_dir, scale),
         "month_winners": part_winners(c, scale),
         "etf_switching": part_etf(etf_data(data_dir), scale, last),
+        "away_next_close": part_away_next(c, data_dir, scale),
+        "winners_next_close": part_winners_next(c, scale),
     }
 
 
@@ -273,14 +290,18 @@ def ledger(parts: dict[str, Series], weights: dict[str, float], first: int = PAP
         if m < first:
             continue
         row: dict[str, Any] = {"month": m}
-        for k in PARTS:
+        for k in parts:
             row[k] = parts[k][m]
         row["book"] = sum(weights[k] * parts[k][m] for k in PARTS)
+        if all(v in parts for v in NEXT_CLOSE.values()):
+            row["book_next_close"] = sum(weights[k] * parts[NEXT_CLOSE.get(k, k)][m] for k in PARTS)
         rows.append(row)
-    growth = 1.0
-    for row in rows:
-        growth *= 1.0 + row["book"]
-        row["growth"] = growth
+    for key, out in (("book", "growth"), ("book_next_close", "growth_next_close")):
+        growth = 1.0
+        for row in rows:
+            if key in row:
+                growth *= 1.0 + row[key]
+                row[out] = growth
     return rows
 
 
@@ -288,9 +309,10 @@ def write_ledger(rows: list[dict[str, Any]], out_dir: Path, as_of: int) -> dict[
     out_dir.mkdir(parents=True, exist_ok=True)
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["month", *PARTS, "book", "growth"])
+    cols = [k for k in (*SERIES, "book", "growth", "book_next_close", "growth_next_close") if rows and k in rows[0]]
+    w.writerow(["month", *(cols or [*PARTS, "book", "growth"])])
     for r in rows:
-        w.writerow([r["month"], *(f"{r[k]:.6f}" for k in (*PARTS, "book", "growth"))])
+        w.writerow([r["month"], *(f"{r[k]:.6f}" for k in cols)])
     (out_dir / "ledger.csv").write_text(buf.getvalue())
     summary: dict[str, Any] = {"as_of": as_of, "months": len(rows), "first_month": PAPER_START}
     if rows:
@@ -299,6 +321,8 @@ def write_ledger(rows: list[dict[str, Any]], out_dir: Path, as_of: int) -> dict[
         s = summarise(mo, x) if len(rows) >= 2 else {}
         summary.update({"total_return": rows[-1]["growth"] - 1.0, "months_up": int((x > 0).sum()),
                         "mean_month": float(x.mean()), **{k: s[k] for k in KEEP if k in s}})  # fmt: skip
+        if "growth_next_close" in rows[-1]:
+            summary["total_return_next_close"] = rows[-1]["growth_next_close"] - 1.0
     save(out_dir / "summary.json", summary)
     return summary
 
@@ -325,15 +349,25 @@ def write_readme(rows: list[dict[str, Any]], summary: dict[str, Any], out_dir: P
             f"So far: {pct(summary['total_return'])} in all, {summary['months_up']} of {summary['months']} months "
             f"up, {pct(summary['mean_month'])} a month on average.",
             "",
-            "| Month | A. Dearest options | B. Away from max pain | C. Month's winners | D. ETF switch | Book |",
-            "|---|---:|---:|---:|---:|---:|",
+            "| Month | A. Dearest options | B. Away from max pain | C. Month's winners | D. ETF switch | Book | "
+            "Book, next close |",
+            "|---|---:|---:|---:|---:|---:|---:|",
         ]
         lines += [
-            f"| {r['month']} | " + " | ".join(pct(r[k]) for k in PARTS) + f" | **{pct(r['book'])}** |" for r in rows
+            f"| {r['month']} | " + " | ".join(pct(r[k]) for k in PARTS) + f" | **{pct(r['book'])}** | "
+            f"{pct(r.get('book_next_close', math.nan))} |"
+            for r in rows
         ]
     else:
         lines.append("No month has finished yet.")
-    lines += ["", "The trades for each day the book trades are in [`orders/`](orders/)."]
+    lines += [
+        "",
+        "The last column trades B and C at the close after their signal, as `docs/METHOD.md` now requires: the book "
+        "as frozen ranks them at the close it trades at, which daily data cannot fill. Under that rule round 62 did "
+        "not pass its test, so the next-close column is the one to judge it by.",
+        "",
+        "The trades for each day the book trades are in [`orders/`](orders/).",
+    ]
     (out_dir / "README.md").write_text("\n".join(lines) + "\n")
 
 
@@ -381,22 +415,19 @@ def orders(c: Ctx10, data_dir: Path, etf: r56.Data56 | None) -> dict[str, Any]:
     out: dict[str, Any] = {}
     e = next_expiry_of(c, i)
     prev = [k for k in c.expiries if k < i]
-    if e is not None and weekdays_between(day, e) == 0 and prev:
-        ms = r61.months61(_with_future_day(c, e), "month")
-        cand = sorted(((v, s) for s, v in (ms[-1].score.items() if ms else [])), key=lambda x: (-x[0], x[1]))
-        if len(cand) >= 80:
-            out["month_winners"] = {"buy": [s for _, s in cand[:20]], "sell": [s for _, s in cand[-20:]],
-                                    "close_at": f"the {e} expiry's close"}  # fmt: skip
-        gaps = []
-        for sym, rows in r59.parse59(fo_text(data_dir, day), e).items():
-            f0 = price(contract(c.fut[i].get(sym), e))
-            g = r59.pain_gap(rows, f0)
-            if math.isfinite(g):
-                gaps.append((g, sym))
-        gaps.sort(key=lambda x: (x[0], x[1]))
-        if len(gaps) >= 80:
-            out["away_from_max_pain"] = {"buy": [s for _, s in gaps[:20]], "sell": [s for _, s in gaps[-20:]],
-                                         "close_at": f"the {e} expiry's close"}  # fmt: skip
+    gap_days = weekdays_between(day, e) if e is not None else -1
+    if e is not None and prev and gap_days in (0, 1):
+        a = prev[-1]
+        when = f"at the next trading day's close, held to the {e} expiry's close"
+        if gap_days == 0:  # the rule as frozen: ranked and traded at this close
+            when = f"at this close, held to the {e} expiry's close"
+        tag = "" if gap_days == 0 else "_next_close"
+        c_list = winners_picks(c, i, a, e)
+        if c_list is not None:
+            out["month_winners" + tag] = {"buy": c_list[0], "sell": c_list[1], "trade": when}
+        b_list = away_picks(c, i, e, data_dir)
+        if b_list is not None:
+            out["away_from_max_pain" + tag] = {"buy": b_list[0], "sell": b_list[1], "trade": when}
     if prev and prev[-1] == i - 1 and e is not None:
         p = Period10(i - 1, i, i, e, e // 100)
         iv = {s: r12.atm_iv(c, s, p) for s in r12.universe(c, p)}
@@ -423,13 +454,30 @@ def orders(c: Ctx10, data_dir: Path, etf: r56.Data56 | None) -> dict[str, Any]:
     return out
 
 
-def _with_future_day(c: Ctx10, e: int) -> Ctx10:
-    """c with a placeholder expiry day after its last day, so round 61 builds the coming month's scores (its
-    returns are left out)."""
-    fut = [*c.fut, {s: f for s, f in c.fut[-1].items()}]
-    days = np.r_[c.days, e]
-    cash = {s: np.r_[x, np.nan] for s, x in c.cash.items()}
-    return Ctx10(days, fut, c.opt, cash, np.zeros(len(days)), expiries=[*[k for k in c.expiries], len(days) - 1])
+def winners_picks(c: Ctx10, i: int, a: int, e: int) -> tuple[list[str], list[str]] | None:
+    """Round 61's 20 buys and 20 sells, ranked on the month's share returns through day i."""
+    cand = []
+    for sym, fut in c.fut[i].items():
+        sc = r61.compounded(c.cash.get(sym), a + 1, i)
+        if math.isfinite(price(contract(fut, e))) and math.isfinite(sc):
+            cand.append((sc, sym))
+    if len(cand) < 80:
+        return None
+    cand.sort(key=lambda x: (-x[0], x[1]))
+    return [s for _, s in cand[:20]], [s for _, s in cand[-20:]]
+
+
+def away_picks(c: Ctx10, i: int, e: int, data_dir: Path) -> tuple[list[str], list[str]] | None:
+    """Round 59's 20 buys (max pain furthest below the future) and 20 sells, from day i's file."""
+    gaps = []
+    for sym, rows in r59.parse59(fo_text(data_dir, int(c.days[i])), e).items():
+        g = r59.pain_gap(rows, price(contract(c.fut[i].get(sym), e)))
+        if math.isfinite(g):
+            gaps.append((g, sym))
+    if len(gaps) < 80:
+        return None
+    gaps.sort(key=lambda x: (x[0], x[1]))
+    return [s for _, s in gaps[:20]], [s for _, s in gaps[-20:]]
 
 
 # ------------------------------------------------------------------ stages

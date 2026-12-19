@@ -1,5 +1,7 @@
 # tickforge: where things stand (17 December 2026)
 
+Update, 19 December 2026: a review found round 62's parts B and C traded at the close their signal was read from. Under the stricter rules in [`METHOD.md`](METHOD.md), which trade at the next close, the book earns 5.8% a year with a p of 0.00055, above the bar of 0.000397, so it does not pass. Rounds from 63 follow those rules.
+
 Update, 18 December 2026 (later): round 62 passed. A book of four weak Indian edges (selling the dearest stock options, two last-day stock-futures rules and an ETF switch), weighted on 2016 to 2020 and tested once on 2021 to November 2026, earned 5.9% a year after costs with a Sharpe of 1.70 and a one-sided p of 0.0003, below the bar of 0.0004 set by 126 tries, and rose in all six years. It fails at twice the costs (p 0.17) and two of its parts were 0.91 correlated in the test; the README's round 62 section has the details.
 
 Update, 18 December 2026: the search restarted from round 31. The repo is now public, so GitHub Actions runs for free again. The text below was written at the pause after round 30 (17 December) and its tables stop there; round 31 is in the README.

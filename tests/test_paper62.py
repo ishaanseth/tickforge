@@ -84,3 +84,13 @@ def test_truncate_keeps_only_what_was_known() -> None:
 def test_the_record_starts_after_the_test() -> None:
     assert paper62.PAPER_START > 202611
     assert paper62.WINDOW_FROM < paper62.PAPER_START * 100
+
+
+def test_ledger_adds_the_next_close_book_when_its_parts_are_there() -> None:
+    parts = {k: {202701: 0.01} for k in paper62.SERIES}
+    parts["away_next_close"] = {202701: -0.01}
+    w = dict.fromkeys(paper62.PARTS, 0.25)
+    row = paper62.ledger(parts, w)[0]
+    assert row["book"] == pytest.approx(0.01)
+    assert row["book_next_close"] == pytest.approx(0.005)
+    assert row["growth_next_close"] == pytest.approx(1.005)
