@@ -82,6 +82,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 80 (done) | Following clients (159), chosen from round 79's fit | Round 79's Nifty book | 2012-20 / 2021-26 | Round 79's files | Fit 11.6% a year (t 2.40); test lost 7.0% a year, fails |
 | 81 (done) | Option to share trading, put to call trading (160-161) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | NSE F&O files from 2010, round 8's share files | Nothing qualified; put to call backwards (t −2.05) |
 | 82 (done) | Price delay, steady trading (162-163) | Round 10's long-short stock futures, fitted on 2011-20 | 2011-20 / 2021-26 | Round 66's caches, round 81's share turnover | Nothing qualified; best t 0.98 |
+| 83 (done, data check failed) | New to the F&O segment (164) | Short new stock futures against the market | 2010-20 / 2021-26 | Round 66's caches | Only 63% of periods had 3 entrants; nothing fitted |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
