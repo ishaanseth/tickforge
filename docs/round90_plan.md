@@ -6,9 +6,8 @@ closes and round 77's futures.
 ## Where the idea comes from (METHOD rule 3)
 
 An index future should trade above the index by about the interest cost to expiry, less dividends. When it trades
-richer than usual, buyers are paying up to be long with leverage; when cheaper, sellers are pressing. Research on
-futures basis and sentiment (for example Bessembinder and Chan 1992; and Indian market commentary on the "Nifty
-premium") reads a rich premium as crowded longs that tend to unwind. No round has timed an index on its own futures
+richer than usual, buyers are paying up to be long with leverage; when cheaper, sellers are pressing. Indian market
+commentary on the "Nifty premium" reads a rich premium as crowded longs that tend to unwind. No round has timed an index on its own futures
 premium (round 67's carry ranked stock futures). It was not chosen from a result of this project, so it is a new idea
 (174), with a real fit.
 
