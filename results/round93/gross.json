@@ -1,0 +1,14 @@
+{
+ "flows": [
+  {
+   "ann_return_before_costs": -0.07827698143001505,
+   "high": "above_zero",
+   "t_nw": -1.7198770192655914
+  },
+  {
+   "ann_return_before_costs": 0.03621042261405402,
+   "high": "above_median",
+   "t_nw": 0.7396532602259098
+  }
+ ]
+}
