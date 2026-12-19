@@ -29,11 +29,13 @@ def series(c: Ctx10, ps: list[Period10], moves: r10.Moves, idea: Idea10, q: dict
     return r, x, b
 
 
-def run(stage: str, out: Path, name: str, idea: Idea10, alpha: float, c: Ctx10 | None = None) -> dict[str, Any]:
+def run(stage: str, out: Path, name: str, idea: Idea10, alpha: float, c: Ctx10 | None = None,
+        fit: tuple[int, int] = FIT10, ps: list[Period10] | None = None,
+        moves: r10.Moves | None = None) -> dict[str, Any]:  # fmt: skip
     out.mkdir(parents=True, exist_ok=True)
     c = c or r10.load10()
-    ps = r10.periods10(c)
-    fit_ps = [p for p in ps if FIT10[0] <= p.month <= FIT10[1]]
+    ps = ps if ps is not None else r10.periods10(c)
+    fit_ps = [p for p in ps if fit[0] <= p.month <= fit[1]]
     if stage == "check":
         q0 = idea.grid[0]
         counts = [len(r10.scores(c, p, idea, q0)) for p in fit_ps]
@@ -42,7 +44,7 @@ def run(stage: str, out: Path, name: str, idea: Idea10, alpha: float, c: Ctx10 |
                                "periods_below_4n": sum(1 for n in counts if n < 4 * int(q0["n"]))}  # fmt: skip
         save(out / "data_check.json", res)
         return res
-    moves = r10.stock_moves(c, ps)
+    moves = moves if moves is not None else r10.stock_moves(c, ps)
     cache: dict[Any, Any] = {}
     if stage in ("fit", "gross"):
         scale = 0.0 if stage == "gross" else 1.0
