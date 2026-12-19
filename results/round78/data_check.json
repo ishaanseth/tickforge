@@ -1,0 +1,15 @@
+{
+ "passes_plan_check": true,
+ "residual": {
+  "fit_days": 2422,
+  "median_scored": 158.0,
+  "ok": true,
+  "share_with_40": 0.9917423616845582
+ },
+ "reversal": {
+  "fit_days": 2673,
+  "median_scored": 173.0,
+  "ok": true,
+  "share_with_40": 0.9925177702955481
+ }
+}
