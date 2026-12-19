@@ -6,4 +6,6 @@ Data through 20261218. Months finished: 0.
 
 No month has finished yet.
 
+The last column trades B and C at the close after their signal, as `docs/METHOD.md` now requires: the book as frozen ranks them at the close it trades at, which daily data cannot fill. Under that rule round 62 did not pass its test, so the next-close column is the one to judge it by.
+
 The trades for each day the book trades are in [`orders/`](orders/).
