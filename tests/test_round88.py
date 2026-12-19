@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "round3"))
@@ -21,6 +22,7 @@ def test_ranks_are_scaled_and_missing_scores_are_zero() -> None:
 
 
 def test_predictions_use_only_earlier_periods() -> None:
+    pytest.importorskip("sklearn")  # in the "research" extra, which CI leaves out
     n = r88.TRAIN + 2
     days = np.arange(20300101, 20300101 + n)
     syms = [f"S{k}" for k in range(12)]
