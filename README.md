@@ -171,11 +171,11 @@ make round60      # round 60: round 59's book away from max pain with 5, 10 or 2
 make round61      # round 61: the month's winning stock futures bought on the day before the monthly expiry (nothing qualified, so no test) -> results/round61/
 make round62      # round 62: four weak edges in one book, weighted on 2016-20 and tested once on 2021-26 (passes) -> results/round62/
 make paper        # the paper record for round 62's book: the latest NSE and ETF files -> paper/round62/
+make round63      # round 63: stocks ranked by the month's change in call and put implied volatility (nothing qualified, so no test) -> results/round63/
 make real-figures # the core models on real AAPL -> results/real/aapl.json, docs/figures/aapl_*.png
 make figures      # the simulated test bed -> results/synthetic.json, docs/figures/synthetic_*.png
 make bench        # results/benchmarks.{json,md}
 make notebooks    # execute notebooks/*.ipynb in place
-make round63      # round 63: stocks ranked by the month's change in call and put implied volatility (nothing qualified, so no test) -> results/round63/
 ```
 
 `python scripts/report_tables.py --readme README.md` refreshes every results table in this file from the JSON.
