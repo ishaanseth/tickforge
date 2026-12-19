@@ -3241,7 +3241,7 @@ The bar is p below 0.05 / 150 = 0.000333 by both Newey-West and a block bootstra
 [`results/round76/report.md`](results/round76/report.md) is written by [`scripts/round3/r76report.py`](scripts/round3/r76report.py) from the JSON files beside it.
 
 - **The strongest fit yet, and it turned round on the test.** With 20 a side the rule earned 24.0% a year beyond the market on 2010 to 2020 (t 3.69, 10 of 11 years up). On 2021 to November 2026 it lost 6.2% a year, down in 4 of 6 years, almost all of it in 2021 to 2023 (−12.7% a year), when low-priced Indian shares rallied hardest.
-- **The same thing has now happened four times.** Low volatility (rounds 15 and 65), low downside beta (round 72's backwards result) and dear shares (here) all looked strong before 2021 and lost after it. Something changed in 2021: the retail and options boom lifted exactly the cheap, volatile shares these rules sell. A rule that bets on that pattern cannot be judged on the years it reversed in, and the paper record is where the next evidence will come from.
+- **The same thing has now happened four times.** Low beta (round 16), low idiosyncratic volatility (round 65), low downside beta (round 72's backwards result) and dear shares (here) all looked strong before 2021 and lost after it. Something changed in 2021: the retail and options boom lifted exactly the cheap, volatile shares these rules sell. A rule that bets on that pattern cannot be judged on the years it reversed in, and the paper record is where the next evidence will come from.
 
 ---
 
