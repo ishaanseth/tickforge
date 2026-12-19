@@ -89,6 +89,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 87 (done) | Signed rollover, signed build-up (170-171) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | Round 66's caches | Nothing qualified; build-up t 1.56 |
 | 88 (done) | Learned combination of 28 scores (172) | Ridge or boosted trees refitted monthly on 36 past months | 2014-20 / 2021-26 | Caches of rounds 66, 81, 82 | Nothing qualified; trees 15.6% a year but t 1.34 |
 | 89 (done) | Last fortnight's winners (173), chosen from round 78's fit | Round 10's long-short stock futures | 2010-20 / 2021-26 | Round 66's caches | Nothing qualified even as a formality; t 0.47 |
+| 90 (done) | Fading a rich futures premium (174) | Round 77's Nifty and Bank Nifty near futures | 2011-20 / 2021-26 | Round 5's index files, round 77's cache | Nothing qualified; t 0.94 |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
