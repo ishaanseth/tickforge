@@ -3658,7 +3658,7 @@ Fit years: monthly stock expiries February 2014 to December 2020, beyond the mar
 
 [`results/round88/report.md`](results/round88/report.md) is written by [`scripts/round3/r88report.py`](scripts/round3/r88report.py) from the JSON files beside it.
 
-- **Large returns, too uneven to trust.** The trees with 10 a side earned 15.6% a year beyond the market on 2014 to 2020, more than any single score's fit in round 81 to 87. But the book was up in only 3 of 7 years, and 2019 alone added about 74%, so the t was 1.34. Ridge regression did less well.
+- **Large returns, too uneven to trust.** The trees with 10 a side earned 15.6% a year beyond the market on 2014 to 2020, more than any single score's fit in rounds 81 to 87. But the book was up in only 3 of 7 years, and 2019 alone added about 74%, so the t was 1.34. Ridge regression did less well.
 - **Nothing qualified, so nothing was tested.** A model that learns from many weak scores still has to show steady gains on years it has not seen, and on the fit years it did not.
 
 ---
