@@ -75,3 +75,17 @@ a stock future's lot size for the same expiry changes overnight, which is how NS
 8's panel. The market is the near Nifty future's daily move, from the same files. Replayed on January to November 2026
 ([`results/round66/paper_replay.json`](../results/round66/paper_replay.json)), the paper code's monthly returns are
 within 1.0% of the research's in every month, averaging 0.67% a month against 0.73%.
+
+## Round 9's Nifty weekly straddle
+
+Round 9 ran round 7's frozen hedged straddle, with no fit and no changes, on Nifty's weekly options: sell the
+at-the-money straddle at the close after each weekly expiry, hedge its direction at every close with Nifty futures,
+and hold it to the next expiry. On February 2019 to December 2026 it earned 3.4% a year of notional after costs, up in
+all 8 years, with p 0.0033, short of the bar its tests set. Those years have been seen, so under
+[`METHOD.md`](METHOD.md) rule 3 only new years can show whether it holds.
+
+[`scripts/round3/paper9.py`](../scripts/round3/paper9.py) keeps its forward record from the first weekly expiry of
+2027, with no money in, using round 9's own code on the F&O files `paper62.py` downloads and Yahoo's daily index
+closes. Run on round 9's own files, it reproduces round 9's research run on all 103 weekly periods of 2025 and 2026
+exactly ([`results/round9/paper_replay.json`](../results/round9/paper_replay.json)). The record is in
+[`paper/round9/`](../paper/round9/) and updates with the others each weekday evening.

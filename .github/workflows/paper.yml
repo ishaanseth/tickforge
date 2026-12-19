@@ -1,8 +1,8 @@
-name: Paper record (rounds 62 and 66)
+name: Paper record (rounds 9, 62 and 66)
 
 # Each weekday evening, after NSE publishes the day's files, download them and Yahoo's ETF prices, rebuild round 62's
-# four parts and round 66's 52-week-high rule with the research code, and commit the ledgers and any orders under
-# paper/round62/ and paper/round66/. No money is traded.
+# four parts, round 66's 52-week-high rule and round 9's Nifty weekly hedged straddle with the research code, and
+# commit the ledgers and any orders under paper/round62/, paper/round66/ and paper/round9/. No money is traded.
 
 on:
   schedule:
@@ -34,11 +34,12 @@ jobs:
         run: |
           python scripts/round3/paper62.py daily
           python scripts/round3/paper66.py daily
+          python scripts/round3/paper9.py daily
       - name: Commit the record if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898828+github-actions[bot]@users.noreply.github.com"
-          git add paper/round62 paper/round66
+          git add paper/round62 paper/round66 paper/round9
           if git diff --cached --quiet; then
             echo "nothing new"
           else

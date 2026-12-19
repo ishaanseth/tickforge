@@ -1,0 +1,10 @@
+{
+ "expiries": [
+  20250101,
+  20261216
+ ],
+ "max_abs_diff": 0.0,
+ "mean_research": 0.0005368255621130024,
+ "missing_live": 0,
+ "weeks": 103
+}

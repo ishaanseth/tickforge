@@ -384,8 +384,8 @@ round62:          ## round 62: four weak edges in one book, fit on 2016-20 and t
 	cd scripts/round3 && $(PY) r62.py fit && $(PY) r62.py test
 	cd scripts/round3 && $(PY) r62diag.py && $(PY) r62report.py
 
-paper:            ## the paper record for round 62's book: download the latest NSE and ETF files and update paper/round62/
-	cd scripts/round3 && $(PY) paper62.py daily && $(PY) paper66.py daily
+paper:            ## the paper records for rounds 62, 66 and 9: download the latest NSE, ETF and index files and update paper/
+	cd scripts/round3 && $(PY) paper62.py daily && $(PY) paper66.py daily && $(PY) paper9.py daily
 
 round63:          ## round 63: stocks ranked by the month's change in call and put implied volatility (nothing qualified, so no test) -> results/round63/
 	cd scripts/round3 && $(PY) r63.py check && $(PY) r63.py fit && $(PY) r63.py gross
