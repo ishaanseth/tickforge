@@ -3469,7 +3469,7 @@ Fit years: monthly stock expiries February 2011 to December 2020, beyond the mar
 
 [`results/round82/report.md`](results/round82/report.md) is written by [`scripts/round3/r82report.py`](scripts/round3/r82report.py) from the JSON files beside it.
 
-- **Neither measure sorted Indian stock futures.** The best setting, steady trading with 10 a side, earned 4.8% a year beyond the market on 2011 to 2020 with a t of 0.98; price delay earned at most 3.1% (t 0.59). F&O shares are among India's most traded, so few of them react slowly to the market. Nothing qualified, so nothing was tested.
+- **Neither measure sorted Indian stock futures.** The best setting, steady trading with 10 a side, earned 4.8% a year beyond the market on 2011 to 2020 with a t of 0.98; price delay earned at most 3.1% (t 0.59). F&O shares are among India's most traded, which likely leaves few of them slow to react to the market. Nothing qualified, so nothing was tested.
 
 ---
 
