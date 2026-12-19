@@ -1,0 +1,88 @@
+{
+ "2010": {
+  "days": 250,
+  "expiries": 12,
+  "stock_futures_median": 200.0
+ },
+ "2011": {
+  "days": 242,
+  "expiries": 11,
+  "stock_futures_median": 224.0
+ },
+ "2012": {
+  "days": 242,
+  "expiries": 12,
+  "stock_futures_median": 209.0
+ },
+ "2013": {
+  "days": 246,
+  "expiries": 12,
+  "stock_futures_median": 142.0
+ },
+ "2014": {
+  "days": 240,
+  "expiries": 11,
+  "stock_futures_median": 136.0
+ },
+ "2015": {
+  "days": 244,
+  "expiries": 12,
+  "stock_futures_median": 158.0
+ },
+ "2016": {
+  "days": 244,
+  "expiries": 12,
+  "stock_futures_median": 173.0
+ },
+ "2017": {
+  "days": 248,
+  "expiries": 12,
+  "stock_futures_median": 211.0
+ },
+ "2018": {
+  "days": 245,
+  "expiries": 12,
+  "stock_futures_median": 206.0
+ },
+ "2019": {
+  "days": 241,
+  "expiries": 12,
+  "stock_futures_median": 162.0
+ },
+ "2020": {
+  "days": 250,
+  "expiries": 12,
+  "stock_futures_median": 140.5
+ },
+ "2021": {
+  "days": 247,
+  "expiries": 12,
+  "stock_futures_median": 160.0
+ },
+ "2022": {
+  "days": 248,
+  "expiries": 12,
+  "stock_futures_median": 196.0
+ },
+ "2023": {
+  "days": 245,
+  "expiries": 12,
+  "stock_futures_median": 186.0
+ },
+ "2024": {
+  "days": 246,
+  "expiries": 12,
+  "stock_futures_median": 182.0
+ },
+ "2025": {
+  "days": 249,
+  "expiries": 12,
+  "stock_futures_median": 216.0
+ },
+ "2026": {
+  "days": 235,
+  "expiries": 11,
+  "stock_futures_median": 210.0
+ },
+ "passes": true
+}
