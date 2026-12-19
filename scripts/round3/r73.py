@@ -23,7 +23,7 @@ N_TESTS73 = 145
 ALPHA73 = 0.05 / N_TESTS73
 DAYS = 252
 MIN_SHARE = 0.8
-_DAILY: dict[tuple[int, str], np.ndarray] = {}
+_DAILY: dict[tuple[int, str], tuple[Ctx10, np.ndarray]] = {}  # keeps the context alive, so its id is not reused
 
 
 def _row(fut: np.ndarray | None, expiry: float) -> np.ndarray | None:
@@ -38,7 +38,7 @@ def spread_returns(c: Ctx10, sym: str) -> np.ndarray:
     where either is missing or moved beyond 20%."""
     key = (id(c), sym)
     if key in _DAILY:
-        return _DAILY[key]
+        return _DAILY[key][1]
     out = np.full(len(c.days), np.nan)
     for i in range(1, len(c.days)):
         prev = c.fut[i - 1].get(sym)
@@ -53,7 +53,7 @@ def spread_returns(c: Ctx10, sym: str) -> np.ndarray:
             r = b / a - 1.0 if math.isfinite(a) and math.isfinite(b) else math.nan
             rs.append(r if math.isfinite(r) and abs(r) <= MAX_FUT_MOVE else math.nan)
         out[i] = rs[0] - rs[1]
-    _DAILY[key] = out
+    _DAILY[key] = (c, out)
     return out
 
 

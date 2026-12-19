@@ -24,7 +24,7 @@ ALPHA69 = 0.05 / N_TESTS69
 FIT69 = (201302, 202012)
 MIN_SHARE = 0.8
 YEARS, MIN_YEARS = 5, 3
-_MONTHS: dict[int, dict[int, np.ndarray]] = {}
+_MONTHS: dict[int, tuple[np.ndarray, dict[int, np.ndarray]]] = {}  # keeps the array alive, so its id is not reused
 
 
 def month_index(days: np.ndarray) -> dict[int, np.ndarray]:
@@ -32,8 +32,8 @@ def month_index(days: np.ndarray) -> dict[int, np.ndarray]:
     key = id(days)
     if key not in _MONTHS:
         ym = days // 100
-        _MONTHS[key] = {int(m): np.flatnonzero(ym == m) for m in np.unique(ym)}
-    return _MONTHS[key]
+        _MONTHS[key] = (days, {int(m): np.flatnonzero(ym == m) for m in np.unique(ym)})
+    return _MONTHS[key][1]
 
 
 def seasonal(h: Here, sym: str, q: dict[str, Any]) -> float:

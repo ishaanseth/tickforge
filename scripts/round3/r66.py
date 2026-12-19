@@ -26,7 +26,7 @@ ALPHA66 = 0.05 / N_TESTS66
 FIT66 = (201002, 202012)
 HIGH_DAYS = 252
 MIN_SHARE = 0.8
-_LEVEL: dict[tuple[int, str], np.ndarray] = {}
+_LEVEL: dict[tuple[int, str], tuple[Ctx10, np.ndarray]] = {}  # keeps the context alive, so its id is not reused
 
 
 def near_high(h: Here, sym: str, q: dict[str, Any]) -> float:
@@ -39,8 +39,8 @@ def near_high(h: Here, sym: str, q: dict[str, Any]) -> float:
         return math.nan
     key = (id(h.c), sym)
     if key not in _LEVEL:
-        _LEVEL[key] = np.cumprod(1.0 + np.nan_to_num(cash))
-    lv = _LEVEL[key][h.t + 1 - HIGH_DAYS : h.t + 1]
+        _LEVEL[key] = (h.c, np.cumprod(1.0 + np.nan_to_num(cash)))
+    lv = _LEVEL[key][1][h.t + 1 - HIGH_DAYS : h.t + 1]
     return float(lv[-1] / lv.max())
 
 
