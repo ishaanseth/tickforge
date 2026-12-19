@@ -279,7 +279,8 @@ def daily_net(leg: Leg, pos: np.ndarray, scale: float = 1.0) -> np.ndarray:
         else:
             d = b - a
             cost[j] = d * buy if d > 0 else -d * sell
-    return gross - cost
+    out: np.ndarray = gross - cost
+    return out
 
 
 def monthly(leg: Leg, x: np.ndarray, lo: int, hi: int) -> dict[int, float]:
