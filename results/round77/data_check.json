@@ -1,0 +1,17 @@
+{
+ "BANKNIFTY": {
+  "fit_days": 2673,
+  "monthly_expiries": 129,
+  "ok": true,
+  "share": 0.9992517770295548,
+  "with_readings": 2671
+ },
+ "NIFTY": {
+  "fit_days": 2673,
+  "monthly_expiries": 129,
+  "ok": true,
+  "share": 0.9992517770295548,
+  "with_readings": 2671
+ },
+ "passes_plan_check": true
+}
