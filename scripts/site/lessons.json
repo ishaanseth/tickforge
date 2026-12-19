@@ -1,0 +1,146 @@
+{
+ "about": "Recurring lessons across the rounds, each with the rounds that showed it. Written from the README's own findings; the dashboard links each round to its full write-up. Rounds not listed here still show their own lesson or key finding.",
+ "lessons": [
+  {
+   "id": "short-fit",
+   "title": "A short fit proves little",
+   "rule": "A Newey-West t just above 2 on 54 fit months is weak evidence. Prefer ideas that can be fitted on ten years or more before the one-off test.",
+   "detail": "Several rules qualified on the July 2016 to December 2020 expiries and then lost or earned nothing on 2021 to 2026. Round 66 fitted on 131 expiries from 2010 instead, and its frozen rule was the first since round 62 to make money on the test years.",
+   "rounds": [
+    {"key": "10", "note": "The call-put volatility spread qualified on one fit window of four and a half years and lost on the test."},
+    {"key": "29", "note": "A clean fit that hung on the extreme names; 20 a side was flat on the same years."},
+    {"key": "48", "note": "Pairs trading was up in all 5 fit years and still failed its test."},
+    {"key": "50", "note": "Four signals combined fitted at t 3.2 and earned nothing on the test years."},
+    {"key": "64", "note": "Qualified on 54 fit months, lost on the test."},
+    {"key": "65", "note": "Qualified on 54 fit months, lost on the test; the round that wrote this lesson down."},
+    {"key": "66", "note": "The longer fit: the 52-week high made money on the test years, though not enough to pass."}
+   ]
+  },
+  {
+   "id": "costs",
+   "title": "Costs decide most verdicts",
+   "rule": "Judge every rule after realistic costs, and check it again at 1.5 and 2 times those costs. A rule that trades often needs a large edge before costs.",
+   "detail": "Many signals were real before costs and gone after them: daily round trips in Nifty futures cost about 20% a year, a sector switch about 32 bps, a monthly long-short book of stock futures a few percent a year. From round 63 a pass also needs a positive mean with p below 0.05 at 1.5 times the costs.",
+   "rounds": [
+    {"key": "3", "note": "Short-term reversal lost at every setting because turnover cost more than the reversal paid."},
+    {"key": "5", "note": "Trading every day costs about 20% a year in charges, mostly STT."},
+    {"key": "6", "note": "Weekly sector switching lost to costs."},
+    {"key": "12", "note": "Option premium on stocks was there before costs, and costs took most of it."},
+    {"key": "13", "note": "Hedging less saved costs but the option legs' own costs remained."},
+    {"key": "17", "note": "Most of the loss was costs from replacing nearly every holding each month."},
+    {"key": "36", "note": "Entries into the F&O ban earned before costs; costs took all of it."},
+    {"key": "49", "note": "About 5% a year before costs, about 1% after."},
+    {"key": "58", "note": "Index futures away from max pain held before costs; weekly costs ate it."},
+    {"key": "61", "note": "The month's winners kept winning on the last day before costs; after costs the t fell to 1.5."},
+    {"key": "62", "note": "Thin against costs: at twice the costs the book's p rose to 0.17."}
+   ]
+  },
+  {
+   "id": "fills",
+   "title": "A close you read is not a close you can trade",
+   "rule": "A signal may use only what was published by the close of day t, and trades at the close of day t + 1 or later (docs/METHOD.md rule 1). Closing prices are not fills.",
+   "detail": "Daily data give one price a day. Ranking on a close and trading at that same close cannot be done in practice, and stale or modelled prices can fake an edge.",
+   "rounds": [
+    {"key": "5", "note": "Yahoo's Nifty opens before late 2010 were mostly stale, so open-based ideas were held back."},
+    {"key": "7", "note": "Closing prices are not fills; a 1% slippage and doubled costs were the only guard."},
+    {"key": "10", "note": "Thin stock futures may cost more than the assumed 0.05% slippage."},
+    {"key": "32", "note": "Settlement prices of untraded options come from NSE's model, so they were not used."},
+    {"key": "44", "note": "Measuring the futures' gap where the book actually trades made the result worse."},
+    {"key": "62", "note": "Parts B and C ranked shares on the close they traded at; traded a day later the book fails."}
+   ]
+  },
+  {
+   "id": "beta",
+   "title": "Market exposure hides in long-short books",
+   "rule": "Measure a book's beta on the fit and the test years. Equal rupees long and short are not market neutral, and \"beyond the market\" adds back whatever the book leans against.",
+   "detail": "Books that sell high-beta stocks lean against the market, so a rising market flatters their beyond-the-market return on the fit years and the lean can change size on the test years.",
+   "rounds": [
+    {"key": "15", "note": "Betting against beta with equal rupees left the book short the market."},
+    {"key": "16", "note": "Scaling each side to a beta of one overshot: the book ended net long at a beta of 0.4 to 0.7."},
+    {"key": "20", "note": "Much of the fit came from adding back a beta of -0.40; on the test the lean was smaller."},
+    {"key": "31", "note": "Shares near their 52-week high: the book's beta was -0.86."},
+    {"key": "50", "note": "The combined book's beta was -0.76, and much of its fit came from that lean."},
+    {"key": "65", "note": "A beta of -0.78: in the test the erratic stocks it sold rose more than the hedge allowed for."}
+   ]
+  },
+  {
+   "id": "parts",
+   "title": "Parts that are really one bet",
+   "rule": "Check how a combined book's parts move together on the fit and the test years. Diversification on paper can be one bet twice.",
+   "detail": "Round 62's book held four weak edges. Two of them, away from max pain and the month's winners, were 0.45 correlated on the fit years and 0.91 on the test: a share far above its max pain is usually a share that rose that month.",
+   "rounds": [
+    {"key": "62", "note": "Parts B and C were close to one bet on the test years."},
+    {"key": "53", "note": "Rotating among the futures signals by recent results did not help."},
+    {"key": "55", "note": "Weights learned from past months did no better than equal ones."}
+   ]
+  },
+  {
+   "id": "seen",
+   "title": "Years you have seen are no longer a test",
+   "rule": "Once years have been looked at, a rule shaped by them cannot pass on them (docs/METHOD.md rule 3). Turning a losing rule around after its fit is a new idea fitted to seen years.",
+   "detail": "Losing on the fit years is not a reverse signal, and a near miss is not a result. Each look at the test years has to be counted, and an idea built on an earlier test goes to the paper record instead.",
+   "rounds": [
+    {"key": "8", "note": "After a bug fix the corrected rerun used test years already seen once."},
+    {"key": "11", "note": "The reversed build-up rule's fit result was known from round 10."},
+    {"key": "14", "note": "Following foreign investors lost; turning it around would be fitted to seen years."},
+    {"key": "15", "note": "A t of 1.93 is what one of 77 tries can produce by chance."},
+    {"key": "17", "note": "Losing on the fit years is not a reverse signal."},
+    {"key": "19", "note": "The short side looked good only after the fit, so it is not a result."},
+    {"key": "62", "note": "Part B's idea came after round 58 had already tested max pain on 2021 to 2026."}
+   ]
+  },
+  {
+   "id": "data",
+   "title": "Check the data before believing the result",
+   "rule": "Run a data check before every fit, and treat a surprising pass as a bug until shown otherwise.",
+   "detail": "The first pass of the project was a carry bug, and several ideas failed before any fit because the data could not carry them.",
+   "rounds": [
+    {"key": "8", "note": "The first run's pass came from charging the hedge with carry the shares never paid."},
+    {"key": "9", "note": "A moved expiry date in round 7 came to light."},
+    {"key": "32", "note": "Second-month stock options barely traded before 2021."},
+    {"key": "40", "note": "The data check failed: splits and bonus issues of listed companies, not delistings."},
+    {"key": "52", "note": "A planning slip left the first fit year without enough history."},
+    {"key": "54", "note": "Too few expected dividend payers in a quarter of the months."},
+    {"key": "68", "note": "NSE's open interest cannot tell who bought, which the paper's idea needed."}
+   ]
+  },
+  {
+   "id": "few",
+   "title": "A total that rests on a few days",
+   "rule": "Look at the median day and the years up, not only the total. A result carried by one day or two years is a reason to collect more data, not to trade.",
+   "detail": "",
+   "rounds": [
+    {"key": "1", "note": "Five days, four stocks, one venue."},
+    {"key": "2", "note": "Both positive totals rested on one day each; the median day lost money."},
+    {"key": "29", "note": "The fit hung on a few names at the extremes."},
+    {"key": "47", "note": "Residual momentum made about 40% in 2018 and 2019 and lost in the other years."}
+   ]
+  },
+  {
+   "id": "fade",
+   "title": "Published edges fade",
+   "rule": "Report a rule's results after its paper's sample separately. Expect them to be weaker.",
+   "detail": "",
+   "rounds": [
+    {"key": "3", "note": "Results after each paper's sample were worse."},
+    {"key": "4", "note": "Time-series and factor momentum earned little after their papers appeared."},
+    {"key": "4b", "note": "State-gated momentum's round 4 result came mostly from years before 2015."},
+    {"key": "20", "note": "What held up in 2021 to 2023 did not last from 2024."},
+    {"key": "22", "note": "Twenty years of small gains, then ten of small losses: what no edge looks like."}
+   ]
+  },
+  {
+   "id": "proxy",
+   "title": "The thing tested is not always the thing traded",
+   "rule": "Say what the returns are per unit of (notional, margin, an index, a factor portfolio) and what a real holding would add or lose.",
+   "detail": "",
+   "rounds": [
+    {"key": "3", "note": "French's industry portfolios are not trades."},
+    {"key": "3b", "note": "Countries are not industries."},
+    {"key": "4b", "note": "The fund pair is not French's factor."},
+    {"key": "6", "note": "Sector indices, not baskets."},
+    {"key": "7", "note": "Returns per rupee of notional, not of margin."}
+   ]
+  }
+ ]
+}

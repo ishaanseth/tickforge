@@ -30,3 +30,18 @@ def test_the_site_lists_every_round_from_the_readme(tmp_path: Path) -> None:
     assert "every strategy round" in page
     data = json.loads((tmp_path / "rounds.json").read_text())
     assert len(data["rounds"]) == len(rounds)
+
+
+def test_the_site_carries_test_series_fit_grids_and_nested_tests(tmp_path: Path) -> None:
+    rounds = {r.key: r for r in build_site.build(tmp_path)}
+    r62, r66 = rounds["62"], rounds["66"]
+    assert r62.status == "pitfail"
+    assert r62.primary is not None
+    assert r62.tests[r62.primary]["series"]
+    assert any(t.get("rejudged") for t in r62.tests)
+    assert r66.tests
+    assert r66.tests[0]["name"] == "near high"  # results/round66/near_high/test.json
+    assert all(r.fit is not None for r in rounds.values() if r.key in {"15", "65", "72"})
+    page = (tmp_path / "index.html").read_text()
+    assert '<script id="data" type="application/json">' in page
+    assert "</script" not in page.split('<script id="data" type="application/json">', 1)[1].split("</script>", 1)[0]
