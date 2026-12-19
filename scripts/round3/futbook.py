@@ -100,7 +100,15 @@ def _num(x: float) -> str:
     return f"{x:.2f}".replace("-", "−")
 
 
-def report(n: int, out: Path, label: str, cols: dict[str, str], n_tests: int, readme: Path) -> str:
+def report(
+    n: int,
+    out: Path,
+    label: str,
+    cols: dict[str, str],
+    n_tests: int,
+    readme: Path | None,
+    fit_years: str = "July 2016 to December 2020",
+) -> str:
     """The fit grid (with fit years before costs) and the test if one ran, as Markdown; written to out/report.md and
     between the round's markers in the README."""
     import re
@@ -115,7 +123,7 @@ def report(n: int, out: Path, label: str, cols: dict[str, str], n_tests: int, re
                     f"{_pct(g['ann_return'])} | {_num(r['t_nw'])} | {r['years_up']} of {r['years']} | "
                     f"{'yes' if r['qualifies'] else 'no'} |")  # fmt: skip
     alpha = 0.05 / n_tests
-    note = ("Fit years: monthly stock expiries July 2016 to December 2020, beyond the market as round 10 measures it, "
+    note = (f"Fit years: monthly stock expiries {fit_years}, beyond the market as round 10 measures it, "
             "with signals read at an expiry day's close and traded at the next day's close (docs/METHOD.md rule 1). A "
             "setting qualifies with a Newey-West t of at least 2, more than half its years up and at most 10% of "
             "months skipped.")  # fmt: skip
@@ -142,6 +150,8 @@ def report(n: int, out: Path, label: str, cols: dict[str, str], n_tests: int, re
     else:
         body += f" Nothing qualified, so nothing was tested; the bar would have been p below {alpha:.6f}."
     (out / "report.md").write_text(f"# Round {n} results\n\n{body}\n")
+    if readme is None:
+        return body
     text = readme.read_text()
     block = f"<!-- begin:round{n} -->\n{body}\n<!-- end:round{n} -->"
     new = re.sub(rf"<!-- begin:round{n} -->.*?<!-- end:round{n} -->", lambda _: block, text, flags=re.DOTALL)

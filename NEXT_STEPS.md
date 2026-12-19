@@ -65,6 +65,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 63 (done) | Implied volatility changes (127) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | Round 10's caches | Nothing qualified; best before costs 8.5% a year (t 1.12) |
 | 64 (done) | Realised less implied volatility (128) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | Round 10's caches | Qualified (15.5% a year, t 2.14); test lost 6.1% a year, fails |
 | 65 (done) | Low idiosyncratic volatility (129) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | Round 10's caches | Qualified (35.3% a year, t 2.18); test lost 3.6% a year, fails |
+| 66 (done) | Momentum, lottery, 52-week high (130-132) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | NSE F&O files from 2010 | Only the 52-week high qualified; test 12.7% a year, p 0.061, fails |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
