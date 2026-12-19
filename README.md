@@ -8,7 +8,7 @@ tickforge rebuilds the full order book from every ITCH message, checks it agains
 
 ### Status
 
-The strategy search restarted on 18 December 2026 after a short pause for CI minutes. Round 62's book of four weak Indian edges passed its one test as run, but not once it trades at the close after each signal (p 0.00055 against a bar of 0.0004), so no rule has passed under the point-in-time rules in [`docs/METHOD.md`](docs/METHOD.md), which every round from 63 follows. Round 62 keeps a paper record from January 2027 in [`paper/round62/`](paper/round62/), with no money in. The rounds are also on a [dashboard](https://ishaanseth.github.io/tickforge/). [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for the next rounds, with the data each needs.
+The strategy search restarted on 18 December 2026 after a short pause for CI minutes. Round 62's book of four weak Indian edges passed its one test as run, but not once it trades at the close after each signal (p 0.00055 against a bar of 0.0004), so no rule has passed under the point-in-time rules in [`docs/METHOD.md`](docs/METHOD.md), which every round from 63 follows. Rounds 63 to 70 tried 14 more ideas under those rules, the later ones fitted on eleven years of stock futures; none passed, and round 66's 52-week high came closest (12.7% a year out of sample, p 0.061). Round 62's book and round 66's rule keep paper records from January 2027 in [`paper/`](paper/), with no money in. The rounds are also on a [dashboard](https://ishaanseth.github.io/tickforge/). [`docs/SUMMARY.md`](docs/SUMMARY.md) sums up every round, the near misses and the lessons; [`NEXT_STEPS.md`](NEXT_STEPS.md) is the plan for the next rounds, with the data each needs.
 
 ### What the real data says
 
@@ -95,7 +95,7 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 
 ```
 make build        # C++ library, tools, tests, benchmarks, Python package (editable)
-make test         # GoogleTest (57 tests) + pytest (415 tests; 10 need real data)
+make test         # GoogleTest (57 tests) + pytest (417 tests; 10 need real data)
 make data-study   # one command: both Nasdaq ITCH days, md5 checked, AAPL MSFT INTC CSCO extracted
 make studies      # real-data studies -> results/real/studies.json, docs/figures/real_*.png
 make forecast     # out-of-sample mid-move forecasting benchmark (scikit-learn; --deep adds PyTorch)
@@ -2880,6 +2880,7 @@ The bar is p below 0.05 / 132 = 0.000379 by both Newey-West and a block bootstra
 - **The 52-week high held up out of sample, but not by enough.** It was the only signal to qualify on the eleven fit years (19.8% a year beyond the market, t 2.16). Frozen and run once on 2021 to November 2026 it earned 12.7% a year beyond the market with a Sharpe of 0.55, up in 5 of 6 years, both halves positive, and still 8.8% a year at twice the costs. Its p of 0.061 is far above the bar of 0.000379, so it fails. Most of the gain came from the long side, the shares nearest their highs.
 - **Momentum and lottery stocks did not qualify** on the long fit (t 1.58 and 1.48 at best).
 - **The longer fit helped.** This is the first rule since round 62 to make money on the test years, and the first from a fit longer than five years.
+- **It now keeps a paper record too.** The frozen rule runs each weekday evening on NSE's new files, from January 2027 with no money in, in [`paper/round66/`](paper/round66/) ([`docs/paper62.md`](docs/paper62.md#round-66s-rule)).
 
 ## Round 67: put skew and futures carry on eleven years
 
@@ -3157,7 +3158,7 @@ Real messages cost more than simulated ones at the median and much more in the t
 - **Quoting.** Avellaneda-Stoikov spread formula and skew, GLFT symmetry and its risk-neutral limit.
 - **Queue-aware maker.** An order fills only after the shares ahead of it trade, a hidden print fills it only strictly through its price, it can still fill while its cancel is in flight, deeper orders keep their place when the touch moves, inventory never passes its cap, sales pay SEC and FINRA fees and earn the rebate, and markouts use the mid 1 s and 10 s later.
 
-**Python (pytest, 415 tests)**, on Python 3.10, 3.12 and 3.13:
+**Python (pytest, 417 tests)**, on Python 3.10, 3.12 and 3.13:
 
 - dtype layout against the C++ structs; maximum-likelihood recovery of known parameters in 1, 2 and 3 dimensions, for exponential and sum-of-exponentials kernels; the time-rescaling test; a Monte Carlo check that the mean count error shrinks like $1/\sqrt{n}$; the 6-d fit on a replayed tape.
 - OFI and grid state computed by hand; OFI explaining simulated mid changes; the micro-price being odd in the imbalance; the sign ACF of a Markov chain against its closed form; the propagator recovering a known transient kernel; TSRV removing i.i.d. noise; Kaplan-Meier and Aalen-Johansen against hand calculations; the power-law fit staying unbiased on a noisy tail; transient-impact schedules (TWAP under constant impact, positive-definite kernels).

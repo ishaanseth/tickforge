@@ -204,8 +204,8 @@ def read_round(title: str, body: str) -> Round | None:
     return r
 
 
-def read_paper() -> dict[str, Any]:
-    d = ROOT / "paper" / "round62"
+def read_paper(name: str = "round62") -> dict[str, Any]:
+    d = ROOT / "paper" / name
     if not (d / "summary.json").exists():
         return {}
     rows = []
@@ -214,7 +214,7 @@ def read_paper() -> dict[str, Any]:
         head = lines[0].split(",")
         rows = [dict(zip(head, ln.split(","), strict=False)) for ln in lines[1:]]
     orders = sorted(p.stem for p in (d / "orders").glob("*.json")) if (d / "orders").exists() else []
-    return {"summary": json.loads((d / "summary.json").read_text()), "rows": rows, "orders": orders}
+    return {"summary": json.loads((d / "summary.json").read_text()), "rows": rows, "orders": orders, "folder": name}
 
 
 # ------------------------------------------------------------------ page
@@ -351,7 +351,7 @@ def round_html(r: Round) -> str:
             f'<div class="body">{"".join(parts)}</div></details>')  # fmt: skip
 
 
-def paper_html(p: dict[str, Any]) -> str:
+def paper_html(p: dict[str, Any], title: str = "Paper record: round 62's book", lead: str = "Round 62's book") -> str:
     if not p:
         return ""
     s = p["summary"]
@@ -359,19 +359,22 @@ def paper_html(p: dict[str, Any]) -> str:
             f"Order lists written: {len(p['orders'])}.")  # fmt: skip
     rows = p["rows"]
     if rows:
-        cols = [c for c in ("book", "book_next_close") if c in rows[0]]
+        cols = [c for c in ("book", "book_next_close", "beyond_market") if c in rows[0]]
         trs = "".join(
             f"<tr><td>{r['month']}</td>" + "".join(f"<td class=num>{pct(float(r[c]))}</td>" for c in cols) + "</tr>"
             for r in rows
         )
-        heads = "".join(f"<th class=num>{'Book as frozen' if c == 'book' else 'Book, next close'}</th>" for c in cols)
+        names = {"book": "Book as frozen", "book_next_close": "Book, next close", "beyond_market": "Beyond the market"}
+        heads = "".join(f"<th class=num>{names[c]}</th>" for c in cols)
         table = (
             f'<div class="tbl"><table><thead><tr><th>Month</th>{heads}</tr></thead><tbody>{trs}</tbody></table></div>'
         )
     else:
         table = '<p class="muted">No month has finished yet; the first counts in January 2027.</p>'
-    link = f'<a href="{REPO_URL}/tree/main/paper/round62">Ledger and orders</a>'
-    return (f"<h2>Paper record</h2><p>Round 62's book, run each weekday evening on NSE's new files with no money in. "
+    folder = p.get("folder", "round62")
+    link = f'<a href="{REPO_URL}/tree/main/paper/{folder}">Ledger and orders</a>'
+    return (f"<h2>{html.escape(title)}</h2><p>{html.escape(lead)}, run each weekday evening on NSE's new files with no "
+            "money in. "
             f"{html.escape(text)} {link}.</p>{table}")  # fmt: skip
 
 
@@ -410,6 +413,7 @@ signal, no choosing from the test years, a bootstrap p and 1.5 times the costs. 
 <p class="muted">{html.escape(best_line)} Rounds whose rules never qualified on their fit years ran no test and are
 not plotted. Hover a dot for its numbers.</p>
 {paper_html(paper)}
+{paper_html(read_paper("round66"), "Paper record: round 66's 52-week high", "Round 66's 52-week-high rule")}
 <h2>The rounds</h2>
 <div class="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="tested"
 aria-pressed="false">Tested</button><button data-f="untested" aria-pressed="false">Not tested</button>

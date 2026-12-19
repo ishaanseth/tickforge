@@ -60,3 +60,18 @@ on prices a little before the close. Round 62's diagnostics ranked them a day ea
 Nothing here stops the record. The test said the book earns about 0.5% a month with a monthly standard deviation of
 about 1%, so a year of paper months will say little on its own; two or three years will say more. The record is
 judged against those numbers, not refitted.
+
+## Round 66's rule
+
+Round 66's 52-week-high rule on stock futures, fitted on eleven years, earned 12.7% a year beyond the market on 2021
+to November 2026 (p 0.061), short of the bar. It was pre-registered and tested once, so its forward record is worth
+keeping too. [`scripts/round3/paper66.py`](../scripts/round3/paper66.py) runs it unchanged on the same evening files
+(from November 2025, for the year of share returns its score needs) and writes [`paper/round66/`](../paper/round66/):
+a ledger of each finished month from January 2027, beyond the Nifty future with the frozen fit beta, and on each
+expiry day the 10 futures to buy and 10 to sell at the next day's close.
+
+Two things differ from the research. Share returns come from NSE's closes, with bonus issues and splits taken out where
+a stock future's lot size for the same expiry changes overnight, which is how NSE marks them; the research used round
+8's panel. The market is the near Nifty future's daily move, from the same files. Replayed on January to November 2026
+([`results/round66/paper_replay.json`](../results/round66/paper_replay.json)), the paper code's monthly returns are
+within 1.0% of the research's in every month, averaging 0.67% a month against 0.73%.

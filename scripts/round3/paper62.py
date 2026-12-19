@@ -101,8 +101,8 @@ def _get(url: str) -> bytes:
     return b""
 
 
-def fetch(data_dir: Path = DATA_P, today: date | None = None) -> dict[str, Any]:
-    """Download the missing F&O and share files from WINDOW_FROM to today, and Yahoo's ETF prices."""
+def fetch(data_dir: Path = DATA_P, today: date | None = None, first: int = WINDOW_FROM) -> dict[str, Any]:
+    """Download the missing F&O and share files from `first` to today, and Yahoo's ETF prices."""
     today = today or datetime.now(timezone.utc).date()
     (data_dir / "fo").mkdir(parents=True, exist_ok=True)
     (data_dir / "cm").mkdir(parents=True, exist_ok=True)
@@ -110,7 +110,7 @@ def fetch(data_dir: Path = DATA_P, today: date | None = None) -> dict[str, Any]:
     holidays_path = data_dir / "holidays.json"
     holidays = set(json.loads(holidays_path.read_text())) if holidays_path.exists() else set()
     got, missing = 0, []
-    for d in weekdays(WINDOW_FROM, ymd(today)):
+    for d in weekdays(first, ymd(today)):
         if d in holidays:
             continue
         for kind, make in (("fo", fo_urls), ("cm", r8.cm_urls)):
