@@ -85,6 +85,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 83 (done, data check failed) | New to the F&O segment (164) | Short new stock futures against the market | 2010-20 / 2021-26 | Round 66's caches | Only 63% of periods had 3 entrants; nothing fitted |
 | 84 (done) | Variance risk premium (165) | Round 77's Nifty near future, traded at the next close | 2010-20 / 2021-26 | Round 5's India VIX, round 77's cache | Nothing qualified; t 0.20 |
 | 85 (done) | Put skew, inverted term structure (166-167) | Round 77's Nifty near future, traded at the next close | 2011-20 / 2021-26 | NSE F&O files from 2010 | Nothing qualified; best t 0.91 |
+| 86 (done) | Oil, the dollar (168-169) | Round 77's Nifty near future, traded at the next close | 2010-20 / 2021-26 | Yahoo Brent and dollar index | Nothing qualified; mostly backwards (t −2.69) |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
