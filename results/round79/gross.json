@@ -1,0 +1,66 @@
+{
+ "client_contra": [
+  {
+   "ann_return_before_costs": -0.10273974314457551,
+   "hold": 1,
+   "lookback": 20,
+   "t_nw": -2.8801651850636234
+  },
+  {
+   "ann_return_before_costs": -0.13688337059865208,
+   "hold": 5,
+   "lookback": 20,
+   "t_nw": -2.8064202215240166
+  },
+  {
+   "ann_return_before_costs": 0.001912135896148564,
+   "hold": 1,
+   "lookback": 60,
+   "t_nw": 0.03199526603558096
+  },
+  {
+   "ann_return_before_costs": 0.053835769073284453,
+   "hold": 5,
+   "lookback": 60,
+   "t_nw": 0.9532610809621654
+  }
+ ],
+ "fii_change": [
+  {
+   "ann_return_before_costs": 0.056616409505730304,
+   "k": 1,
+   "t_nw": 0.9101002468280185
+  },
+  {
+   "ann_return_before_costs": 0.03225460622619168,
+   "k": 5,
+   "t_nw": 0.5781041416843394
+  }
+ ],
+ "fii_level": [
+  {
+   "ann_return_before_costs": -0.054734552687973385,
+   "hold": 1,
+   "lookback": 20,
+   "t_nw": -1.502416152714859
+  },
+  {
+   "ann_return_before_costs": -0.09612312610572578,
+   "hold": 5,
+   "lookback": 20,
+   "t_nw": -1.5487389205926998
+  },
+  {
+   "ann_return_before_costs": 0.05525305484685447,
+   "hold": 1,
+   "lookback": 60,
+   "t_nw": 1.1826804672901219
+  },
+  {
+   "ann_return_before_costs": 0.11197157103736387,
+   "hold": 5,
+   "lookback": 60,
+   "t_nw": 2.0118673320247398
+  }
+ ]
+}
