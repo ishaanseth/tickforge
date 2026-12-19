@@ -1,0 +1,54 @@
+{
+ "residual": [
+  {
+   "ann_return_before_costs": -0.06869922847485625,
+   "lookback": 5,
+   "n": 10,
+   "t_nw": -0.9562032908119542
+  },
+  {
+   "ann_return_before_costs": -0.06615560885820371,
+   "lookback": 5,
+   "n": 20,
+   "t_nw": -1.1321352057878018
+  },
+  {
+   "ann_return_before_costs": -0.17738349385199698,
+   "lookback": 10,
+   "n": 10,
+   "t_nw": -2.551389855297721
+  },
+  {
+   "ann_return_before_costs": -0.1166642009896863,
+   "lookback": 10,
+   "n": 20,
+   "t_nw": -1.9109783996198104
+  }
+ ],
+ "reversal": [
+  {
+   "ann_return_before_costs": -0.09017598185392063,
+   "lookback": 5,
+   "n": 10,
+   "t_nw": -1.4587763880933171
+  },
+  {
+   "ann_return_before_costs": -0.08055428835102735,
+   "lookback": 5,
+   "n": 20,
+   "t_nw": -1.3612554830141566
+  },
+  {
+   "ann_return_before_costs": -0.17045284639690567,
+   "lookback": 10,
+   "n": 10,
+   "t_nw": -2.463665545321161
+  },
+  {
+   "ann_return_before_costs": -0.0985718798034573,
+   "lookback": 10,
+   "n": 20,
+   "t_nw": -1.816407558409232
+  }
+ ]
+}
