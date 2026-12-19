@@ -83,6 +83,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 81 (done) | Option to share trading, put to call trading (160-161) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | NSE F&O files from 2010, round 8's share files | Nothing qualified; put to call backwards (t −2.05) |
 | 82 (done) | Price delay, steady trading (162-163) | Round 10's long-short stock futures, fitted on 2011-20 | 2011-20 / 2021-26 | Round 66's caches, round 81's share turnover | Nothing qualified; best t 0.98 |
 | 83 (done, data check failed) | New to the F&O segment (164) | Short new stock futures against the market | 2010-20 / 2021-26 | Round 66's caches | Only 63% of periods had 3 entrants; nothing fitted |
+| 84 (done) | Variance risk premium (165) | Round 77's Nifty near future, traded at the next close | 2010-20 / 2021-26 | Round 5's India VIX, round 77's cache | Nothing qualified; t 0.20 |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
