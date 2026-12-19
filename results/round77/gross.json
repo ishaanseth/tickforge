@@ -1,0 +1,66 @@
+{
+ "buildup": [
+  {
+   "ann_return_before_costs": 0.036911746582553,
+   "hold": 1,
+   "t_nw": 0.9612241438534718,
+   "threshold": 0.0
+  },
+  {
+   "ann_return_before_costs": -0.0012604352112388555,
+   "hold": 5,
+   "t_nw": -0.029346534057884618,
+   "threshold": 0.0
+  },
+  {
+   "ann_return_before_costs": 0.03407228920752797,
+   "hold": 1,
+   "t_nw": 1.1624140424974596,
+   "threshold": 0.02
+  },
+  {
+   "ann_return_before_costs": -0.0029692818667400624,
+   "hold": 5,
+   "t_nw": -0.084081821559725,
+   "threshold": 0.02
+  }
+ ],
+ "pcr": [
+  {
+   "ann_return_before_costs": 0.07772934322026774,
+   "hold": 1,
+   "lookback": 20,
+   "t_nw": 1.4910973818217705
+  },
+  {
+   "ann_return_before_costs": 0.010393971244980565,
+   "hold": 5,
+   "lookback": 20,
+   "t_nw": 0.19927957800110485
+  },
+  {
+   "ann_return_before_costs": 0.11718812666404746,
+   "hold": 1,
+   "lookback": 60,
+   "t_nw": 2.089968436925862
+  },
+  {
+   "ann_return_before_costs": 0.10467464868653152,
+   "hold": 5,
+   "lookback": 60,
+   "t_nw": 2.2845797750806685
+  }
+ ],
+ "rollover": [
+  {
+   "ann_return_before_costs": 0.033179351268366894,
+   "days_before": 1,
+   "t_nw": 0.8549137429917155
+  },
+  {
+   "ann_return_before_costs": 0.019035987921810087,
+   "days_before": 3,
+   "t_nw": 0.4427757941694679
+  }
+ ]
+}
