@@ -92,6 +92,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 90 (done) | Fading a rich futures premium (174) | Round 77's Nifty and Bank Nifty near futures | 2011-20 / 2021-26 | Round 5's index files, round 77's cache | Nothing qualified; t 0.94 |
 | 91 (done) | Average correlation (175) | Round 77's Nifty near future, traded at the next close | 2011-20 / 2021-26 | Round 66's and round 77's caches | Nothing qualified; t 0.92 |
 | 92 (done) | Light open interest (176) | Round 10's long-short stock futures, fitted on 2010-20 | 2010-20 / 2021-26 | Round 66's caches, round 81's share turnover | Nothing qualified; under 1% a year before costs |
+| 93 (done) | Following foreign flows (177) | Round 77's Nifty near future, read monthly | 2010-20 / 2021-26 | NSDL monthly FPI flows | Nothing qualified; following net buying backwards (t −1.99) |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
