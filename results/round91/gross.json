@@ -1,0 +1,14 @@
+{
+ "correlation": [
+  {
+   "ann_return_before_costs": 0.005083377651013228,
+   "hold": 5,
+   "t_nw": 0.11607615636224126
+  },
+  {
+   "ann_return_before_costs": 0.06763804721647462,
+   "hold": 20,
+   "t_nw": 1.1146047340030205
+  }
+ ]
+}
