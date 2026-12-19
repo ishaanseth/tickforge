@@ -50,7 +50,7 @@ def report() -> str:
         body += "\n\n| Test, January 2021 to November 2026 | Beyond the market a year | Sharpe | One-sided p | " \
             "Bootstrap p | Years up | Passes? |\n|---|---:|---:|---:|---:|---:|:---:|"  # fmt: skip
         for idea, t in tested.items():
-            body += (f"\n| {LABEL[idea]} | {_pct(t['ann_return'])} | {t['sharpe']:.2f} | {t['p_one_sided']:.4f} | "
+            body += (f"\n| {LABEL[idea]} | {_pct(t['ann_return'])} | {_t(t['sharpe'])} | {t['p_one_sided']:.4f} | "
                      f"{t['p_bootstrap']:.4f} | {t['years_up']} of {t['years']} | "
                      f"{'yes' if t['passes'] else 'no'} |")  # fmt: skip
         body += f"\n\nThe bar is p below 0.05 / {N_TESTS77} = {ALPHA77:.6f} by both Newey-West and the bootstrap."
