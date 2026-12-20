@@ -17,7 +17,11 @@ data/gdelt110/ratings.tsv.
 company and how many of them also name a regulator or investigator (`yyyymmdd:articles:with` triples), saved as
 data/gdelt111/enforce.tsv.
 
-Usage: python gdeltbq.py sql FROM TO | pairs FROM TO | ratings FROM TO | enforce FROM TO
+`corporate FROM TO` prints round 120's query: for each of round 97's symbols and each day, the articles naming the
+company whose web address reads as promoter buying, a buyback, or promoter selling or pledging
+(`yyyymmdd:buying:buyback:selling` quadruples), saved as data/gdelt120/corporate.tsv.
+
+Usage: python gdeltbq.py sql FROM TO | pairs FROM TO | ratings FROM TO | enforce FROM TO | corporate FROM TO
 """
 
 from __future__ import annotations
@@ -129,6 +133,45 @@ def enforce(lo: str, hi: str) -> str:
     )
 
 
+BUYW = (r"buy|buys|buying|bought|hike|hikes|hiked|raise|raises|raised|increase|increases|increased|ups|acquire"
+        r"|acquires|acquired|creeping|purchase|purchases|purchased|adds")
+SELLW = (r"sell|sells|selling|sold|offload|offloads|offloaded|trim|trims|trimmed|cut|cuts|pare|pares|pared|dilute"
+         r"|dilutes|diluted|ofs|exit|exits|reduce|reduces|reduced|divest|divests|divestment|offer for sale|stake sale")
+PLEDGEW = r"pledge|pledges|pledged|pledging"
+RELEASEW = (r"release|releases|released|revoke|revokes|revoked|reduce|reduces|reduced|cut|cuts|free|frees|freed"
+            r"|lower|lowers|lowered")
+
+
+def corporate(lo: str, hi: str) -> str:
+    """Round 120: per symbol and UTC day, articles whose address reads as promoter buying, buyback, promoter selling."""
+    names = json.loads((Path(__file__).resolve().parents[2] / "results/round97/name_map.json").read_text())["names"]
+    rows = ", ".join(f"('{n}', '{s}')" for s, ns in sorted(names.items()) for n in ns if "'" not in n)
+    k = (
+        "CREATE TEMP FUNCTION k(x STRING) AS (TRIM(REGEXP_REPLACE(REGEXP_REPLACE(CONCAT(' ', "
+        f"REGEXP_REPLACE(LOWER(x), r'[^a-z0-9]+', ' '), ' '), r' ({STOP}) ', ' '), r' ({STOP}) ', ' ')));\n"
+        "CREATE TEMP FUNCTION w(u STRING, ws STRING) AS (REGEXP_CONTAINS(u, CONCAT(r' (', ws, r') ')));\n"
+    )
+    pb = f"w(u, 'promoter|promoters') AND w(u, r'{BUYW}') AND NOT w(u, r'{SELLW}') AND NOT w(u, r'{PLEDGEW}') AND NOT bb"
+    ps = (f"w(u, 'promoter|promoters') AND (w(u, r'{SELLW}') OR (w(u, r'{PLEDGEW}') AND NOT w(u, r'{RELEASEW}')))")
+    # The names come from the repo's own fixed list and the dates are typed by the person running it.
+    return k + (  # noqa: S608
+        f"WITH names AS (SELECT nm, s FROM UNNEST([STRUCT<nm STRING, s STRING>{rows}])),\n"  # noqa: S608
+        "a AS (SELECT GKGRECORDID AS id, DIV(DATE, 1000000) AS d, V2Organizations AS orgs, "
+        "CONCAT(' ', REGEXP_REPLACE(LOWER(DocumentIdentifier), r'[^a-z]+', ' '), ' ') AS u "
+        "FROM `gdelt-bq.gdeltv2.gkg_partitioned` "
+        f"WHERE _PARTITIONTIME >= TIMESTAMP('{lo}') AND _PARTITIONTIME < TIMESTAMP('{hi}') "
+        "AND V2Organizations IS NOT NULL "
+        "AND REGEXP_CONTAINS(LOWER(DocumentIdentifier), r'promoter|buy-?back')),\n"
+        "b AS (SELECT id, d, orgs, u, REGEXP_CONTAINS(u, r' buy ?back ') AS bb FROM a),\n"
+        f"c AS (SELECT id, d, orgs, bb, ({pb}) AS pb, ({ps}) AS ps FROM b),\n"
+        "m AS (SELECT DISTINCT c.id, d, s, pb, bb, ps FROM c, UNNEST(SPLIT(orgs, ';')) AS o "
+        "JOIN names ON k(REGEXP_REPLACE(o, r',\\d+$', '')) = nm WHERE pb OR bb OR ps),\n"
+        "daily AS (SELECT s, d, COUNTIF(pb) AS npb, COUNTIF(bb) AS nbb, COUNTIF(ps) AS nps FROM m GROUP BY s, d)\n"
+        "SELECT s, STRING_AGG(CONCAT(CAST(d AS STRING), ':', CAST(npb AS STRING), ':', CAST(nbb AS STRING), ':', "
+        "CAST(nps AS STRING)), ',' ORDER BY d) AS days FROM daily GROUP BY s"
+    )
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["sql"] and len(sys.argv) == 4:
         print(sql(sys.argv[2], sys.argv[3]))
@@ -138,5 +181,7 @@ if __name__ == "__main__":
         print(ratings(sys.argv[2], sys.argv[3]))
     elif sys.argv[1:2] == ["enforce"] and len(sys.argv) == 4:
         print(enforce(sys.argv[2], sys.argv[3]))
+    elif sys.argv[1:2] == ["corporate"] and len(sys.argv) == 4:
+        print(corporate(sys.argv[2], sys.argv[3]))
     else:
         raise SystemExit(__doc__)

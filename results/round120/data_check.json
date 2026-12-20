@@ -1,0 +1,47 @@
+{
+ "buyback": {
+  "W30": {
+   "median_names": 6.0,
+   "ok": false,
+   "periods": 54,
+   "share_with_3": 0.7962962962962963
+  },
+  "W60": {
+   "median_names": 10.5,
+   "ok": true,
+   "periods": 54,
+   "share_with_3": 0.9074074074074074
+  },
+  "passes_plan_check": true
+ },
+ "promoter_buying": {
+  "W30": {
+   "median_names": 1.0,
+   "ok": false,
+   "periods": 54,
+   "share_with_3": 0.18518518518518517
+  },
+  "W60": {
+   "median_names": 2.0,
+   "ok": false,
+   "periods": 54,
+   "share_with_3": 0.4444444444444444
+  },
+  "passes_plan_check": false
+ },
+ "promoter_selling": {
+  "W30": {
+   "median_names": 3.0,
+   "ok": false,
+   "periods": 54,
+   "share_with_3": 0.5555555555555556
+  },
+  "W60": {
+   "median_names": 6.0,
+   "ok": true,
+   "periods": 54,
+   "share_with_3": 0.9074074074074074
+  },
+  "passes_plan_check": true
+ }
+}
