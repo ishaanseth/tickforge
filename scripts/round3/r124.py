@@ -87,8 +87,11 @@ def legs(c: Ctx10, p: Period10, divs: Divs, cache: dict[int, dict[str, float]]) 
     return sorted(out, key=lambda x: (-x[0], x[1]))
 
 
+Result = tuple[np.ndarray, np.ndarray, np.ndarray, int]
+
+
 def run(c: Ctx10, ps: list[Period10], divs: Divs, n: int, lo: int, hi: int, scale: float = 1.0,
-        cache: dict[int, dict[str, float]] | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:  # fmt: skip
+        cache: dict[int, dict[str, float]] | None = None) -> Result:  # fmt: skip
     """(months, book net less the market's carry, book net, periods skipped)."""
     cache = {} if cache is None else cache
     cost = trade_cost(scale)

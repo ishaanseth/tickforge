@@ -123,6 +123,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 121 (done) | Buying after a fall of 20% in a month (210) | Round 83's event book on stock futures | 2016-20 / 2021-26 | Round 10's cache | None |
 | 122 (done) | FIIs' and clients' index option positions (211-212) | Nifty near future, long or short | 2016-20 / 2021-26 | Participant OI files | None |
 | 123 (done) | Selling straddles whose buyers kept losing (213) | Round 12's short hedged straddles | 2017-20 / 2021-26 | Round 12's option cache | None |
+| 124 (done) | Cash-and-carry on the dearest stock futures (214) | Long shares, short their futures, to expiry | 2016-20 / 2021-26 | Round 10's cache, share files, Yahoo dividends | None |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
