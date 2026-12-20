@@ -125,6 +125,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 123 (done) | Selling straddles whose buyers kept losing (213) | Round 12's short hedged straddles | 2017-20 / 2021-26 | Round 12's option cache | None |
 | 124 (done) | Cash-and-carry on the dearest stock futures (214) | Long shares, short their futures, to expiry | 2016-20 / 2021-26 | Round 10's cache, share files, Yahoo dividends | None |
 | 125 (done) | Dearest futures' carry, shares kept and futures rolled (215) | Long shares, short futures, rolled monthly | 2016-20 / 2021-26 | As round 124 | None |
+| 126 (done) | Peripheral against central stocks (216) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 10's cache | Data check failed |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
