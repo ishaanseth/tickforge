@@ -13,7 +13,11 @@ needs no table of your own.
 company and a rating agency, with their mean tone (`yyyymmdd:articles:tone` triples), saved as
 data/gdelt110/ratings.tsv.
 
-Usage: python gdeltbq.py sql FROM TO | pairs FROM TO | ratings FROM TO
+`enforce FROM TO` prints round 111's query: for each of round 97's symbols and each day, the articles naming the
+company and how many of them also name a regulator or investigator (`yyyymmdd:articles:with` triples), saved as
+data/gdelt111/enforce.tsv.
+
+Usage: python gdeltbq.py sql FROM TO | pairs FROM TO | ratings FROM TO | enforce FROM TO
 """
 
 from __future__ import annotations
@@ -95,6 +99,36 @@ def ratings(lo: str, hi: str) -> str:
     )
 
 
+ENFORCERS = (
+    r"^(securities exchange board|sebi|enforcement directorate|central bureau investigation|serious fraud investigation"
+    r"|income tax department|competition commission|reserve bank|national company law)"
+)
+
+
+def enforce(lo: str, hi: str) -> str:
+    names = json.loads((Path(__file__).resolve().parents[2] / "results/round97/name_map.json").read_text())["names"]
+    rows = ", ".join(f"('{n}', '{s}')" for s, ns in sorted(names.items()) for n in ns if "'" not in n)
+    k = (
+        "CREATE TEMP FUNCTION k(x STRING) AS (TRIM(REGEXP_REPLACE(REGEXP_REPLACE(CONCAT(' ', "
+        f"REGEXP_REPLACE(LOWER(x), r'[^a-z0-9]+', ' '), ' '), r' ({STOP}) ', ' '), r' ({STOP}) ', ' ')));\n"
+    )
+    # The names come from the repo's own fixed list and the dates are typed by the person running it.
+    return k + (  # noqa: S608
+        f"WITH names AS (SELECT nm, s FROM UNNEST([STRUCT<nm STRING, s STRING>{rows}])),\n"  # noqa: S608
+        "g AS (SELECT DISTINCT GKGRECORDID AS id, DIV(DATE, 1000000) AS d, "
+        "k(REGEXP_REPLACE(o, r',\\d+$', '')) AS org "
+        "FROM `gdelt-bq.gdeltv2.gkg_partitioned`, UNNEST(SPLIT(V2Organizations, ';')) AS o "
+        f"WHERE _PARTITIONTIME >= TIMESTAMP('{lo}') AND _PARTITIONTIME < TIMESTAMP('{hi}') "
+        "AND V2Organizations IS NOT NULL),\n"
+        f"hit AS (SELECT DISTINCT id FROM g WHERE REGEXP_CONTAINS(org, r'{ENFORCERS}')),\n"
+        "m AS (SELECT DISTINCT g.id, d, s, hit.id IS NOT NULL AS e FROM g JOIN names ON org = nm "
+        "LEFT JOIN hit ON g.id = hit.id),\n"
+        "daily AS (SELECT s, d, COUNT(*) AS c, COUNTIF(e) AS ce FROM m GROUP BY s, d)\n"
+        "SELECT s, STRING_AGG(CONCAT(CAST(d AS STRING), ':', CAST(c AS STRING), ':', CAST(ce AS STRING)), ',' "
+        "ORDER BY d) AS days FROM daily GROUP BY s"
+    )
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["sql"] and len(sys.argv) == 4:
         print(sql(sys.argv[2], sys.argv[3]))
@@ -102,5 +136,7 @@ if __name__ == "__main__":
         print(pairs(sys.argv[2], sys.argv[3]))
     elif sys.argv[1:2] == ["ratings"] and len(sys.argv) == 4:
         print(ratings(sys.argv[2], sys.argv[3]))
+    elif sys.argv[1:2] == ["enforce"] and len(sys.argv) == 4:
+        print(enforce(sys.argv[2], sys.argv[3]))
     else:
         raise SystemExit(__doc__)
