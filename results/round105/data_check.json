@@ -1,0 +1,14 @@
+{
+ "BANKNIFTY": {
+  "cover": 0.9679358717434869,
+  "fit_days": 998,
+  "nights": 966,
+  "ok": true
+ },
+ "NIFTY": {
+  "cover": 0.9849699398797596,
+  "fit_days": 998,
+  "nights": 983,
+  "ok": true
+ }
+}
