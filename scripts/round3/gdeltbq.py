@@ -5,12 +5,18 @@ matched name, then `yyyymmdd:articles:tone` triples) is saved as data/gdelt97/gk
 `wiki.titles` of round 96's article titles in your own project (`python wikibq.py titles`). A year scans about 40 GB
 of `gdelt-bq.gdeltv2.gkg_partitioned`, which is partitioned by day; run a dry run first.
 
-Usage: python gdeltbq.py sql FROM TO
+`pairs FROM TO` prints round 104's query: for each pair of round 97's symbols and each month, the articles naming
+both (`yyyymm:articles` pairs), saved as data/gdelt104/pairs.tsv. It reads round 97's name list and
+needs no table of your own.
+
+Usage: python gdeltbq.py sql FROM TO | pairs FROM TO
 """
 
 from __future__ import annotations
 
+import json
 import sys
+from pathlib import Path
 
 STOP = "the|and|of|ltd|limited|co|company|corporation|corp|pvt|inc|india|indian"
 
@@ -36,8 +42,32 @@ def sql(lo: str, hi: str, project: str = "YOUR_PROJECT") -> str:
     )
 
 
+def pairs(lo: str, hi: str) -> str:
+    names = json.loads((Path(__file__).resolve().parents[2] / "results/round97/name_map.json").read_text())["names"]
+    rows = ", ".join(f"('{n}', '{s}')" for s, ns in sorted(names.items()) for n in ns if "'" not in n)
+    k = (
+        "CREATE TEMP FUNCTION k(x STRING) AS (TRIM(REGEXP_REPLACE(REGEXP_REPLACE(CONCAT(' ', "
+        f"REGEXP_REPLACE(LOWER(x), r'[^a-z0-9]+', ' '), ' '), r' ({STOP}) ', ' '), r' ({STOP}) ', ' ')));\n"
+    )
+    # The names come from the repo's own fixed list and the dates are typed by the person running it.
+    return k + (  # noqa: S608
+        f"WITH names AS (SELECT nm, s FROM UNNEST([STRUCT<nm STRING, s STRING>{rows}])),\n"  # noqa: S608
+        "g AS (SELECT DISTINCT GKGRECORDID AS id, DIV(DATE, 100000000) AS ym, "
+        "k(REGEXP_REPLACE(o, r',\\d+$', '')) AS org "
+        "FROM `gdelt-bq.gdeltv2.gkg_partitioned`, UNNEST(SPLIT(V2Organizations, ';')) AS o "
+        f"WHERE _PARTITIONTIME >= TIMESTAMP('{lo}') AND _PARTITIONTIME < TIMESTAMP('{hi}') "
+        "AND V2Organizations IS NOT NULL),\n"
+        "m AS (SELECT DISTINCT id, ym, s FROM g JOIN names ON org = nm)\n"
+        "SELECT s1, s2, STRING_AGG(CONCAT(CAST(ym AS STRING), ':', CAST(c AS STRING)), ',' ORDER BY ym) AS s "
+        "FROM (SELECT a.s AS s1, b.s AS s2, a.ym AS ym, COUNT(*) AS c FROM m a JOIN m b ON a.id = b.id AND a.s < b.s "
+        "GROUP BY s1, s2, ym) GROUP BY s1, s2 HAVING SUM(c) >= 3"
+    )
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["sql"] and len(sys.argv) == 4:
         print(sql(sys.argv[2], sys.argv[3]))
+    elif sys.argv[1:2] == ["pairs"] and len(sys.argv) == 4:
+        print(pairs(sys.argv[2], sys.argv[3]))
     else:
         raise SystemExit(__doc__)
