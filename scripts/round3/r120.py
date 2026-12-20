@@ -23,6 +23,8 @@ from r10 import Ctx10, Moves, Period10, side_cost10
 
 OUT120 = ROOT / "results" / "round120"
 DATA120 = ROOT / "data" / "gdelt120" / "corporate.tsv"
+# 2021 on, pulled after the fit for the frozen idea only (rows with a promoter-selling article; other columns partial)
+DATA120T = ROOT / "data" / "gdelt120" / "corporate_test.tsv"
 N_TESTS120 = 209  # 206 tests to round 119, 3 ideas here
 ALPHA120 = 0.05 / N_TESTS120
 FIT120 = (201607, 202012)  # round 10's context; see the plan's note on the data
@@ -90,6 +92,9 @@ def main(stage: str) -> None:
     c = r10.load10()
     ps = r10.periods10(c)
     news = load_news(DATA120.read_text().splitlines())
+    if stage == "test":
+        for sym, extra in load_news(DATA120T.read_text().splitlines()).items():
+            news[sym] = sorted(news.get(sym, []) + extra)
     moves = r10.stock_moves(c, ps)
     fit_ps = [p for p in ps if FIT120[0] <= p.month <= FIT120[1]]
     if stage == "check":
@@ -97,8 +102,8 @@ def main(stage: str) -> None:
         for idea, (col, _) in IDEAS.items():
             res[idea] = {}
             for w in WINDOWS:
-                counts = [sum(1 for s in flagged(news, col, int(c.days[p.signal]), w) if s in moves.ret.get(p.month, {}))
-                          for p in fit_ps]  # fmt: skip
+                counts = [len([s for s in flagged(news, col, int(c.days[p.signal]), w)
+                               if s in moves.ret.get(p.month, {})]) for p in fit_ps]  # fmt: skip
                 share = sum(1 for n in counts if n >= MIN_NAMES) / len(counts)
                 res[idea][f"W{w}"] = {"periods": len(counts), "median_names": float(np.median(counts)),
                                       "share_with_3": share, "ok": share >= MIN_PERIODS}  # fmt: skip

@@ -19,7 +19,8 @@ data/gdelt111/enforce.tsv.
 
 `corporate FROM TO` prints round 120's query: for each of round 97's symbols and each day, the articles naming the
 company whose web address reads as promoter buying, a buyback, or promoter selling or pledging
-(`yyyymmdd:buying:buyback:selling` quadruples), saved as data/gdelt120/corporate.tsv.
+(`yyyymmdd:buying:buyback:selling` quadruples), saved as data/gdelt120/corporate.tsv. The 2021 to 2026 pull, made
+after the fit froze promoter selling alone, added `WHERE ps` to its `daily` step and is saved as corporate_test.tsv.
 
 Usage: python gdeltbq.py sql FROM TO | pairs FROM TO | ratings FROM TO | enforce FROM TO | corporate FROM TO
 """
@@ -133,13 +134,19 @@ def enforce(lo: str, hi: str) -> str:
     )
 
 
-BUYW = (r"buy|buys|buying|bought|hike|hikes|hiked|raise|raises|raised|increase|increases|increased|ups|acquire"
-        r"|acquires|acquired|creeping|purchase|purchases|purchased|adds")
-SELLW = (r"sell|sells|selling|sold|offload|offloads|offloaded|trim|trims|trimmed|cut|cuts|pare|pares|pared|dilute"
-         r"|dilutes|diluted|ofs|exit|exits|reduce|reduces|reduced|divest|divests|divestment|offer for sale|stake sale")
+BUYW = (
+    r"buy|buys|buying|bought|hike|hikes|hiked|raise|raises|raised|increase|increases|increased|ups|acquire"
+    r"|acquires|acquired|creeping|purchase|purchases|purchased|adds"
+)
+SELLW = (
+    r"sell|sells|selling|sold|offload|offloads|offloaded|trim|trims|trimmed|cut|cuts|pare|pares|pared|dilute"
+    r"|dilutes|diluted|ofs|exit|exits|reduce|reduces|reduced|divest|divests|divestment|offer for sale|stake sale"
+)
 PLEDGEW = r"pledge|pledges|pledged|pledging"
-RELEASEW = (r"release|releases|released|revoke|revokes|revoked|reduce|reduces|reduced|cut|cuts|free|frees|freed"
-            r"|lower|lowers|lowered")
+RELEASEW = (
+    r"release|releases|released|revoke|revokes|revoked|reduce|reduces|reduced|cut|cuts|free|frees|freed"
+    r"|lower|lowers|lowered"
+)
 
 
 def corporate(lo: str, hi: str) -> str:
@@ -151,8 +158,9 @@ def corporate(lo: str, hi: str) -> str:
         f"REGEXP_REPLACE(LOWER(x), r'[^a-z0-9]+', ' '), ' '), r' ({STOP}) ', ' '), r' ({STOP}) ', ' ')));\n"
         "CREATE TEMP FUNCTION w(u STRING, ws STRING) AS (REGEXP_CONTAINS(u, CONCAT(r' (', ws, r') ')));\n"
     )
-    pb = f"w(u, 'promoter|promoters') AND w(u, r'{BUYW}') AND NOT w(u, r'{SELLW}') AND NOT w(u, r'{PLEDGEW}') AND NOT bb"
-    ps = (f"w(u, 'promoter|promoters') AND (w(u, r'{SELLW}') OR (w(u, r'{PLEDGEW}') AND NOT w(u, r'{RELEASEW}')))")
+    promoter = "w(u, 'promoter|promoters')"
+    pb = f"{promoter} AND w(u, r'{BUYW}') AND NOT w(u, r'{SELLW}') AND NOT w(u, r'{PLEDGEW}') AND NOT bb"
+    ps = f"{promoter} AND (w(u, r'{SELLW}') OR (w(u, r'{PLEDGEW}') AND NOT w(u, r'{RELEASEW}')))"
     # The names come from the repo's own fixed list and the dates are typed by the person running it.
     return k + (  # noqa: S608
         f"WITH names AS (SELECT nm, s FROM UNNEST([STRUCT<nm STRING, s STRING>{rows}])),\n"  # noqa: S608
