@@ -22,7 +22,11 @@ company whose web address reads as promoter buying, a buyback, or promoter selli
 (`yyyymmdd:buying:buyback:selling` quadruples), saved as data/gdelt120/corporate.tsv. The 2021 to 2026 pull, made
 after the fit froze promoter selling alone, added `WHERE ps` to its `daily` step and is saved as corporate_test.tsv.
 
+`orders FROM TO` prints round 127's query: for each of round 97's symbols and each day, the articles naming the company
+whose web address reads as an order or contract win (`yyyymmdd:articles` pairs), saved as data/gdelt127/orders.tsv.
+
 Usage: python gdeltbq.py sql FROM TO | pairs FROM TO | ratings FROM TO | enforce FROM TO | corporate FROM TO
+       | orders FROM TO
 """
 
 from __future__ import annotations
@@ -180,6 +184,41 @@ def corporate(lo: str, hi: str) -> str:
     )
 
 
+ORDERW = r"order|orders|contract|contracts"
+WINW = r"bag|bags|bagged|win|wins|won|secure|secures|secured|receive|receives|received|gets|grabs|lands"
+NOTW = (
+    r"court|sebi|tribunal|nclt|penalty|tax|gst|demand|notice|cancel|cancels|cancelled|terminate|terminates"
+    r"|terminated|loses|lost"
+)
+
+
+def orders(lo: str, hi: str) -> str:
+    """Round 127: per symbol and UTC day, articles naming the company whose address reads as an order win."""
+    names = json.loads((Path(__file__).resolve().parents[2] / "results/round97/name_map.json").read_text())["names"]
+    rows = ", ".join(f"('{n}', '{s}')" for s, ns in sorted(names.items()) for n in ns if "'" not in n)
+    k = (
+        "CREATE TEMP FUNCTION k(x STRING) AS (TRIM(REGEXP_REPLACE(REGEXP_REPLACE(CONCAT(' ', "
+        f"REGEXP_REPLACE(LOWER(x), r'[^a-z0-9]+', ' '), ' '), r' ({STOP}) ', ' '), r' ({STOP}) ', ' ')));\n"
+        "CREATE TEMP FUNCTION w(u STRING, ws STRING) AS (REGEXP_CONTAINS(u, CONCAT(r' (', ws, r') ')));\n"
+    )
+    hit = f"w(u, r'{ORDERW}') AND w(u, r'{WINW}') AND NOT w(u, r'{NOTW}')"
+    # The names come from the repo's own fixed list and the dates are typed by the person running it.
+    return k + (  # noqa: S608
+        f"WITH names AS (SELECT nm, s FROM UNNEST([STRUCT<nm STRING, s STRING>{rows}])),\n"  # noqa: S608
+        "a AS (SELECT GKGRECORDID AS id, DIV(DATE, 1000000) AS d, V2Organizations AS orgs, "
+        "CONCAT(' ', REGEXP_REPLACE(LOWER(DocumentIdentifier), r'[^a-z]+', ' '), ' ') AS u "
+        "FROM `gdelt-bq.gdeltv2.gkg_partitioned` "
+        f"WHERE _PARTITIONTIME >= TIMESTAMP('{lo}') AND _PARTITIONTIME < TIMESTAMP('{hi}') "
+        "AND V2Organizations IS NOT NULL AND REGEXP_CONTAINS(LOWER(DocumentIdentifier), r'order|contract')),\n"
+        f"b AS (SELECT id, d, orgs FROM a WHERE {hit}),\n"
+        "m AS (SELECT DISTINCT b.id, d, s FROM b, UNNEST(SPLIT(orgs, ';')) AS o "
+        "JOIN names ON k(REGEXP_REPLACE(o, r',\\d+$', '')) = nm),\n"
+        "daily AS (SELECT s, d, COUNT(*) AS c FROM m GROUP BY s, d)\n"
+        "SELECT s, STRING_AGG(CONCAT(CAST(d AS STRING), ':', CAST(c AS STRING)), ',' ORDER BY d) AS days "
+        "FROM daily GROUP BY s"
+    )
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["sql"] and len(sys.argv) == 4:
         print(sql(sys.argv[2], sys.argv[3]))
@@ -191,5 +230,7 @@ if __name__ == "__main__":
         print(enforce(sys.argv[2], sys.argv[3]))
     elif sys.argv[1:2] == ["corporate"] and len(sys.argv) == 4:
         print(corporate(sys.argv[2], sys.argv[3]))
+    elif sys.argv[1:2] == ["orders"] and len(sys.argv) == 4:
+        print(orders(sys.argv[2], sys.argv[3]))
     else:
         raise SystemExit(__doc__)
