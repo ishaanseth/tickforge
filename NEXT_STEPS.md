@@ -143,6 +143,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 141 (done) | Option-quiet futures in the expiry week (231), chosen from round 140's fit | Long-short stock futures, 5 days a month | 2016-20 / 2021-26 | As round 140 | Did not qualify (t 1.96) |
 | 142 (done) | Option-active futures in the week after expiry (232) | Long-short stock futures, 5 days a month | 2016-20 / 2021-26 | As round 140 | Did not qualify |
 | 143 (done) | Option-quiet against option-active, all month (233), chosen from rounds 140 to 142's fits | Long-short stock futures | 2016-20 / 2021-26 | As round 142 | Tested: lost 1.8% a year, fails |
+| 144 (done) | Tone of results news (234) | Long-short stock futures | 2016-20 / 2021-26 | GDELT news addresses via BigQuery | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
