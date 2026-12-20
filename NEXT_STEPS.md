@@ -101,6 +101,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 99 (done) | Moves with and without news (186) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | Round 97's GDELT news | Nothing qualified; lost before costs too |
 | 100 (done) | Straddles on attention shocks (187) | Round 12's hedged short straddles | 2016-20 / 2021-26 | Round 96's page views | Nothing qualified; 13.0% before costs, 3.8% after |
 | 101 (done) | Business-group spillovers (188) | Round 10's long-short stock futures, 5 a side | 2016-20 / 2021-26 | Round 10's cache, a list of 20 groups | Nothing qualified; t 0.18 |
+| 102 (done) | Stock implied-volatility slope (189) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 9's F&O files | Data check failed; far-month options rarely trade |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
