@@ -58,7 +58,8 @@ def monthly_tail() -> dict[int, tuple[int, float]]:
 
 def readings(tail: dict[int, tuple[int, float]]) -> list[tuple[int, float]]:
     """(yyyymmdd read, +1 high / -1 low / NaN unknown) per month, against the median of all earlier months."""
-    out, past = [], []
+    out: list[tuple[int, float]] = []
+    past: list[float] = []
     for m in sorted(tail):
         d, v = tail[m]
         if math.isfinite(v) and len(past) >= MIN_HISTORY:
@@ -107,8 +108,9 @@ def main(stage: str) -> None:
     if stage == "check":
         fit = [s for d, s in reads if FIT138[0] <= d // 100 <= FIT138[1]]
         share = sum(1 for s in fit if math.isfinite(s)) / len(fit)
-        res: dict[str, Any] = {"fit_months": len(fit), "share_with_reading": share, "high_share":
-                               sum(1 for s in fit if s == 1.0) / len(fit), "passes_plan_check": share >= 0.9}  # fmt: skip
+        high = sum(1 for s in fit if s == 1.0) / len(fit)
+        res: dict[str, Any] = {"fit_months": len(fit), "share_with_reading": share, "high_share": high,
+                               "passes_plan_check": share >= 0.9}  # fmt: skip
         save(OUT138 / "data_check.json", res)
         print(res)
         return
