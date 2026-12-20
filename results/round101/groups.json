@@ -1,0 +1,150 @@
+{
+ "groups": {
+  "Tata": [
+   "TATAMOTORS",
+   "TATASTEEL",
+   "TCS",
+   "TATAPOWER",
+   "TATACHEM",
+   "TATACOMM",
+   "TITAN",
+   "TATAELXSI",
+   "TATAGLOBAL",
+   "TATACONSUM",
+   "VOLTAS",
+   "TRENT",
+   "INDHOTEL",
+   "TATATECH"
+  ],
+  "Adani": [
+   "ADANIENT",
+   "ADANIPORTS",
+   "ADANIPOWER",
+   "ADANIGREEN",
+   "ADANITRANS",
+   "ADANIENSOL",
+   "ATGL"
+  ],
+  "Bajaj": [
+   "BAJAJ-AUTO",
+   "BAJFINANCE",
+   "BAJAJFINSV",
+   "BAJAJHLDNG"
+  ],
+  "Aditya Birla": [
+   "GRASIM",
+   "HINDALCO",
+   "ULTRACEMCO",
+   "IDEA",
+   "ABCAPITAL",
+   "ABFRL",
+   "ABIRLANUVO"
+  ],
+  "Reliance ADA": [
+   "RCOM",
+   "RELCAPITAL",
+   "RELINFRA",
+   "RPOWER",
+   "RNAVAL",
+   "RDEL"
+  ],
+  "Mahindra": [
+   "M&M",
+   "M&MFIN",
+   "TECHM"
+  ],
+  "Godrej": [
+   "GODREJCP",
+   "GODREJIND",
+   "GODREJPROP"
+  ],
+  "JSW": [
+   "JSWSTEEL",
+   "JSWENERGY"
+  ],
+  "Hinduja": [
+   "ASHOKLEY",
+   "INDUSINDBK"
+  ],
+  "Murugappa": [
+   "CHOLAFIN",
+   "COROMANDEL",
+   "TIINDIA"
+  ],
+  "L&T": [
+   "LT",
+   "LTI",
+   "LTTS",
+   "L&TFH",
+   "LTF",
+   "LTIM"
+  ],
+  "HDFC": [
+   "HDFC",
+   "HDFCBANK",
+   "HDFCLIFE",
+   "HDFCAMC"
+  ],
+  "ICICI": [
+   "ICICIBANK",
+   "ICICIPRULI",
+   "ICICIGI"
+  ],
+  "SBI": [
+   "SBIN",
+   "SBILIFE",
+   "SBICARD"
+  ],
+  "Vedanta": [
+   "VEDL",
+   "HINDZINC"
+  ],
+  "Piramal": [
+   "PEL",
+   "PPLPHARMA"
+  ],
+  "Essel": [
+   "ZEEL",
+   "DISHTV"
+  ],
+  "Indiabulls": [
+   "IBULHSGFIN",
+   "IBREALEST"
+  ],
+  "Max": [
+   "MFSL",
+   "MAXHEALTH"
+  ],
+  "Torrent": [
+   "TORNTPHARM",
+   "TORNTPOWER"
+  ]
+ },
+ "joins": {
+  "ACC": [
+   [
+    "Adani",
+    20220916
+   ]
+  ],
+  "AMBUJACEM": [
+   [
+    "Adani",
+    20220916
+   ]
+  ],
+  "MINDTREE": [
+   [
+    "L&T",
+    20190702
+   ]
+  ],
+  "CGPOWER": [
+   [
+    "Murugappa",
+    20201124
+   ]
+  ]
+ },
+ "note": "joins: a share counts in that group from the date given (the day control passed), not before"
+}
