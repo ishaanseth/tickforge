@@ -194,13 +194,13 @@ def main(stage: str) -> None:
         ns = nights(sym, days, book)
         s = summarise(*monthly(ns, *TEST105))
         s2 = summarise(*monthly(nights(sym, days, book, 2.0), *TEST105))
-        res = {"symbol": sym, **s, "bar": ALPHA105,
+        out: dict[str, Any] = {"symbol": sym, **s, "bar": ALPHA105,
                "passes": bool(s["mean_month"] > 0 and s["years_up"] * 2 > s["years"] and s["p_one_sided"] < ALPHA105),
                "twice_costs": {k: s2[k] for k in ("ann_return", "t_nw", "p_one_sided")},
                "2021_2023": summarise(*monthly(ns, 202101, 202312))["ann_return"],
                "2024_on": summarise(*monthly(ns, 202401, 202612))["ann_return"]}  # fmt: skip
-        save(OUT105 / "test.json", res)
-        print(json.dumps({k: v for k, v in res.items() if k != "monthly"}))
+        save(OUT105 / "test.json", out)
+        print(json.dumps({k: v for k, v in out.items() if k != "monthly"}))
 
 
 if __name__ == "__main__":

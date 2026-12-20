@@ -104,6 +104,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 102 (done) | Stock implied-volatility slope (189) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 9's F&O files | Data check failed; far-month options rarely trade |
 | 103 (done) | High dividend yield (190) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Yahoo dividends and closes | None; high yield lost in the fit |
 | 104 (done) | Shares linked in the news (191) | Round 10's long-short stock futures | 2016-20 / 2021-26 | GDELT co-mentions via BigQuery | None; lost in the fit |
+| 105 (done) | Straddles sold overnight (192) | Nifty and Bank Nifty options, close to open | 2016-20 / 2021-26 | Round 9's F&O files | None; gross 3% a year, costs 12% to 13% |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
