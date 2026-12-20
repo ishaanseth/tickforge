@@ -1,0 +1,22 @@
+{
+ "H1": {
+  "median_names": 1.0,
+  "ok": false,
+  "periods": 54,
+  "share_with_3": 0.24074074074074073
+ },
+ "H3": {
+  "median_names": 3.5,
+  "ok": false,
+  "periods": 54,
+  "share_with_3": 0.6111111111111112
+ },
+ "H6": {
+  "median_names": 17.0,
+  "ok": true,
+  "periods": 54,
+  "share_with_3": 0.9074074074074074
+ },
+ "events_fit": 233,
+ "passes_plan_check": true
+}
