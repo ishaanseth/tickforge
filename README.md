@@ -4124,7 +4124,7 @@ Dichev and Piotroski (2001) found that prices keep falling for months after a ra
 Fit years: monthly stock expiries July 2016 to December 2020, beyond the market as round 10 measures it, with signals read at an expiry day's close and traded at the next day's close (docs/METHOD.md rule 1). A setting qualifies with a Newey-West t of at least 2, more than half its years up and at most 10% of months skipped. Nothing qualified, so nothing was tested; the bar would have been p below 0.000254.
 <!-- end:round110 -->
 
-- **Thin and noisy.** A median of 39 shares a month had rating news in the fit years, so only the 5-a-side book passed the data check ([`results/round110/data_check.json`](results/round110/data_check.json)). It made 12.4% a year after costs and was up in 4 fit years of 5, but its months swung widely and the Newey-West t was 1.00 ([`results/round110/fit.json`](results/round110/fit.json)). GDELT found far fewer rating articles from 2021 on (about 1,400 to 2,500 a year, against 4,600 to 7,100 before), so the test years would have had even fewer shares.
+- **Thin and noisy.** A median of 39 shares a month had rating news in the fit years, so only the 5-a-side book passed the data check ([`results/round110/data_check.json`](results/round110/data_check.json)). It made 12.4% a year after costs and was up in 4 fit years of 5, but its months swung widely and the Newey-West t was 1.00 ([`results/round110/fit.json`](results/round110/fit.json)). GDELT found far fewer rating articles from 2021 on (about 1,350 to 2,500 a year in 2021 to 2025, against 4,600 to 7,100 a year in 2015 to 2020), so the test years would have had even fewer shares.
 
 ---
 
