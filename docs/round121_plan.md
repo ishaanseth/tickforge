@@ -38,8 +38,9 @@ if they meet the same test.
 
 ## Fit and test
 
-- Fit on expiries July 2016 to December 2020 (events from the first periods count only once 6 earlier periods exist,
-  so the first months may be flat). A setting qualifies with a Newey-West t of at least 2, more than half the calendar
+- Fit on expiries July 2016 to December 2020. Round 10's context starts in May 2016, so for the first periods the
+  look-back for an earlier event covers only the periods that exist (amended before anything was run: the first draft
+  left those periods flat, which would have skipped more than 10% of fit months by construction). A setting qualifies with a Newey-West t of at least 2, more than half the calendar
   years up and at most 10% of months skipped; the best qualifying fit Sharpe is frozen with its beta.
 - Before costs on the fit years: a description only.
 - The frozen rule runs once on January 2021 to November 2026 and passes only on rule 4.
