@@ -67,6 +67,14 @@ only if it meets the same test.
 - Before costs on the fit years: a description only.
 - A frozen rule runs once on January 2021 to November 2026 and passes only on rule 4.
 
+## Note added before the data check: the fit starts in July 2016
+
+The plan above named round 10's long context (2010 on) and a fit from June 2015. When the data check was first run,
+this machine no longer held the F&O day files before May 2016 (they were downloaded in an earlier session, and NSE now
+refuses automated downloads), so the long context could not be built. The round therefore uses round 10's own context
+and fit years, expiries July 2016 to December 2020, as rounds 96 to 111 did. Nothing else changes, and no return had
+been computed when this was decided.
+
 ## Cost of the data
 
 The fit years' query scans about 163 GB (about $0.93 at $6.25 a TB), logged before it runs. The test years would scan
