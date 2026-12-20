@@ -120,6 +120,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 118 (done) | Fading joint news coverage (205), chosen after round 117 | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 104's GDELT pairs | None |
 | 119 (done) | Strangles in the last three days (206) | Nifty and Bank Nifty options, held to settlement | 2016-20 / 2021-26 | Round 105's cache, round 5's index closes | Qualified; test 6.4% a year, 6 of 6 years up, p 0.0023, fails the bar |
 | 120 (done) | Promoter buying, buybacks, promoter selling or pledging (207-209) | Round 83's event book on stock futures | 2016-20 / 2021-26 | GDELT news addresses via BigQuery | None |
+| 121 (done) | Buying after a fall of 20% in a month (210) | Round 83's event book on stock futures | 2016-20 / 2021-26 | Round 10's cache | None |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
