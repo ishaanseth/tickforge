@@ -20,5 +20,7 @@ def test_the_bar() -> None:
 
 def test_layout() -> None:
     o = np.array([[100.0, 1.0, 5.0, 3.0, 40.0]])
-    assert r102.as12(o).tolist() == [[100.0, 1.0, 5.0, 0.0, 3.0, 40.0]]
+    got = r102.as12(o)
+    assert got is not None
+    assert got.tolist() == [[100.0, 1.0, 5.0, 0.0, 3.0, 40.0]]
     assert r102.as12(None) is None
