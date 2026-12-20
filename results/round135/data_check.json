@@ -1,0 +1,22 @@
+{
+ "fit_days": 2693,
+ "fit_months": 132,
+ "median_trackers": 0.0,
+ "passes_plan_check": false,
+ "share_days_with_tracker": 0.011511325659116228,
+ "share_months_with_position": 0.015151515151515152,
+ "symbols_ever": [
+  "BSLNIFTY",
+  "HDFCNIFTY",
+  "ICICINIFTY",
+  "KOTAKNIFTY",
+  "MAN50ETF",
+  "NIFTY1",
+  "NIFTYBEES",
+  "NIFTYBETA",
+  "NIFTYETF",
+  "NIFTYIETF",
+  "SETFNIF50",
+  "UTINIFTETF"
+ ]
+}
