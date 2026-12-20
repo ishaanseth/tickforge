@@ -1,0 +1,10 @@
+{
+ "note": "Description only, run after the settlement was corrected. Nothing was frozen under the corrected rule, so this is not a test.",
+ "period": "2021-01 to 2026-12",
+ "ann_return": 0.030383505513084892,
+ "sharpe": 1.235490157368949,
+ "t_nw": 2.6477508769053912,
+ "p_one_sided": 0.004988094143422405,
+ "years_up": 5,
+ "years": 6
+}

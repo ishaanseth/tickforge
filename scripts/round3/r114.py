@@ -15,6 +15,7 @@ from typing import Any
 
 import numpy as np
 from r3common import ROOT, save, summarise
+from r5common import parse_ohlc
 from r7 import Opt
 from r9 import LOT, leg_cost9
 from r105 import FIT105, SYMBOLS, TEST105, DayBook, load105, qualifies
@@ -37,7 +38,21 @@ def is_expiry(sym: str, day: int, book: DayBook) -> bool:
     return any(e == day for e, _, _ in book[sym][0])
 
 
-def expiry_trade(sym: str, day: int, book: DayBook, scale: float = 1.0) -> Trade114 | None:
+INDEX_FILES = {"NIFTY": "nifty", "BANKNIFTY": "bank"}
+
+
+def index_closes() -> dict[str, dict[int, float]]:
+    """Round 5's Yahoo index closes, the price index options settle against on their expiry day."""
+    out = {}
+    for sym, name in INDEX_FILES.items():
+        d, _, cl = parse_ohlc(json.loads((ROOT / "data" / "india" / f"{name}.json").read_text()))
+        out[sym] = {int(a): float(b) for a, b in zip(d, cl, strict=True)}
+    return out
+
+
+def expiry_trade(
+    sym: str, day: int, book: DayBook, scale: float = 1.0, settle_at: float | None = None
+) -> Trade114 | None:
     opts, futs = book[sym]
     fe = day if day in futs else min((e for e in futs if e > day), default=None)
     if fe is None:
@@ -52,7 +67,9 @@ def expiry_trade(sym: str, day: int, book: DayBook, scale: float = 1.0) -> Trade
     ce, pe = opts.get((day, k, "CE")), opts.get((day, k, "PE"))
     if ce is None or pe is None or ce[0] <= 0 or pe[0] <= 0:
         return None
-    settle = f_close
+    # Options settle against the index's close. A weekly expiry that is not a month's end has no future expiring that
+    # day, and the next future's close carries its premium over the index, so the index close is used when given.
+    settle = settle_at if settle_at is not None else f_close
     gross = ce[0] + pe[0] - max(settle - k, 0.0) - max(k - settle, 0.0)
     cost = sum(
         leg_cost9(Opt(day, k, kind, p), "sell", settle, LOT[sym], scale) for kind, p in (("CE", ce[0]), ("PE", pe[0]))
@@ -60,12 +77,22 @@ def expiry_trade(sym: str, day: int, book: DayBook, scale: float = 1.0) -> Trade
     return Trade114(day, gross - cost, gross, f_open)
 
 
-def trades(sym: str, days: list[int], book: dict[int, DayBook], scale: float = 1.0) -> tuple[list[Trade114], int]:
+def trades(
+    sym: str,
+    days: list[int],
+    book: dict[int, DayBook],
+    scale: float = 1.0,
+    idx: dict[str, dict[int, float]] | None = None,
+) -> tuple[list[Trade114], int]:
+    idx = idx if idx is not None else index_closes()
     out, n = [], 0
     for d in days:
         if is_expiry(sym, d, book[d]):
             n += 1
-            t = expiry_trade(sym, d, book[d], scale)
+            s = idx[sym].get(d)
+            if s is None:
+                continue
+            t = expiry_trade(sym, d, book[d], scale, s)
             if t is not None:
                 out.append(t)
     return out, n
