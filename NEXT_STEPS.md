@@ -117,6 +117,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 115 (done) | Expiry-day straddles, both indexes (202), chosen after round 114 | Nifty and Bank Nifty options, open to settlement | 2016-20 / 2021-26 | Round 105's cache | None; a first run's pass came from a settlement error (corrected: t 1.15) |
 | 116 (done) | Physical momentum (203), from arXiv | Round 10's long-short stock futures | 2016-20 / 2021-26 | Rounds 10 and 19's caches | None; too weak |
 | 117 (done) | News network degree (204), from arXiv | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 104's GDELT pairs | None; lost in the fit |
+| 118 (done) | Fading joint news coverage (205), chosen after round 117 | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 104's GDELT pairs | None |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
