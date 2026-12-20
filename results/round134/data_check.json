@@ -1,0 +1,10 @@
+{
+ "fit_periods": 54,
+ "n10_ok": false,
+ "n5_ok": false,
+ "passes_plan_check": false,
+ "periods_below_40": 54,
+ "periods_below_4n": 51,
+ "stocks_median": 7.5,
+ "stocks_min": 1
+}
