@@ -140,6 +140,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 138 (done) | Nifty after high tail risk (228) | Nifty futures, long or flat or short | 2010-20 / 2021-26 | Round 8's share returns | Did not qualify (t −3.3) |
 | 139 (done) | Nifty after low tail risk (229), chosen from round 138's fit | Nifty futures, long or flat | 2010-20 / 2021-26 | Round 8's share returns | Tested: p 0.10, fails |
 | 140 (done) | Option-active futures in the expiry week (230) | Long-short stock futures, 5 days a month | 2016-20 / 2021-26 | Round 10's cache, round 136's option open interest | Did not qualify (t −3.6) |
+| 141 (done) | Option-quiet futures in the expiry week (231), chosen from round 140's fit | Long-short stock futures, 5 days a month | 2016-20 / 2021-26 | As round 140 | Did not qualify (t 1.96) |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
