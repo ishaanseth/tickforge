@@ -106,6 +106,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 104 (done) | Shares linked in the news (191) | Round 10's long-short stock futures | 2016-20 / 2021-26 | GDELT co-mentions via BigQuery | None; lost in the fit |
 | 105 (done) | Straddles sold overnight (192) | Nifty and Bank Nifty options, close to open | 2016-20 / 2021-26 | Round 9's F&O files | None; gross 3% a year, costs 12% to 13% |
 | 106 (done) | Straddles sold over weekends (193), chosen after round 105 | Nifty and Bank Nifty options, close to open | 2016-20 / 2021-26 | Round 105's cache | None; no premium before costs |
+| 107 (done) | Volatility of volatility (194) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 9's F&O files | None; too weak |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
