@@ -1,0 +1,14 @@
+{
+ "K10": {
+  "ok": true,
+  "share_with_2k": 1.0
+ },
+ "K20": {
+  "ok": true,
+  "share_with_2k": 1.0
+ },
+ "median_scored": 98.0,
+ "min_scored": 89,
+ "passes_plan_check": true,
+ "periods": 42
+}
