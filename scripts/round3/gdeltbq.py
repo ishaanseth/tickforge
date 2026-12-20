@@ -25,8 +25,12 @@ after the fit froze promoter selling alone, added `WHERE ps` to its `daily` step
 `orders FROM TO` prints round 127's query: for each of round 97's symbols and each day, the articles naming the company
 whose web address reads as an order or contract win (`yyyymmdd:articles` pairs), saved as data/gdelt127/orders.tsv.
 
+`brokers FROM TO` prints round 128's query: for each of round 97's symbols and each day, the articles naming the
+company whose web address reads as a broker's upgrade or downgrade (`yyyymmdd:upgrades:downgrades` triples), saved as
+data/gdelt128/brokers.tsv.
+
 Usage: python gdeltbq.py sql FROM TO | pairs FROM TO | ratings FROM TO | enforce FROM TO | corporate FROM TO
-       | orders FROM TO
+       | orders FROM TO | brokers FROM TO
 """
 
 from __future__ import annotations
@@ -219,6 +223,39 @@ def orders(lo: str, hi: str) -> str:
     )
 
 
+UPW = r"upgrade|upgrades|upgraded"
+DOWNW = r"downgrade|downgrades|downgraded"
+CREDITW = r"credit|debt|bond|bonds|crisil|icra|care|moody|moodys|fitch|sovereign|outlook"
+
+
+def brokers(lo: str, hi: str) -> str:
+    """Round 128: per symbol and UTC day, articles naming the company whose address reads as an upgrade or downgrade."""
+    names = json.loads((Path(__file__).resolve().parents[2] / "results/round97/name_map.json").read_text())["names"]
+    rows = ", ".join(f"('{n}', '{s}')" for s, ns in sorted(names.items()) for n in ns if "'" not in n)
+    k = (
+        "CREATE TEMP FUNCTION k(x STRING) AS (TRIM(REGEXP_REPLACE(REGEXP_REPLACE(CONCAT(' ', "
+        f"REGEXP_REPLACE(LOWER(x), r'[^a-z0-9]+', ' '), ' '), r' ({STOP}) ', ' '), r' ({STOP}) ', ' ')));\n"
+        "CREATE TEMP FUNCTION w(u STRING, ws STRING) AS (REGEXP_CONTAINS(u, CONCAT(r' (', ws, r') ')));\n"
+    )
+    # The names come from the repo's own fixed list and the dates are typed by the person running it.
+    return k + (  # noqa: S608
+        f"WITH names AS (SELECT nm, s FROM UNNEST([STRUCT<nm STRING, s STRING>{rows}])),\n"  # noqa: S608
+        "a AS (SELECT GKGRECORDID AS id, DIV(DATE, 1000000) AS d, V2Organizations AS orgs, "
+        "CONCAT(' ', REGEXP_REPLACE(LOWER(DocumentIdentifier), r'[^a-z]+', ' '), ' ') AS u "
+        "FROM `gdelt-bq.gdeltv2.gkg_partitioned` "
+        f"WHERE _PARTITIONTIME >= TIMESTAMP('{lo}') AND _PARTITIONTIME < TIMESTAMP('{hi}') "
+        "AND V2Organizations IS NOT NULL AND REGEXP_CONTAINS(LOWER(DocumentIdentifier), r'grade')),\n"
+        f"b AS (SELECT id, d, orgs, w(u, r'{UPW}') AS up, w(u, r'{DOWNW}') AS dn FROM a "
+        f"WHERE NOT w(u, r'{CREDITW}')),\n"
+        "c AS (SELECT * FROM b WHERE up != dn),\n"
+        "m AS (SELECT DISTINCT c.id, d, s, up FROM c, UNNEST(SPLIT(orgs, ';')) AS o "
+        "JOIN names ON k(REGEXP_REPLACE(o, r',\\d+$', '')) = nm),\n"
+        "daily AS (SELECT s, d, COUNTIF(up) AS nu, COUNTIF(NOT up) AS nd FROM m GROUP BY s, d)\n"
+        "SELECT s, STRING_AGG(CONCAT(CAST(d AS STRING), ':', CAST(nu AS STRING), ':', CAST(nd AS STRING)), ',' "
+        "ORDER BY d) AS days FROM daily GROUP BY s"
+    )
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["sql"] and len(sys.argv) == 4:
         print(sql(sys.argv[2], sys.argv[3]))
@@ -232,5 +269,7 @@ if __name__ == "__main__":
         print(corporate(sys.argv[2], sys.argv[3]))
     elif sys.argv[1:2] == ["orders"] and len(sys.argv) == 4:
         print(orders(sys.argv[2], sys.argv[3]))
+    elif sys.argv[1:2] == ["brokers"] and len(sys.argv) == 4:
+        print(brokers(sys.argv[2], sys.argv[3]))
     else:
         raise SystemExit(__doc__)

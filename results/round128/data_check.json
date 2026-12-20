@@ -1,0 +1,17 @@
+{
+ "W30": {
+  "median_down": 3.5,
+  "median_up": 7.0,
+  "ok": false,
+  "periods": 54,
+  "share_with_3_each": 0.5555555555555556
+ },
+ "W60": {
+  "median_down": 5.0,
+  "median_up": 10.0,
+  "ok": false,
+  "periods": 54,
+  "share_with_3_each": 0.7407407407407407
+ },
+ "passes_plan_check": false
+}

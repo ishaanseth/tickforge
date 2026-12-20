@@ -127,6 +127,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 125 (done) | Dearest futures' carry, shares kept and futures rolled (215) | Long shares, short futures, rolled monthly | 2016-20 / 2021-26 | As round 124 | None |
 | 126 (done) | Peripheral against central stocks (216) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 10's cache | Data check failed |
 | 127 (done) | Order and contract wins in the news (217) | Round 120's event book on stock futures | 2016-20 / 2021-26 | GDELT news addresses via BigQuery | None |
+| 128 (done) | Brokers' upgrades against downgrades (218) | Long-short stock futures on news | 2016-20 / 2021-26 | GDELT news addresses via BigQuery | Data check failed |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
