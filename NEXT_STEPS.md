@@ -135,6 +135,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 133 (done) | Trend factor (223) | Long-short stock futures | 2016-20 / 2021-26 | Round 8's share returns | Did not qualify |
 | 134 (done) | Reversal among drifting shares (224) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's share returns | Data check failed |
 | 135 (done) | Nifty ETFs bought at a discount (225) | ETF against Nifty futures | 2010-20 / 2021-26 | NSE share files | Data check failed |
+| 136 (done) | Call against put open-interest growth (226) | Long-short stock futures | 2016-20 / 2021-26 | NSE F&O files (option open interest) | Tested: p 0.062, fails |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 

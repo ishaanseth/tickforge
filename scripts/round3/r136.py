@@ -9,19 +9,19 @@ Usage: python r136.py parse | check | fit | gross | test
 
 from __future__ import annotations
 
+import csv
 import io
 import json
 import math
 import pickle
 import sys
 import zipfile
+from datetime import datetime
 from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
 
 import futbook
-import numpy as np
-import pandas as pd
 import r10
 from r3common import ROOT, save
 from r10 import Ctx10, Here, Idea10, grid
@@ -38,25 +38,32 @@ OI = dict[str, dict[tuple[int, bool], float]]  # symbol -> (expiry, is call) -> 
 
 def parse_oi(text: str) -> OI:
     """Stock options' open interest summed by symbol, expiry and call or put, from either F&O file format."""
-    df = pd.read_csv(io.StringIO(text), dtype=str)
-    df.columns = [c.strip() for c in df.columns]
-    if "INSTRUMENT" in df.columns:
-        df = df[df["INSTRUMENT"].str.strip() == "OPTSTK"]
-        exp = pd.to_datetime(df["EXPIRY_DT"].str.strip(), format="%d-%b-%Y")
-        sym, typ, oi = df["SYMBOL"].str.strip(), df["OPTION_TYP"].str.strip(), df["OPEN_INT"]
-    elif "FinInstrmTp" in df.columns:
-        df = df[df["FinInstrmTp"].str.strip() == "STO"]
-        col = "FininstrmActlXpryDt" if df["FininstrmActlXpryDt"].notna().all() else "XpryDt"
-        exp = pd.to_datetime(df[col].str.strip(), format="%Y-%m-%d")
-        sym, typ, oi = df["TckrSymb"].str.strip(), df["OptnTp"].str.strip(), df["OpnIntrst"]
+    rows = csv.DictReader(io.StringIO(text))
+    keys = {k.strip() for k in (rows.fieldnames or [])}
+    if "INSTRUMENT" in keys:
+        f = {"inst": "INSTRUMENT", "opt": "OPTSTK", "sym": "SYMBOL", "exp": "EXPIRY_DT", "typ": "OPTION_TYP",
+             "oi": "OPEN_INT", "fmt": "%d-%b-%Y"}  # fmt: skip
+    elif "FinInstrmTp" in keys:
+        f = {"inst": "FinInstrmTp", "opt": "STO", "sym": "TckrSymb", "exp": "XpryDt", "act": "FininstrmActlXpryDt",
+             "typ": "OptnTp", "oi": "OpnIntrst", "fmt": "%Y-%m-%d"}  # fmt: skip
     else:
         raise ValueError("unknown bhavcopy format")
-    g = pd.DataFrame({"s": sym.values, "e": (exp.dt.year * 10000 + exp.dt.month * 100 + exp.dt.day).values,
-                      "c": (typ == "CE").values, "oi": pd.to_numeric(oi, errors="coerce").fillna(0).values})  # fmt: skip
-    g = g[typ.isin(["CE", "PE"]).values].groupby(["s", "e", "c"])["oi"].sum()
     out: OI = {}
-    for (s, e, c), v in g.items():
-        out.setdefault(str(s), {})[(int(e), bool(c))] = float(v)
+    dates: dict[str, int] = {}
+    for r in rows:
+        g = {k.strip(): (v or "").strip() for k, v in r.items() if k is not None}
+        if g.get(f["inst"]) != f["opt"] or g.get(f["typ"]) not in ("CE", "PE"):
+            continue
+        es = g.get(f.get("act", ""), "") or g[f["exp"]]
+        if es not in dates:
+            dates[es] = int(datetime.strptime(es, f["fmt"]).strftime("%Y%m%d"))
+        try:
+            oi = float(g[f["oi"]] or 0)
+        except ValueError:
+            continue
+        key = (dates[es], g[f["typ"]] == "CE")
+        d = out.setdefault(g[f["sym"]], {})
+        d[key] = d.get(key, 0.0) + oi
     return out
 
 
@@ -79,6 +86,7 @@ def load_oi() -> dict[int, OI]:
 
 def oi_growth(now: dict[tuple[int, bool], float], before: dict[tuple[int, bool], float], after: int) -> float:
     """log call growth less log put growth, counting only options expiring after `after`; NaN if any total is 0."""
+
     def tot(d: dict[tuple[int, bool], float], call: bool) -> float:
         return sum(v for (e, c), v in d.items() if c == call and e > after)
 
