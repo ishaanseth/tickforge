@@ -1,0 +1,11 @@
+{
+ "buyback": null,
+ "promoter_buying": null,
+ "promoter_selling": {
+  "ann_return": 0.14870692658044884,
+  "beta": -1.4001953270557885,
+  "days": 60,
+  "sharpe": 0.740228639262877,
+  "t_nw": 2.2388839610596283
+ }
+}

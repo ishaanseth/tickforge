@@ -1,0 +1,14 @@
+[
+ {
+  "ann_return_before_costs": 0.13495033109546004,
+  "days": 60,
+  "idea": "buyback",
+  "t_nw": 1.0509511065440895
+ },
+ {
+  "ann_return_before_costs": 0.16626066341658827,
+  "days": 60,
+  "idea": "promoter_selling",
+  "t_nw": 2.4973381676904265
+ }
+]
