@@ -138,6 +138,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 136 (done) | Call against put open-interest growth (226) | Long-short stock futures | 2016-20 / 2021-26 | NSE F&O files (option open interest) | Tested: p 0.062, fails |
 | 137 (done) | Selling new stock-futures entrants (227) | Short stock futures on entry | 2016-20 / 2021-26 | Round 10's cache, share-file ISINs | Data check failed |
 | 138 (done) | Nifty after high tail risk (228) | Nifty futures, long or flat or short | 2010-20 / 2021-26 | Round 8's share returns | Did not qualify (t −3.3) |
+| 139 (done) | Nifty after low tail risk (229), chosen from round 138's fit | Nifty futures, long or flat | 2010-20 / 2021-26 | Round 8's share returns | Tested: p 0.10, fails |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
