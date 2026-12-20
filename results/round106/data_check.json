@@ -1,0 +1,14 @@
+{
+ "BANKNIFTY": {
+  "cover": 0.9833333333333333,
+  "fit_nights": 240,
+  "ok": true,
+  "trades": 236
+ },
+ "NIFTY": {
+  "cover": 0.9916666666666667,
+  "fit_nights": 240,
+  "ok": true,
+  "trades": 238
+ }
+}
