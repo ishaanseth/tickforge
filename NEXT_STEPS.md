@@ -98,6 +98,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 96 (done) | Wikipedia attention (181-182) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | Wikipedia page views via BigQuery | Nothing qualified; buying attention shocks lost (t −2.18) |
 | 97 (done) | GDELT company news (183-184) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | GDELT GKG via BigQuery | Nothing qualified; rising tone lost (t −2.17) |
 | 98 (done) | Fading retail enthusiasm (185) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | Rounds 28, 96 and 97's data | Nothing qualified; t 1.03 even in-sample |
+| 99 (done) | Moves with and without news (186) | Round 10's long-short stock futures, traded at the next close | 2016-20 / 2021-26 | Round 97's GDELT news | Nothing qualified; lost before costs too |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
