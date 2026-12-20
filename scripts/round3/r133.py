@@ -87,12 +87,12 @@ def build(c: Ctx10) -> dict[int, dict[str, float]]:
     DIR133.mkdir(parents=True, exist_ok=True)
     panel = r8.load()
     fno = {s for day in c.fut for s in day}
-    old = r10.DATA9
-    r10.DATA9 = DIR133  # round 10's matcher keeps its cache here, on round 8's calendar
+    old = getattr(r10, "DATA9")  # noqa: B009 - r10 imports it from r9 without re-exporting it
+    setattr(r10, "DATA9", DIR133)  # noqa: B010 - round 10's matcher keeps its cache here, on round 8's calendar
     try:
         cash = r10.cash_by_symbol(panel.dates, fno)
     finally:
-        r10.DATA9 = old
+        setattr(r10, "DATA9", old)  # noqa: B010
     exps = [int(i) for i in panel.expiry.tolist()]
     px = {s: price_index(r) for s, r in cash.items()}
     at: dict[int, dict[str, np.ndarray]] = {}
