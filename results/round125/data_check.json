@@ -1,0 +1,14 @@
+{
+ "N10": {
+  "ok": true,
+  "share_with_4n": 1.0
+ },
+ "N20": {
+  "ok": true,
+  "share_with_4n": 1.0
+ },
+ "median_eligible": 175.0,
+ "min_eligible": 136,
+ "passes_plan_check": true,
+ "periods": 54
+}
