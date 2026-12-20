@@ -1,0 +1,7 @@
+{
+ "fit_periods": 54,
+ "passes_plan_check": true,
+ "periods_below_4n": 2,
+ "stocks_median": 62.5,
+ "stocks_min": 36
+}
