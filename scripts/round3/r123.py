@@ -103,9 +103,10 @@ def main(stage: str) -> None:
             s = summarise(m, xb)
             skipped = int(sk[0])
             qual = bool(s["t_nw"] >= 2 and s["years_up"] * 2 > s["years"] and skipped / max(len(m), 1) <= MAX_SKIP)
+            monthly = [[int(a), float(b)] for a, b in zip(m, xb, strict=True)]
             rows.append({"k": k, **s, "beta": beta, "raw_ann_return": float(x.mean() * 12), "skipped": skipped,
                          "legs_a_year": float(legs.mean() * 12), "hedge_a_year": float(hedge.mean() * 12),
-                         "qualifies": qual, "monthly": [[int(a), float(b)] for a, b in zip(m, xb, strict=True)]})  # fmt: skip
+                         "qualifies": qual, "monthly": monthly})  # fmt: skip
             print(stage, k, round(s["ann_return"], 4), round(s["t_nw"], 2), s["years_up"], s["years"], skipped)
         if stage == "gross":
             save(OUT123 / "gross.json", [{"k": w["k"], "ann_return_before_costs": w["ann_return"], "t_nw": w["t_nw"]}
@@ -124,8 +125,8 @@ def main(stage: str) -> None:
         m, x, mk, *_ = run(Run12(c, bk, Costs(1.0), {}), gross, ps, k, *TEST123)
         _, x15, *_ = run(Run12(c, bk, Costs(1.5), {}), gross, ps, k, *TEST123)
         v = judge(m, excess_over_market(m, x, mk, beta)[0], excess_over_market(m, x15, mk, beta)[0], ALPHA123)
-        save(OUT123 / "test.json", {"rule": rule, **v,
-                                    "monthly": [[int(a), float(b)] for a, b in zip(m, x - beta * mk, strict=True)]})  # fmt: skip
+        monthly = [[int(a), float(b)] for a, b in zip(m, x - beta * mk, strict=True)]
+        save(OUT123 / "test.json", {"rule": rule, **v, "monthly": monthly})
         print({kk: v[kk] for kk in ("ann_return", "sharpe", "p_one_sided", "p_bootstrap", "passes")})
     else:
         raise SystemExit(__doc__)
