@@ -103,6 +103,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 101 (done) | Business-group spillovers (188) | Round 10's long-short stock futures, 5 a side | 2016-20 / 2021-26 | Round 10's cache, a list of 20 groups | Nothing qualified; t 0.18 |
 | 102 (done) | Stock implied-volatility slope (189) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 9's F&O files | Data check failed; far-month options rarely trade |
 | 103 (done) | High dividend yield (190) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Yahoo dividends and closes | None; high yield lost in the fit |
+| 104 (done) | Shares linked in the news (191) | Round 10's long-short stock futures | 2016-20 / 2021-26 | GDELT co-mentions via BigQuery | None; lost in the fit |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
