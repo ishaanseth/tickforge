@@ -32,7 +32,7 @@ earlier months' values (at least 24 of them).
 
 ## The book (fixed now)
 
-Round 77's daily Nifty futures book on round 5's Nifty data: position +1 while the latest reading is high; otherwise
+Round 5's daily Nifty futures book (`r5common.close_to_close`): position +1 while the latest reading is high; otherwise
 0 (setting "flat") or -1 (setting "short"). Each change, and each roll, pays round 5's Nifty costs. Judged beyond the
 market with the fit-year beta, frozen.
 
