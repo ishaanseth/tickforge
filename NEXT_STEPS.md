@@ -132,6 +132,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 130 (done) | Bonus issues and stock splits (220) | Long stock futures on news | 2016-20 / 2021-26 | GDELT news addresses via BigQuery | Data check failed |
 | 131 (done) | Overnight tug of war (221) | Long-short stock futures | 2016-20 / 2021-26 | NSE share files (opens) | Did not qualify |
 | 132 (done) | Average trade size rose (222) | Long-short stock futures | 2016-20 / 2021-26 | NSE share files (trades) | Did not qualify |
+| 133 (done) | Trend factor (223) | Long-short stock futures | 2016-20 / 2021-26 | Round 8's share returns | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
