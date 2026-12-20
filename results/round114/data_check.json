@@ -1,0 +1,14 @@
+{
+ "BANKNIFTY": {
+  "cover": 1.0,
+  "expiry_days": 204,
+  "ok": true,
+  "trades": 204
+ },
+ "NIFTY": {
+  "cover": 1.0,
+  "expiry_days": 115,
+  "ok": true,
+  "trades": 115
+ }
+}
