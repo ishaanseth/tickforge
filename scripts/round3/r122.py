@@ -34,9 +34,8 @@ TEST122 = (202101, 202611)
 MIN_DAYS = 0.90
 MAX_SKIP = 0.10
 COLS = ("Option Index Call Long", "Option Index Put Long", "Option Index Call Short", "Option Index Put Short")
-GRIDS: dict[str, list[dict[str, Any]]] = {
-    idea: [{"lookback": lb, "hold": h} for lb, h in product((20, 60), (1, 5))] for idea in ("fii_options", "client_contra")
-}
+SETTINGS = [{"lookback": lb, "hold": h} for lb, h in product((20, 60), (1, 5))]
+GRIDS: dict[str, list[dict[str, Any]]] = {"fii_options": SETTINGS, "client_contra": SETTINGS}
 
 
 def parse122(text: str) -> dict[str, tuple[float, float, float, float]]:
