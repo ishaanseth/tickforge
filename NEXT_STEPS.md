@@ -112,6 +112,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 110 (done) | Credit-rating news (197) | Round 10's long-short stock futures | 2016-20 / 2021-26 | GDELT rating news via BigQuery | None; 12.4% a year but t 1.00 |
 | 111 (done) | Regulator and investigator news (198) | Round 10's long-short stock futures | 2016-20 / 2021-26 | GDELT news via BigQuery | None |
 | 112 (done) | Speculative call buying (199) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 10's cache | Qualified in the fit; test −3.0% a year, p 0.73 |
+| 113 (done) | Implied volatility against its own year (200) | Round 10's long-short stock futures | 2016-20 / 2021-26 | Round 107's cache | Data check failed; too little history in 2016-17 |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
