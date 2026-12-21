@@ -188,6 +188,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 186 (done) | Locked upper closes, 5-purchase data check (276) | Liquid NSE shares against Nifty | 2010-20 | NSE share files | Lost in every fit year; no qualifier |
 | 187 (done) | Buying after a locked lower close (277) | Liquid NSE shares against Nifty | 2010-20 | NSE share files | Data check failed |
 | 188 (done) | A learned map from last month's daily returns (278) | Stock futures, long-short | 2016-20 | Round 8 shares, round 10 futures | No setting qualified |
+| 189 (done) | Timing the Nifty with locked upper closes (279) | Nifty futures, long or flat or short | 2010-20 | NSE share files | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 

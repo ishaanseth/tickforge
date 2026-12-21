@@ -14,8 +14,8 @@ import math
 import sys
 from typing import Any
 
-import numpy as np
 import lim185
+import numpy as np
 from pit import judge
 from r3common import ROOT, excess_over_market, save, summarise
 from r5common import build
@@ -33,7 +33,7 @@ GRID189 = [{"low": "flat"}, {"low": "short"}]
 
 
 def readings189(vals: dict[int, tuple[int, float]]) -> list[tuple[int, float]]:
-    """(yyyymmdd read, +1 calm (at or below) / -1 frothy (above) / NaN) per month, against the previous HISTORY months' median."""
+    """(yyyymmdd read, +1 calm / -1 frothy / NaN) per month; calm is at or below the previous HISTORY months' median."""
     out: list[tuple[int, float]] = []
     ms = sorted(vals)
     for k, m in enumerate(ms):
