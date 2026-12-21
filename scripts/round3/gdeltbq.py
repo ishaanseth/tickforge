@@ -342,8 +342,8 @@ def epu(lo: str, hi: str) -> str:
     """Round 165: per UTC publication day, the articles whose locations include India, and how many of them carry an
     EPU economy, an EPU policy and an EPU uncertainty theme together (Baker, Bloom and Davis's word lists)."""
     # The dates are typed by the person running it.
-    return (  # noqa: S608
-        "SELECT DIV(DATE, 1000000) AS d, COUNT(*) AS n, "
+    return (
+        "SELECT DIV(DATE, 1000000) AS d, COUNT(*) AS n, "  # noqa: S608
         "COUNTIF(REGEXP_CONTAINS(V2Themes, r'(^|;)EPU_ECONOMY') AND REGEXP_CONTAINS(V2Themes, r'(^|;)EPU_POLICY') "
         "AND REGEXP_CONTAINS(V2Themes, r'(^|;)EPU_UNCERTAINTY')) AS epu "
         "FROM `gdelt-bq.gdeltv2.gkg_partitioned` "
