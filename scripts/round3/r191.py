@@ -15,10 +15,10 @@ import sys
 from typing import Any
 
 import numpy as np
+import r138
 from pit import judge
 from r3common import ROOT, excess_over_market, save, summarise
 from r5common import build
-import r138
 from r183 import flow_sums
 
 OUT191 = ROOT / "results" / "round191"
@@ -59,6 +59,7 @@ def positions3(dates: np.ndarray, reads: list[tuple[int, float]]) -> np.ndarray:
 
 def series3(reads: list[tuple[int, float]], lo: int, hi: int, scale: float,
             beta: float | None = None) -> tuple[np.ndarray, np.ndarray, float]:  # fmt: skip
+    dates0 = build("nifty").dates
     dates, net, mk = r138.daily(positions3(dates0, reads), scale)
     ms, x = r138.monthly(dates, net, lo, hi)
     _, xm = r138.monthly(dates, mk, lo, hi)

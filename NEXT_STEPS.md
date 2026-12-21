@@ -190,6 +190,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 188 (done) | A learned map from last month's daily returns (278) | Stock futures, long-short | 2016-20 | Round 8 shares, round 10 futures | No setting qualified |
 | 189 (done) | Timing the Nifty with locked upper closes (279) | Nifty futures, long or flat or short | 2010-20 | NSE share files | No setting qualified |
 | 190 (done) | Fading foreign investors' daily flows, held longer (280) | Nifty futures, long or short | 2011-20 | NSDL daily FPI flows | No setting qualified |
+| 191 (done) | Fading only extreme weeks of foreign flows (281) | Nifty futures, long, flat or short | 2011-20 | NSDL daily FPI flows | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
