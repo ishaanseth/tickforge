@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+from itertools import pairwise
 from typing import Any
 
 import numpy as np
@@ -66,7 +67,7 @@ def events(c: Ctx10) -> list[dict[str, Any]]:
     dates, cash = r134.load_cash(c)
     ends = month_ends(c.days)
     out = []
-    for prev, t in zip(ends[:-1], ends[1:], strict=True):
+    for prev, t in pairwise(ends):
         e, x = t + 1, t + 1 + HOLD
         if x >= len(c.days):
             break
