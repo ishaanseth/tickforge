@@ -112,7 +112,8 @@ def main(stage: str) -> None:
         xs = {sc: series(dates0, reads, *TEST181, sc, beta) for sc in (1.0, 1.5, 2.0)}
         ms = xs[1.0][0]
         out = {"rule": {"hold": rule["hold"]}, "beta": beta, **judge(ms, xs[1.0][1], xs[1.5][1], ALPHA181),
-               "double_costs": summarise(ms, xs[2.0][1])}  # fmt: skip
+               "double_costs": summarise(ms, xs[2.0][1]),
+               "monthly": [[int(a), float(v)] for a, v in zip(ms, xs[1.0][1], strict=True)]}  # fmt: skip
         save(OUT181 / "test.json", out)
         print({k: out[k] for k in ("ann_return", "sharpe", "p_one_sided", "years_up", "years", "passes")})
         return
