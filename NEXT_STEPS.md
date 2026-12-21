@@ -229,6 +229,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 227 (done) | Following foreign investors into sectors (317) | Round 6's sector indices against Nifty futures | 2012-20 | NSDL fortnightly sector pages | Data check failed |
 | 228 (done) | Following foreign investors into sectors, 2016 to 2020 (318) | Round 6's sector indices against Nifty futures | 2016-20 | NSDL fortnightly sector pages | No setting qualified |
 | 229 (done) | Three fit-year near misses held together (319) | Nifty futures and Nifty and Bank Nifty options | 2009-20 / 2021-26 | Rounds 212, 219 and 224's data | Qualified, failed the test |
+| 230 (done) | Timing the Nifty with foreign investors' bond buying (320) | Nifty futures, long or flat or short | 2012-20 | NSDL daily FPI pages | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
