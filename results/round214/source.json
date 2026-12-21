@@ -1,0 +1,5 @@
+{
+ "TNX.json": "a0d0204573f87944d7c793d65dfb42a7",
+ "IRX.json": "8ca1ba1e39bacbcbb19aade0d1ea444f",
+ "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5E{TNX,IRX}?period1=1104537600&period2=1797000000&interval=1d"
+}
