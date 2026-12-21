@@ -93,8 +93,12 @@ def main(stage: str) -> None:
     if stage == "check":
         _, counts = trades(d, 20)
         fit = {k: v for k, v in counts.items() if FIT203[0] <= k // 100 <= FIT203[1]}
-        res = {"fit_quarters": len(fit), "min_eligible": min(fit.values()), "median_eligible": float(np.median(
-               list(fit.values()))), "passes_plan_check": bool(len(fit) == 44 and min(fit.values()) >= MIN_ELIGIBLE)}
+        res = {
+            "fit_quarters": len(fit),
+            "min_eligible": min(fit.values()),
+            "median_eligible": float(np.median(list(fit.values()))),
+            "passes_plan_check": bool(len(fit) == 44 and min(fit.values()) >= MIN_ELIGIBLE),
+        }
         save(OUT203 / "data_check.json", res)
         print(res)
         return
