@@ -4,7 +4,7 @@ Round 8's book (the 200 most traded NSE shares, the top N bought each month end 
 costs) scored by minus the largest abnormal trading day in the last 63 share-file days, fitted on 2010 to 2020 and
 tested once on January 2021 to November 2026.
 
-Usage: python r164.py check | fit | gross | test
+Usage: python r164.py check | fit | gross | baseline | test
 """
 
 from __future__ import annotations
@@ -72,6 +72,16 @@ def main(stage: str) -> None:
         return
     if not json.loads((OUT164 / "data_check.json").read_text())["passes_plan_check"]:
         raise SystemExit("the data check failed, so nothing is fitted")
+    if stage == "baseline":  # every eligible share in equal weights, the fit years only; a description
+        every = {int(t): s.elig[int(t)] for t in s.me if len(s.elig[int(t)])}
+        base: dict[str, Any] = {}
+        for label, scale in (("net", 1.0), ("gross", 0.0)):
+            bk = book8(replace(p, cost_scale=scale), every)
+            ms, x, b = beyond8(p, bk.ret, *FIT164)
+            base[label] = {**{k: v for k, v in summarise(ms, x).items()}, "beta": b}
+        save(OUT164 / "baseline.json", base)
+        print({k: (round(v["ann_return"], 4), round(v["t_nw"], 2)) for k, v in base.items()})
+        return
     if stage in ("fit", "gross"):
         panel = replace(p, cost_scale=0.0) if stage == "gross" else p
         rows: list[dict[str, Any]] = []

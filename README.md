@@ -5189,7 +5189,7 @@ Rounds 161 and 162 read as saying that shares with a recent day of very heavy tr
 Fit years January 2010 to December 2020: round 8's book of the 200 most traded NSE shares, the N whose heaviest trading day in the last 63 was the least unusual bought at the close after each month end against a short in Nifty futures, beyond the market with the fit-year beta. Turnover is the one-way share of capital traded a year. Nothing qualified, so nothing was tested; the bar would have been p below 0.000197.
 <!-- end:round164 -->
 
-- **The universe itself lagged.** Before costs the calm shares lost 6.5% and 6.8% a year beyond the market. A check run after the fit, holding all 200 eligible shares in equal weights in the same book, lost 5.8% a year before costs (t −1.92) and 7.1% after, on the same years. So the calm shares did about as well as an average share, and much of what rounds 161 and 162 reported as lagging was the 200-share basket against the Nifty. Those two sections now say so. The idea counts as a test.
+- **The universe itself lagged.** Before costs the calm shares lost 6.5% and 6.8% a year beyond the market. A check run after the fit (`r164.py baseline`), holding all 200 eligible shares in equal weights in the same book, lost 5.8% a year before costs (t −1.92) and 7.1% after, on the same years. So the calm shares did about as well as an average share, and much of what rounds 161 and 162 reported as lagging was the 200-share basket against the Nifty. Those two sections now say so. The idea counts as a test.
 
 ---
 

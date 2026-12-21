@@ -895,6 +895,7 @@ round164:          ## round 164: buying shares with no day of heavy trading -> r
 	cd scripts/round3 && $(PY) r164.py check
 	cd scripts/round3 && $(PY) r164.py fit
 	cd scripts/round3 && $(PY) r164.py gross
+	cd scripts/round3 && $(PY) r164.py baseline
 	cd scripts/round3 && $(PY) r164report.py
 
 notebooks:
