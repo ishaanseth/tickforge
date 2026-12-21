@@ -31,8 +31,14 @@ TEST205 = (202101, 202611)
 GRID205: list[dict[str, Any]] = [{"low": "flat"}, {"low": "short"}]
 SUM_DAYS, HOLD, MEDIAN_DAYS, MIN_PAST = 60, 20, 500, 400
 PRIMARY = re.compile(
-    r"^(\d{2})-([A-Z][a-z]{2})-(\d{4}) Equity Stock Exchange " + " ".join([NUM] * 4)
-    + r"(?: Rs\.[\d.]+)? Primary market & others " + NUM + " " + NUM + " " + NUM
+    r"^(\d{2})-([A-Z][a-z]{2})-(\d{4}) Equity Stock Exchange "
+    + " ".join([NUM] * 4)
+    + r"(?: Rs\.[\d.]+)? Primary market & others "
+    + NUM
+    + " "
+    + NUM
+    + " "
+    + NUM
 )
 
 
