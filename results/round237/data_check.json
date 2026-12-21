@@ -1,0 +1,13 @@
+{
+ "L1": {
+  "months": 144,
+  "rose_share": 0.6805555555555556,
+  "share_with_reading": 1.0
+ },
+ "L3": {
+  "months": 144,
+  "rose_share": 0.7638888888888888,
+  "share_with_reading": 1.0
+ },
+ "passes_plan_check": true
+}
