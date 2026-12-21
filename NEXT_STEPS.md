@@ -178,6 +178,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 176 (done) | Timing the Nifty with market turnover (266) | Nifty futures, long or flat/short | 2010-20 / 2021-26 | Round 8's share files | Did not qualify |
 | 177 (done) | Timing the Nifty with average skewness (267) | Nifty futures, long or flat/short | 2010-20 / 2021-26 | Round 8's share panel | Did not qualify |
 | 178 (done) | Timing the Nifty with average stock variance (268) | Nifty futures, long or flat/short | 2010-20 / 2021-26 | Round 8's share panel | Did not qualify |
+| 179 (done) | Daytime reversal (269) | Long-short stock futures | 2016-20 / 2021-26 | NSE share files' open and close | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
