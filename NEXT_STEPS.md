@@ -191,6 +191,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 189 (done) | Timing the Nifty with locked upper closes (279) | Nifty futures, long or flat or short | 2010-20 | NSE share files | No setting qualified |
 | 190 (done) | Fading foreign investors' daily flows, held longer (280) | Nifty futures, long or short | 2011-20 | NSDL daily FPI flows | No setting qualified |
 | 191 (done) | Fading only extreme weeks of foreign flows (281) | Nifty futures, long, flat or short | 2011-20 | NSDL daily FPI flows | No setting qualified |
+| 192 (done) | Long-term winners in stock futures (282) | Stock futures, long-short | 2016-20 | Round 10 futures, round 134 shares | No setting qualified (t 1.93) |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
