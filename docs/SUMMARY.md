@@ -1,25 +1,51 @@
-# tickforge: where things stand (17 December 2026)
+# tickforge: where things stand (21 December 2026)
 
-Update, 19 December 2026: a review found round 62's parts B and C traded at the close their signal was read from. Under the stricter rules in [`METHOD.md`](METHOD.md), which trade at the next close, the book earns 5.8% a year with a p of 0.00055, above the bar of 0.000397, so it does not pass. Rounds from 63 follow those rules.
+**No strategy has passed.** 217 rounds have tried 307 ideas or tests. Under the point-in-time rules in
+[`METHOD.md`](METHOD.md), which every round from 63 follows, a rule must earn a positive mean on January 2021 to
+November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000163**), by
+Newey-West and by a 6-month block bootstrap, and stay positive at 1.5 times the costs.
 
-Update, 18 December 2026 (later): round 62 passed. A book of four weak Indian edges (selling the dearest stock options, two last-day stock-futures rules and an ETF switch), weighted on 2016 to 2020 and tested once on 2021 to November 2026, earned 5.9% a year after costs with a Sharpe of 1.70 and a one-sided p of 0.0003, below the bar of 0.0004 set by 126 tries, and rose in all six years. It fails at twice the costs (p 0.17) and two of its parts were 0.91 correlated in the test; the README's round 62 section has the details.
-
-Update, 18 December 2026: the search restarted from round 31. The repo is now public, so GitHub Actions runs for free again. The text below was written at the pause after round 30 (17 December) and its tables stop there; round 31 is in the README.
-
-The search for a strategy was **paused after round 30**. GitHub Actions had stopped running on 17 December because the account's included minutes for private repos ran out and its budget is $0 (see "CI" below). Nothing is broken in the code: on this machine `ruff`, `mypy` and all 276 pytest tests pass at commit `86da8b9`, and the last green CI run was `dab8b9c`.
-
-The restart plan is [`NEXT_STEPS.md`](../NEXT_STEPS.md).
+The README has a section for every round; every table in it is written by a script from the JSON files in
+`results/`. This page is the short version.
 
 ## What the repo contains
 
-- **A C++20 limit-order-book engine** that replays Nasdaq TotalView-ITCH 5.0 with invariant audits (8.35 million messages, zero violations), with typed Python bindings.
-- **Microstructure studies on real AAPL, MSFT, INTC and CSCO days:** order-flow imbalance, the micro-price, propagator models, fill-time survival with competing risks, multi-exponential Hawkes kernels, the queue-reactive model, and a mid-move forecasting benchmark.
-- **Rounds 1 to 30 of a strategy search**, each run the same way: plan committed first, then code and tests, then a data check, then a fit on early years, then a frozen rule, then one test on later years that the rule never saw. Every table in the README is written by a script from JSON files in `results/`.
-- **The Indian data machinery** (rounds 5 to 30): Nifty and Bank Nifty futures with today's Indian charges (STT, stamp duty, exchange fees, GST, slippage), NSE's own option prices, NSE's daily share and delivery files from 2007, and NSE's daily F&O files from 2016, with a monthly long-short stock-futures book (round 10's machine) that later rounds reuse.
+- **A C++20 limit-order-book engine** that replays Nasdaq TotalView-ITCH 5.0 with invariant audits (8.35 million
+  messages, zero violations), with typed Python bindings, and microstructure studies on real Nasdaq days.
+- **A strategy search in 217 rounds**, each run the same way: plan committed first, then code and tests, then a data
+  check, then a fit on early years, then a frozen rule, then one test on later years.
+- **Indian market data machinery**: Nifty and Bank Nifty futures with today's Indian charges, NSE's daily share,
+  delivery and F&O files, a monthly long-short stock-futures book (round 10's machine), NSDL's daily foreign-investor
+  flows, and company news from GDELT and attention from Wikipedia through Google BigQuery.
+- **Paper records** for rounds 9, 62 and 66 in [`paper/`](../paper/), run each weekday evening from January 2027 with
+  no money in, and a [dashboard](https://ishaanseth.github.io/tickforge/) of the rounds.
 
-## The rounds in one table
+## The closest results
 
-94 ideas or tests counted so far. None passed.
+| Round | Rule | Out-of-sample result | Bar then | Why it is not a pass |
+|---|---|---|---|---|
+| 9 | Nifty weekly hedged straddle (round 7's frozen rule) | 3.4% a year, p 0.0033, up all 8 years | 0.00088 | Above the bar; the edge is about the size of the costs |
+| 62 | Four weak Indian edges held together | 5.9% a year, p 0.0003 as run | 0.0004 | Two parts traded at the close their signal was read from; at the next close p is 0.00055 against 0.000397 |
+| 119 | Selling Bank Nifty strangles 2% out in the last three days | 6.4% a year, p 0.0023, up all 6 years | 0.000243 | Above the bar |
+| 66 | Stock futures near their 52-week high, fitted on 2010 to 2020 | 12.7% a year, p 0.061 | 0.000379 | Far above the bar |
+| 136 | Call against put open-interest growth in stock futures | 5.5% a year, p 0.062 | 0.000221 | Far above the bar |
+
+Under rule 3 of `METHOD.md`, a new idea that builds on any of these test results can only go to a paper record, not
+to a new test.
+
+## The rounds in groups
+
+| Rounds | What was tried | Outcome |
+|---|---|---|
+| 1 to 4 | Nasdaq microstructure, US daily data since 1926, Europe, Japan and Asia Pacific | Near misses in the US and Europe that faded after 2000 |
+| 5 to 9 | Nifty calendar rules, sectors, option selling, stock picking | Option selling came closest (rounds 7 and 9) |
+| 10 to 62 | Signals from NSE stock futures and options, 2016 to 2020 fits | Several fit-year winners lost money on 2021 to 2026; round 62 passed only as first run |
+| 63 to 92 | The same family on eleven years of futures, index positioning, option-implied signals | Round 66 the closest; no pass |
+| 93 to 145 | Foreign flows, news from GDELT, Wikipedia attention, index option selling | Round 119's strangles and round 136's open interest held up but missed the bar |
+| 146 to 199 | Share-file signals, locked limit closes, foreign investors' daily flows, market-wide timing | Nothing qualified that then passed |
+| 200 to 217 | Quarter-turn reversals, implied correlation, equity raising, results-news tone, India against emerging markets, US macro signs | Two qualified (210, 211) and failed their tests |
+
+### Rounds 1 to 30
 
 | Rounds | Market | What was tried | Best result | Verdict |
 |---|---|---|---|---|
@@ -48,32 +74,22 @@ The restart plan is [`NEXT_STEPS.md`](../NEXT_STEPS.md).
 | 29 | Stock futures | Rollover above its usual at expiry | **10.1% fit (t 3.07)**, −1.3% test | Fails |
 | 30 | Stock futures | Amihud illiquidity, hard-to-trade long | −15% to −22% a year on fit | Not tested |
 
-## The near misses, and why each failed
-
-- **Nifty weekly hedged straddle (round 9).** The best result in the repo: 3.4% a year of notional from 2019 to 2026, up in every year, p = 0.0033. The bar at that point was 0.00088. At twice the costs it kept only 0.4% a year, so the edge is about the size of the trading costs. Weekly expiry rules have changed since 2024, so check what still lists before reusing it.
-- **Hedged monthly Nifty straddle (round 7).** 2.9% a year, p = 0.012 against 0.00106. Same story as round 9 with fewer, larger trades.
-- **Low-volatility sectors (round 6).** 3.8% a year, p = 0.044 against 0.0012, and up in only 4 of 8 years.
-- **Residual industry momentum (round 3) and gated momentum (round 4).** Real but small in the US and Europe, and they faded after 2000 and on non-US data.
-- **Fit-year winners on stock futures (rounds 10, 15, 26, 29).** Each looked good on 2016 to 2020 expiries (7.6%, 23.9%, 9.5%, 10.1% a year) and lost money on 2021 to 2026. Round 29 had the cleanest fit (t 3.07, 4 of 5 years up) and still lost 1.3% a year.
 
 ## Lessons
 
-1. **Costs decide almost everything in India.** Option premium is there before costs (13% a year on stock straddles in round 12) and mostly gone after (3.1%). The best rule of all (round 9) is about as large as its costs. Any idea that trades every day or every week starts far behind.
-2. **Buying alone is a handicap.** An equal-weight basket of the 200 most traded NSE shares, bought against a short Nifty future, lost 5.7% a year beyond the market on 2009 to 2016 before any signal, so long-only stock rounds started deep in the red. The long-short stock-futures book (round 10's machine) removes that handicap and is the right base for stock ideas.
-3. **The fit window for stock futures is short.** 2016 to 2020 is 54 monthly periods and includes the 2020 crash. A t of 2 there is weak evidence: four rules cleared or nearly cleared it, and all four lost on 2021 to 2026. A fit needs to be very strong, and simple, to mean much.
-4. **Rules that worked in US papers often reverse in India.** Overnight risers (round 28), hard-to-trade shares (round 30) and busy shares (rounds 18 and 19) all did the opposite of the US findings among large Indian shares.
-5. **What wins on one setting and not its neighbour is noise.** Round 29 earned 10.1% a year with 10 stocks a side and −0.3% with 20.
+- **Fits that lean against the market do not last.** Seven rules qualified on their fit years with a clearly negative
+  beta (rounds 143, 156, 166, 181, 194, 210 and 211) and all seven failed their tests. Round 197 showed that round
+  192's fit came mostly from such a lean.
+- **The edges that survived out of sample sell option premium.** Rounds 9 and 119 sold index options and made money
+  in every test year (round 7, their monthly cousin, also made money), but none reached the bar, and round 9's
+  edge was about the size of its costs.
+- **The bar keeps rising.** Every idea counts, so each new test needs a smaller p; at 307 tests a rule needs a t of
+  about 3.6 on six years.
+- **The data that most untested ideas need is out of reach.** NSE and BSE refuse automated downloads, so company
+  results dates, accounts and ownership are not available; the search does not get around that. Pre-May 2016 F&O
+  files are no longer available here, so stock-futures fits run from July 2016.
 
-## The luck bar now
+## Costs
 
-Every idea counts, tested or not, and a rule passes only if its one-sided Newey-West p on the test years is below 0.05 divided by the number of ideas so far (Bonferroni). After round 30 that is **0.05 / 94 = 0.000532**; the next idea makes it 0.05 / 95 = 0.000526.
-
-That bar means a t of about 3.3 on the test years. For a monthly strategy that is a yearly Sharpe ratio of about **1.34 over 6 test years**, 1.04 over 10 years or 0.73 over 20. Most real, published anomalies after costs run at a Sharpe of 0.3 to 0.8, so on 6 years of Indian stock-futures data almost nothing can pass, however real. The bar should not be loosened after 94 failures, because that would be moving the goalposts. The ways forward are longer test histories (Nifty and NSE shares go back to 2007, the Sensex to 1997) and ideas with large, simple, cheap-to-trade effects.
-
-## CI
-
-GitHub Actions ran on every push to `main`: 7 jobs a run, including one on macOS, which GitHub bills at 10 times the Linux rate for private repos. With 173 runs between 15 and 17 December (a push for each step of each round), the account's included minutes ran out. The fix options are in [`NEXT_STEPS.md`](../NEXT_STEPS.md).
-
-## Data
-
-`data/` is gitignored and lived only on the machine that ran the rounds. The downloaded Indian, Kenneth French and fund data (about 3.4 GB, mostly NSE's own zip files and the round caches) has been copied in 450 MB parts to the project's shared folder as `tickforge-data/india-data.tar.part-*`. The Nasdaq ITCH days (about 10 GB) were not copied; `make data-study` downloads them again if a US round is ever needed.
+Google BigQuery has cost $58.69 of the $200 cap set for this project, all of it public datasets (Wikipedia page views
+and GDELT news). Every query is dry-run first and logged.
