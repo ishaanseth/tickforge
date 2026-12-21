@@ -157,6 +157,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 155 (done) | Liquidity risk (245) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns, round 132's trading | Did not qualify |
 | 156 (done) | Shares that hold up when liquidity dries up (246) | Long-short stock futures | 2016-20 / 2021-26 | As round 155 | Failed the test |
 | 157 (done) | Late-day price pressure (247) | Long-short stock futures | 2016-20 / 2021-26 | NSE share files' last price and close | Did not qualify |
+| 158 (done) | The trend in trading activity (248) | Long-short stock futures | 2016-20 / 2021-26 | Round 132's number of trades | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
