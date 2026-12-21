@@ -5324,7 +5324,7 @@ Round 170's combination nearly qualified with a fit-year beta of −0.44, the pr
 Fit years: monthly stock expiries July 2016 to December 2020, beyond the market as round 10 measures it, with signals read at an expiry day's close and traded at the next day's close (docs/METHOD.md rule 1). A setting qualifies with a Newey-West t of at least 2, more than half its years up and at most 10% of months skipped. Nothing qualified, so nothing was tested; the bar would have been p below 0.000192.
 <!-- end:round171 -->
 
-- **Without beta, little edge.** Before costs the beta-free book made 9.2% and 5.5% a year (t 1.03 and 0.85), and it was up in only 2 of 5 years with 10 a side. So most of round 170's fit came from leaning towards low-beta shares in years that paid for that, and it would probably have failed its test like rounds 143, 156 and 166. The idea counts as a test.
+- **Without beta, little edge.** Before costs the beta-free book made 9.2% and 5.5% a year (t 1.03 and 0.85), and it was up in only 2 of 5 years with 10 a side. So most of round 170's fit came from leaning towards low-beta shares in years that paid for that, the same lean as rounds 143, 156 and 166. The idea counts as a test.
 
 ---
 
