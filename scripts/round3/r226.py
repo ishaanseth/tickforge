@@ -74,7 +74,8 @@ def main(stage: str) -> None:
             s = summarise(m, xb)
             qual = bool(s["t_nw"] >= 2 and s["years_up"] * 2 > s["years"] and missing / len(m) <= MAX_SKIP)
             rows.append({"x": x, **s, "beta_nifty": beta_n, "beta_bank": beta_b, "missing": missing,
-                         "qualifies": qual, "monthly": [[int(a), float(v)] for a, v in zip(m, xb, strict=True)]})  # fmt: skip
+                         "qualifies": qual,
+                         "monthly": [[int(a), float(v)] for a, v in zip(m, xb, strict=True)]})  # fmt: skip
             print(stage, x, round(s["ann_return"], 4), round(s["t_nw"], 2), s["years_up"], s["years"], missing,
                   round(beta_n, 3), round(beta_b, 3))  # fmt: skip
         if stage == "gross":
