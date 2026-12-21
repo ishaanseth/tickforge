@@ -214,6 +214,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 212 (done) | India against emerging markets, as a sign for the Nifty (302) | Nifty futures, long or flat or short | 2009-20 | Yahoo (EEM, rupee) | No setting qualified |
 | 213 (done) | India against emerging markets, turned round (303) | Nifty futures, long or flat or short | 2009-20 | Yahoo (EEM, rupee) | No setting qualified |
 | 214 (done) | Timing the Nifty with the US yield curve (304) | Nifty futures, long or flat or short | 2010-20 | Yahoo (^TNX, ^IRX) | No setting qualified |
+| 215 (done) | Timing the Nifty with the copper-to-gold ratio (305) | Nifty futures, long or flat or short | 2009-20 | Yahoo (HG=F, GC=F) | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
