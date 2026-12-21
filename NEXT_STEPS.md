@@ -212,6 +212,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 210 (done) | Selling stock futures after equity-raising news (300) | Round 10's stock futures, short | 2016-20 / 2021-26 | GDELT news via BigQuery | Qualified, failed the test |
 | 211 (done) | Timing the Nifty with the tone of all results news (301) | Nifty futures, long or short | 2017-20 / 2021-26 | GDELT news via BigQuery | Qualified, failed the test |
 | 212 (done) | India against emerging markets, as a sign for the Nifty (302) | Nifty futures, long or flat or short | 2009-20 | Yahoo (EEM, rupee) | No setting qualified |
+| 213 (done) | India against emerging markets, turned round (303) | Nifty futures, long or flat or short | 2009-20 | Yahoo (EEM, rupee) | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
