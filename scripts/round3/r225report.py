@@ -25,8 +25,8 @@ if __name__ == "__main__":
         rows.append(f"| {when} earlier | {pct(f['ann_return'])} | {pct(g['ann_return_before_costs'])} | "
                     f"{f['t_nw']:.2f} | {f['years_up']} of {f['years']} | {beta} | "
                     f"{'yes' if f['qualifies'] else 'no'} |")  # fmt: skip
-    body = ("\n".join(rows) + "\n\nFit on expiries April 2017 to December 2020: buy, in equal rupees, the stock futures of "
-            "shares whose "
+    body = ("\n".join(rows) + "\n\nFit on expiries April 2017 to December 2020: buy, in equal rupees, "
+            "the stock futures of shares whose "
             "results are due before the next expiry, judged beyond the market with the fit beta. Nothing qualified, "
             f"so nothing was tested; the bar would have been p below {ALPHA225:.6f}.")  # fmt: skip
     (OUT225 / "report.md").write_text(f"# Round 225 results\n\n{body}\n")
