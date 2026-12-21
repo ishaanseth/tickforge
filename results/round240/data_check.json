@@ -1,0 +1,13 @@
+{
+ "passes_plan_check": true,
+ "q50": {
+  "hold_share": 0.4166666666666667,
+  "months": 132,
+  "share_with_reading": 1.0
+ },
+ "q75": {
+  "hold_share": 0.23484848484848486,
+  "months": 132,
+  "share_with_reading": 1.0
+ }
+}
