@@ -205,6 +205,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 203 (done) | Quarter losers among all liquid NSE shares (293) | Liquid NSE shares against Nifty, 5 days a quarter | 2010-20 | NSE share files | No setting qualified |
 | 204 (done) | Timing the Nifty with FPI daily bond flows (294) | Nifty futures, long or flat or short | 2011-20 | NSDL daily FPI flows | No setting qualified |
 | 205 (done) | Timing the Nifty with FPI primary-market buying (295) | Nifty futures, long or flat or short | 2012-20 | NSDL daily FPI flows | No setting qualified (t 1.80) |
+| 206 (done) | Timing the Nifty with the number of new listings (296) | Nifty futures, long or flat or short | 2015-20 | NSE share files | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 

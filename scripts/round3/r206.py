@@ -38,7 +38,7 @@ GRID206 = [{"low": "flat"}, {"low": "short"}]
 
 
 def readings206(vals: dict[int, tuple[int, float]]) -> list[tuple[int, float]]:
-    """(yyyymmdd read, +1 light / -1 heavy / NaN) per month; light is at or below the previous HISTORY months' median."""
+    """(yyyymmdd read, +1 light / -1 heavy / NaN) per month; light is at or below the last HISTORY months' median."""
     out: list[tuple[int, float]] = []
     ms = sorted(vals)
     for k, m in enumerate(ms):
@@ -94,7 +94,7 @@ def monthly_listings() -> dict[int, tuple[int, float]]:
     by_month: dict[int, tuple[int, int]] = {}
     for d in sorted(daily):
         m = d // 100
-        last, n = by_month.get(m, (d, 0))
+        _, n = by_month.get(m, (d, 0))
         by_month[m] = (d, n + daily[d])
     ms = sorted(by_month)
     out = {}
