@@ -1,6 +1,7 @@
 # Round 204 plan: timing the Nifty with foreign investors' daily bond flows
 
-Written and committed before this rule was run on any years, under [`METHOD.md`](METHOD.md).
+Written and committed before this rule was run on any years, under [`METHOD.md`](METHOD.md). Amended before any run:
+NSDL splits debt into categories from 2019, and the reading sums them.
 
 ## Where the idea comes from (METHOD rule 3)
 
@@ -19,8 +20,9 @@ bootstrap and 1.5-times-costs checks.
 
 ## The reading
 
-From round 183's NSDL pages (`data/fpi183/`), each reporting date's FPI net investment in debt (the debt sub-total,
-stock exchange plus primary market, rupees crore). As in round 183, a date's figure is used only from the close of
+From round 183's NSDL pages (`data/fpi183/`), each reporting date's FPI net investment in debt: the debt sub-total
+(stock exchange plus primary market, rupees crore), summed over the debt categories NSDL shows that day (one before
+2019; General Limit, VRR and later FAR after). As in round 183, a date's figure is used only from the close of
 the next reporting date. The reading is the sum of the last 20 usable daily figures; **up** when above the median of
 the previous 250 such sums (at least 200), **down** otherwise, read every 20 trading days.
 
