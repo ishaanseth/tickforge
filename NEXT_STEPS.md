@@ -224,6 +224,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 222 (done) | Prospect theory value in stock futures (312) | Round 10's long-short stock futures | 2016-20 | NSE futures and share files | No setting qualified |
 | 223 (done) | The Nifty skew premium, three months at a time (313) | Nifty options, put sold and call bought | 2009-20 | NSE option files | No setting qualified |
 | 224 (done) | The skew premium in Bank Nifty options (314) | Bank Nifty options, put sold and call bought | 2009-20 | NSE option files | No setting qualified |
+| 225 (done) | Buying stock futures in the month their results are due (315) | Long stock futures against the market | 2017-20 | GDELT results news, round 10's caches | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
