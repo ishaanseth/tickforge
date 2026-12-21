@@ -238,6 +238,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 236 (done) | Midcaps against the Nifty after fear (326) | Nifty Midcap 50 against Nifty futures | 2010-20 | Round 5's India VIX, round 6's index | No setting qualified |
 | 237 (done) | Indian IT shares after Nasdaq moves (327) | Nifty IT against Nifty futures | 2009-20 | Yahoo Nasdaq, round 6's sector index | No setting qualified |
 | 238 (done) | Indian pharma shares after the rupee weakens (328) | Nifty Pharma against Nifty futures | 2009-20 | Round 6's dollar-rupee and sector index | No setting qualified |
+| 239 (done) | Indian auto shares after oil falls (329) | Nifty Auto against Nifty futures | 2009-20 | Yahoo Brent, round 6's sector index | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
