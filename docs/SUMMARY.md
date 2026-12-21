@@ -1,6 +1,6 @@
 # tickforge: where things stand (21 December 2026)
 
-**No strategy has passed.** 239 rounds have tried 329 ideas or tests. Under the point-in-time rules in
+**No strategy has passed.** 240 rounds have tried 330 ideas or tests. Under the point-in-time rules in
 [`METHOD.md`](METHOD.md), which every round from 63 follows, a rule must earn a positive mean on January 2021 to
 November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000152**), by
 Newey-West and by a 6-month block bootstrap, and stay positive at 1.5 times the costs.
@@ -12,7 +12,7 @@ The README has a section for every round; every table in it is written by a scri
 
 - **A C++20 limit-order-book engine** that replays Nasdaq TotalView-ITCH 5.0 with invariant audits (8.35 million
   messages, zero violations), with typed Python bindings, and microstructure studies on real Nasdaq days.
-- **A strategy search in 239 rounds**, each run the same way: plan committed first, then code and tests, then a data
+- **A strategy search in 240 rounds**, each run the same way: plan committed first, then code and tests, then a data
   check, then a fit on early years, then a frozen rule, then one test on later years.
 - **Indian market data machinery**: Nifty and Bank Nifty futures with today's Indian charges, NSE's daily share,
   delivery and F&O files, a monthly long-short stock-futures book (round 10's machine), NSDL's daily foreign-investor
@@ -43,7 +43,7 @@ to a new test.
 | 63 to 92 | The same family on eleven years of futures, index positioning, option-implied signals | Round 66 the closest; no pass |
 | 93 to 145 | Foreign flows, news from GDELT, Wikipedia attention, index option selling | Round 119's strangles and round 136's open interest held up but missed the bar |
 | 146 to 199 | Share-file signals, locked limit closes, foreign investors' daily flows, market-wide timing | Nothing qualified that then passed |
-| 200 to 239 | Quarter-turn reversals, implied correlation, equity raising, results-news tone, India against emerging markets, US macro signs, company news (officer exits, new plants), skew and calendar trades in Nifty and Bank Nifty options, the results-month premium in shares and in the Nifty, foreign investors' sector and bond flows, Wikipedia views before market moves, metal shares after copper, IT shares after the Nasdaq, pharma after the rupee, autos after oil, three near misses held together | Three qualified (210, 211, 229) and failed their tests |
+| 200 to 240 | Quarter-turn reversals, implied correlation, equity raising, results-news tone, India against emerging markets, US macro signs, company news (officer exits, new plants), skew and calendar trades in Nifty and Bank Nifty options, the results-month premium in shares and in the Nifty, foreign investors' sector and bond flows, Wikipedia views before market moves, metal shares after copper, IT shares after the Nasdaq, pharma after the rupee, autos after oil, midcaps and FMCG after fear, three near misses held together | Three qualified (210, 211, 229) and failed their tests |
 
 ### Rounds 1 to 30
 
@@ -83,7 +83,7 @@ to a new test.
 - **The edges that survived out of sample sell option premium.** Rounds 9 and 119 sold index options and made money
   in every test year (round 7, their monthly cousin, also made money), but none reached the bar, and round 9's
   edge was about the size of its costs.
-- **The bar keeps rising.** Every idea counts, so each new test needs a smaller p; at 329 tests a rule needs a t of
+- **The bar keeps rising.** Every idea counts, so each new test needs a smaller p; at 330 tests a rule needs a t of
   about 3.6 on six years.
 - **The data that most untested ideas need is out of reach.** NSE and BSE refuse automated downloads, so company
   results dates, accounts and ownership are not available; the search does not get around that. Pre-May 2016 F&O
