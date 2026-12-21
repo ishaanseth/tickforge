@@ -1,0 +1,13 @@
+{
+ "median": {
+  "hold_share": 0.4444444444444444,
+  "months": 108,
+  "share_with_reading": 1.0
+ },
+ "passes_plan_check": true,
+ "zero": {
+  "hold_share": 0.37037037037037035,
+  "months": 108,
+  "share_with_reading": 1.0
+ }
+}
