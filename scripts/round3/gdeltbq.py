@@ -42,7 +42,7 @@ company whose web address reads as quarterly-results news, with their mean tone 
 saved as data/gdelt144/results.tsv.
 
 Usage: python gdeltbq.py sql FROM TO | pairs FROM TO | ratings FROM TO | enforce FROM TO | corporate FROM TO
-       | orders FROM TO | brokers FROM TO | corpact FROM TO
+       | orders FROM TO | brokers FROM TO | corpact FROM TO | raises FROM TO
        | results FROM TO
 """
 
@@ -353,6 +353,42 @@ def epu(lo: str, hi: str) -> str:
     )
 
 
+RAISEN = r"sebi|penalty|court|bond|bonds|ncd|ncds|debentures|debt"
+
+
+def raises(lo: str, hi: str) -> str:
+    """Round 210: per symbol and UTC day, articles naming the company whose address reads as raising new equity."""
+    names = json.loads((Path(__file__).resolve().parents[2] / "results/round97/name_map.json").read_text())["names"]
+    rows = ", ".join(f"('{n}', '{s}')" for s, ns in sorted(names.items()) for n in ns if "'" not in n)
+    k = (
+        "CREATE TEMP FUNCTION k(x STRING) AS (TRIM(REGEXP_REPLACE(REGEXP_REPLACE(CONCAT(' ', "
+        f"REGEXP_REPLACE(LOWER(x), r'[^a-z0-9]+', ' '), ' '), r' ({STOP}) ', ' '), r' ({STOP}) ', ' ')));\n"
+        "CREATE TEMP FUNCTION w(u STRING, ws STRING) AS (REGEXP_CONTAINS(u, CONCAT(r' (', ws, r') ')));\n"
+    )
+    hit = (
+        "(w(u, 'qip|qips') OR (w(u, 'rights') AND w(u, 'issue|issues')) "
+        "OR (w(u, 'preferential') AND w(u, 'issue|issues|allotment|allot|shares|warrants')) "
+        "OR (w(u, 'institutional') AND w(u, 'placement')) OR (w(u, 'equity') AND w(u, 'raise|raises|raising|dilution'))) "
+        f"AND NOT w(u, r'{RAISEN}')"
+    )
+    # The names come from the repo's own fixed list and the dates are typed by the person running it.
+    return k + (  # noqa: S608
+        f"WITH names AS (SELECT nm, s FROM UNNEST([STRUCT<nm STRING, s STRING>{rows}])),\n"  # noqa: S608
+        "a AS (SELECT GKGRECORDID AS id, DIV(DATE, 1000000) AS d, V2Organizations AS orgs, "
+        "CONCAT(' ', REGEXP_REPLACE(LOWER(DocumentIdentifier), r'[^a-z]+', ' '), ' ') AS u "
+        "FROM `gdelt-bq.gdeltv2.gkg_partitioned` "
+        f"WHERE _PARTITIONTIME >= TIMESTAMP('{lo}') AND _PARTITIONTIME < TIMESTAMP('{hi}') "
+        "AND V2Organizations IS NOT NULL "
+        "AND REGEXP_CONTAINS(LOWER(DocumentIdentifier), r'qip|rights|preferential|placement|equity')),\n"
+        f"b AS (SELECT id, d, orgs FROM a WHERE {hit}),\n"
+        "m AS (SELECT DISTINCT b.id, d, s FROM b, UNNEST(SPLIT(orgs, ';')) AS o "
+        "JOIN names ON k(REGEXP_REPLACE(o, r',\\d+$', '')) = nm),\n"
+        "daily AS (SELECT s, d, COUNT(*) AS c FROM m GROUP BY s, d)\n"
+        "SELECT s, STRING_AGG(CONCAT(CAST(d AS STRING), ':', CAST(c AS STRING)), ',' ORDER BY d) AS days "
+        "FROM daily GROUP BY s"
+    )
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["sql"] and len(sys.argv) == 4:
         print(sql(sys.argv[2], sys.argv[3]))
@@ -372,6 +408,8 @@ if __name__ == "__main__":
         print(corpact(sys.argv[2], sys.argv[3]))
     elif sys.argv[1:2] == ["results"] and len(sys.argv) == 4:
         print(results(sys.argv[2], sys.argv[3]))
+    elif sys.argv[1:2] == ["raises"] and len(sys.argv) == 4:
+        print(raises(sys.argv[2], sys.argv[3]))
     elif sys.argv[1:2] == ["epu"] and len(sys.argv) == 4:
         print(epu(sys.argv[2], sys.argv[3]))
     else:
