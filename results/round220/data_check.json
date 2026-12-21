@@ -1,0 +1,11 @@
+{
+ "long0.5": {
+  "fit_months": 144,
+  "priced_share": 0.6944444444444444
+ },
+ "long1.0": {
+  "fit_months": 144,
+  "priced_share": 0.6944444444444444
+ },
+ "passes_plan_check": false
+}
