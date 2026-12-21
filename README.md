@@ -5513,7 +5513,7 @@ Fit years April 2013 to December 2020: long Nifty futures while DIIs' net index 
 The bar is p below 0.05 / 271 = 0.000185 by both Newey-West and a block bootstrap (p 0.4356), with a positive mean at 1.5 times the costs; the rule fails.
 <!-- end:round181 -->
 
-- **Another negative-beta fit that did not last.** The frozen rule's fit-year beta was −0.44: on these years DIIs were more often net long after falls, so following them meant leaning against the market's recent move. In the test years its gain was about zero. Its fit had a t of 2.36 on eight years, well short of what the bar needs, and the test shows why a fit alone counts for little.
+- **Another negative-beta fit that did not last.** The frozen rule's fit-year beta was −0.44; one possible reason, not checked here, is that DIIs tend to add long positions after falls, so following them leans against the market's recent move. In the test years its gain was about zero. Its fit had a t of 2.36 on eight years, well short of what the bar needs, and the test shows why a fit alone counts for little.
 
 ---
 
