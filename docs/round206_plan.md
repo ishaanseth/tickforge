@@ -2,7 +2,10 @@
 
 Written and committed before this rule was run on any years, under [`METHOD.md`](METHOD.md). Amended before any run:
 the first file with ISINs is 22 June 2011, so with a year to learn, six-month sums and 20 months of history, readings
-start in mid-2014, and the fit starts in January 2015, not 2014.
+start in mid-2014, and the fit starts in January 2015, not 2014. A second amendment, also before any return was
+computed: a count of the listings showed single days with 87 and 125 "new" shares in 2026 (and 15 in August 2019),
+far beyond any day of real listings, which look like mass changes of symbols and ISINs in the files; a day with more
+than 10 new listings now counts as zero, and only company shares (ISINs starting INE) are counted, not funds.
 
 ## Where the idea comes from (METHOD rule 3)
 
