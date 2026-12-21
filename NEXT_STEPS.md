@@ -175,6 +175,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 173 (done) | Momentum in a book with equal betas on both sides (263) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns, round 10's futures | Did not qualify |
 | 174 (done) | Reversal within return-based industries (264) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns | Did not qualify |
 | 175 (done) | Timing the Nifty with the market's delivery share (265) | Nifty futures, long or flat/short | 2010-20 / 2021-26 | Round 8's delivery files | Did not qualify |
+| 176 (done) | Timing the Nifty with market turnover (266) | Nifty futures, long or flat/short | 2010-20 / 2021-26 | Round 8's share files | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
