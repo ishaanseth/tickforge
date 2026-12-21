@@ -173,6 +173,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 171 (done) | The four weak signals combined, ranked against beta (261) | Long-short stock futures | 2016-20 / 2021-26 | As round 170, with betas | Did not qualify |
 | 172 (done) | Momentum ranked against beta (262) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns, round 5's Nifty | Did not qualify |
 | 173 (done) | Momentum in a book with equal betas on both sides (263) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns, round 10's futures | Did not qualify |
+| 174 (done) | Reversal within return-based industries (264) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
