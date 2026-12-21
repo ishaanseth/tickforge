@@ -148,6 +148,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 146 (done) | Peer momentum (236) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's share returns | Did not qualify |
 | 147 (done) | Following proprietary desks (237) | Nifty futures, long or short | 2013-20 / 2021-26 | NSE participant open interest | Did not qualify |
 | 148 (done) | Continuing overreaction (238) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns, round 132's trading | Did not qualify |
+| 149 (done) | Closes below the day's midpoint (239) | Long-short stock futures | 2016-20 / 2021-26 | NSE share files' high, low and close | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
