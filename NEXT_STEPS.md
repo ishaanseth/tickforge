@@ -198,6 +198,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 196 (done) | The 2-day RSI pullback rule on Nifty futures (286) | Nifty futures, long or flat | 2008-20 | Yahoo Nifty closes | No setting qualified |
 | 197 (done) | Long-term winners against their industry (287) | Stock futures, long-short | 2016-20 | Round 10 futures, round 134 shares | No setting qualified |
 | 198 (done) | Timing the Nifty with market breadth (288) | Nifty futures, long or flat or short | 2010-20 | NSE share files | Data check failed |
+| 199 (done) | Market breadth, 5,000 share-day floor (289) | Nifty futures, long or flat or short | 2010-20 | NSE share files | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
