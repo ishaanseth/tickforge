@@ -42,7 +42,8 @@ company whose web address reads as quarterly-results news, with their mean tone 
 saved as data/gdelt144/results.tsv.
 
 Usage: python gdeltbq.py sql FROM TO | pairs FROM TO | ratings FROM TO | enforce FROM TO | corporate FROM TO
-       | orders FROM TO | brokers FROM TO | corpact FROM TO | raises FROM TO | exits FROM TO
+       | orders FROM TO | brokers FROM TO | corpact FROM TO | raises FROM TO | exits FROM TO | capex FROM TO
+       | capex_flags FROM TO DAYS
        | results FROM TO | results_market FROM TO DAYS
 """
 
@@ -426,6 +427,41 @@ def exits(lo: str, hi: str) -> str:
     )
 
 
+CAPEXN = r"sebi|court|penalty|shut|shutdown|closure|fire|strike"
+
+
+def capex(lo: str, hi: str) -> str:
+    """Round 218: per symbol and UTC day, articles naming the company whose address reads as capacity expansion."""
+    names = json.loads((Path(__file__).resolve().parents[2] / "results/round97/name_map.json").read_text())["names"]
+    rows = ", ".join(f"('{n}', '{s}')" for s, ns in sorted(names.items()) for n in ns if "'" not in n)
+    k = (
+        "CREATE TEMP FUNCTION k(x STRING) AS (TRIM(REGEXP_REPLACE(REGEXP_REPLACE(CONCAT(' ', "
+        f"REGEXP_REPLACE(LOWER(x), r'[^a-z0-9]+', ' '), ' '), r' ({STOP}) ', ' '), r' ({STOP}) ', ' ')));\n"
+        "CREATE TEMP FUNCTION w(u STRING, ws STRING) AS (REGEXP_CONTAINS(u, CONCAT(r' (', ws, r') ')));\n"
+    )
+    hit = (
+        "(w(u, 'capex') OR (w(u, 'capacity') AND w(u, 'expansion|expand|expands|add|adds|addition|increase')) "
+        "OR (w(u, 'new') AND w(u, 'plant|plants|factory|facility|unit'))) "
+        f"AND NOT w(u, r'{CAPEXN}')"
+    )
+    # The names come from the repo's own fixed list and the dates are typed by the person running it.
+    return k + (  # noqa: S608
+        f"WITH names AS (SELECT nm, s FROM UNNEST([STRUCT<nm STRING, s STRING>{rows}])),\n"  # noqa: S608
+        "a AS (SELECT GKGRECORDID AS id, DIV(DATE, 1000000) AS d, V2Organizations AS orgs, "
+        "CONCAT(' ', REGEXP_REPLACE(LOWER(DocumentIdentifier), r'[^a-z]+', ' '), ' ') AS u "
+        "FROM `gdelt-bq.gdeltv2.gkg_partitioned` "
+        f"WHERE _PARTITIONTIME >= TIMESTAMP('{lo}') AND _PARTITIONTIME < TIMESTAMP('{hi}') "
+        "AND V2Organizations IS NOT NULL "
+        "AND REGEXP_CONTAINS(LOWER(DocumentIdentifier), r'capex|capacity|plant|factory|facility|unit')),\n"
+        f"b AS (SELECT id, d, orgs FROM a WHERE {hit}),\n"
+        "m AS (SELECT DISTINCT b.id, d, s FROM b, UNNEST(SPLIT(orgs, ';')) AS o "
+        "JOIN names ON k(REGEXP_REPLACE(o, r',\\d+$', '')) = nm),\n"
+        "daily AS (SELECT s, d, COUNT(*) AS c FROM m GROUP BY s, d)\n"
+        "SELECT s, STRING_AGG(CONCAT(CAST(d AS STRING), ':', CAST(c AS STRING)), ',' ORDER BY d) AS days "
+        "FROM daily GROUP BY s"
+    )
+
+
 def results_market(lo: str, hi: str, days: str) -> str:
     """Round 211: round 144's results articles, summed over all symbols on whole UTC days 1 to 90 before each target
     day (comma-separated yyyymmdd): the article count and the sum of tones."""
@@ -438,6 +474,22 @@ def results_market(lo: str, hi: str, days: str) -> str:
         "SELECT FORMAT_DATE('%Y%m%d', t) AS t, COUNT(*) AS n, ROUND(SUM(tone), 4) AS s FROM targets JOIN m "
         "ON PARSE_DATE('%Y%m%d', CAST(d AS STRING)) >= DATE_SUB(t, INTERVAL 90 DAY) "
         "AND PARSE_DATE('%Y%m%d', CAST(d AS STRING)) < t GROUP BY t ORDER BY t"
+    )
+
+
+def event_flags(q: str, days: str, wmax: int) -> str:
+    """Turn a per-symbol event query (one ending in a `daily` step over `m`) into one row per target day
+    (comma-separated yyyymmdd): each symbol with an article on whole UTC days 1 to wmax before it, and the age in
+    days of its latest such article. Keeps the result small enough to copy out of BigQuery's console."""
+    if not all(len(x) == 8 and x.isdigit() for x in days.split(",")):
+        raise ValueError("days must be yyyymmdd, comma-separated")
+    tail = q.index("daily AS (")
+    age = "DATE_DIFF(t, PARSE_DATE('%Y%m%d', CAST(d AS STRING)), DAY)"
+    return q[:tail] + (
+        f"targets AS (SELECT PARSE_DATE('%Y%m%d', x) AS t FROM UNNEST(SPLIT('{days}', ',')) AS x),\n"  # noqa: S608
+        f"f AS (SELECT t, s, MIN({age}) AS age FROM targets JOIN m ON {age} BETWEEN 1 AND {int(wmax)} GROUP BY t, s)\n"
+        "SELECT FORMAT_DATE('%Y%m%d', t) AS t, STRING_AGG(CONCAT(s, ':', CAST(age AS STRING)), ',' ORDER BY s) AS flags "
+        "FROM f GROUP BY t ORDER BY t"
     )
 
 
@@ -466,6 +518,10 @@ if __name__ == "__main__":
         print(results_market(sys.argv[2], sys.argv[3], sys.argv[4]))
     elif sys.argv[1:2] == ["exits"] and len(sys.argv) == 4:
         print(exits(sys.argv[2], sys.argv[3]))
+    elif sys.argv[1:2] == ["capex"] and len(sys.argv) == 4:
+        print(capex(sys.argv[2], sys.argv[3]))
+    elif sys.argv[1:2] == ["capex_flags"] and len(sys.argv) == 5:
+        print(event_flags(capex(sys.argv[2], sys.argv[3]), sys.argv[4], 60))
     elif sys.argv[1:2] == ["epu"] and len(sys.argv) == 4:
         print(epu(sys.argv[2], sys.argv[3]))
     else:
