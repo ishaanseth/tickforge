@@ -83,7 +83,7 @@ def main(stage: str) -> None:
         raise SystemExit("the data check failed, so nothing is fitted")
     if stage in ("fit", "gross"):
         panel = replace(p, cost_scale=0.0) if stage == "gross" else p
-        rows = []
+        rows: list[dict[str, Any]] = []
         for q in GRID160:
             bk = book8(panel, picks160(s, sc, int(q["n"])))
             ms, x, b = beyond8(panel, bk.ret, *FIT160)
