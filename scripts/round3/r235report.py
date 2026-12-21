@@ -23,8 +23,10 @@ if __name__ == "__main__":
         beta = f"{f['beta']:.2f}".replace("-", "−")
         cut = "its 24-month median" if f["cut"] == "median" else "zero"
         t = f"{f['t_nw']:.2f}".replace("-", "−")
-        rows.append(f"| {cut} | {pct(f['ann_return'])} | {pct(g['ann_return_before_costs'])} | {t} | "
-                    f"{f['years_up']} of {f['years']} | {beta} | {'yes' if f['qualifies'] else 'no'} |")
+        rows.append(
+            f"| {cut} | {pct(f['ann_return'])} | {pct(g['ann_return_before_costs'])} | {t} | "
+            f"{f['years_up']} of {f['years']} | {beta} | {'yes' if f['qualifies'] else 'no'} |"
+        )
     body = ("\n".join(rows) + "\n\nFit on January 2012 to December 2020: hold the Nifty Next 50 basket against a Nifty "
             "futures short after months of low foreign equity buying, nothing otherwise, beyond the Nifty with "
             "the fit beta. Nothing qualified, "
