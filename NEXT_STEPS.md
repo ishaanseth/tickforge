@@ -182,6 +182,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 180 (done) | Timing the Nifty with its overnight returns (270) | Nifty futures, long or flat/short | 2013-20 / 2021-26 | Round 5's Nifty opens | Did not qualify |
 | 181 (done) | Following domestic institutions in index futures (271) | Nifty futures, long or short | 2013-20 / 2021-26 | NSE participant open interest | Failed the test |
 | 182 (done) | Foreign investors' stock futures positions (272) | Nifty futures, long or short | 2013-20 | NSE participant open interest | No setting qualified |
+| 183 (done) | Following foreign investors' daily flows (273) | Nifty futures, long or short | 2011-20 | NSDL daily FPI flows | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 

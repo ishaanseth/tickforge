@@ -28,7 +28,8 @@ def fetch(opener: urllib.request.OpenerDirector, date: str) -> str:
     form = {m.group(1): m.group(2) for m in re.finditer(r'name="(__[A-Z]+)"[^>]*value="([^"]*)"', page)}
     form.update({"txtDate": date, "hdnDate": date, "__EVENTTARGET": "btnSubmit1", "__EVENTARGUMENT": ""})
     body = urllib.parse.urlencode(form).encode()
-    return opener.open(URL183, body, timeout=60).read().decode("utf-8", "replace")
+    raw: bytes = opener.open(URL183, body, timeout=60).read()
+    return raw.decode("utf-8", "replace")
 
 
 def main() -> None:
