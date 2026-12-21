@@ -186,6 +186,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 184 (done) | Buying the tax year's biggest losers (274) | 200 most traded shares against Nifty, April only | 2010-20 | Round 8's NSE share files | No setting qualified |
 | 185 (done) | Shares locked at their upper price limit (275) | Liquid NSE shares against Nifty | 2010-20 | NSE share files | Data check failed |
 | 186 (done) | Locked upper closes, 5-purchase data check (276) | Liquid NSE shares against Nifty | 2010-20 | NSE share files | Lost in every fit year; no qualifier |
+| 187 (done) | Buying after a locked lower close (277) | Liquid NSE shares against Nifty | 2010-20 | NSE share files | Data check failed |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
