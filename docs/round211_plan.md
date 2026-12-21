@@ -1,4 +1,4 @@
-# Round 211: timing the Nifty with the tone of all quarterly-results news
+# Round 211 plan: timing the Nifty with the tone of all quarterly-results news
 
 Written and committed before this rule was run on any years, under [`METHOD.md`](METHOD.md). It reads round 144's
 GDELT file for 2016 to 2020, already downloaded; the news for 2021 to 2026 is downloaded only if a setting qualifies on
