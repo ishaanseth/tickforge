@@ -394,7 +394,8 @@ EXITN = r"sebi|court|minister|government|rbi|cabinet"
 
 
 def exits(lo: str, hi: str) -> str:
-    """Round 217: per symbol and UTC day, articles naming the company whose address reads as an officer, director or auditor leaving."""
+    """Round 217: per symbol and UTC day, articles naming the company whose address reads as an officer, director
+    or auditor leaving."""
     names = json.loads((Path(__file__).resolve().parents[2] / "results/round97/name_map.json").read_text())["names"]
     rows = ", ".join(f"('{n}', '{s}')" for s, ns in sorted(names.items()) for n in ns if "'" not in n)
     k = (
