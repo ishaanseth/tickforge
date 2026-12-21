@@ -196,6 +196,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 194 (done) | Nominal price illusion in stock futures (284) | Stock futures, long-short | 2016-20 / 2021-26 | Round 10 futures | Failed the test |
 | 195 (done) | The Supertrend rule on Nifty futures (285) | Nifty futures, long or flat or short | 2008-20 | Yahoo Nifty high, low and close | No setting qualified |
 | 196 (done) | The 2-day RSI pullback rule on Nifty futures (286) | Nifty futures, long or flat | 2008-20 | Yahoo Nifty closes | No setting qualified |
+| 197 (done) | Long-term winners against their industry (287) | Stock futures, long-short | 2016-20 | Round 10 futures, round 134 shares | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
