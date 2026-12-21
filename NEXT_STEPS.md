@@ -168,6 +168,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 166 (done) | Selling stock futures after a jump on heavy trading (256) | Stock futures short, Nifty long | 2016-20 / 2021-26 | As round 161, on stock futures | Failed the test |
 | 167 (done) | Closes above the day's midpoint, ranked against beta (257) | Long-short stock futures | 2016-20 / 2021-26 | As round 149, with betas | Did not qualify |
 | 168 (done) | Return kurtosis (258) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns | Did not qualify |
+| 169 (done) | The call-put information ratio (259) | Long-short stock futures | 2016-20 / 2021-26 | Round 10's option open interest and prices | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 

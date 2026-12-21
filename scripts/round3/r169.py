@@ -53,7 +53,7 @@ def cpir(opts: np.ndarray, f: float, t: float) -> float:
 
 def make_idea(c: Ctx10) -> Idea10:
     def score(h: Here, sym: str, q: dict[str, Any]) -> float:
-        s, opts = r10._setup(h, sym), h.c.opt.get(h.t, {}).get(sym)  # noqa: SLF001 - round 10's own helper
+        s, opts = r10._setup(h, sym), h.c.opt.get(h.t, {}).get(sym)
         if s is None or opts is None:
             return math.nan
         return cpir(opts, *s)
