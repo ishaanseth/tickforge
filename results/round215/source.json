@@ -1,0 +1,5 @@
+{
+ "HG.json": "3044db0acc75cc285507562a35b4aa04",
+ "GC.json": "6f1819c0ccaf4c7a97db341c3a0fa547",
+ "url": "https://query1.finance.yahoo.com/v8/finance/chart/{HG,GC}%3DF?period1=1104537600&period2=1797000000&interval=1d"
+}
