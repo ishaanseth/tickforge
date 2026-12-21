@@ -28,9 +28,11 @@ if __name__ == "__main__":
         rows.append(f"| {f['hold']} {unit} | {pct(f['ann_return'])} | {pct(g['ann_return'])} | {num(f['t_nw'])} | "
                     f"{f['years_up']} of {f['years']} | {num(f['beta'])} | {ok} |")  # fmt: skip
     note = "" if any(f["qualifies"] for f in fit) else " No setting qualified, so the test years were not run."
-    body = ("\n".join(rows) + "\n\nFit years January 2010 to December 2020: liquid NSE shares bought at the first "
-            "close after a close locked at the top of their price band that is not itself locked, hedged with a Nifty "
-            "futures short, held 5 or 20 file days, equal weights, beyond the market with the fit-year beta." + note)
+    body = (
+        "\n".join(rows) + "\n\nFit years January 2010 to December 2020: liquid NSE shares bought at the first "
+        "close after a close locked at the top of their price band that is not itself locked, hedged with a Nifty "
+        "futures short, held 5 or 20 file days, equal weights, beyond the market with the fit-year beta." + note
+    )
     (OUT186 / "report.md").write_text(f"# Round 186 results\n\n{body}\n")
     readme = ROOT / "README.md"
     text = readme.read_text()
