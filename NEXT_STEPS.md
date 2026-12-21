@@ -163,6 +163,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 161 (done) | Drift after the biggest trading day (251) | Shares against a Nifty short | 2010-20 / 2021-26 | Round 8's share panel | Did not qualify |
 | 162 (done) | Buying the biggest falls on heavy trading (252) | Shares against a Nifty short | 2010-20 / 2021-26 | As round 161 | Did not qualify |
 | 163 (done) | Selling stock futures after a day of very heavy trading (253) | Stock futures short, Nifty long | 2016-20 / 2021-26 | Round 132's rupees traded | Did not qualify |
+| 164 (done) | Buying shares with no day of heavy trading (254) | Shares against a Nifty short | 2010-20 / 2021-26 | Round 8's share panel | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
