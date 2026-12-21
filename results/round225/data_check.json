@@ -1,0 +1,15 @@
+{
+ "L364": {
+  "median_names": 23.0,
+  "ok": true,
+  "periods": 45,
+  "share_with_3": 0.7111111111111111
+ },
+ "L91": {
+  "median_names": 21.0,
+  "ok": true,
+  "periods": 45,
+  "share_with_3": 0.6888888888888889
+ },
+ "passes_plan_check": true
+}
