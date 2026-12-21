@@ -66,7 +66,7 @@ def load() -> dict[str, np.ndarray]:
     out = {"days": np.array([int(p.stem) for p in files]), "symbol": np.array(isins), "ret": ret, "value": value,
            "up": up, "down": down}  # fmt: skip
     CACHE185.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(CACHE185, **out)
+    np.savez_compressed(CACHE185, **out)  # type: ignore[arg-type]
     return out
 
 
