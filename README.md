@@ -5342,7 +5342,7 @@ Momentum crashes because its winners and losers carry different betas (Grundy an
 Fit years: monthly stock expiries July 2016 to December 2020, beyond the market as round 10 measures it, with signals read at an expiry day's close and traded at the next day's close (docs/METHOD.md rule 1). A setting qualifies with a Newey-West t of at least 2, more than half its years up and at most 10% of months skipped. Nothing qualified, so nothing was tested; the bar would have been p below 0.000191.
 <!-- end:round172 -->
 
-- **Larger, but not steadier.** Before costs the two settings made 21.4% and 17.4% a year (t 1.39 and 1.70). Ranking against past beta did not make the book's realised beta zero: its fit-year beta was still −0.47 and −0.34, so the past year's beta was a poor guide to the next month's. The idea counts as a test.
+- **Larger, but not steadier.** Before costs the two settings made 21.4% and 17.4% a year (t 1.39 and 1.70). Ranking against past beta did not make the book's realised beta zero: its fit-year beta was still −0.47 and −0.34. Removing beta from the score's average does not equalise the betas of the extreme stocks the book holds, and past betas may also be a poor guide to the next month's; neither was checked here. The idea counts as a test.
 
 ---
 
