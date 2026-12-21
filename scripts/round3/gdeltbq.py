@@ -43,7 +43,7 @@ saved as data/gdelt144/results.tsv.
 
 Usage: python gdeltbq.py sql FROM TO | pairs FROM TO | ratings FROM TO | enforce FROM TO | corporate FROM TO
        | orders FROM TO | brokers FROM TO | corpact FROM TO | raises FROM TO
-       | results FROM TO
+       | results FROM TO | results_market FROM TO DAYS
 """
 
 from __future__ import annotations
@@ -390,6 +390,21 @@ def raises(lo: str, hi: str) -> str:
     )
 
 
+def results_market(lo: str, hi: str, days: str) -> str:
+    """Round 211: round 144's results articles, summed over all symbols on whole UTC days 1 to 90 before each target
+    day (comma-separated yyyymmdd): the article count and the sum of tones."""
+    q = results(lo, hi)
+    tail = q.index("daily AS (")
+    if not all(len(x) == 8 and x.isdigit() for x in days.split(",")):
+        raise ValueError("days must be yyyymmdd, comma-separated")
+    return q[:tail] + (  # noqa: S608
+        f"targets AS (SELECT PARSE_DATE('%Y%m%d', x) AS t FROM UNNEST(SPLIT('{days}', ',')) AS x)\n"  # noqa: S608
+        "SELECT FORMAT_DATE('%Y%m%d', t) AS t, COUNT(*) AS n, ROUND(SUM(tone), 4) AS s FROM targets JOIN m "
+        "ON PARSE_DATE('%Y%m%d', CAST(d AS STRING)) >= DATE_SUB(t, INTERVAL 90 DAY) "
+        "AND PARSE_DATE('%Y%m%d', CAST(d AS STRING)) < t GROUP BY t ORDER BY t"
+    )
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["sql"] and len(sys.argv) == 4:
         print(sql(sys.argv[2], sys.argv[3]))
@@ -411,6 +426,8 @@ if __name__ == "__main__":
         print(results(sys.argv[2], sys.argv[3]))
     elif sys.argv[1:2] == ["raises"] and len(sys.argv) == 4:
         print(raises(sys.argv[2], sys.argv[3]))
+    elif sys.argv[1:2] == ["results_market"] and len(sys.argv) == 5:
+        print(results_market(sys.argv[2], sys.argv[3], sys.argv[4]))
     elif sys.argv[1:2] == ["epu"] and len(sys.argv) == 4:
         print(epu(sys.argv[2], sys.argv[3]))
     else:

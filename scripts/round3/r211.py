@@ -24,6 +24,7 @@ from r5common import build
 from r138 import daily, monthly, positions
 
 OUT211 = ROOT / "results" / "round211"
+DATA211T = ROOT / "data" / "gdelt211" / "market_test.tsv"
 N_TESTS211 = 301  # 300 tests to round 210, 1 idea here
 ALPHA211 = 0.05 / N_TESTS211
 FIT211 = (201707, 202012)
@@ -61,7 +62,9 @@ def readings211(vals: dict[int, tuple[int, float]]) -> list[tuple[int, float]]:
     return out
 
 
-def monthly_tone(tone: r144.Tone) -> dict[int, tuple[int, float]]:
+def monthly_tone(tone: r144.Tone, market: dict[int, float] | None = None) -> dict[int, tuple[int, float]]:
+    """yyyymm -> (month's last NSE trading day t, market tone); `market` gives readings already summed in BigQuery
+    (the test years), keyed by t."""
     nd = build("nifty").dates
     mo = nd // 100
     out = {}
@@ -69,21 +72,29 @@ def monthly_tone(tone: r144.Tone) -> dict[int, tuple[int, float]]:
         if m < 201604:
             continue
         t = int(nd[mo == m][-1])
-        out[int(m)] = (t, market_tone(tone, t))
+        out[int(m)] = (t, market[t] if market is not None and t in market else market_tone(tone, t))
     return out
 
 
-def load(stage: str) -> r144.Tone:
+def load_market(lines: list[str]) -> dict[int, float]:
+    """t -> article-weighted mean tone, from (t, articles, sum of tones) rows; NaN under MIN_ARTICLES."""
+    out = {}
+    for line in lines:
+        if line.strip():
+            t, n, s = line.split("\t")
+            out[int(t)] = float(s) / int(n) if int(n) >= MIN_ARTICLES else math.nan
+    return out
+
+
+def load(stage: str) -> dict[int, tuple[int, float]]:
     tone = r144.load_tone(r144.DATA144.read_text().splitlines())
-    if stage == "test":
-        for s, extra in r144.load_tone(r144.DATA144T.read_text().splitlines()).items():
-            tone[s] = sorted(tone.get(s, []) + extra)
-    return tone
+    market = load_market(DATA211T.read_text().splitlines()) if stage == "test" else None
+    return monthly_tone(tone, market)
 
 
 def main(stage: str) -> None:
     OUT211.mkdir(parents=True, exist_ok=True)
-    reads = readings211(monthly_tone(load(stage)))
+    reads = readings211(load(stage))
     if stage == "check":
         fit = [s for d, s in reads if FIT211[0] <= d // 100 <= FIT211[1]]
         share = sum(1 for s in fit if math.isfinite(s)) / len(fit)

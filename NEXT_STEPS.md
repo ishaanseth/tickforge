@@ -210,6 +210,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 208 (done) | Timing the Nifty with implied correlation (298) | Nifty futures, long or short | 2017-20 | NSE F&O files | Data check failed |
 | 209 (done) | Implied correlation, carried over days with no file (299) | Nifty futures, long or short | 2017-20 | NSE F&O files | No setting qualified |
 | 210 (done) | Selling stock futures after equity-raising news (300) | Round 10's stock futures, short | 2016-20 / 2021-26 | GDELT news via BigQuery | Qualified, failed the test |
+| 211 (done) | Timing the Nifty with the tone of all results news (301) | Nifty futures, long or short | 2017-20 / 2021-26 | GDELT news via BigQuery | Qualified, failed the test |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
