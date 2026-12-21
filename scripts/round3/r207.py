@@ -13,14 +13,15 @@ import json
 import math
 import re
 import sys
+from itertools import pairwise
 from typing import Any
 
-from r183 import DATA183, MONTHS
 import numpy as np
 from pit import judge
 from r3common import ROOT, excess_over_market, save, summarise
 from r5common import build
 from r138 import daily, monthly, positions
+from r183 import DATA183, MONTHS
 
 OUT207 = ROOT / "results" / "round207"
 N_TESTS207 = 297  # 296 tests to round 206, 1 idea here
@@ -71,7 +72,7 @@ def monthly_rupee() -> dict[int, tuple[int, float]]:
     mo = nd // 100
     ends = [int(nd[mo == m][-1]) for m in np.unique(mo).tolist()]
     out = {}
-    for prev, t in zip(ends[:-1], ends[1:], strict=True):
+    for prev, t in pairwise(ends):
         a = int(np.searchsorted(ud, prev, side="right")) - 1
         b = int(np.searchsorted(ud, t, side="right")) - 1
         out[t // 100] = (t, -(float(ur[b]) - float(ur[a])) if a >= 0 and b > a else math.nan)
