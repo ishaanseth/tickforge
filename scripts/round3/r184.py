@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import sys
 from dataclasses import replace
+from itertools import pairwise
 from typing import Any
 
 import numpy as np
@@ -93,7 +94,7 @@ def event_book(p: Panel, picks: dict[int, np.ndarray]) -> np.ndarray:
 
 def all_scores(p: Panel, s: Signals) -> dict[int, np.ndarray]:
     ends = march_ends(p, s)
-    return {t: scores(p, s, t, prev) for prev, t in zip(ends[:-1], ends[1:], strict=True)}
+    return {t: scores(p, s, t, prev) for prev, t in pairwise(ends)}
 
 
 def picks184(sc: dict[int, np.ndarray], n: int) -> dict[int, np.ndarray]:

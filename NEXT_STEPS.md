@@ -183,6 +183,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 181 (done) | Following domestic institutions in index futures (271) | Nifty futures, long or short | 2013-20 / 2021-26 | NSE participant open interest | Failed the test |
 | 182 (done) | Foreign investors' stock futures positions (272) | Nifty futures, long or short | 2013-20 | NSE participant open interest | No setting qualified |
 | 183 (done) | Following foreign investors' daily flows (273) | Nifty futures, long or short | 2011-20 | NSDL daily FPI flows | No setting qualified |
+| 184 (done) | Buying the tax year's biggest losers (274) | 200 most traded shares against Nifty, April only | 2010-20 | Round 8's NSE share files | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
