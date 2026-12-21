@@ -226,6 +226,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 224 (done) | The skew premium in Bank Nifty options (314) | Bank Nifty options, put sold and call bought | 2009-20 | NSE option files | No setting qualified |
 | 225 (done) | Buying stock futures in the month their results are due (315) | Long stock futures against the market | 2017-20 | GDELT results news, round 10's caches | No setting qualified |
 | 226 (done) | The Nifty and Bank Nifty skew premiums held together (316) | Nifty and Bank Nifty options, put sold and call bought | 2009-20 | NSE option files | No setting qualified |
+| 227 (done) | Following foreign investors into sectors (317) | Round 6's sector indices against Nifty futures | 2012-20 | NSDL fortnightly sector pages | Data check failed |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
