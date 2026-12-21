@@ -1,8 +1,8 @@
 """Round 210: selling stock futures after equity-raising news (docs/round210_plan.md), idea 300.
 
 At each monthly expiry, the stock futures of shares with at least one GDELT article on the W whole UTC days before
-whose web address reads as raising new equity (a QIP, rights or preferential issue) are sold in equal rupees from the next close to the next
-expiry (round 120's event book), judged beyond the market. Data: the GDELT Project.
+whose web address reads as raising new equity (a QIP, rights or preferential issue) are sold in equal rupees from the
+next close to the next expiry (round 120's event book), judged beyond the market. Data: the GDELT Project.
 
 Usage: python r210.py check | fit | gross | test
 """

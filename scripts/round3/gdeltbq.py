@@ -368,7 +368,8 @@ def raises(lo: str, hi: str) -> str:
     hit = (
         "(w(u, 'qip|qips') OR (w(u, 'rights') AND w(u, 'issue|issues')) "
         "OR (w(u, 'preferential') AND w(u, 'issue|issues|allotment|allot|shares|warrants')) "
-        "OR (w(u, 'institutional') AND w(u, 'placement')) OR (w(u, 'equity') AND w(u, 'raise|raises|raising|dilution'))) "
+        "OR (w(u, 'institutional') AND w(u, 'placement')) "
+        "OR (w(u, 'equity') AND w(u, 'raise|raises|raising|dilution'))) "
         f"AND NOT w(u, r'{RAISEN}')"
     )
     # The names come from the repo's own fixed list and the dates are typed by the person running it.
