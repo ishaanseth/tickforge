@@ -199,6 +199,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 197 (done) | Long-term winners against their industry (287) | Stock futures, long-short | 2016-20 | Round 10 futures, round 134 shares | No setting qualified |
 | 198 (done) | Timing the Nifty with market breadth (288) | Nifty futures, long or flat or short | 2010-20 | NSE share files | Data check failed |
 | 199 (done) | Market breadth, 5,000 share-day floor (289) | Nifty futures, long or flat or short | 2010-20 | NSE share files | No setting qualified |
+| 200 (done) | The quarter's losers in the next quarter's first week (290) | 200 most traded shares against Nifty, 5 days a quarter | 2010-20 | Round 8's NSE share files | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
