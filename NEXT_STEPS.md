@@ -203,6 +203,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 201 (done) | Month losers in stock futures, next month's first week (291) | Stock futures against Nifty, 5 days a month | 2016-20 | Round 10 futures, round 134 shares | No setting qualified |
 | 202 (done) | Quarter losers held two weeks or a month (292) | 200 most traded shares against Nifty | 2010-20 | Round 8's NSE share files | No setting qualified |
 | 203 (done) | Quarter losers among all liquid NSE shares (293) | Liquid NSE shares against Nifty, 5 days a quarter | 2010-20 | NSE share files | No setting qualified |
+| 204 (done) | Timing the Nifty with FPI daily bond flows (294) | Nifty futures, long or flat or short | 2011-20 | NSDL daily FPI flows | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 

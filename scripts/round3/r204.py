@@ -31,14 +31,22 @@ TEST204 = (202101, 202611)
 GRID204: list[dict[str, Any]] = [{"low": "flat"}, {"low": "short"}]
 SUM_DAYS, HOLD, MEDIAN_DAYS, MIN_PAST = 20, 20, 250, 200
 DEBT = re.compile(
-    r"Debt[A-Za-z -]*? Stock Exchange " + " ".join([NUM] * 4) + r" Primary market & others " + " ".join([NUM] * 4)
-    + r" Sub-total " + NUM + " " + NUM + " " + NUM
+    r"Debt[A-Za-z -]*? Stock Exchange "
+    + " ".join([NUM] * 4)
+    + r" Primary market & others "
+    + " ".join([NUM] * 4)
+    + r" Sub-total "
+    + NUM
+    + " "
+    + NUM
+    + " "
+    + NUM
 )
 DATE = re.compile(r"^(\d{2})-([A-Z][a-z]{2})-(\d{4}) Equity ")
 
 
 def parse_debt(text: str) -> dict[int, float]:
-    """Reporting date (yyyymmdd) -> FPIs' net investment in debt, the sub-totals of every debt category, rupees crore."""
+    """Reporting date (yyyymmdd) -> FPIs' net debt investment: every debt category's sub-total, rupees crore."""
     t = re.sub(r"<script.*?</script>", " ", text, flags=re.DOTALL)
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t).replace("&nbsp;", " "))
     out = {}
