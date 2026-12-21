@@ -234,6 +234,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 232 (done) | The Nifty in results season (322) | Nifty futures, long or flat or short | 2009-20 | Round 5's Nifty | No setting qualified |
 | 233 (done) | Wikipedia views of the Indian market's own pages (323) | Nifty futures, long or short each week | 2015-20 | BigQuery Wikipedia page views | Not run: data too dear |
 | 234 (done) | Indian metal shares after copper moves (324) | Nifty Metal against Nifty futures | 2009-20 | Yahoo copper, round 6's sector index | No setting qualified |
+| 235 (done) | The Nifty Next 50 against the Nifty after foreign selling (325) | Nifty Next 50 against Nifty futures | 2012-20 | NSDL daily FPI pages, round 6's index | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 

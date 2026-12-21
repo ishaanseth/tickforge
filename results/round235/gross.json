@@ -1,0 +1,12 @@
+[
+ {
+  "ann_return_before_costs": 0.011588546424283152,
+  "cut": "median",
+  "t_nw": 0.767610206849707
+ },
+ {
+  "ann_return_before_costs": -0.011251718586340708,
+  "cut": "zero",
+  "t_nw": -0.8958909748844859
+ }
+]
