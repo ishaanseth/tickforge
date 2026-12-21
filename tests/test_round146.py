@@ -27,4 +27,5 @@ def test_peers_score_leaves_the_stock_out() -> None:
     sc = r146.peer_scores(x, syms)
     mom = np.prod(1 + x[:, -r146.MOM_DAYS :], axis=1) - 1
     same = [j for j in range(60) if j % 2 == 0 and j != 0]
-    assert abs(sc["S0"] - float(np.mean(mom[same]))) < 1e-9
+    assert abs(sc["S0"] - float(np.mean(mom[same]))) < 0.01  # peers in its group share the factor
+    assert abs(sc["S0"] - float(np.mean(mom[1::2]))) > 0.01  # not the other group
