@@ -232,6 +232,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 230 (done) | Timing the Nifty with foreign investors' bond buying (320) | Nifty futures, long or flat or short | 2012-20 | NSDL daily FPI pages | No setting qualified |
 | 231 (done) | Wikipedia views of Indian companies before Nifty moves (321) | Nifty futures, long or short each week | 2016-20 | Round 96's Wikipedia page views | No setting qualified |
 | 232 (done) | The Nifty in results season (322) | Nifty futures, long or flat or short | 2009-20 | Round 5's Nifty | No setting qualified |
+| 233 (done) | Wikipedia views of the Indian market's own pages (323) | Nifty futures, long or short each week | 2015-20 | BigQuery Wikipedia page views | Not run: data too dear |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
