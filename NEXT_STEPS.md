@@ -152,6 +152,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 150 (done) | Sensitivity to India VIX (240) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns, round 5's Nifty and VIX | Did not qualify |
 | 151 (done) | Salience theory (241) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns | Did not qualify |
 | 152 (done) | Timing the Nifty with return dispersion (242) | Nifty futures, long or flat/short | 2010-20 / 2021-26 | Round 8's share panel | Did not qualify |
+| 153 (done) | Timing the Nifty with the 52-week and record highs (243) | Nifty futures, long or flat/short | 2010-20 / 2021-26 | Round 5's Sensex | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
