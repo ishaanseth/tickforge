@@ -1,0 +1,15 @@
+{
+ "liquidity hold-up": {
+  "ann_return": 0.253844689626412,
+  "beta": -0.42509807407020445,
+  "mean_month": 0.021153724135534333,
+  "n": 10,
+  "p_one_sided": 0.007963069416954868,
+  "qualifies": true,
+  "sharpe": 1.2287865424323325,
+  "skipped": 0,
+  "t_nw": 2.4904738612040247,
+  "years": 5,
+  "years_up": 4
+ }
+}
