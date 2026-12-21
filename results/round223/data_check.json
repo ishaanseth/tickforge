@@ -1,0 +1,15 @@
+{
+ "passes_plan_check": true,
+ "x0.03": {
+  "fit_quarters": 48,
+  "priced_share": 0.9583333333333334
+ },
+ "x0.05": {
+  "fit_quarters": 48,
+  "priced_share": 0.9583333333333334
+ },
+ "x0.07": {
+  "fit_quarters": 48,
+  "priced_share": 0.9583333333333334
+ }
+}
