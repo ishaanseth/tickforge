@@ -1,6 +1,8 @@
 # Round 206 plan: timing the Nifty with the number of new listings
 
-Written and committed before this rule was run on any years, under [`METHOD.md`](METHOD.md).
+Written and committed before this rule was run on any years, under [`METHOD.md`](METHOD.md). Amended before any run:
+the first file with ISINs is 22 June 2011, so with a year to learn, six-month sums and 20 months of history, readings
+start in mid-2014, and the fit starts in January 2015, not 2014.
 
 ## Where the idea comes from (METHOD rule 3)
 
@@ -18,10 +20,10 @@ bootstrap and 1.5-times-costs checks.
 
 ## The reading
 
-From NSE's daily share files in `data/nsecm/cm/` (EQ series), from the first file with ISINs (2011): a **new listing**
+From NSE's daily share files in `data/nsecm/cm/` (EQ series), from the first file with ISINs (22 June 2011): a **new listing**
 on day d is a row whose symbol and ISIN have both never appeared in an earlier file (so a renamed share, with its old
 ISIN, and a share whose ISIN changed after a split, with its old symbol, are not counted). Files from the first year
-with ISINs are used only to learn what was already listed. Each month's count of new listings; the reading at a
+with ISINs (to 21 June 2012) are used only to learn what was already listed. Each month's count of new listings; the reading at a
 month's last share-file day is the sum over the last 6 months. **Heavy** when above the median of the previous 24
 monthly readings (at least 20), **light** otherwise. Read at the month's last share-file day, traded at the next
 close (rule 1).
@@ -33,7 +35,7 @@ roll costs), judged beyond the market with the fit-year beta, frozen. **Grid:** 
 
 ## Data check, fit and test
 
-At least 90% of fit months must have a reading, or the round stops. Fit on January 2014 to December 2020; a setting
+At least 90% of fit months must have a reading, or the round stops. Fit on January 2015 to December 2020; a setting
 qualifies with a Newey-West t of at least 2, more than half the calendar years up and at most 10% of months without a
 reading; the best fit Sharpe is frozen with its beta. The frozen rule runs once on January 2021 to November 2026 and
 passes only on rule 4.
