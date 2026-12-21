@@ -1,0 +1,11 @@
+{
+ "passes_plan_check": true,
+ "x0.03": {
+  "both_priced_share": 0.986013986013986,
+  "months": 143
+ },
+ "x0.05": {
+  "both_priced_share": 0.986013986013986,
+  "months": 143
+ }
+}
