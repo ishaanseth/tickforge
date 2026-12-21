@@ -31,7 +31,7 @@ GRID219 = [{"x": 0.03}, {"x": 0.05}]
 
 def risk_reversal(c: r7.Ctx, p: r7.Period, x: float) -> float | None:
     """Sell the put near spot*(1-x), buy the call near spot*(1+x); per rupee of notional, after costs."""
-    s = r7._setup(c, p)  # noqa: SLF001 - round 7's own helper
+    s = r7._setup(c, p)
     if s is None:
         return None
     ch, spot, settle = s
@@ -81,8 +81,9 @@ def main(stage: str) -> None:
             xb, beta = excess_over_market(m, r, mk)
             s = summarise(m, xb)
             qual = bool(s["t_nw"] >= 2 and s["years_up"] * 2 > s["years"] and skipped / n <= MAX_SKIP)
+            monthly = [[int(a), float(b)] for a, b in zip(m, xb, strict=True)]
             rows.append({**g, **s, "beta": beta, "skipped": skipped, "raw_ann_return": float(r.mean() * 12),
-                         "qualifies": qual, "monthly": [[int(a), float(b)] for a, b in zip(m, xb, strict=True)]})  # fmt: skip
+                         "qualifies": qual, "monthly": monthly})  # fmt: skip
             print(stage, g, round(s["ann_return"], 4), round(s["t_nw"], 2), s["years_up"], s["years"], skipped,
                   round(beta, 3), round(float(r.mean() * 12), 4))  # fmt: skip
         if stage == "gross":

@@ -218,6 +218,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 216 (done) | Timing the Nifty with US credit (306) | Nifty futures, long or flat or short | 2009-20 | Yahoo (HYG, IEF) | No setting qualified |
 | 217 (done) | Selling stock futures after news of a top officer or director leaving (307) | Round 10's stock futures, short | 2016-20 | GDELT news via BigQuery | No setting qualified |
 | 218 (done) | Selling stock futures after news of capacity expansion (308) | Round 10's stock futures, short | 2016-20 | GDELT news via BigQuery | No setting qualified |
+| 219 (done) | The skew premium in Nifty options (309) | Nifty options, put sold and call bought | 2009-20 | NSE option files | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
