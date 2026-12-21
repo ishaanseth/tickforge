@@ -193,6 +193,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 191 (done) | Fading only extreme weeks of foreign flows (281) | Nifty futures, long, flat or short | 2011-20 | NSDL daily FPI flows | No setting qualified |
 | 192 (done) | Long-term winners in stock futures (282) | Stock futures, long-short | 2016-20 | Round 10 futures, round 134 shares | No setting qualified (t 1.93) |
 | 193 (done) | Timing the Nifty with the US VIX (283) | Nifty futures, long or flat or short | 2010-20 | Yahoo VIX | No setting qualified |
+| 194 (done) | Nominal price illusion in stock futures (284) | Stock futures, long-short | 2016-20 / 2021-26 | Round 10 futures | Failed the test |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
