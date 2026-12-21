@@ -54,3 +54,15 @@ At least 90% of fit months must have a reading, or the round stops.
   best fit Sharpe is frozen with its beta.
 - Before costs on the fit years: a description only.
 - The frozen rule runs once on January 2021 to November 2026 and passes only on rule 4.
+
+## Amendment before any run (after the data pull, before any reading was compared with returns)
+
+The pulled counts show that GDELT tagged no article with an EPU theme before December 2015 (zero in every month from
+February to November 2015, and December 2015 only partly tagged). So:
+
+- months before January 2016 give **no reading** (they would read as zero uncertainty);
+- with 12 earlier months needed for the median, the first reading is for January 2017, so the **fit runs from January
+  2017 to December 2020** instead of March 2016.
+
+Nothing else changes. The counts were looked at only month by month for coverage; no reading was set against Nifty
+returns before this amendment was committed.

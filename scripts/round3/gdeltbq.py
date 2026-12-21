@@ -29,6 +29,10 @@ whose web address reads as an order or contract win (`yyyymmdd:articles` pairs),
 company whose web address reads as a broker's upgrade or downgrade (`yyyymmdd:upgrades:downgrades` triples), saved as
 data/gdelt128/brokers.tsv.
 
+`epu FROM TO` prints round 165's query: for each UTC publication day, the articles whose locations include India and
+how many carry EPU economy, policy and uncertainty themes together (`d`, `n`, `epu`), saved as
+data/gdelt165/epu.tsv.
+
 `corpact FROM TO` prints round 130's query: for each of round 97's symbols and each day, the articles naming the
 company whose web address reads as a bonus issue or stock split (`yyyymmdd:articles` pairs), saved as
 data/gdelt130/corpact.tsv.
@@ -334,6 +338,21 @@ def results(lo: str, hi: str) -> str:
     )
 
 
+def epu(lo: str, hi: str) -> str:
+    """Round 165: per UTC publication day, the articles whose locations include India, and how many of them carry an
+    EPU economy, an EPU policy and an EPU uncertainty theme together (Baker, Bloom and Davis's word lists)."""
+    # The dates are typed by the person running it.
+    return (  # noqa: S608
+        "SELECT DIV(DATE, 1000000) AS d, COUNT(*) AS n, "
+        "COUNTIF(REGEXP_CONTAINS(V2Themes, r'(^|;)EPU_ECONOMY') AND REGEXP_CONTAINS(V2Themes, r'(^|;)EPU_POLICY') "
+        "AND REGEXP_CONTAINS(V2Themes, r'(^|;)EPU_UNCERTAINTY')) AS epu "
+        "FROM `gdelt-bq.gdeltv2.gkg_partitioned` "
+        f"WHERE _PARTITIONTIME >= TIMESTAMP('{lo}') AND _PARTITIONTIME < TIMESTAMP('{hi}') "
+        "AND REGEXP_CONTAINS(V2Locations, r'#IN#') "
+        "GROUP BY d ORDER BY d"
+    )
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["sql"] and len(sys.argv) == 4:
         print(sql(sys.argv[2], sys.argv[3]))
@@ -353,5 +372,7 @@ if __name__ == "__main__":
         print(corpact(sys.argv[2], sys.argv[3]))
     elif sys.argv[1:2] == ["results"] and len(sys.argv) == 4:
         print(results(sys.argv[2], sys.argv[3]))
+    elif sys.argv[1:2] == ["epu"] and len(sys.argv) == 4:
+        print(epu(sys.argv[2], sys.argv[3]))
     else:
         raise SystemExit(__doc__)
