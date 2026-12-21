@@ -71,10 +71,10 @@ def main(stage: str) -> None:
     sc = all_scores(p, s)
     if stage == "check":
         ym = p.dates[s.me] // 100
-        rows = [int(t) for k, t in enumerate(s.me) if FIT160[0] // 100 <= ym[k] <= FIT160[1] // 100]
-        counts = [int(np.isfinite(sc[t][s.elig[t]]).sum()) for t in rows]
+        ends = [int(t) for k, t in enumerate(s.me) if FIT160[0] // 100 <= ym[k] <= FIT160[1] // 100]
+        counts = [int(np.isfinite(sc[t][s.elig[t]]).sum()) for t in ends]
         share = sum(1 for c in counts if c >= 80) / len(counts)
-        res = {"fit_month_ends": len(rows), "median_scored": float(np.median(counts)), "min_scored": min(counts),
+        res = {"fit_month_ends": len(ends), "median_scored": float(np.median(counts)), "min_scored": min(counts),
                "share_80_or_more": share, "passes_plan_check": bool(share >= 0.9)}  # fmt: skip
         save(OUT160 / "data_check.json", res)
         print(res)
