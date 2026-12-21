@@ -150,6 +150,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 148 (done) | Continuing overreaction (238) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns, round 132's trading | Did not qualify |
 | 149 (done) | Closes below the day's midpoint (239) | Long-short stock futures | 2016-20 / 2021-26 | NSE share files' high, low and close | Did not qualify |
 | 150 (done) | Sensitivity to India VIX (240) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns, round 5's Nifty and VIX | Did not qualify |
+| 151 (done) | Salience theory (241) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
