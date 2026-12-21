@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+from itertools import pairwise
 from typing import Any
 
 import futbook
@@ -58,7 +59,7 @@ def train() -> tuple[np.ndarray, np.ndarray]:
     have = np.flatnonzero(p.have)
     ends, rows = [], []
     me = [int(t) for t in s.me]
-    for t, t2 in zip(me[:-1], me[1:], strict=True):
+    for t, t2 in pairwise(me):
         if int(p.dates[t]) < FIRST_TRAIN:
             continue
         days = have[have <= t][-DAYS:]
