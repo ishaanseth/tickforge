@@ -5620,7 +5620,7 @@ Round 186 found that shares bought after a close locked at the top of their band
 Data check on the fit months (January 2010 to December 2020), with 5-day holding: purchases after a locked lower-limit close among shares trading at least Rs 50 lakh a day. Too many months had fewer than 5, so nothing was fitted or tested; the bar would have been p below 0.000181.
 <!-- end:round187 -->
 
-- **Locked lower closes are rarer among liquid shares.** The median fit month had 15 purchases, but 15 of 132 months had fewer than 5, two more than the plan allowed, all of them between 2010 and 2014, when fewer shares cleared the Rs 50 lakh floor. The threshold is kept as written, so the round stops and counts as a test.
+- **Locked lower closes are rarer among liquid shares.** The median fit month had 15 purchases, but 15 of 132 months had fewer than 5, two more than the plan allowed, all of them between 2010 and 2014; one possible reason, not checked here, is that fewer shares cleared the Rs 50 lakh floor then. The threshold is kept as written, so the round stops and counts as a test.
 
 ---
 
