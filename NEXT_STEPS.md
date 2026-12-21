@@ -161,6 +161,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 159 (done) | Slow reaction to the rupee (249) | Long-short stock futures | 2016-20 / 2021-26 | Round 133's returns, round 6's dollar-rupee | Did not qualify |
 | 160 (done) | Continuing overreaction in the 200 most traded shares (250) | Shares against a Nifty short | 2010-20 / 2021-26 | Round 8's share panel | Did not qualify |
 | 161 (done) | Drift after the biggest trading day (251) | Shares against a Nifty short | 2010-20 / 2021-26 | Round 8's share panel | Did not qualify |
+| 162 (done) | Buying the biggest falls on heavy trading (252) | Shares against a Nifty short | 2010-20 / 2021-26 | As round 161 | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
