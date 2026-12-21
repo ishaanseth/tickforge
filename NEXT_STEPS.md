@@ -166,6 +166,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 164 (done) | Buying shares with no day of heavy trading (254) | Shares against a Nifty short | 2010-20 / 2021-26 | Round 8's share panel | Did not qualify |
 | 165 (done) | Timing the Nifty with policy uncertainty in the news (255) | Nifty futures, long or flat/short | 2017-20 / 2021-26 | GDELT EPU themes for India | Did not qualify |
 | 166 (done) | Selling stock futures after a jump on heavy trading (256) | Stock futures short, Nifty long | 2016-20 / 2021-26 | As round 161, on stock futures | Failed the test |
+| 167 (done) | Closes above the day's midpoint, ranked against beta (257) | Long-short stock futures | 2016-20 / 2021-26 | As round 149, with betas | Did not qualify |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
