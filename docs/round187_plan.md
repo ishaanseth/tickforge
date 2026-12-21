@@ -1,5 +1,8 @@
 # Round 187 plan: buying shares after a close locked at their lower price limit
 
+Amended before any run: the first version said the purchase waits for a close not locked at the lower limit; a
+purchase at a locked lower close fills, so it is made at the close of day t + 1.
+
 Written and committed before this rule was run on any years, under [`METHOD.md`](METHOD.md).
 
 ## Where the idea comes from (METHOD rule 3)
@@ -19,12 +22,12 @@ bootstrap and 1.5-times-costs checks.
 ## The rule
 
 Round 185's rule with the sides swapped ([`round185_plan.md`](round185_plan.md)): the event is a **locked lower
-close** (close equal to the day's low, a fall within 0.25 percentage points of 2%, 5%, 10% or 20% and at least
-1.9%), with round 185's liquidity floor (median Rs 50 lakh a day over the previous 60 file days, at least 40 traded).
-The share is bought at the first close from day t + 1 on, within 5 file days, that is not again locked at the lower
-limit (a locked lower close has sellers left over, so a purchase there is taken to fill), hedged with a Nifty futures
-short, held H file days and sold at the first close that is not locked at the upper limit. Equal-weighted book and
-costs as in round 185.
+close** (close equal to the day's low, a fall within 0.25 percentage points of 2%, 5%, 10% or 20% and at least 1.9%),
+with round 185's liquidity floor (median Rs 50 lakh a day over the previous 60 file days, at least 40 traded). The
+share is bought at the first close from day t + 1 on (rule 1) at which it traded, within 5 file days, locked or not,
+since a close locked at the lower limit has sellers left over and a purchase there fills; it is hedged with a Nifty
+futures short, held H file days and sold at the first close, within 10 file days, that is not locked at the lower
+limit (a locked lower close has no buyers for a sale). Equal-weighted book and costs as in round 185.
 
 **Grid:** H = 5 or 20 file days. 2 settings.
 
@@ -38,3 +41,4 @@ At least 90% of fit months must have 5 or more purchases, or the round stops.
   calendar years up; the best fit Sharpe is frozen with its beta.
 - Before costs on the fit years: a description only.
 - The frozen rule runs once on January 2021 to November 2026 and passes only on rule 4.
+
