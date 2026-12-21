@@ -4888,7 +4888,7 @@ Byun, Lim and Yun (2016) found that a volume-weighted count of a share's up and 
 Fit years: monthly stock expiries July 2016 to December 2020, beyond the market as round 10 measures it, with signals read at an expiry day's close and traded at the next day's close (docs/METHOD.md rule 1). A setting qualifies with a Newey-West t of at least 2, more than half its years up and at most 10% of months skipped. Nothing qualified, so nothing was tested; the bar would have been p below 0.000210.
 <!-- end:round148 -->
 
-- **Positive but too noisy.** The book was up before costs in 3 of 5 years with a large spread, but its months swung widely and the t-statistics stayed below 1. The idea counts as a test.
+- **Positive but too noisy.** Before costs the book was up in 2 of 5 years with 10 names and 3 of 5 with 20, most of the gain came in 2019, and its months swung widely and the t-statistics stayed below 1. The idea counts as a test.
 
 ---
 
