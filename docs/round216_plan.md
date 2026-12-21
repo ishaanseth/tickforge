@@ -8,9 +8,7 @@ are downloaded from Yahoo's chart service after this plan is committed.
 
 Credit spreads carry news about the economy and about investors' appetite for risk that stock prices take up slowly:
 Gilchrist and Zakrajšek (2012, *Credit Spreads and Business Cycle Fluctuations*) found that the excess bond premium
-predicts activity and stock returns, and work on bond and stock markets finds that bond returns lead stock returns
-(for example Hong, Torous and Valkanov 2007, on industries leading the market, and studies of credit leading
-equity). Indian shares depend on foreign money that flees in global risk-off spells. US credit has not been tried
+predicts activity and stock returns. Indian shares depend on foreign money that flees in global risk-off spells. US credit has not been tried
 here. The idea comes from that literature, not from any test-year result of this project, so it is idea 306, with a
 real fit.
 

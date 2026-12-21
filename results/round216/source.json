@@ -1,0 +1,5 @@
+{
+ "HYG.json": "8e896e8e9516b9c2f171db7de69e11a6",
+ "IEF.json": "937cd52af9008eecb2e2a5159aeb5671",
+ "url": "https://query1.finance.yahoo.com/v8/finance/chart/{HYG,IEF}?period1=1104537600&period2=1797000000&interval=1d&events=div"
+}
