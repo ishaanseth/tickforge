@@ -236,6 +236,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 234 (done) | Indian metal shares after copper moves (324) | Nifty Metal against Nifty futures | 2009-20 | Yahoo copper, round 6's sector index | No setting qualified |
 | 235 (done) | The Nifty Next 50 against the Nifty after foreign selling (325) | Nifty Next 50 against Nifty futures | 2012-20 | NSDL daily FPI pages, round 6's index | No setting qualified |
 | 236 (done) | Midcaps against the Nifty after fear (326) | Nifty Midcap 50 against Nifty futures | 2010-20 | Round 5's India VIX, round 6's index | No setting qualified |
+| 237 (done) | Indian IT shares after Nasdaq moves (327) | Nifty IT against Nifty futures | 2009-20 | Yahoo Nasdaq, round 6's sector index | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
