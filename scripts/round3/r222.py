@@ -28,7 +28,7 @@ ALPHA_V, LAMBDA, GAMMA, DELTA = 0.88, 2.25, 0.61, 0.69
 
 
 def weight(p: float, g: float) -> float:
-    return p**g / (p**g + (1 - p) ** g) ** (1 / g)
+    return float(p**g / (p**g + (1 - p) ** g) ** (1 / g))
 
 
 def ptv(x: np.ndarray) -> float:

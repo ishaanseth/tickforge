@@ -221,6 +221,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 219 (done) | The skew premium in Nifty options (309) | Nifty options, put sold and call bought | 2009-20 | NSE option files | No setting qualified |
 | 220 (done) | Selling the front of the Nifty volatility curve (310) | Nifty options, calendar spread | 2009-20 | NSE option files | Data check failed |
 | 221 (done) | The Nifty calendar spread, each leg at its own strike (311) | Nifty options, calendar spread | 2009-20 | NSE option files | No setting qualified |
+| 222 (done) | Prospect theory value in stock futures (312) | Round 10's long-short stock futures | 2016-20 | NSE futures and share files | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
