@@ -485,10 +485,11 @@ def event_flags(q: str, days: str, wmax: int) -> str:
         raise ValueError("days must be yyyymmdd, comma-separated")
     tail = q.index("daily AS (")
     age = "DATE_DIFF(t, PARSE_DATE('%Y%m%d', CAST(d AS STRING)), DAY)"
-    return q[:tail] + (
+    return q[:tail] + (  # noqa: S608
         f"targets AS (SELECT PARSE_DATE('%Y%m%d', x) AS t FROM UNNEST(SPLIT('{days}', ',')) AS x),\n"  # noqa: S608
         f"f AS (SELECT t, s, MIN({age}) AS age FROM targets JOIN m ON {age} BETWEEN 1 AND {int(wmax)} GROUP BY t, s)\n"
-        "SELECT FORMAT_DATE('%Y%m%d', t) AS t, STRING_AGG(CONCAT(s, ':', CAST(age AS STRING)), ',' ORDER BY s) AS flags "
+        "SELECT FORMAT_DATE('%Y%m%d', t) AS t, "
+        "STRING_AGG(CONCAT(s, ':', CAST(age AS STRING)), ',' ORDER BY s) AS flags "
         "FROM f GROUP BY t ORDER BY t"
     )
 
