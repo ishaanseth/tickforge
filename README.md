@@ -5234,7 +5234,7 @@ Fit years: monthly stock expiries July 2016 to December 2020. Round 20's book se
 The bar is p below 0.05 / 256 = 0.000195 by both Newey-West and a block bootstrap (p 0.9837), with a positive mean at 1.5 times the costs; the rule fails.
 <!-- end:round166 -->
 
-- **The third fit in a row with a negative beta to fail its test.** The frozen book's fit-year beta was −0.48, like rounds 143 and 156. In the test years it lost in 4 of 6 years and its Newey-West t was −2.18, so out of sample the jumpers kept rising rather than fading. Its fit used years inside round 161's, so it said little; only the test counted.
+- **The third fit in a row with a negative beta to fail its test.** The frozen book's fit-year beta was −0.48, like rounds 143 and 156. In the test years it lost in 4 of 6 years and its Newey-West t was −2.18, so out of sample the rule lost about as reliably as it had made money in the fit. Its fit used years inside round 161's, so it said little; only the test counted.
 
 ---
 
