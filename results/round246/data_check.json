@@ -1,0 +1,15 @@
+{
+ "W180": {
+  "median_names": 12.0,
+  "ok": true,
+  "periods": 54,
+  "share_with_3": 0.9814814814814815
+ },
+ "W365": {
+  "median_names": 20.5,
+  "ok": true,
+  "periods": 54,
+  "share_with_3": 1.0
+ },
+ "passes_plan_check": true
+}
