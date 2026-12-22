@@ -15,6 +15,13 @@ earns 5.8% a year on 2021 to 2026, with a p of 0.00055 against a bar of 0.000397
 under these rules** ([`results/round62/rejudged.json`](../results/round62/rejudged.json)). Its paper record keeps
 running, and shows the next-close book beside the book as frozen.
 
+## 1b. Trades at the next open (from round 250)
+
+A round may also trade at the open of day t + 1 on a signal that uses only what was published by the close of day
+t. NSE's pre-open session for day t + 1 starts the next morning, after every file of day t is out, so such a trade
+can be placed in practice. The open of day t + 1 is never part of that trade's own signal. A position opened at an
+open and closed at the same day's close pays that day's intraday charges, as each plan sets out.
+
 ## 2. Only what was known that day
 
 Universes come from that day's own files (shares listed, futures and options trading), never from today's lists.
