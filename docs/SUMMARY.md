@@ -8,9 +8,10 @@ shares that have no futures at NSE's printed opening-auction price; on shares th
 open to close shows nothing, and at twice the costs the book makes 4.6% a year. It needs a paper record with real
 fills before it is worth money. The search changed approach from round 250 ([`NEW_SEARCH.md`](NEW_SEARCH.md)).
 
-Before round 250, no strategy had passed. 250 rounds have tried 340 ideas or tests. Under the point-in-time rules in
+Before round 250, no strategy had passed. 253 rounds have tried 343 ideas or tests; rounds 251 to 253 (stock futures
+held for a week or a month, picked by the same kind of model) did not qualify on their fit years. Under the point-in-time rules in
 [`METHOD.md`](METHOD.md), which every round from 63 follows, a rule must earn a positive mean on January 2021 to
-November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000147**, set by 340 tests), by
+November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000146**, set by 343 tests), by
 Newey-West and by a 6-month block bootstrap, and stay positive at 1.5 times the costs.
 
 The README has a section for every round; every table in it is written by a script from the JSON files in
