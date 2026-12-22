@@ -559,6 +559,8 @@ if __name__ == "__main__":
         print(event_flags(capex(sys.argv[2], sys.argv[3]), sys.argv[4], 60))
     elif sys.argv[1:2] == ["divhike_flags"] and len(sys.argv) == 5:
         print(event_flags(divhike(sys.argv[2], sys.argv[3]), sys.argv[4], 120))
+    elif sys.argv[1:2] == ["divhike_flags365"] and len(sys.argv) == 5:
+        print(event_flags(divhike(sys.argv[2], sys.argv[3]), sys.argv[4], 365))
     elif sys.argv[1:2] == ["epu"] and len(sys.argv) == 4:
         print(epu(sys.argv[2], sys.argv[3]))
     else:
