@@ -32,3 +32,9 @@ As round 251's: fit on July 2016 to December 2020 (N of 10 or 20; a Newey-West t
 years up; the best qualifying Sharpe ratio frozen; beta to the Nifty reported), before costs as a description, and
 one test on January 2021 to November 2026 under rule 4. The share of position-days filled from the shares is
 reported for both.
+
+## Amendment 1 (before the fit)
+
+Round 251's plan put a futures round trip at about 0.127%. Its own parts (STT 0.02%, stamp duty 0.002%, fees with
+GST about 0.0046% a side, slippage 0.05% a side) add up to 0.131%, which is what the code charges. Nothing else
+changes.

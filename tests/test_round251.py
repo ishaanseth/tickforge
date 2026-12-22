@@ -21,7 +21,7 @@ def test_the_bars() -> None:
 
 
 def test_futures_round_trip() -> None:
-    assert 0.00125 < r251.round_trip() < 0.0013
+    assert 0.0013 < r251.round_trip() < 0.00132
 
 
 def test_nearest_contract_after_a_day() -> None:
