@@ -41,3 +41,14 @@ def test_fill_takes_share_moves_and_carries_the_universe() -> None:
     assert list(filled) == [False, False, True, True]
     assert list(f[:, 0]) == [0.01, 0.02, 0.3, 0.4]
     assert t[2, 0]
+
+
+def test_round253_bar_and_month_ends() -> None:
+    import r253
+
+    assert r253.N_TESTS253 == 343
+    dates = np.array([20200130, 20200131, 20200203, 20200228, 20200302])
+    assert list(r253.signal_index(dates)) == [1, 3]
+    m = np.array([202001, 202002])
+    out = r253.beyond(m, np.array([0.02, 0.0]), m, np.array([0.01, -0.01]), 0.5)
+    assert np.allclose(out, [0.02 - 0.005 - 0.5 * r253.HEDGE_RT, 0.005 - 0.5 * r253.HEDGE_RT])
