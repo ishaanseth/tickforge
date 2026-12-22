@@ -529,6 +529,40 @@ def acquire(lo: str, hi: str) -> str:
     )
 
 
+DEMN = r"sebi|penalty|probe|denies|deny|rumour|rumours|rumor|calls|call|scraps|scrapped|drops|dropped|shelves|shelved"
+
+
+def demerge(lo: str, hi: str) -> str:
+    """Round 244: per symbol and UTC day, articles naming the company whose address reads as a demerger."""
+    names = json.loads((Path(__file__).resolve().parents[2] / "results/round97/name_map.json").read_text())["names"]
+    rows = ", ".join(f"('{n}', '{s}')" for s, ns in sorted(names.items()) for n in ns if "'" not in n)
+    k = (
+        "CREATE TEMP FUNCTION k(x STRING) AS (TRIM(REGEXP_REPLACE(REGEXP_REPLACE(CONCAT(' ', "
+        f"REGEXP_REPLACE(LOWER(x), r'[^a-z0-9]+', ' '), ' '), r' ({STOP}) ', ' '), r' ({STOP}) ', ' ')));\n"
+        "CREATE TEMP FUNCTION w(u STRING, ws STRING) AS (REGEXP_CONTAINS(u, CONCAT(r' (', ws, r') ')));\n"
+    )
+    hit = (
+        "w(u, 'demerger|demergers|demerge|demerges|demerged|demerging|spinoff|spinoffs|hive|hives|hiving') "
+        f"AND NOT w(u, r'{DEMN}')"
+    )
+    # The names come from the repo's own fixed list and the dates are typed by the person running it.
+    return k + (  # noqa: S608
+        f"WITH names AS (SELECT nm, s FROM UNNEST([STRUCT<nm STRING, s STRING>{rows}])),\n"  # noqa: S608
+        "a AS (SELECT GKGRECORDID AS id, DIV(DATE, 1000000) AS d, V2Organizations AS orgs, "
+        "CONCAT(' ', REGEXP_REPLACE(LOWER(DocumentIdentifier), r'[^a-z]+', ' '), ' ') AS u "
+        "FROM `gdelt-bq.gdeltv2.gkg_partitioned` "
+        f"WHERE _PARTITIONTIME >= TIMESTAMP('{lo}') AND _PARTITIONTIME < TIMESTAMP('{hi}') "
+        "AND V2Organizations IS NOT NULL "
+        "AND REGEXP_CONTAINS(LOWER(DocumentIdentifier), r'demerg|spinoff|hive|hiving')),\n"
+        f"b AS (SELECT id, d, orgs FROM a WHERE {hit}),\n"
+        "m AS (SELECT DISTINCT b.id, d, s FROM b, UNNEST(SPLIT(orgs, ';')) AS o "
+        "JOIN names ON k(REGEXP_REPLACE(o, r',\\d+$', '')) = nm),\n"
+        "daily AS (SELECT s, d, COUNT(*) AS c FROM m GROUP BY s, d)\n"
+        "SELECT s, STRING_AGG(CONCAT(CAST(d AS STRING), ':', CAST(c AS STRING)), ',' ORDER BY d) AS days "
+        "FROM daily GROUP BY s"
+    )
+
+
 def results_market(lo: str, hi: str, days: str) -> str:
     """Round 211: round 144's results articles, summed over all symbols on whole UTC days 1 to 90 before each target
     day (comma-separated yyyymmdd): the article count and the sum of tones."""
@@ -596,6 +630,8 @@ if __name__ == "__main__":
         print(event_flags(divhike(sys.argv[2], sys.argv[3]), sys.argv[4], 365))
     elif sys.argv[1:2] == ["acquire_flags365"] and len(sys.argv) == 5:
         print(event_flags(acquire(sys.argv[2], sys.argv[3]), sys.argv[4], 365))
+    elif sys.argv[1:2] == ["demerge_flags365"] and len(sys.argv) == 5:
+        print(event_flags(demerge(sys.argv[2], sys.argv[3]), sys.argv[4], 365))
     elif sys.argv[1:2] == ["epu"] and len(sys.argv) == 4:
         print(epu(sys.argv[2], sys.argv[3]))
     else:
