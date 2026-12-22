@@ -1,0 +1,13 @@
+{
+ "BANKNIFTY": {
+  "cover": 1.0,
+  "ok": true,
+  "trades": 25
+ },
+ "NIFTY": {
+  "cover": 1.0,
+  "ok": true,
+  "trades": 25
+ },
+ "fit_announcements": 25
+}
