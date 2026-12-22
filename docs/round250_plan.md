@@ -56,7 +56,7 @@ Each day every measure is turned into its cross-sectional rank, scaled to −0.5
 
 - Target: the session return on day t + 1, clipped to ±20%, minus that day's mean over the universe.
 - Model: the average of two predictions, each standardised across the day's shares: a ridge regression (penalty 1.0
-  on the 21 ranked measures) and LightGBM (300 trees, 31 leaves, learning rate 0.05, at least 500 rows a leaf, rows
+  on the 24 ranked measures) and LightGBM (300 trees, 31 leaves, learning rate 0.05, at least 500 rows a leaf, rows
   sampled at 0.5 and measures at 0.8 for each tree, seed 250). These settings are fixed here and are not tuned.
 - Retrained each January on every day from October 2008 whose target day falls before that January, and used for
   that calendar year only.
@@ -90,3 +90,11 @@ the next day.
 - Before costs on the fit years: a description only.
 - The frozen setting runs once on January 2021 to November 2026, with the model retrained each January as above, and
   passes only on rule 4.
+
+## Amendment 1 (before the data check and the fit)
+
+- The list above has 24 measures, not 21 as the model line first said.
+- NSE's previous close on each line is not adjusted for splits and bonus issues, so it is divided by round 8's
+  split and bonus ratios (Yahoo's events, matched by round 8's `apply_splits`) on their ex-dates. Any remaining day
+  with an overnight, daily or session move beyond ±40% in log terms has that move treated as missing in the measures
+  and in the target, as a corporate action the events missed.
