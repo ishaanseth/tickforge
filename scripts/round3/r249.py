@@ -15,12 +15,12 @@ import time
 from typing import Any
 
 import numpy as np
+import r33
 from pit import judge
 from r3common import ROOT, save, summarise
 from r5common import side_costs, to_date
 from r7 import Opt, b76, implied_vol
 from r9 import LEG, LOT, leg_cost9
-import r33
 from r105 import SYMBOLS, DayBook, Night, load105, near_future, qualifies
 
 OUT249 = ROOT / "results" / "round249"

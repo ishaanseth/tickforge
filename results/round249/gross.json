@@ -1,0 +1,12 @@
+[
+ {
+  "ann_return_before_costs": -0.001424862058530153,
+  "symbol": "NIFTY",
+  "t_nw": -0.2253721133141715
+ },
+ {
+  "ann_return_before_costs": 0.005525011786295277,
+  "symbol": "BANKNIFTY",
+  "t_nw": 0.7406091849153588
+ }
+]
