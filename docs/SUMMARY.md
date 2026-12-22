@@ -25,7 +25,7 @@ The README has a section for every round; every table in it is written by a scri
 - **Indian market data machinery**: Nifty and Bank Nifty futures with today's Indian charges, NSE's daily share,
   delivery and F&O files, a monthly long-short stock-futures book (round 10's machine), NSDL's daily foreign-investor
   flows, and company news from GDELT and attention from Wikipedia through Google BigQuery.
-- **Paper records** for rounds 9, 62 and 66 in [`paper/`](../paper/), run each weekday evening from January 2027 with
+- **Paper records** for rounds 9, 62, 66 and 250 in [`paper/`](../paper/), run each weekday evening from January 2027 with
   no money in, and a [dashboard](https://ishaanseth.github.io/tickforge/) of the rounds.
 
 ## The closest results
