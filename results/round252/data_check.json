@@ -1,0 +1,10 @@
+{
+ "10": 1.0,
+ "20": 1.0,
+ "median_with_future": 164.0,
+ "ok": {
+  "10": true,
+  "20": true
+ },
+ "signal_days": 222
+}
