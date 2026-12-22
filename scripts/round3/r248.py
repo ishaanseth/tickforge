@@ -13,13 +13,12 @@ import json
 import sys
 from typing import Any
 
-import numpy as np
 import r10
 import r12
 from pit import judge
-from r3common import ROOT, excess_over_market, save, summarise
+from r3common import ROOT, Point, excess_over_market, save, summarise
 from r10 import Period10
-from r12 import Costs, Idea12, Point, Row, Run12
+from r12 import Costs, Idea12, Row, Run12
 from r225 import DATA225, DATA225T, Days, due, quarter, read_days, results_days
 
 OUT248 = ROOT / "results" / "round248"
