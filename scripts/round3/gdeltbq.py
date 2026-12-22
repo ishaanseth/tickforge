@@ -462,6 +462,40 @@ def capex(lo: str, hi: str) -> str:
     )
 
 
+DIVN = r"cut|cuts|slash|slashes|skip|skips|omit|tax|ddt|sebi|court"
+
+
+def divhike(lo: str, hi: str) -> str:
+    """Round 241: per symbol and UTC day, articles naming the company whose address reads as a dividend increase."""
+    names = json.loads((Path(__file__).resolve().parents[2] / "results/round97/name_map.json").read_text())["names"]
+    rows = ", ".join(f"('{n}', '{s}')" for s, ns in sorted(names.items()) for n in ns if "'" not in n)
+    k = (
+        "CREATE TEMP FUNCTION k(x STRING) AS (TRIM(REGEXP_REPLACE(REGEXP_REPLACE(CONCAT(' ', "
+        f"REGEXP_REPLACE(LOWER(x), r'[^a-z0-9]+', ' '), ' '), r' ({STOP}) ', ' '), r' ({STOP}) ', ' ')));\n"
+        "CREATE TEMP FUNCTION w(u STRING, ws STRING) AS (REGEXP_CONTAINS(u, CONCAT(r' (', ws, r') ')));\n"
+    )
+    hit = (
+        "w(u, 'dividend|dividends') AND w(u, 'hike|hikes|hiked|raise|raises|raised|increase|increases|increased|"
+        f"special|bumper|highest|doubles|record') AND NOT w(u, r'{DIVN}')"
+    )
+    # The names come from the repo's own fixed list and the dates are typed by the person running it.
+    return k + (  # noqa: S608
+        f"WITH names AS (SELECT nm, s FROM UNNEST([STRUCT<nm STRING, s STRING>{rows}])),\n"  # noqa: S608
+        "a AS (SELECT GKGRECORDID AS id, DIV(DATE, 1000000) AS d, V2Organizations AS orgs, "
+        "CONCAT(' ', REGEXP_REPLACE(LOWER(DocumentIdentifier), r'[^a-z]+', ' '), ' ') AS u "
+        "FROM `gdelt-bq.gdeltv2.gkg_partitioned` "
+        f"WHERE _PARTITIONTIME >= TIMESTAMP('{lo}') AND _PARTITIONTIME < TIMESTAMP('{hi}') "
+        "AND V2Organizations IS NOT NULL "
+        "AND REGEXP_CONTAINS(LOWER(DocumentIdentifier), r'dividend')),\n"
+        f"b AS (SELECT id, d, orgs FROM a WHERE {hit}),\n"
+        "m AS (SELECT DISTINCT b.id, d, s FROM b, UNNEST(SPLIT(orgs, ';')) AS o "
+        "JOIN names ON k(REGEXP_REPLACE(o, r',\\d+$', '')) = nm),\n"
+        "daily AS (SELECT s, d, COUNT(*) AS c FROM m GROUP BY s, d)\n"
+        "SELECT s, STRING_AGG(CONCAT(CAST(d AS STRING), ':', CAST(c AS STRING)), ',' ORDER BY d) AS days "
+        "FROM daily GROUP BY s"
+    )
+
+
 def results_market(lo: str, hi: str, days: str) -> str:
     """Round 211: round 144's results articles, summed over all symbols on whole UTC days 1 to 90 before each target
     day (comma-separated yyyymmdd): the article count and the sum of tones."""
@@ -523,6 +557,8 @@ if __name__ == "__main__":
         print(capex(sys.argv[2], sys.argv[3]))
     elif sys.argv[1:2] == ["capex_flags"] and len(sys.argv) == 5:
         print(event_flags(capex(sys.argv[2], sys.argv[3]), sys.argv[4], 60))
+    elif sys.argv[1:2] == ["divhike_flags"] and len(sys.argv) == 5:
+        print(event_flags(divhike(sys.argv[2], sys.argv[3]), sys.argv[4], 120))
     elif sys.argv[1:2] == ["epu"] and len(sys.argv) == 4:
         print(epu(sys.argv[2], sys.argv[3]))
     else:

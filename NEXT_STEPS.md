@@ -240,6 +240,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 238 (done) | Indian pharma shares after the rupee weakens (328) | Nifty Pharma against Nifty futures | 2009-20 | Round 6's dollar-rupee and sector index | No setting qualified |
 | 239 (done) | Indian auto shares after oil falls (329) | Nifty Auto against Nifty futures | 2009-20 | Yahoo Brent, round 6's sector index | No setting qualified |
 | 240 (done) | FMCG shares against the Nifty after fear (330) | Nifty FMCG against Nifty futures | 2010-20 | Round 5's India VIX, round 6's index | No setting qualified |
+| 241 (done) | Buying stock futures after news of a dividend increase (331) | Long stock futures on news | 2016-20 | GDELT news via BigQuery | Data check failed |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
