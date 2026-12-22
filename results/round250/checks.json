@@ -1,0 +1,52 @@
+{
+ "etf_share_of_picks": 0.03320767649074709,
+ "futures_share_of_picks": 0.5563742289239205,
+ "half_tick_each_side": {
+  "ann_return": 0.4313631164412807,
+  "ann_vol": 0.18164229025191445,
+  "first": 202101,
+  "last": 202611,
+  "max_drawdown": -0.13369261552197154,
+  "mean_month": 0.03594692637010673,
+  "months": 71,
+  "p_one_sided": 1.9493739467322882e-09,
+  "sharpe": 2.3747945252343805,
+  "t_nw": 6.727936232280893,
+  "worst_month": -0.13369261552197165,
+  "years": 6,
+  "years_up": 6
+ },
+ "median_price_shorts": 271.75,
+ "picks_with_futures_future": {
+  "ann_return": 0.003257529366081117,
+  "ann_vol": 0.10300063923637932,
+  "first": 202101,
+  "last": 202611,
+  "max_drawdown": -0.30254355070900674,
+  "mean_month": 0.00027146078050675976,
+  "months": 71,
+  "p_one_sided": 0.4715713289140684,
+  "sharpe": 0.031626302421340444,
+  "t_nw": 0.07157699894666991,
+  "worst_month": -0.07570804072046955,
+  "years": 6,
+  "years_up": 3
+ },
+ "picks_with_futures_share": {
+  "ann_return": 0.05436025144447801,
+  "ann_vol": 0.10210641490798263,
+  "first": 202101,
+  "last": 202611,
+  "max_drawdown": -0.12036341806935824,
+  "mean_month": 0.004530020953706501,
+  "months": 71,
+  "p_one_sided": 0.07519582184032073,
+  "sharpe": 0.5323882098246909,
+  "t_nw": 1.4540860448650432,
+  "worst_month": -0.08477197607789454,
+  "years": 6,
+  "years_up": 4
+ },
+ "short_days_closed_at_high_up_5pct": 38,
+ "short_positions": 14590
+}

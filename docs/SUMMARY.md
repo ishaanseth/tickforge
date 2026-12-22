@@ -1,8 +1,16 @@
-# tickforge: where things stand (21 December 2026)
+# tickforge: where things stand (23 December 2026)
 
-**No strategy has passed.** 249 rounds have tried 339 ideas or tests. Under the point-in-time rules in
+**Round 250 passed the bar as written, but is not yet to be trusted.** It held the shares that retail buyers favour
+short during the session (sold at the next open, bought back at the close), with the rest of the book long, picked by
+a model retrained each January on earlier years only. On January 2021 to November 2026 it made 53% a year after costs
+(Newey-West t 8.0, all 6 years up). Checks after the test found that the gain comes almost entirely from selling
+shares that have no futures at NSE's printed opening-auction price; on shares that do have futures, the futures' own
+open to close shows nothing, and at twice the costs the book makes 4.6% a year. It needs a paper record with real
+fills before it is worth money. The search changed approach from round 250 ([`NEW_SEARCH.md`](NEW_SEARCH.md)).
+
+Before round 250, no strategy had passed. 250 rounds have tried 340 ideas or tests. Under the point-in-time rules in
 [`METHOD.md`](METHOD.md), which every round from 63 follows, a rule must earn a positive mean on January 2021 to
-November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000147**), by
+November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000147**, set by 340 tests), by
 Newey-West and by a 6-month block bootstrap, and stay positive at 1.5 times the costs.
 
 The README has a section for every round; every table in it is written by a script from the JSON files in
