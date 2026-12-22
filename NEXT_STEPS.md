@@ -246,6 +246,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 244 (done) | Buying stock futures after news of a demerger (334) | Long stock futures on news | 2015-20 | GDELT news via BigQuery | No setting qualified |
 | 245 (done) | Selling stock futures after news of a default or insolvency (335) | Short stock futures on news | 2015-20 | GDELT news via BigQuery | No setting qualified |
 | 246 (done) | Buying stock futures after news of a stock split or bonus issue (336) | Long stock futures on news | 2015-20 | GDELT news via BigQuery | No setting qualified |
+| 247 (done) | Selling index straddles across RBI policy days (337) | Round 105's hedged straddle, one day per announcement | 2016-20 | Round 105's options, round 34's dates | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
