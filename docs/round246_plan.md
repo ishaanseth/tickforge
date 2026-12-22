@@ -5,6 +5,13 @@ Written and committed before this rule was run on any years, under [`METHOD.md`]
 
 ## Where the idea comes from (METHOD rule 3)
 
+Correction, 22 December 2026, after the fit: this plan's claim below that no round had used splits or bonus issues
+is wrong. Round 130 planned the same purchase on GDELT bonus and split news with 30- and 60-day windows and stopped
+at its data check (too few companies flagged); round 40 tried Yahoo's split records. Round 246 is therefore round
+130's idea with 180- and 365-day windows, like round 242 after round 241. It was chosen without seeing any return of
+round 130's rule, so it still counts as one more test, and nothing else in this plan changes.
+
+
 Ikenberry, Rankine and Stice (1996, *What do stock splits really signal?*) and Desai and Jain (1997) found that US
 shares beat comparable firms by several percent in the year after a stock split is announced, as if markets are slow
 to read the managers' confidence that the split signals. Indian companies split their shares and issue bonus shares

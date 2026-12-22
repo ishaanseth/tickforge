@@ -6676,7 +6676,7 @@ Fit on expiries July 2016 to December 2020: sell the stock futures of companies 
 
 ## Round 246: buying stock futures after news of a stock split or bonus issue
 
-Ikenberry, Rankine and Stice (1996) and Desai and Jain (1997) found that US shares beat comparable firms by several percent in the year after a split is announced. Round 246 bought, in equal rupees from the close after each expiry, the stock futures of F&O companies named in GDELT articles whose web address reads as a stock split or a bonus issue, with windows of 180 and 365 days, under [`docs/METHOD.md`](docs/METHOD.md) ([`docs/round246_plan.md`](docs/round246_plan.md)). The idea comes from that literature, not from any test-year result, so it is a new idea.
+Ikenberry, Rankine and Stice (1996) and Desai and Jain (1997) found that US shares beat comparable firms by several percent in the year after a split is announced. Round 246 bought, in equal rupees from the close after each expiry, the stock futures of F&O companies named in GDELT articles whose web address reads as a stock split or a bonus issue, with windows of 180 and 365 days, under [`docs/METHOD.md`](docs/METHOD.md) ([`docs/round246_plan.md`](docs/round246_plan.md)). Round 130 had planned the same purchase with 30- and 60-day windows and stopped at its data check because too few companies were flagged; round 246's plan missed that and wrongly said no round had used splits, and is corrected. Round 246 is round 130's idea over longer windows, chosen without seeing any return of round 130's rule, so it counts as one more test.
 
 <!-- begin:round246 -->
 | Window | Beyond the market a year | Before costs | Newey-West t | Years up | Beta | Qualifies? |
