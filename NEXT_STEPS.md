@@ -243,6 +243,7 @@ Correction, 18 December 2026: the first version of this table planned the day be
 | 241 (done) | Buying stock futures after news of a dividend increase (331) | Long stock futures on news | 2016-20 | GDELT news via BigQuery | Data check failed |
 | 242 (done) | Dividend increase news, held for six months or a year (332) | Long stock futures on news | 2015-20 | GDELT news via BigQuery | No setting qualified |
 | 243 (done) | Selling stock futures after news of an acquisition (333) | Short stock futures on news | 2015-20 | GDELT news via BigQuery | No setting qualified |
+| 244 (done) | Buying stock futures after news of a demerger (334) | Long stock futures on news | 2015-20 | GDELT news via BigQuery | No setting qualified |
 
 ### Round 31: near the 52-week high (George and Hwang, 2004)
 
