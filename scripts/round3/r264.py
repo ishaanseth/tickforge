@@ -73,7 +73,8 @@ def main(stage: str) -> None:
     if stage == "check":
         good = (fit["n_ce"] >= 20) & (fit["n_pe"] >= 20)
         res = {"days": len(fit), "share": float(good.mean()), "ok": bool(good.mean() >= 0.95),
-               "share_long_signal": float((fit["pcr"] > HI).mean()), "share_short_signal": float((fit["pcr"] < LO).mean()),
+               "share_long_signal": float((fit["pcr"] > HI).mean()),
+               "share_short_signal": float((fit["pcr"] < LO).mean()),
                "median_pcr": float(fit["pcr"].median())}  # fmt: skip
         save(OUT264 / "data_check.json", res)
         print(json.dumps(res, indent=1))
