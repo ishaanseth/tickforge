@@ -1,0 +1,13 @@
+{
+ "days": 639,
+ "days_computable": 638,
+ "flag_outside_10_90": false,
+ "gex_computable_share": 0.9984350547730829,
+ "legs_priced_share": 0.9968701095461658,
+ "median_cover": 0.9736842105263158,
+ "ok": true,
+ "share": 0.9968701095461658,
+ "share_gex_negative": 0.1786833855799373,
+ "share_gex_negative_expiry_days": 0.43283582089552236,
+ "usable": 637
+}
