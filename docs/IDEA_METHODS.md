@@ -1,6 +1,6 @@
-# How to find new ideas (from India round 265 and crypto round C10)
+# How to find new ideas (from India round 267 and crypto round C12)
 
-By 23 December 2026 the India search had tried 368 ideas in 264 rounds and the crypto search 23 ideas in 9 rounds,
+By 23 December 2026 the India search had tried 370 ideas in 266 rounds and the crypto search 26 ideas in 11 rounds,
 and none had passed. The searcher reported that the ideas it could still reach were variants of ones already tested.
 This page sets out how quant researchers generate new ideas, what each method gives on the data this repo can reach,
 and a ranked list of candidates that are not repeats of earlier rounds. It changes none of the rules in
@@ -13,9 +13,9 @@ option microstructure, and alternative data with regime conditioning.
 
 ## 1. Why the search ran dry
 
-- **The bar is not what binds; the true edge is.** India's bar (p below 0.000136) is a z of about 3.64. Over about six
+- **The bar is not what binds; the true edge is.** India's bar (p below 0.000135) is a z of about 3.64. Over about six
   test years that asks for an annual Sharpe ratio of about 1.5 after costs, a little more once Newey-West and the block
-  bootstrap are counted. One more idea moves the bar by less than 0.3%. Crypto's bar (about 0.0022) asks for a Sharpe
+  bootstrap are counted. One more idea moves the bar by less than 0.3%. Crypto's bar (about 0.0019) asks for a Sharpe
   of about 1.45 over a four-year test.
 - **Published single anomalies are too weak.** A typical equity factor has a Sharpe of 0.3 to 0.8 (Jensen, Kelly and
   Pedersen). Returns fall about 26% out of sample and about 58% after publication (McLean and Pontiff), and data-mined
@@ -193,7 +193,7 @@ None of these repeats a tested round. Each names the closest round it must be to
 | Rank | Idea | Data | Trade | Closest round | Main traps |
 |---|---|---|---|---|---|
 | 1 | Cash-and-carry funding harvest: long spot, short perpetual on coins whose trailing realised funding clears a cost hurdle fixed on fit years | Funding files, spot and futures klines, premium index | Market neutral, top 20 to 30 coins by point-in-time volume, held days to weeks | None (first market-neutral crypto idea); India 124 to 125 in spirit | Only already-settled funding; normalise to a per-hour rate; four legs of fees; squeezes on the short leg; yield shrinking since 2024; report Indian tax beside |
-| 2 | Cross-sectional funding or basis factor across perpetuals, rebalanced daily, funding credited | Funding and premium-index files, about 1,000 perps including delisted | Long lowest, short highest tercile, held a day | C6 to C8 (spot momentum, low volatility) | Must add something beyond reversed momentum; squeezes in small coins; daily turnover |
+| 2 | Cross-sectional funding or basis factor across perpetuals, rebalanced daily, funding credited | Funding and premium-index files, about 1,000 perps including delisted | Long lowest, short highest tercile, held a day | C6 to C8 (spot momentum, low volatility), C10 (reversal) | Must add something beyond reversed momentum; squeezes in small coins; daily turnover |
 | 3 | One pre-registered perpetuals ensemble (fixed short-horizon price and volume formulas plus funding, premium, open-interest change and taker ratio, equal-weight z-scores, signs from fit years) counted as one idea | All of the above | Daily dollar-neutral book, top ~50 perps | C6 to C8 | Fit 2020 to 2022 spans the 2021 bubble; fat tails in the bootstrap |
 | 4 | Funding and basis crowding as a crash filter: hold BTC or ETH only while 7-day funding is below a fit-year percentile | Funding files, quarterly klines | Spot or perpetual, daily | C1, C3 | Must not be stacked on C1's 50-day rule; regime change after July 2021 |
 | 5 | Leverage-flush reversal: buy after a bar with a large open-interest drop and a large price drop, hold 24 to 72 hours | Metrics 5-minute rows, futures hourly klines | Perpetuals, top coins | C2 (dips) | Use only bars already published; alts' metrics start Dec 2021, so a short fit |
