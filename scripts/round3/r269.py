@@ -278,8 +278,8 @@ def hold_returns(
 
 def build_months() -> list[Month269]:
     if RET269.exists():
-        cached: list[Month269] = pickle.loads(RET269.read_bytes())  # noqa: S301 - written by this script
-        return cached
+        cached: list[dict[str, Any]] = pickle.loads(RET269.read_bytes())  # noqa: S301 - written by this script
+        return [Month269(**d) for d in cached]
     dates, syms, sret = r251.share_returns()
     z = ohlc250.load()
     assert np.array_equal(z["dates"], dates)
@@ -308,7 +308,7 @@ def build_months() -> list[Month269]:
             continue
         ret, miss = hold_returns(fret, syms, e, list(g["score"]))
         out.append(Month269(E // 100, E, g["has_file"], g["score"], g["itm"], g["activity"], g["pain"], ret, miss))
-    RET269.write_bytes(pickle.dumps(out))
+    RET269.write_bytes(pickle.dumps([vars(m) for m in out]))  # plain dicts, so the cache loads from any module
     return out
 
 

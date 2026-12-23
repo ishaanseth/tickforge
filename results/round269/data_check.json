@@ -1,0 +1,99 @@
+{
+ "expiries_ok": 15,
+ "fit_expiries": 15,
+ "passes_plan_check": true,
+ "per_expiry": [
+  {
+   "expiry": 20191031,
+   "file": true,
+   "itm_stocks": 149,
+   "scored": 149
+  },
+  {
+   "expiry": 20191128,
+   "file": true,
+   "itm_stocks": 148,
+   "scored": 148
+  },
+  {
+   "expiry": 20191226,
+   "file": true,
+   "itm_stocks": 147,
+   "scored": 147
+  },
+  {
+   "expiry": 20200130,
+   "file": true,
+   "itm_stocks": 144,
+   "scored": 144
+  },
+  {
+   "expiry": 20200227,
+   "file": true,
+   "itm_stocks": 140,
+   "scored": 140
+  },
+  {
+   "expiry": 20200326,
+   "file": true,
+   "itm_stocks": 143,
+   "scored": 143
+  },
+  {
+   "expiry": 20200430,
+   "file": true,
+   "itm_stocks": 143,
+   "scored": 143
+  },
+  {
+   "expiry": 20200528,
+   "file": true,
+   "itm_stocks": 144,
+   "scored": 144
+  },
+  {
+   "expiry": 20200625,
+   "file": true,
+   "itm_stocks": 142,
+   "scored": 142
+  },
+  {
+   "expiry": 20200730,
+   "file": true,
+   "itm_stocks": 141,
+   "scored": 141
+  },
+  {
+   "expiry": 20200827,
+   "file": true,
+   "itm_stocks": 139,
+   "scored": 138
+  },
+  {
+   "expiry": 20200924,
+   "file": true,
+   "itm_stocks": 136,
+   "scored": 136
+  },
+  {
+   "expiry": 20201029,
+   "file": true,
+   "itm_stocks": 136,
+   "scored": 136
+  },
+  {
+   "expiry": 20201126,
+   "file": true,
+   "itm_stocks": 137,
+   "scored": 137
+  },
+  {
+   "expiry": 20201231,
+   "file": true,
+   "itm_stocks": 137,
+   "scored": 136
+  }
+ ],
+ "rule": "at least 12 fit expiries with an E-5 file and 40+ scored stocks",
+ "with_signal_file": 15
+}
