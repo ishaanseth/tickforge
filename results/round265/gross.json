@@ -1,0 +1,14 @@
+[
+ {
+  "ann_return_before_costs": -0.06225305919384372,
+  "direction": "paper",
+  "t_nw": -1.303042439039222,
+  "years_up": 1
+ },
+ {
+  "ann_return_before_costs": 0.061721022438261566,
+  "direction": "reverse",
+  "t_nw": 1.2902273771896013,
+  "years_up": 2
+ }
+]

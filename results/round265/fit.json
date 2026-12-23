@@ -1,0 +1,38 @@
+{
+ "grid": [
+  {
+   "ann_return": -0.09297342070324106,
+   "ann_vol": 0.06289735328062748,
+   "direction": "paper",
+   "first": 202106,
+   "last": 202312,
+   "max_drawdown": -0.23400901380968442,
+   "mean_month": -0.007747785058603422,
+   "months": 31,
+   "p_one_sided": 0.9733914990701039,
+   "qualifies": false,
+   "sharpe": -1.4781769955950923,
+   "t_nw": -2.0125255359994663,
+   "worst_month": -0.049299840496390135,
+   "years": 3,
+   "years_up": 0
+  },
+  {
+   "ann_return": 0.030721909378551047,
+   "ann_vol": 0.06300523339550441,
+   "direction": "reverse",
+   "first": 202106,
+   "last": 202312,
+   "max_drawdown": -0.1161848780450131,
+   "mean_month": 0.002560159114879254,
+   "months": 31,
+   "p_one_sided": 0.26863718735871855,
+   "qualifies": false,
+   "sharpe": 0.48760884966014795,
+   "t_nw": 0.6241075930515473,
+   "worst_month": -0.0286446573416117,
+   "years": 3,
+   "years_up": 2
+  }
+ ]
+}
