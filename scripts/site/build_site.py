@@ -213,9 +213,9 @@ def round_of(title: str) -> tuple[str, float, str, list[str]] | None:
         return key, order, short, dirs
     c = re.match(r"Crypto rounds? C(\d+)(?: to C(\d+))?: (.+)", title)
     if c:
-        a, b = int(c.group(1)), int(c.group(2) or c.group(1))
-        key = f"C{a}" if a == b else f"C{a}–C{b}"
-        return key, float(b), c.group(3), [f"crypto/C{n}" for n in range(a, b + 1)]
+        lo, hi = int(c.group(1)), int(c.group(2) or c.group(1))
+        ckey = f"C{lo}" if lo == hi else f"C{lo}–C{hi}"
+        return ckey, float(hi), c.group(3), [f"crypto/C{n}" for n in range(lo, hi + 1)]
     m = re.match(r"Rounds? (\d+)(?: and (\d+))?: (.+)", title)
     if not m:
         return None
