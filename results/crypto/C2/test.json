@@ -1,0 +1,79 @@
+{
+ "bar": 0.005555555555555556,
+ "crypto_tests": 9,
+ "turn_of_month": {
+  "months": 71,
+  "first": 202101,
+  "last": 202611,
+  "mean_month": -0.0005811690163090147,
+  "ann_return": -0.0069740281957081755,
+  "ann_vol": 0.1938570828726801,
+  "sharpe": -0.03597510130846506,
+  "t_nw": -0.07356549858630543,
+  "p_one_sided": 0.5292170311076241,
+  "years": 6,
+  "years_up": 2,
+  "max_drawdown": -0.5416199947055815,
+  "worst_month": -0.14946030408917332,
+  "p_bootstrap": 0.5173241337933103,
+  "bar": 0.005555555555555556,
+  "costs_x1.5": {
+   "ann_return": -0.0430404163796306,
+   "p_one_sided": 0.6748195826146461
+  },
+  "checks": {
+   "mean_positive": false,
+   "years_up": false,
+   "newey_west": false,
+   "bootstrap": false,
+   "costs_x1.5": false
+  },
+  "passes": false,
+  "before_costs": {
+   "months": 71,
+   "first": 202101,
+   "last": 202611,
+   "mean_month": 0.005443473821305039,
+   "ann_return": 0.06532168585566046,
+   "ann_vol": 0.1948934167776877,
+   "sharpe": 0.33516619973968653,
+   "t_nw": 0.6854034545580047,
+   "p_one_sided": 0.24767648543682444,
+   "years": 6,
+   "years_up": 2,
+   "max_drawdown": -0.3691030990427303,
+   "worst_month": -0.1442258295557972
+  },
+  "days_held": 0.16435185185185186,
+  "after_tax_tds_recovered": {
+   "months": 71,
+   "first": 202101,
+   "last": 202611,
+   "mean_month": -0.014625255242377656,
+   "ann_return": -0.17550306290853188,
+   "ann_vol": 0.18272350518577943,
+   "sharpe": -0.9604843270168971,
+   "t_nw": -2.1915634625120135,
+   "p_one_sided": 0.9841298374330215,
+   "years": 6,
+   "years_up": 1,
+   "max_drawdown": -0.7816449563350959,
+   "worst_month": -0.1578848410902569
+  },
+  "after_tax_tds_lost": {
+   "months": 71,
+   "first": 202101,
+   "last": 202611,
+   "mean_month": -0.016353503737446085,
+   "ann_return": -0.19624204484935304,
+   "ann_vol": 0.1752860400498131,
+   "sharpe": -1.11955318742773,
+   "t_nw": -2.569154199971983,
+   "p_one_sided": 0.9938360145858461,
+   "years": 6,
+   "years_up": 1,
+   "max_drawdown": -0.7816449563350959,
+   "worst_month": -0.1578848410902569
+  }
+ }
+}
