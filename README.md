@@ -7009,6 +7009,7 @@ By year: 2024 3.60%, 2025 0.66%, 2026 to June 0.91%.
   data it never saw (p 0.003, bootstrap p 0.0003, every year up, positive at 1.5 times the costs), but the bar after
   365 tests is 0.000137. Most of the gain came in 2024; it was much smaller in 2025 and 2026, after SEBI's November 2024
   changes to weekly expiries, lot sizes and expiry-day margins. Selling it every day lost money after costs.
+- **A step-by-step version for paper trading** is in [`docs/paper_920_straddle.md`](docs/paper_920_straddle.md).
 - **ORB, VWAP and gap fades were not rerun on these data.** Round 261 fitted them on 2011 to 2020 and none survived
   costs, so under the rules there is nothing frozen to test.
 
