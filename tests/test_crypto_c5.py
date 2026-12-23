@@ -12,6 +12,7 @@ import c5
 def test_spike_moves_to_cash_from_two_days_later_for_seven_days() -> None:
     d, _, w = c5.attention_weights([20200110])
     i = int(np.where(d == 20200110)[0][0])
-    assert w[i, 0] == 1 and w[i + 1, 0] == 1
+    assert w[i, 0] == 1
+    assert w[i + 1, 0] == 1
     assert (w[i + 2 : i + 9, 0] == 0).all()
     assert w[i + 9, 0] == 1
