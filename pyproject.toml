@@ -42,7 +42,7 @@ files = ["python/tickforge", "tests", "scripts"]
 plugins = []
 
 [[tool.mypy.overrides]]
-module = ["scipy.*", "matplotlib.*", "sklearn.*", "torch.*"]
+module = ["scipy.*", "matplotlib.*", "sklearn.*", "torch.*", "pandas.*", "lightgbm.*"]
 ignore_missing_imports = true
 
 [tool.ruff]

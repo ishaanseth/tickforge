@@ -30,7 +30,7 @@ def holding(dates: np.ndarray, ann: list[int]) -> np.ndarray:
     return np.array([1.0 if int(x) in held else 0.0 for x in dates])
 
 
-def describe(d, c, pos, lo, hi) -> dict[str, Any]:
+def describe(d: np.ndarray, c: np.ndarray, pos: np.ndarray, lo: int, hi: int) -> dict[str, Any]:
     m, g = monthly(d, c1.daily(c, pos, gross=True), lo, hi)
     return {"before_costs": summarise(m, g), "days_held": float(pos[(d >= lo) & (d <= hi)].sum()),
             "after_tax_tds_recovered": summarise(m, c1.after_tax(d, c, pos, lo, hi, True)),

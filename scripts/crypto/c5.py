@@ -50,7 +50,7 @@ def weights(idea: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return catchup_weights()
 
 
-def describe(d, c, w, lo, hi) -> dict[str, Any]:
+def describe(d: np.ndarray, c: np.ndarray, w: np.ndarray, lo: int, hi: int) -> dict[str, Any]:
     out = c3.describe(d, c, w, lo, hi)
     out["share_held"] = float(w[(d >= lo) & (d <= hi)].sum(axis=1).mean())
     return out

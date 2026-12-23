@@ -108,7 +108,8 @@ def measures(z: dict[str, np.ndarray], prev: np.ndarray | None = None) -> tuple[
                 mask[t, np.argpartition(-score[t], min(UNIVERSE, k) - 1)[: min(UNIVERSE, k)]] = True
 
         def roll(x: np.ndarray, w: int, how: str = "mean") -> np.ndarray:
-            return getattr(pd.DataFrame(x).rolling(w, min_periods=max(1, int(w * 0.8))), how)().to_numpy()
+            rolled = getattr(pd.DataFrame(x).rolling(w, min_periods=max(1, int(w * 0.8))), how)()
+            return np.asarray(rolled.to_numpy(), dtype=np.float64)
 
         medn = pd.DataFrame(n).rolling(60, min_periods=30).median().to_numpy()
         raw = {
@@ -178,7 +179,7 @@ def score(x: np.ndarray) -> np.ndarray:
         sd = a.std(ddof=1)
         return (a - a.mean()) / sd if sd > 0 else np.zeros_like(a)
 
-    out: np.ndarray = 0.5 * z(p1) + 0.5 * z(p2)
+    out: np.ndarray = np.add(0.5 * z(np.asarray(p1)), 0.5 * z(np.asarray(p2)))
     return out
 
 

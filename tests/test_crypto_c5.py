@@ -7,10 +7,11 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "crypto"))
+import c1
 import c5
 
 
-@pytest.mark.skipif(not (c5.c1.DATA / "BTC-USD.json").exists(), reason="needs make crypto's Bitcoin prices")
+@pytest.mark.skipif(not (c1.DATA / "BTC-USD.json").exists(), reason="needs make crypto's Bitcoin prices")
 def test_spike_moves_to_cash_from_two_days_later_for_seven_days() -> None:
     d, _, w = c5.attention_weights([20200110])
     i = int(np.where(d == 20200110)[0][0])

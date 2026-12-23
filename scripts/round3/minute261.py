@@ -56,7 +56,10 @@ def build() -> None:
         arr = np.array([rows[k] for k in keys])
         cols = {"o": arr[:, 0], "h": arr[:, 1], "l": arr[:, 2], "c": arr[:, 3], "v": arr[:, 4]}
         np.savez_compressed(
-            OUT / f"{name}.npz", day=np.array([k[0] for k in keys]), hhmm=np.array([k[1] for k in keys]), **cols
+            OUT / f"{name}.npz",
+            day=np.array([k[0] for k in keys]),
+            hhmm=np.array([k[1] for k in keys]),
+            **cols,  # type: ignore[arg-type]
         )
         days = np.unique([k[0] for k in keys])
         print(name, len(keys), "bars", len(days), "days", days[0], days[-1])

@@ -78,7 +78,7 @@ def main(stage: str) -> None:
     fit_sig = (rows["day"] // 100 >= r251.FIT251[0]) & (rows["day"] // 100 <= r251.FIT251[1])
     if stage == "check":
         per = pd.Series(rows["has_fut"][fit_sig]).groupby(rows["day"][fit_sig]).sum()
-        res = {str(n): float((per >= 4 * n).mean()) for n in r251.GRID}
+        res: dict[str, Any] = {str(n): float((per >= 4 * n).mean()) for n in r251.GRID}
         res.update({"signal_days": len(per), "median_with_future": float(per.median()),
                     "ok": {str(n): float((per >= 4 * n).mean()) >= 0.9 for n in r251.GRID}})  # fmt: skip
         save(OUT252 / "data_check.json", res)
@@ -92,7 +92,7 @@ def main(stage: str) -> None:
         pred = np.load(path) if path.exists() else r251.walk_forward(rows, list(range(2016, 2021)))
         np.save(path, pred)
         md = dict(zip(data["dates"].tolist(), r251.nifty_daily(data["dates"]).tolist(), strict=True))
-        res = []
+        grid_res: list[dict[str, Any]] = []
         for n in grid:
             d, r, cnt = r251.book(data, pred, n, gross=stage == "gross")
             m, x = r250.monthly(d, r, *r251.FIT251)
@@ -101,16 +101,16 @@ def main(stage: str) -> None:
             mk = np.array([md.get(int(v), np.nan) for v in d[sel]])
             okm = np.isfinite(mk)
             beta = float(np.cov(r[sel][okm], mk[okm])[0, 1] / np.var(mk[okm], ddof=1))
-            res.append({"n": n, **s, "beta_daily": beta, **cnt, "qualifies": r251.qualifies(s),
+            grid_res.append({"n": n, **s, "beta_daily": beta, **cnt, "qualifies": r251.qualifies(s),
                         "filled_day_share": filled_share(data, d, *r251.FIT251)})  # fmt: skip
             print(stage, n, round(s["ann_return"], 4), round(s["t_nw"], 2), s["years_up"], s["years"],
                   "beta", round(beta, 2), flush=True)  # fmt: skip
         if stage == "gross":
             save(OUT252 / "gross.json", [{"n": q["n"], "ann_return_before_costs": q["ann_return"],
-                                          "t_nw": q["t_nw"]} for q in res])  # fmt: skip
+                                          "t_nw": q["t_nw"]} for q in grid_res])  # fmt: skip
             return
-        best = max((q for q in res if q["qualifies"]), key=lambda q: q["sharpe"], default=None)
-        save(OUT252 / "fit.json", {"grid": res})
+        best = max((q for q in grid_res if q["qualifies"]), key=lambda q: q["sharpe"], default=None)
+        save(OUT252 / "fit.json", {"grid": grid_res})
         save(OUT252 / "frozen.json", {"n": None if best is None else best["n"]})
         print("frozen", None if best is None else best["n"])
     elif stage == "test":

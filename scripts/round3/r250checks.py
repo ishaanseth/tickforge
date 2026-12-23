@@ -18,6 +18,7 @@ import json
 import sys
 import zipfile
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import ohlc250
@@ -66,7 +67,8 @@ def parse_fo(path: Path) -> dict[str, tuple[float, float]]:
 
 def futures_table() -> dict[int, dict[str, float]]:
     if FUT_CACHE.exists():
-        return pd.read_pickle(FUT_CACHE)  # noqa: S301 (our own cache)
+        cached: dict[int, dict[str, float]] = pd.read_pickle(FUT_CACHE)  # noqa: S301 (our own cache)
+        return cached
     out = {}
     for f in sorted(FO.glob("*.zip")):
         d = int(f.stem)
@@ -102,7 +104,7 @@ def main(stage: str) -> None:
     df = df[(df["td"] >= 20210101) & (df["td"] < 20261201)].copy()
     df["symbol"] = syms[df["sym"].to_numpy()]
     rt = r250.round_trip()
-    res = {}
+    res: dict[str, Any] = {}
     # futures
     fut = futures_table()
     df["fut"] = [fut.get(int(d), {}).get(s, np.nan) for d, s in zip(df["td"], df["symbol"], strict=True)]

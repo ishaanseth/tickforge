@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import sys
+from collections.abc import Callable
 from typing import Any
 
 import numpy as np
@@ -126,11 +127,11 @@ def build_table() -> None:
 
     def roll(x: np.ndarray, w: int, how: str = "mean", minp: float = 0.8) -> np.ndarray:
         r = pd.DataFrame(x).rolling(w, min_periods=max(1, int(w * minp)))
-        return getattr(r, how)().to_numpy()
+        return np.asarray(getattr(r, how)().to_numpy(), dtype=np.float64)
 
     with np.errstate(divide="ignore", invalid="ignore"):
         medn = pd.DataFrame(n).rolling(60, min_periods=30).median().to_numpy()
-        raw = {
+        raw: dict[str, Callable[[], Any]] = {
             "sr1": lambda: sr, "sr5": lambda: roll(sr, 5), "sr21": lambda: roll(sr, 21), "sr63": lambda: roll(sr, 63),
             "on1": lambda: on, "on5": lambda: roll(on, 5), "on21": lambda: roll(on, 21), "on63": lambda: roll(on, 63),
             "dr1": lambda: dr, "dr5": lambda: roll(dr, 5, "sum"), "dr21": lambda: roll(dr, 21, "sum"),
@@ -148,7 +149,7 @@ def build_table() -> None:
     feats = np.zeros((len(rows_t), len(FEATURES)), dtype=np.float32)
     for k, f in enumerate(FEATURES):
         with np.errstate(divide="ignore", invalid="ignore"):
-            x = raw[f]()
+            x = np.asarray(raw[f](), dtype=np.float64)
         feats[:, k] = rank_cs(x, keep)[rows_t, rows_j]
         print("measure", f, flush=True)
     target_day = np.r_[dates[1:], 0][rows_t]
@@ -168,7 +169,7 @@ def load_table(path: Any = TABLE250) -> dict[str, np.ndarray]:
 def demeaned_target(day: np.ndarray, y: np.ndarray) -> np.ndarray:
     yc = np.clip(y, -TARGET_CLIP, TARGET_CLIP)
     s = pd.Series(yc)
-    return (yc - s.groupby(day).transform("mean").to_numpy()).astype(np.float64)
+    return np.asarray(yc - s.groupby(day).transform("mean").to_numpy(), dtype=np.float64)
 
 
 def standardise_by_day(day: np.ndarray, x: np.ndarray) -> np.ndarray:
@@ -190,8 +191,8 @@ def fit_predict(xtr: np.ndarray, ytr: np.ndarray, xte: np.ndarray, day_te: np.nd
                           subsample=0.5, subsample_freq=1, colsample_bytree=0.8, random_state=seed,
                           n_jobs=4, verbose=-1)  # fmt: skip
     m.fit(xtr, ytr)
-    p2 = m.predict(xte)
-    return 0.5 * standardise_by_day(day_te, p1) + 0.5 * standardise_by_day(day_te, p2)
+    p2 = np.asarray(m.predict(xte), dtype=np.float64)
+    return np.add(0.5 * standardise_by_day(day_te, np.asarray(p1)), 0.5 * standardise_by_day(day_te, p2))
 
 
 def walk_forward(tab: dict[str, np.ndarray], years: list[int]) -> np.ndarray:
@@ -249,7 +250,8 @@ def qualifies(s: dict[str, Any]) -> bool:
 def predictions(years: list[int], name: str) -> np.ndarray:
     cache = ROOT / "data" / "india" / f"pred250_{name}.npy"
     if cache.exists():
-        return np.load(cache)
+        loaded: np.ndarray = np.load(cache)
+        return loaded
     p = walk_forward(load_table(), years)
     np.save(cache, p)
     return p

@@ -42,8 +42,12 @@ def stateful(enter_long: np.ndarray, enter_short: np.ndarray, exit_long: np.ndar
 
 
 def donchian(h: np.ndarray, low: np.ndarray, c: np.ndarray) -> np.ndarray:
-    hh = lambda n: pd.DataFrame(h).rolling(n, min_periods=n).max().shift(1).to_numpy()  # noqa: E731
-    ll = lambda n: pd.DataFrame(low).rolling(n, min_periods=n).min().shift(1).to_numpy()  # noqa: E731
+    def hh(n: int) -> np.ndarray:
+        return np.asarray(pd.DataFrame(h).rolling(n, min_periods=n).max().shift(1).to_numpy(), dtype=np.float64)
+
+    def ll(n: int) -> np.ndarray:
+        return np.asarray(pd.DataFrame(low).rolling(n, min_periods=n).min().shift(1).to_numpy(), dtype=np.float64)
+
     h20, l20, h10, l10 = hh(20), ll(20), hh(10), ll(10)
     with np.errstate(invalid="ignore"):
         return stateful(c > h20, c < l20, c < l10, c > h10, np.isfinite(c) & np.isfinite(h20) & np.isfinite(l20))

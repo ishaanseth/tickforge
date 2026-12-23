@@ -75,7 +75,8 @@ def parse_fut(path: Path) -> dict[str, list[tuple[int, float, float]]]:
 
 def futures() -> dict[int, dict[str, list[tuple[int, float, float]]]]:
     if FUT251.exists():
-        return pd.read_pickle(FUT251)  # noqa: S301 (our own cache)
+        cached: dict[int, dict[str, list[tuple[int, float, float]]]] = pd.read_pickle(FUT251)  # noqa: S301 (our own cache)
+        return cached
     out = {int(f.stem): parse_fut(f) for f in sorted(FO.glob("*.zip"))}
     pd.to_pickle(out, FUT251)
     return out
@@ -199,7 +200,7 @@ def book(data: dict[str, Any], pred: np.ndarray, n: int, scale: float = 1.0,
             counts["missing_days"] += int((~np.isfinite(rl)).sum() + (~np.isfinite(rs)).sum())
             out[int(dates[k])] = out.get(int(dates[k]), 0.0) + (np.nansum(rl) - np.nansum(rs)) / n
     d = np.array(sorted(out))
-    return d, np.array([out[x] for x in d]), counts
+    return d, np.array([out[x] for x in d]), {k: float(v) for k, v in counts.items()}
 
 
 def qualifies(s: dict[str, Any]) -> bool:
@@ -225,7 +226,7 @@ def main(stage: str) -> None:
     fit_sig = (rows["day"] // 100 >= FIT251[0]) & (rows["day"] // 100 <= FIT251[1])
     if stage == "check":
         per = pd.Series(rows["has_fut"][fit_sig]).groupby(rows["day"][fit_sig]).sum()
-        res = {str(n): float((per >= 4 * n).mean()) for n in GRID}
+        res: dict[str, Any] = {str(n): float((per >= 4 * n).mean()) for n in GRID}
         res.update({"signal_days": len(per), "median_with_future": float(per.median()),
                     "ok": {str(n): float((per >= 4 * n).mean()) >= 0.9 for n in GRID}})  # fmt: skip
         save(OUT251 / "data_check.json", res)
@@ -241,7 +242,7 @@ def main(stage: str) -> None:
         else:
             pred = walk_forward(rows, list(range(2016, 2021)))
             np.save(path, pred)
-        res = []
+        grid_res: list[dict[str, Any]] = []
         mkt = nifty_daily(data["dates"])
         md = dict(zip(data["dates"].tolist(), mkt.tolist(), strict=True))
         for n in grid:
@@ -252,15 +253,15 @@ def main(stage: str) -> None:
             mk = np.array([md.get(int(v), np.nan) for v in d[sel]])
             okm = np.isfinite(mk)
             beta = float(np.cov(r[sel][okm], mk[okm])[0, 1] / np.var(mk[okm], ddof=1))
-            res.append({"n": n, **s, "beta_daily": beta, **cnt, "qualifies": qualifies(s)})
+            grid_res.append({"n": n, **s, "beta_daily": beta, **cnt, "qualifies": qualifies(s)})
             print(stage, n, round(s["ann_return"], 4), round(s["t_nw"], 2), s["years_up"], s["years"],
                   "beta", round(beta, 2), flush=True)  # fmt: skip
         if stage == "gross":
             save(OUT251 / "gross.json", [{"n": q["n"], "ann_return_before_costs": q["ann_return"],
-                                          "t_nw": q["t_nw"]} for q in res])  # fmt: skip
+                                          "t_nw": q["t_nw"]} for q in grid_res])  # fmt: skip
             return
-        best = max((q for q in res if q["qualifies"]), key=lambda q: q["sharpe"], default=None)
-        save(OUT251 / "fit.json", {"grid": res})
+        best = max((q for q in grid_res if q["qualifies"]), key=lambda q: q["sharpe"], default=None)
+        save(OUT251 / "fit.json", {"grid": grid_res})
         save(OUT251 / "frozen.json", {"n": None if best is None else best["n"]})
         print("frozen", None if best is None else best["n"])
     elif stage == "test":

@@ -39,7 +39,7 @@ def signals(z: dict[str, np.ndarray]) -> np.ndarray:
 def positions(sig: np.ndarray, traded: np.ndarray, hold: int) -> np.ndarray:
     s = np.where(traded, sig, 0.0)
     acc = pd.DataFrame(s).rolling(hold, min_periods=1).sum().to_numpy()
-    return np.sign(acc)
+    return np.asarray(np.sign(acc), dtype=np.float64)
 
 
 def main(stage: str) -> None:

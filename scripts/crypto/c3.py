@@ -58,14 +58,14 @@ def weights(idea: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         n = len(d)
         days = [c2.to_date(int(x)) for x in d]
         w = np.zeros((n, 2))
-        cur = None
+        pick: int | None = None
         for t in range(n):
             # signal at Sunday's close t-1 -> traded at Monday's close t -> held from day t+1
             if t >= 31 and days[t - 1].weekday() == 6:
                 past = c[t - 1] / c[t - 31]
-                cur = int(np.argmax(past))
-            if cur is not None and t + 1 < n:
-                w[t + 1, cur] = 1.0
+                pick = int(np.argmax(past))
+            if pick is not None and t + 1 < n:
+                w[t + 1, pick] = 1.0
         return d, c, w
     raise ValueError(idea)
 
@@ -79,7 +79,7 @@ def daily(c: np.ndarray, w: np.ndarray, scale: float = 1.0, gross: bool = False)
         cost = np.zeros(len(c))
         cost[:-1] = change[1:] * c1.SIDE * scale  # paid at the close where the weight changes
         out = out - cost
-    return out
+    return np.asarray(out, dtype=np.float64)
 
 
 def after_tax(d: np.ndarray, c: np.ndarray, w: np.ndarray, lo: int, hi: int, recover_tds: bool) -> np.ndarray:
@@ -121,10 +121,10 @@ def after_tax(d: np.ndarray, c: np.ndarray, w: np.ndarray, lo: int, hi: int, rec
     if recover_tds:
         wealth[-1] += withheld
     prev = np.concatenate([[1.0], wealth[:-1]])
-    return monthly(d[sel], wealth / prev - 1.0, lo, hi)[1]
+    return np.asarray(monthly(d[sel], wealth / prev - 1.0, lo, hi)[1], dtype=np.float64)
 
 
-def describe(d, c, w, lo, hi) -> dict[str, Any]:
+def describe(d: np.ndarray, c: np.ndarray, w: np.ndarray, lo: int, hi: int) -> dict[str, Any]:
     m, g = monthly(d, daily(c, w, gross=True), lo, hi)
     _, bh = monthly(d, daily(c[:, :1], np.ones((len(d), 1)), gross=True), lo, hi)
     return {"before_costs": summarise(m, g), "bitcoin_buy_and_hold": summarise(m, bh),
