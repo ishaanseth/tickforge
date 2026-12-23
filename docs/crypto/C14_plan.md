@@ -44,6 +44,7 @@ For each day t (UTC), using data up to day t's close (00:00 UTC of day t + 1) on
    intervals it is three times the mean per settlement). A rate settled at exactly 00:00 UTC of day t + 1 is not used.
 4. **Book:** long the 5 universe coins with the lowest signal, short the 5 with the highest, each at weight 1/5 of
    capital (long side +1, short side -1, dollar neutral), ties broken by the universe order (larger volume first).
+   With fewer than 10 universe coins that have a signal, there is no book for that period (cash).
 5. **Timing (rule 1 of [`../METHOD.md`](../METHOD.md), trade at the next close):** the book read at day t's close is
    traded at day t + 1's close (00:00 UTC of day t + 2) and earns from day t + 2's return on. The task asked for a book
    formed "at 00:00 UTC and held to the next day's 00:00 close"; under rule 1 the trade happens one close after the
