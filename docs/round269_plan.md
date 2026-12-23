@@ -113,3 +113,19 @@ option open interest and a score. If the check fails, the idea is still counted 
 3. Data check (`results/round269/data_check.json`), committed and pushed.
 4. Fit and frozen setting (`fit.json`, `frozen.json`, `gross.json`), committed and pushed.
 5. Test once if something is frozen (`test.json`, `test_idea373.json` with its monthly returns), committed and pushed.
+
+## Amendment 1 (written with the code, before the data check and before any return was computed)
+
+Details the code fixes that the text above left open or that the file layout showed:
+
+- **The signal file** is read with round 9's `file_for`, as rounds 59 and 140 did: `data/nsefo`, or, for a day missing
+  there, `data/nseopt`, which holds 253 more full F&O files from May 2016 on (stock futures and stock options). The
+  daily futures returns still come from round 251's cache of `data/nsefo` with round 252's fill from the shares.
+- **"A near-month stock future that traded on E−5"** is read from the signal file itself (the future expiring within
+  3 calendar days of E with contracts traded above zero), not from round 251's `traded` mask, which misses the
+  `data/nseopt` days. The stock must also be in round 250's share panel (for its close, quantity and returns).
+- **The 20-day mean shares traded** is the mean over the days of the window that have a quantity in the share file,
+  with at least 10 of the 20 days above zero.
+- The two screen scores: round 140's option activity is all option open interest (every expiry) over all futures open
+  interest of the stock on E−5; round 59's max-pain gap is the max-pain strike of the options expiring at E over the
+  near future's price, less 1, found only with 5 strikes with open interest above and 5 below.
