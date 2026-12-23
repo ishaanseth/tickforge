@@ -1,0 +1,10 @@
+{
+ "events_fit": 141,
+ "events_test": 762,
+ "events_all": 925,
+ "contracts_on_first_day": 3,
+ "renames_by_scale": [],
+ "excluded_by_name": 2,
+ "share_fit_days_btc_close": 1.0,
+ "passes": true
+}
