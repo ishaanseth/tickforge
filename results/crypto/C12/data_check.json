@@ -1,0 +1,21 @@
+{
+ "fit_sundays": 156,
+ "share_btc_funding_and_candle": 1.0,
+ "share_15_eligible_with_spot": 0.8846153846153846,
+ "eligible_min": 0,
+ "eligible_median": 102.5,
+ "first_sunday_with_15": 20200510,
+ "passes": false,
+ "eligible_by_sunday_2020": {
+  "20200105-20200329": 0,
+  "20200405": 4,
+  "20200412": 6,
+  "20200419": 10,
+  "20200426": 10,
+  "20200503": 13,
+  "20200510": 18,
+  "20200517": 22,
+  "20200524": 24
+ },
+ "note": "Fails the plan's 90% rule: 138 of 156 fit Sundays (88.5%) have 15 or more eligible perpetuals. Binance's monthly perpetual files start in January 2020 and most USDT perpetuals were listed in January and February 2020, so the 90-day history rule leaves fewer than 15 eligible coins until 10 May 2020. As the plan says, nothing was fitted and no return was computed."
+}
