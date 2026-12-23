@@ -1,0 +1,80 @@
+{
+ "BANKBEES": {
+  "days_with_member": 0.06906795395469736,
+  "members_ever": [
+   "ABSLBANETF",
+   "BANKADD",
+   "BANKETF",
+   "BANKIETF",
+   "BANKNIFTY1",
+   "HDFCNIFBAN",
+   "ICICIBANKN",
+   "KOTAKBKETF",
+   "SETFNIFBK",
+   "UTIBANKETF"
+  ]
+ },
+ "GOLDBEES": {
+  "days_with_member": 0.025993316004455997,
+  "members_ever": [
+   "AONEGOLD",
+   "AXISGOLD",
+   "BSLGOLDETF",
+   "EGOLD",
+   "GOLD1",
+   "GOLDADD",
+   "GOLDAXIS",
+   "GOLDBETA",
+   "GOLDBND",
+   "GOLDCASE",
+   "GOLDETF",
+   "GOLDIETF",
+   "GOLDSHARE",
+   "GROWWGOLD",
+   "HDFCGOLD",
+   "HDFCMFGETF",
+   "IVZINGOLD",
+   "KOTAKGOLD",
+   "MOGOLD",
+   "QGOLDHALF",
+   "SETFGOLD",
+   "TATAGOLD"
+  ]
+ },
+ "JUNIORBEES": {
+  "days_with_member": 0.0,
+  "members_ever": [
+   "HDFCNEXT50",
+   "NEXT50",
+   "NEXT50IETF",
+   "SETFNN50"
+  ]
+ },
+ "NIFTYBEES": {
+  "days_with_member": 0.02005198663200891,
+  "members_ever": [
+   "AONENIFTY",
+   "AXISNIFTY",
+   "BSLNIFTY",
+   "HDFCNIFETF",
+   "HDFCNIFTY",
+   "ICICINIFTY",
+   "KOTAKNIFTY",
+   "MAN50ETF",
+   "NIFTY1",
+   "NIFTY50ADD",
+   "NIFTYADD",
+   "NIFTYBETA",
+   "NIFTYCASE",
+   "NIFTYETF",
+   "NIFTYIETF",
+   "QNIFTY",
+   "SENSEXETF",
+   "SETFNIF50",
+   "TOP100CASE",
+   "UTINIFTETF"
+  ]
+ },
+ "ok": false,
+ "share_days_two_families": 0.02005198663200891
+}
