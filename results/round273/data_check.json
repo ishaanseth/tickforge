@@ -1,0 +1,12 @@
+{
+ "first_z_week": 20161104,
+ "fit_weeks": 235,
+ "median_share_fit": 0.011393046051124532,
+ "median_share_test": 0.010415711370064258,
+ "passes": true,
+ "share_computable": 1.0,
+ "test_weeks_computable": 0.9967637540453075,
+ "weeks_with_z": 217,
+ "z_above_1": 0.14468085106382977,
+ "z_below_minus_1": 0.1574468085106383
+}
