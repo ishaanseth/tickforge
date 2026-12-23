@@ -5,7 +5,7 @@ past 60 file days (Cao and Han 2013). At the next close the book sells round 12'
 volatile group and buys it on the calmest, equal notional, hedged at every close with the stock future using Black-76
 deltas from that day's implied volatility, and closes everything at the close of the day before the next expiry.
 
-Usage: python r270.py legs | check | fit | test
+Usage: python r270.py legs | check | fit | costs | test
 """
 
 from __future__ import annotations
@@ -418,6 +418,26 @@ def main(stage: str) -> None:
         save(OUT270 / "gross.json", gross)
         save(OUT270 / "frozen.json", {IDEA: frozen})
         print("frozen", frozen)
+    elif stage == "costs":
+        # Described after the fit, not counted: which part of the plan's costs sank the book (nothing here qualifies).
+        global SLIP_PCT, SLIP_MIN
+        out = {"note": "described after the fit; not part of the plan; cannot qualify or be tested"}
+        for name, pct, lo in (
+            ("plan", 0.01, 0.5),
+            ("slippage_1pct_no_floor", 0.01, 0.0),
+            ("round12_slippage_2pct_min_0.05", 0.02, 0.05),
+            ("no_option_slippage", 0.0, 0.0),
+        ):
+            SLIP_PCT, SLIP_MIN = pct, lo
+            out[name] = {}
+            for q in grid:
+                sr = run(r.at(1.0), fps, q)
+                st, x, beta = describe(sr)
+                out[name][f"q{q}"] = {**short_stats(sr.months, x), "beta": beta,
+                                      "option_legs_a_year": float(sr.legs.mean() * 12),
+                                      "hedge_a_year": float(sr.hedge.mean() * 12)}  # fmt: skip
+                print(name, q, round(st["ann_return"], 4), round(st["t_nw"], 2), flush=True)
+        save(OUT270 / "costs_described.json", out)
     elif stage == "test":
         rule = json.loads((OUT270 / "frozen.json").read_text())[IDEA]
         if rule is None:
