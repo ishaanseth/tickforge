@@ -25,8 +25,11 @@ def test_stop_fills_only_after_a_near_side_open_and_both_sides_are_booked() -> N
     assert r[0] == 0.0
     assert abs(r[1] - (104.0 / 105.0 - 1.0)) < 1e-12  # opened below 105, high reached it
     assert r[2] == 0.0  # opened above yesterday's high of 106: no fill at the open
-    both = (100.0 / 107.0 - 1.0) + (105.5 / 100.0 - 1.0)
-    assert abs(r[3] - both) < 1e-12
+    # opened below yesterday's low of 105.5, so only the buy at 107 fills
+    assert abs(r[3] - (100.0 / 107.0 - 1.0)) < 1e-12
+    df2 = pd.DataFrame({"o": [100.0, 100.0], "h": [101.0, 102.0], "l": [99.0, 98.0], "c": [100.0, 100.0]})
+    both = (100.0 / 101.0 - 1.0) + (99.0 / 100.0 - 1.0)
+    assert abs(r255.trades(df2, "prev_range", 0.0, gross=True)[1] - both) < 1e-12
 
 
 def test_levels_use_only_earlier_days() -> None:
