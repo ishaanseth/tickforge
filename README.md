@@ -830,6 +830,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 261: four intraday setups on minute bars of the Nifty and Bank Nifty futures](#round-261-four-intraday-setups-on-minute-bars-of-the-nifty-and-bank-nifty-futures)
 - [Round 262: the 9:20 short straddle on Nifty and Bank Nifty options](#round-262-the-920-short-straddle-on-nifty-and-bank-nifty-options)
 - [Round 263: "hero-zero" option buying on Nifty expiry afternoons](#round-263-hero-zero-option-buying-on-nifty-expiry-afternoons)
+- [Round 264: trading the Nifty for the day on the morning put-call ratio](#round-264-trading-the-nifty-for-the-day-on-the-morning-put-call-ratio)
 - [Crypto round C1: four trend filters on Bitcoin](#crypto-round-c1-four-trend-filters-on-bitcoin)
 - [Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin](#crypto-round-c2-weekends-dips-the-turn-of-the-month-the-halving-cycle-and-rsi-2-on-bitcoin)
 - [Crypto round C3: volatility-managed Bitcoin, Bitcoin-Ether rotation and weekdays only](#crypto-round-c3-volatility-managed-bitcoin-bitcoin-ether-rotation-and-weekdays-only)
@@ -7035,6 +7036,27 @@ Fit on June 2021 to December 2023. Nothing qualified, so nothing was tested.
 
 - **Expiry-afternoon option buying loses, before costs too, in every year.** Time decay on the last afternoon outweighs
   the occasional 3x day; it is the losing side of round 262's trade.
+
+---
+
+## Round 264: trading the Nifty for the day on the morning put-call ratio
+
+Long the Nifty from 9:20 to 15:15 when the nearest weekly expiry's put-call open-interest ratio at 9:20 is above 1.3,
+short when below 0.7 ("follow"), or the reverse ("fade"), on round 262's data and split
+([`docs/round264_plan.md`](docs/round264_plan.md)). India idea 368; the bar is 0.05 / 368 = 0.000136. On the fit years
+the ratio was above 1.3 on 7% of days and below 0.7 on 24%.
+
+<!-- begin:round264 -->
+| Direction | After costs, a year | Before costs | Newey-West t | Years up | Qualifies? |
+|:---|---:|---:|---:|---:|:---:|
+| follow | −1.6% | 3.8% | -0.83 | 1 of 3 | no |
+| fade | −9.4% | −4.0% | -4.07 | 0 of 3 | no |
+
+Fit on June 2021 to December 2023. Nothing qualified, so nothing was tested.
+<!-- end:round264 -->
+
+- **The morning put-call ratio says little about the day.** Following it made 3.8% a year before costs (t 1.9) and lost
+  money after them.
 
 ---
 
