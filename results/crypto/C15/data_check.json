@@ -1,0 +1,9 @@
+{
+ "first_settlement_day": 20200101,
+ "fit_share_days_with_funding": 1.0,
+ "test_share_days_with_funding": 1.0,
+ "fit_share_days_with_close": 1.0,
+ "test_share_days_with_close": 1.0,
+ "rates_per_day_median_fit": 3.0,
+ "passes": true
+}

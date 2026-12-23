@@ -72,3 +72,12 @@ December 2019. As in C12, this round **fits on 1 January 2020 to 31 December 202
 
 This is crypto idea 30, so the bar is **0.05 / 30 = 0.00167**, with the 6-month block bootstrap and the
 1.5-times-costs check (rule 4).
+
+## Amendment 1 (after the data check, before any return was computed)
+
+The funding file on disk (`data/crypto/binance_um/funding.npz`, downloaded for C12) starts on **1 January 2020**, not in
+September 2019: C12's download began with the January 2020 monthly file, and this round downloads nothing. With the
+rules above unchanged, the first 7-day mean exists on 7 January 2020 and the first threshold (90 values) on
+**5 April 2020**, so the book is in cash, by rule 3's "missing means cash", from 1 January to 6 April 2020. The fit
+window stays 1 January 2020 to 31 December 2022 as assigned; those three months in cash count in the fit (year 2020
+included). Buy-and-hold is still reported over the whole window. Nothing else changes.
