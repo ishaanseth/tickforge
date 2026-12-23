@@ -48,8 +48,11 @@ minute; the 14:59 bar closes at 15:00:00):
    the call and sell the put; short = the reverse. Entry at the close of each leg's first bar from 15:00 to 15:02
    (after the signal); exit at the close of each leg's last bar from 15:20 to 15:28 (the 15:28 bar if it is there).
    A day without both legs priced at entry and exit is not traded (and counts against the data check).
-6. **Return** = synthetic P&L in index points after costs / the 15:00 index close, dated to day d. A month's return
-   is the sum of its days (round 3's `monthly`).
+6. **Return** = synthetic P&L in index points after costs / the 15:00 index close (the 14:59 close if the 15:00 bar
+   is missing), dated to day d; a flat day returns 0. A month's return compounds its days (round 3's `monthly`).
+
+**Amendment before the fit** (with the code, before any return was computed): step 6 first said a month's return is
+the sum of its days; `monthly` compounds them, and the plan now says so. The 15:00 fallback was added at the same time.
 
 **Costs** per leg per side as `r262.leg_cost` (lot 75): STT 0.15% of the premium on each sale, stamp 0.003% on each
 purchase, exchange and SEBI fees with GST, Rs 20 brokerage an order spread over a lot, slippage the larger of 1% of
