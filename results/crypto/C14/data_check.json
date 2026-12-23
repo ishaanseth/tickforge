@@ -1,0 +1,9 @@
+{
+ "fit_days": 944,
+ "share_fit_days_20_eligible": 1.0,
+ "eligible_min": 24,
+ "eligible_median": 114.0,
+ "first_fit_day_with_20": 20200601,
+ "test_eligible_median": 303.5,
+ "passes": true
+}
