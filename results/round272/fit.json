@@ -1,0 +1,22 @@
+{
+ "ann_return": -0.010615936914862584,
+ "ann_vol": 0.0849610959877327,
+ "counts_all_years": {
+  "futures": 929,
+  "legs": 1769,
+  "missing_days": 1,
+  "shares": 840
+ },
+ "first": 201605,
+ "last": 202012,
+ "max_drawdown": -0.18367905084512592,
+ "mean_month": -0.0008846614095718821,
+ "months": 56,
+ "p_one_sided": 0.6187999155646025,
+ "qualifies": false,
+ "sharpe": -0.1249505646254303,
+ "t_nw": -0.3038349138731474,
+ "worst_month": -0.12417260450336026,
+ "years": 5,
+ "years_up": 2
+}
