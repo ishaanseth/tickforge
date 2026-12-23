@@ -14,7 +14,8 @@ years used option skew, and nothing in rounds 262 to 264's results shaped it.
 
 ## The rule (India idea 369)
 
-Each trading day t (from the index file's calendar):
+Each trading day t: a day in the index file with a 15:15 bar (ten of its 1,262 days have none, mostly Diwali
+muhurat and special Saturday sessions; they are skipped, and a return spans them):
 
 1. **Expiry.** The nearest weekly expiry on or after t with at least 2 trading days left (trading days after t, up to
    and including the expiry, counted on the index calendar; an expiry after the index file ends counts as far enough
