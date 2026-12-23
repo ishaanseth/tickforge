@@ -1,0 +1,38 @@
+[
+ {
+  "ann_return_before_costs": 0.007175629829652098,
+  "split": {
+   "expiry_days": {
+    "days": 134,
+    "mean_day_bp": 0.3659564370145852,
+    "traded_days": 57
+   },
+   "other_days": {
+    "days": 505,
+    "mean_day_bp": 0.2700425419925674,
+    "traded_days": 56
+   }
+  },
+  "t_nw": 1.5722049711416841,
+  "version": "gex",
+  "years_up": 3
+ },
+ {
+  "ann_return_before_costs": 0.033290691567512964,
+  "split": {
+   "expiry_days": {
+    "days": 133,
+    "mean_day_bp": 2.4901567652170358,
+    "traded_days": 132
+   },
+   "other_days": {
+    "days": 504,
+    "mean_day_bp": 1.042671275237849,
+    "traded_days": 503
+   }
+  },
+  "t_nw": 1.7362926719992935,
+  "version": "always",
+  "years_up": 2
+ }
+]
