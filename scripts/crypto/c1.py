@@ -102,7 +102,7 @@ def daily(c: np.ndarray, pos: np.ndarray, scale: float = 1.0, gross: bool = Fals
         cost = np.zeros(len(c))
         cost[:-1] = change[1:] * SIDE * scale
         out = out - cost
-    return out
+    return np.asarray(out, dtype=np.float64)
 
 
 def after_tax(dates: np.ndarray, c: np.ndarray, pos: np.ndarray, lo: int, hi: int, recover_tds: bool) -> np.ndarray:

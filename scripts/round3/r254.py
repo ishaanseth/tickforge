@@ -146,7 +146,7 @@ def main(stage: str) -> None:
     d = pn["dates"]
     fit = (d // 100 >= FIT254[0]) & (d // 100 <= FIT254[1])
     if stage == "check":
-        cnt = sum(fams[n]["member"].any(axis=1).astype(int) for n in LEADERS)
+        cnt = np.sum([fams[n]["member"].any(axis=1).astype(int) for n in LEADERS], axis=0)
         res: dict[str, Any] = {"share_days_two_families": float((cnt[fit] >= 2).mean())}
         syms = pn["symbols"]
         for n in LEADERS:

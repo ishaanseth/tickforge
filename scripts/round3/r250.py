@@ -192,7 +192,8 @@ def fit_predict(xtr: np.ndarray, ytr: np.ndarray, xte: np.ndarray, day_te: np.nd
                           n_jobs=4, verbose=-1)  # fmt: skip
     m.fit(xtr, ytr)
     p2 = np.asarray(m.predict(xte), dtype=np.float64)
-    return np.add(0.5 * standardise_by_day(day_te, np.asarray(p1)), 0.5 * standardise_by_day(day_te, p2))
+    both = np.add(0.5 * standardise_by_day(day_te, np.asarray(p1)), 0.5 * standardise_by_day(day_te, p2))
+    return np.asarray(both, dtype=np.float64)
 
 
 def walk_forward(tab: dict[str, np.ndarray], years: list[int]) -> np.ndarray:
