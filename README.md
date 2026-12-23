@@ -275,7 +275,7 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Switching between ETFs on the same index or gold: cannot be fitted.** Round 254 meant to swap the oldest Nifty, Next 50, Bank Nifty and gold ETFs for peers trading cheap against them. Before 2021 the peers were too thin: two families had a liquid peer on only 2.0% of fit days, so the data check failed. The bar is now 0.000145, set by 344 tests.
 - **Setups from trading influencers: none survives.** Rounds 255 to 260 tested eleven: breakouts of yesterday's range, CPR, narrow CPR and NR7 on the Nifty and Bank Nifty; Supertrend, EMA 9/21, MACD and Connors RSI(2) on the Nifty; RSI(2), Supertrend, Donchian and Bollinger Bands on every stock future; open equals high or low; and buying strong IPO listings. Only NR7 on the Nifty qualified on its fit years (3.0% a year, t 2.88), and it lost 0.6% a year on 2021 to November 2026. The IPO rule had too few listings to fit. The bar is now 0.000140, set by 358 tests.
 - **Intraday setups on minute bars lose to costs.** Round 261 tested the opening range breakout, VWAP, gap fades and first-half-hour momentum on minute bars of the Nifty and Bank Nifty futures (2011 to 2020). The breakout on Bank Nifty made 15.8% a year before costs (t 3.8), but every setup lost money after costs. The India bar is now 0.000138, set by 362 tests.
-- **Crypto, searched on its own: nothing passes.** Rounds C1 to C5 tested fifteen rules on daily Bitcoin and Ether closes (and Wikipedia attention) with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
+- **Crypto, searched on its own: nothing passes.** Rounds C1 to C8 tested 21 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
@@ -832,6 +832,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Crypto round C3: volatility-managed Bitcoin, Bitcoin-Ether rotation and weekdays only](#crypto-round-c3-volatility-managed-bitcoin-bitcoin-ether-rotation-and-weekdays-only)
 - [Crypto round C4: Bitcoin held into scheduled Fed announcements](#crypto-round-c4-bitcoin-held-into-scheduled-fed-announcements)
 - [Crypto round C5: Wikipedia attention spikes and an Ether catch-up](#crypto-round-c5-wikipedia-attention-spikes-and-an-ether-catch-up)
+- [Crypto rounds C6 to C8: momentum and low volatility across Binance coins](#crypto-rounds-c6-to-c8-momentum-and-low-volatility-across-binance-coins)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -7080,6 +7081,37 @@ The attention filter qualified but was not tested: the test years' page views wo
 
 - **Attention spikes did not help on the fit years.** Stepping out after spikes made 97.8% a year against 118% for
   holding Bitcoin over the same months.
+
+---
+
+## Crypto rounds C6 to C8: momentum and low volatility across Binance coins
+
+Weekly books of 5 coins out of the 30 Binance USDT coins with the most trading, picked by 21-day momentum (Liu,
+Tsyvinski and Wu) or by lowest 30-day volatility, from Binance's public daily candles for 792 USDT pairs, delisted
+pairs included ([`docs/crypto/C6_plan.md`](docs/crypto/C6_plan.md)). Two data checks failed before anything was
+fitted, and each failure counts.
+
+<!-- begin:cryptoC6 -->
+- **C6** (crypto ideas 16 and 17): data check failed. Binance's BTCUSDT close was within 1% of Yahoo's BTC-USD close
+  on 86% of 2018 to 2020 days (needed 99%), because USDT itself traded below the dollar in 2018 and 2019.
+- **C7** (ideas 18 and 19, [`docs/crypto/C7_plan.md`](docs/crypto/C7_plan.md)): data check on returns. The returns
+  matched (correlation 0.989), but only 78% of 2018 to 2020 Sundays had 15 eligible coins (needed
+  90%): Binance listed only a handful of USDT coins before September 2018.
+- **C8** (ideas 20 and 21, [`docs/crypto/C8_plan.md`](docs/crypto/C8_plan.md)): the same books fitted from October
+  2018 to December 2020. Data check passed (correlation 0.991, 15 or more coins on every Sunday). 21 crypto
+  tests so far, so the crypto bar is 0.05 / 21 = 0.0024.
+
+| Book | Fit after costs | Before costs | Holding Bitcoin | Turnover a year | Newey-West t | Years up | Qualifies? |
+|:---|---:|---:|---:|---:|---:|---:|:---:|
+| 5 coins with the best 21-day return | 114.7% | 128.4% | 96.3% | 42x | 1.53 | 1 of 3 | no |
+| 5 coins with the lowest 30-day volatility | 70.9% | 80.2% | 96.3% | 29x | 1.30 | 2 of 3 | no |
+
+Fit on October 2018 to December 2020. Neither book qualified, so neither was tested.
+<!-- end:cryptoC6 -->
+
+- **Coin momentum made more than Bitcoin on the fit years, but too unevenly to count.** It made 115% a year after
+  costs against 96% for holding Bitcoin, with only 1 of 3 years up and t 1.5. It turned its book over about 42 times
+  a year, so Indian exchange fees took about 14% a year.
 
 ---
 

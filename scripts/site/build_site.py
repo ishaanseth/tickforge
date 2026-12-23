@@ -211,10 +211,11 @@ def round_of(title: str) -> tuple[str, float, str, list[str]] | None:
         key, short, dirs = SPECIAL[title]
         order = {"1": 1.0, "3b": 3.5, "4b": 4.5}[key]
         return key, order, short, dirs
-    c = re.match(r"Crypto round C(\d+): (.+)", title)
+    c = re.match(r"Crypto rounds? C(\d+)(?: to C(\d+))?: (.+)", title)
     if c:
-        n = int(c.group(1))
-        return f"C{n}", float(n), c.group(2), [f"crypto/C{n}"]
+        a, b = int(c.group(1)), int(c.group(2) or c.group(1))
+        key = f"C{a}" if a == b else f"C{a}–C{b}"
+        return key, float(b), c.group(3), [f"crypto/C{n}" for n in range(a, b + 1)]
     m = re.match(r"Rounds? (\d+)(?: and (\d+))?: (.+)", title)
     if not m:
         return None
@@ -460,7 +461,7 @@ def read_round(title: str, body: str) -> Round | None:
     findings = [ln[2:].strip() for ln in res.splitlines() if ln.startswith("- **")]
     tests = read_tests(dirs)
     r = Round(key, order, short, anchor_of(title), inline(intro_md), md_html(body), tests=tests)
-    if title.startswith("Crypto round "):
+    if title.startswith("Crypto round"):
         r.market = "crypto"
     r.fit = read_fit(dirs, tests)
     lesson = next((f for f in findings if f.startswith("**Lesson for the method")), None)
@@ -572,8 +573,8 @@ def build(out_dir: Path) -> list[Round]:
     readme = (ROOT / "README.md").read_text()
     secs = sections(readme)
     rounds = [r for t, b in secs if (r := read_round(t, b)) is not None]
-    crypto_text = "\n".join(b for t, b in secs if t.startswith("Crypto round "))
-    india_text = "\n".join(b for t, b in secs if not t.startswith("Crypto round "))
+    crypto_text = "\n".join(b for t, b in secs if t.startswith("Crypto round"))
+    india_text = "\n".join(b for t, b in secs if not t.startswith("Crypto round"))
     out_dir.mkdir(parents=True, exist_ok=True)
     lessons = load(SITE / "lessons.json") or {}
     sha = commit()

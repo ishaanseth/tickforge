@@ -26,9 +26,9 @@ The README has a section for every round; every table in it is written by a scri
 `results/`. This page is the short version.
 
 **Crypto is searched separately** ([`crypto/METHOD.md`](crypto/METHOD.md)), with its own rounds (C1, C2, ...), its own
-count of ideas and its own bar. Rounds C1 to C5 tested fifteen rules on daily Bitcoin and Ether closes (trend filters,
+count of ideas and its own bar. Rounds C1 to C8 tested 21 ideas on daily Bitcoin and Ether closes (trend filters,
 weekends, buying after a big fall, the turn of the month, the halving cycle, RSI 2, volatility management, a
-Bitcoin-Ether rotation, Fed announcement days, Wikipedia attention spikes); none passed. The closest, holding Bitcoin
+Bitcoin-Ether rotation, Fed announcement days, Wikipedia attention spikes, momentum and low volatility across Binance coins); none passed. The closest, holding Bitcoin
 while it closes above its 50-day average, made 33% a year after costs on 2021 to November 2026 against 29% for simply
 holding it, at p 0.046 against a crypto bar of 0.0125. After India's 30% tax on gains and 1% TDS on each sale it kept
 9% to 21% a year.
