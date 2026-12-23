@@ -2,7 +2,7 @@
 
 India ideas 375 and 376.
 
-Usage: python r271.py scan | check | fit | gross | test
+Usage: python r271.py scan | check | fit | gross | test | describe
 """
 
 from __future__ import annotations
@@ -286,6 +286,25 @@ def main(stage: str) -> None:
                 {"idea": idea, "hold": h, **v, "monthly": [[int(a), float(b)] for a, b in zip(m, x, strict=True)]},
             )
             print(idea, {k: v[k] for k in ("ann_return", "t_nw", "p_one_sided", "p_bootstrap", "passes")})
+    elif stage == "describe":
+        frozen = json.loads((OUT271 / "frozen.json").read_text())
+        out = {}
+        for idea, h in frozen.items():
+            if h is None:
+                continue
+            days, held = data.run(idea, h)
+            m, x = r250.monthly(data.dates, days, *TEST271)
+            _, ns = r250.monthly(data.dates, np.where(held, data.nifty, 0.0), *TEST271)
+            _, nb = r250.monthly(data.dates, data.nifty, *TEST271)
+            beta = float(np.cov(x, nb)[0, 1] / np.var(nb, ddof=1))
+            sel = (data.dates // 100 >= TEST271[0]) & (data.dates // 100 <= TEST271[1])
+            out[idea] = {"hold": h, "days_invested": float(held[sel].mean()),
+                         "nifty_same_days": {k: summarise(m, ns)[k] for k in ("ann_return", "sharpe", "t_nw")},
+                         "nifty_all_days": {k: summarise(m, nb)[k] for k in ("ann_return", "sharpe")},
+                         "beta_to_nifty": beta,
+                         "after_beta": {k: summarise(m, x - beta * nb)[k] for k in ("ann_return", "t_nw")}}  # fmt: skip
+        save(OUT271 / "test_description.json", out)
+        print(out)
     else:
         raise SystemExit(__doc__)
 
