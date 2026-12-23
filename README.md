@@ -276,7 +276,7 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Setups from trading influencers: none survives.** Rounds 255 to 260 tested eleven: breakouts of yesterday's range, CPR, narrow CPR and NR7 on the Nifty and Bank Nifty; Supertrend, EMA 9/21, MACD and Connors RSI(2) on the Nifty; RSI(2), Supertrend, Donchian and Bollinger Bands on every stock future; open equals high or low; and buying strong IPO listings. Only NR7 on the Nifty qualified on its fit years (3.0% a year, t 2.88), and it lost 0.6% a year on 2021 to November 2026. The IPO rule had too few listings to fit. The bar is now 0.000140, set by 358 tests.
 - **Intraday setups on minute bars lose to costs.** Round 261 tested the opening range breakout, VWAP, gap fades and first-half-hour momentum on minute bars of the Nifty and Bank Nifty futures (2011 to 2020). The breakout on Bank Nifty made 15.8% a year before costs (t 3.8), but every setup lost money after costs. The India bar is now 0.000138, set by 362 tests.
 - **The 9:20 straddle on Nifty expiry days is the closest India rule yet.** Round 262 fitted it on 2021 to 2023 and it earned on 2024 to June 2026 (p 0.003, every year up, positive at 1.5 times costs), short of the bar of 0.000137 set by 365 tests; most of the gain came in 2024.
-- **Crypto, searched on its own: nothing passes.** Rounds C1 to C9 tested 23 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
+- **Crypto, searched on its own: nothing passes.** Rounds C1 to C11 tested 26 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
@@ -831,6 +831,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 262: the 9:20 short straddle on Nifty and Bank Nifty options](#round-262-the-920-short-straddle-on-nifty-and-bank-nifty-options)
 - [Round 263: "hero-zero" option buying on Nifty expiry afternoons](#round-263-hero-zero-option-buying-on-nifty-expiry-afternoons)
 - [Round 264: trading the Nifty for the day on the morning put-call ratio](#round-264-trading-the-nifty-for-the-day-on-the-morning-put-call-ratio)
+- [Rounds 265 and 266: option skew and early option volume as signals for the Nifty](#rounds-265-and-266-option-skew-and-early-option-volume-as-signals-for-the-nifty)
 - [Crypto round C1: four trend filters on Bitcoin](#crypto-round-c1-four-trend-filters-on-bitcoin)
 - [Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin](#crypto-round-c2-weekends-dips-the-turn-of-the-month-the-halving-cycle-and-rsi-2-on-bitcoin)
 - [Crypto round C3: volatility-managed Bitcoin, Bitcoin-Ether rotation and weekdays only](#crypto-round-c3-volatility-managed-bitcoin-bitcoin-ether-rotation-and-weekdays-only)
@@ -838,6 +839,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Crypto round C5: Wikipedia attention spikes and an Ether catch-up](#crypto-round-c5-wikipedia-attention-spikes-and-an-ether-catch-up)
 - [Crypto rounds C6 to C8: momentum and low volatility across Binance coins](#crypto-rounds-c6-to-c8-momentum-and-low-volatility-across-binance-coins)
 - [Crypto round C9: buying new USDT listings on Binance](#crypto-round-c9-buying-new-usdt-listings-on-binance)
+- [Crypto rounds C10 to C11: reversal, volume shocks and altcoin season across Binance coins](#crypto-rounds-c10-to-c11-reversal-volume-shocks-and-altcoin-season-across-binance-coins)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -7061,6 +7063,32 @@ Fit on June 2021 to December 2023. Nothing qualified, so nothing was tested.
 
 ---
 
+## Rounds 265 and 266: option skew and early option volume as signals for the Nifty
+
+Two signals from the Hugging Face option minute data, on round 262's split (fit June 2021 to December 2023, test
+January 2024 to June 2026), traded on the index with futures costs. Round 265 ([`docs/round265_plan.md`](docs/round265_plan.md)):
+the gap between the implied volatility of a put 3% below spot and a call 3% above it at 15:15, as a 60-day z-score,
+positioning for the next day (Xing, Zhang and Zhao: a steep put skew precedes falls). Round 266
+([`docs/round266_plan.md`](docs/round266_plan.md)): call minus put trading volume near the money from 9:16 to 10:00, as a
+40-day z-score, positioning from 10:00 to 15:15 (Pan and Poteshman: option volume carries informed flow). India ideas
+369 and 370; the bar is 0.05 / 370 = 0.000135.
+
+<!-- begin:round265 -->
+| Round | Rule | Direction | After costs, a year | Before costs | Newey-West t | Years up | Qualifies? |
+|:---|:---|:---|---:|---:|---:|---:|:---:|
+| 265 | option skew → next day | paper | −9.3% | −6.2% | -2.01 | 0 of 3 | no |
+| 265 | option skew → next day | reverse | 3.1% | 6.2% | 0.62 | 2 of 3 | no |
+| 266 | early option volume → rest of day | follow | −9.9% | −4.7% | -3.14 | 0 of 3 | no |
+| 266 | early option volume → rest of day | fade | −0.6% | 4.7% | -0.19 | 2 of 3 | no |
+
+Fit on June 2021 to December 2023. Nothing qualified, so nothing was tested.
+<!-- end:round265 -->
+
+- **Neither option signal predicts the Nifty well enough to pay its costs.** A steep put skew was followed by rises,
+  not falls, but too weakly to count; fading early option volume made 4.7% a year before costs and nothing after.
+
+---
+
 ## Crypto round C1: four trend filters on Bitcoin
 
 At Ishaan's request crypto is searched separately from India: rounds C1, C2 and on, their own count of ideas and their
@@ -7220,6 +7248,30 @@ Fit on 2018 to 2020. Nothing qualified, so nothing was tested.
 <!-- end:cryptoC9 -->
 
 - **New listings fell after their first days.** Bought on day two, they lost money in every fit year, before costs too.
+
+---
+
+## Crypto rounds C10 to C11: reversal, volume shocks and altcoin season across Binance coins
+
+Three more books on round C8's Binance universe and fit (October 2018 to December 2020; test January 2021 to November
+2026): buying the 30 most traded coins' 5 worst weekly losers (short-term reversal) or 5 biggest volume surges
+([`docs/crypto/C10_plan.md`](docs/crypto/C10_plan.md)), and holding the 10 largest altcoins only while they beat Bitcoin
+over the last 30 or 60 days, Bitcoin otherwise ([`docs/crypto/C11_plan.md`](docs/crypto/C11_plan.md)). Crypto ideas 24
+to 26; the crypto bar is 0.05 / 26 = 0.0019.
+
+<!-- begin:cryptoC10 -->
+| Round | Book | After costs, a year | Before costs | Holding Bitcoin | Newey-West t | Years up | Qualifies? |
+|:---|:---|---:|---:|---:|---:|---:|:---:|
+| C10 | 5 worst 7-day returns | 5.7% | 30.4% | 96.3% | 0.15 | 1 of 3 | no |
+| C10 | 5 biggest volume surges | 36.0% | 50.5% | 96.3% | 0.81 | 1 of 3 | no |
+| C11 | altcoins when they beat Bitcoin over 30 days | 68.5% | 74.1% | 96.3% | 1.29 | 2 of 3 | no |
+| C11 | altcoins when they beat Bitcoin over 60 days | 81.3% | 86.6% | 96.3% | 1.36 | 2 of 3 | no |
+
+Fit on October 2018 to December 2020. Nothing qualified, so nothing was tested.
+<!-- end:cryptoC10 -->
+
+- **None of the three beat simply holding Bitcoin** (96% a year over the same months), and none was steady enough to
+  qualify.
 
 ---
 
