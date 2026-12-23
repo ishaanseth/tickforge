@@ -14,7 +14,9 @@ FULL_B = [(20200227, 1.0, 1.0), (20200326, 1.0, 1.0), (20200430, 1.0, 1.0)]
 DROP_B = [(20200227, 1.0, 1.0), (20200326, 1.0, 1.0)]
 
 
-def market(n_files: int, dropped: dict[int, list]) -> dict[int, dict]:
+def market(
+    n_files: int, dropped: dict[int, list[tuple[int, float, float]]]
+) -> dict[int, dict[str, list[tuple[int, float, float]]]]:
     """Day 0 before the January expiry, then n_files days after it; symbol X's rows after it set per file."""
     days = [20200130] + [20200131 + i for i in range(n_files)]
     fu = {days[0]: {s: FULL_A for s in ("A", "B", "C", "X")}}
@@ -58,7 +60,9 @@ def test_schedule_entry_after_detection_and_rolls() -> None:
     dates = np.array([20200203, 20200204, 20200205, 20200227, 20200228, 20200326, 20200327])
     ev = r268.Event(20200131, 20200203, "X", (20200227, 20200326))
     files = {20200203, 20200205, 20200227, 20200228, 20200326, 20200327}  # 20200204 file missing
-    t1, x, rolls = r268.schedule(ev, dates, files)
+    sched = r268.schedule(ev, dates, files)
+    assert sched is not None
+    t1, x, rolls = sched
     assert (t1, x, rolls) == (2, 5, [3])  # entry at the first day after D with a file
 
 

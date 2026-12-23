@@ -7,6 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "crypto"))
 import c1
+import c12
 import c15
 
 
@@ -59,6 +60,6 @@ def test_funding_timing_into_known() -> None:
     days = np.array([20200101, 20200102])
     base = 1577836800000
     t = np.array([base + 8 * 3600_000, base + 86_400_000])  # second one at 00:00 on 2 January
-    _, known, count = c15.c12.funding_arrays(days, ["BTCUSDT"], np.array(["BTCUSDT"] * 2), t, np.array([1.0, 2.0]))
+    _, known, count = c12.funding_arrays(days, ["BTCUSDT"], np.array(["BTCUSDT"] * 2), t, np.array([1.0, 2.0]))
     assert known[:, 0].tolist() == [1.0, 2.0]
     assert count[:, 0].tolist() == [1.0, 1.0]

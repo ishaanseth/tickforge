@@ -327,7 +327,9 @@ def check(r: Run, fps: list[Period10]) -> dict[str, Any]:
     res: dict[str, Any] = {"fit_periods": len(fps), "universe_median": float(np.median(sizes)),
                            "universe_min": int(min(sizes)), "universe_max": int(max(sizes)),
                            "share_with_60": day_share, "universe_ok": day_share >= MIN_DAY_SHARE}  # fmt: skip
-    rho_iv, rho_gap, kept, days = [], [], 0, 0
+    rho_iv: list[float] = []
+    rho_gap: list[float] = []
+    kept, days = 0, 0
     sources = {"close": 0, "settle": 0, "future": 0}
     for p in fps:
         u = r.uni(p)
@@ -421,7 +423,7 @@ def main(stage: str) -> None:
     elif stage == "costs":
         # Described after the fit, not counted: which part of the plan's costs sank the book (nothing here qualifies).
         global SLIP_PCT, SLIP_MIN
-        out = {"note": "described after the fit; not part of the plan; cannot qualify or be tested"}
+        out: dict[str, Any] = {"note": "described after the fit; not part of the plan; cannot qualify or be tested"}
         for name, pct, lo in (
             ("plan", 0.01, 0.5),
             ("slippage_1pct_no_floor", 0.01, 0.0),

@@ -37,7 +37,7 @@ def b76_vec(s: float, k: np.ndarray, sig: np.ndarray, t: float, call: np.ndarray
     d2 = d1 - sq
     c = disc * (f * ndtr(d1) - k * ndtr(d2))
     p = disc * (k * ndtr(-d2) - f * ndtr(-d1))
-    return np.where(call, c, p)
+    return np.asarray(np.where(call, c, p), dtype=np.float64)
 
 
 def iv_vec(price: np.ndarray, s: float, k: np.ndarray, t: float, call: np.ndarray) -> np.ndarray:
@@ -57,7 +57,7 @@ def gamma(s: float, k: np.ndarray, sig: np.ndarray, t: float) -> np.ndarray:
     f = s * np.exp(RATE * t)
     sq = sig * np.sqrt(t)
     d1 = (np.log(f / k) + 0.5 * sq * sq) / sq
-    return np.exp(-0.5 * d1 * d1) / np.sqrt(2 * np.pi) / (s * sq)
+    return np.asarray(np.exp(-0.5 * d1 * d1) / np.sqrt(2 * np.pi) / (s * sq), dtype=np.float64)
 
 
 def year_frac(d: int, e: int) -> float:
@@ -155,7 +155,7 @@ def usable(tab: pd.DataFrame) -> pd.Series:
 
 
 def positions(tab: pd.DataFrame, version: str) -> np.ndarray:
-    side = np.sign(tab["move"].to_numpy(dtype=float))
+    side: np.ndarray = np.sign(tab["move"].to_numpy(dtype=float))
     if version == "always":
         return side
     neg = (tab["gex"].to_numpy(dtype=float) < 0) & (tab["cover"].to_numpy(dtype=float) >= MIN_COVER)

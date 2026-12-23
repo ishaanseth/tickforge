@@ -188,7 +188,9 @@ def describe(days: np.ndarray, basis: np.ndarray, fund: np.ndarray, w: np.ndarra
             "after_tax_30pct_positive_weeks": summarise(m, after_tax(days, daily(basis, fund, w), lo, hi))}  # fmt: skip
 
 
-def data_check(days: np.ndarray, syms: list[str], pclose: np.ndarray, sclose: np.ndarray, count: np.ndarray) -> dict:
+def data_check(
+    days: np.ndarray, syms: list[str], pclose: np.ndarray, sclose: np.ndarray, count: np.ndarray
+) -> dict[str, Any]:
     ok = eligible(syms, pclose, sclose)
     btc = syms.index("BTCUSDT")
     cnt30 = pd.Series(count[:, btc]).rolling(LOOK, min_periods=1).sum().to_numpy()

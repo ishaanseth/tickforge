@@ -83,7 +83,7 @@ def share_qty(dates: np.ndarray, syms: np.ndarray) -> np.ndarray:
     if QTY269.exists():
         z = np.load(QTY269)
         if np.array_equal(z["dates"], dates) and np.array_equal(z["symbols"], syms):
-            return z["qty"]
+            return np.asarray(z["qty"])
     col = {str(s): j for j, s in enumerate(syms)}
     out = np.full((len(dates), len(syms)), np.nan, dtype=np.float32)
     for t, d in enumerate(dates.tolist()):
@@ -179,7 +179,7 @@ def near_rows(a: np.ndarray, expiry: int) -> np.ndarray:
     if not len(a):
         return a
     gap = np.abs(r10._days(a[:, 0]) - r10._days(np.array([float(expiry)]))[0])
-    return a[gap <= NEAR_DAYS]
+    return np.asarray(a[gap <= NEAR_DAYS])
 
 
 def itm_oi(opts: np.ndarray, ref: float) -> tuple[float, float]:

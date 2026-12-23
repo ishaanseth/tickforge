@@ -227,8 +227,8 @@ def in_window(day: int, win: tuple[int, int]) -> bool:
 def main(stage: str) -> None:
     OUT271.mkdir(parents=True, exist_ok=True)
     if stage == "scan":
-        out = scan()
-        print(len(out["be_eq"]), "BE-to-EQ events,", len(out["listings"]), "listings")
+        found = scan()
+        print(len(found["be_eq"]), "BE-to-EQ events,", len(found["listings"]), "listings")
         return
     data = Data()
     if stage == "check":

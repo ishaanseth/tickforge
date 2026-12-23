@@ -214,7 +214,7 @@ def daily(b: Book, hedged: bool, scale: float = 1.0, gross: bool = False) -> np.
     s, cs, n, cn = legs(b, scale)
     if gross:
         cs, cn = 0 * cs, 0 * cn
-    return s - cs + (n - cn if hedged else 0.0)
+    return np.asarray(s - cs + (n - cn if hedged else 0.0), dtype=np.float64)
 
 
 def event_returns(b: Book, kept: list[Event], hedged: bool) -> list[float]:

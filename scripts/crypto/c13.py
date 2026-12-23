@@ -23,7 +23,9 @@ CRYPTO_N = 30
 GRID = c12.GRID
 
 
-def data_check(days: np.ndarray, syms: list[str], pclose: np.ndarray, sclose: np.ndarray, count: np.ndarray) -> dict:
+def data_check(
+    days: np.ndarray, syms: list[str], pclose: np.ndarray, sclose: np.ndarray, count: np.ndarray
+) -> dict[str, Any]:
     """C12's data check, on this round's fit Sundays."""
     ok = c12.eligible(syms, pclose, sclose)
     btc = syms.index("BTCUSDT")
