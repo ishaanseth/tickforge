@@ -11,7 +11,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -146,8 +146,8 @@ def after_tax(dates: np.ndarray, c: np.ndarray, pos: np.ndarray, lo: int, hi: in
 def run() -> None:
     dates, c = closes()
     OUT.mkdir(parents=True, exist_ok=True)
-    cal = np.array([int(x.strftime("%Y%m%d")) for x in
-                    (datetime(2015, 1, 1) + (datetime(2015, 1, 2) - datetime(2015, 1, 1)) * k for k in range(2192))])  # fmt: skip
+    day = timedelta(days=1)
+    cal = np.array([int((datetime(2015, 1, 1) + day * k).strftime("%Y%m%d")) for k in range(2192)])
     have = np.isin(cal, dates).mean()
     check = {"share_of_days_with_close": float(have), "passes": bool(have >= 0.99)}
     (OUT / "data_check.json").write_text(json.dumps(check, indent=1))

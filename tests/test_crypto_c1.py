@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "crypto"))
-import c1  # noqa: E402
+import c1
 
 
 def test_signals_use_only_past() -> None:
