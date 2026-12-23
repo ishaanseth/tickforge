@@ -91,3 +91,22 @@ reader is written here as an amendment before the fit.
 Shleifer, A. (1986). Do demand curves for stocks slope down? *Journal of Finance* 41(3), 579-590.
 Chen, H., Noronha, G. and Singal, V. (2004). The price response to S&P 500 index additions and deletions. *Journal of
 Finance* 59(4), 1901-1930.
+
+## Amendment 1 (23 December 2026, after reading the notices' layout and before any data check or return)
+
+Written after the notices were downloaded (218 notices from 2 May 2016 to 16 December 2026, filters as above with
+"Nifty IPO", "SME Emerge", launches, ESG and bond indices also left out) and their headings listed, before any event
+was matched to a price.
+
+- **Effective date per section.** Some notices give different effective dates for different indices. A section's
+  own "effective from" / "w.e.f." date is used when its lines carry one; otherwise the notice's first one.
+- **Deferred changes (March 2020).** The reviews announced on 18 February, 12 March and 19 March 2020 for 27 March
+  2020 were deferred on 23 March 2020 and voided on 13 May 2020; the one change announced on 23 March 2020 for 27
+  March was deferred on 25 March. Such an event is closed at the close of the first trading day after its deferral
+  notice (what a trader could do on the day), and dropped if that is not after its entry day.
+- **Two drops that the rule cannot trade by design**, counted under their own reasons and, like skipped deletions,
+  not toward the 10% limit: a share with fewer than 60 closes in the 80 trading days before the announcement (a new
+  listing or a demerged company joining at once), and a share with no close on its exit day because it stopped
+  trading (a merger or delisting). A symbol that cannot be found in the share files at all still counts toward it.
+- Headings are matched after lower-casing and dropping everything but letters and digits, and a trailing "index" or
+  "no change". The Nifty Quality 30 before its June 2018 renaming is not the Nifty200 Quality 30 and is not used.
