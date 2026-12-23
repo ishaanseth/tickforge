@@ -1,0 +1,32 @@
+{
+ "nr7": {
+  "ann_return": -0.005905095521880785,
+  "ann_vol": 0.02638158404391904,
+  "bar": 0.00014367816091954023,
+  "checks": {
+   "bootstrap": false,
+   "costs_x1.5": false,
+   "mean_positive": false,
+   "newey_west": false,
+   "years_up": false
+  },
+  "costs_x1.5": {
+   "ann_return": -0.015783180479627276,
+   "p_one_sided": 0.9778899478179968
+  },
+  "first": 202101,
+  "index": "nifty",
+  "last": 202611,
+  "max_drawdown": -0.06449659880496317,
+  "mean_month": -0.0004920912934900654,
+  "months": 71,
+  "p_bootstrap": 0.759462026898655,
+  "p_one_sided": 0.7810834319330396,
+  "passes": false,
+  "sharpe": -0.22383400147808444,
+  "t_nw": -0.7803202133578371,
+  "worst_month": -0.014138671031578471,
+  "years": 6,
+  "years_up": 2
+ }
+}
