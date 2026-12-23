@@ -1,0 +1,22 @@
+[
+ {
+  "ann_return_before_costs": 0.039017761591226455,
+  "idea": "supertrend",
+  "t_nw": 0.7688692810235281
+ },
+ {
+  "ann_return_before_costs": 0.025252060021992345,
+  "idea": "ema_9_21",
+  "t_nw": 0.5703429898567901
+ },
+ {
+  "ann_return_before_costs": 0.06553652005691099,
+  "idea": "macd",
+  "t_nw": 1.3861308645000683
+ },
+ {
+  "ann_return_before_costs": 0.010118649633539813,
+  "idea": "rsi2",
+  "t_nw": 0.6825933907860398
+ }
+]
