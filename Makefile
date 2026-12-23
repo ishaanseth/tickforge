@@ -1476,7 +1476,7 @@ round264:          ## round 264: Nifty day trades on the morning put-call ratio 
 	cd scripts/round3 && $(PY) r264.py fit
 	cd scripts/round3 && $(PY) r264.py gross
 
-crypto:            ## crypto rounds C1 to C8 on daily Bitcoin and Ether closes from Yahoo (C4 also needs make data-fomc) -> results/crypto/
+crypto:            ## crypto rounds C1 to C9 on daily Bitcoin and Ether closes from Yahoo (C4 also needs make data-fomc) -> results/crypto/
 	cd scripts/crypto && $(PY) -c "import c1; c1.download('BTC-USD'); c1.download('ETH-USD')"
 	cd scripts/crypto && $(PY) c1.py fit && $(PY) c1.py test
 	cd scripts/crypto && $(PY) c2.py fit && $(PY) c2.py test
@@ -1485,6 +1485,7 @@ crypto:            ## crypto rounds C1 to C8 on daily Bitcoin and Ether closes f
 	cd scripts/crypto && $(PY) c5.py fit
 	cd scripts/crypto && $(PY) binance.py list && $(PY) binance.py fetch && $(PY) binance.py build
 	cd scripts/crypto && $(PY) c6.py check && $(PY) c7.py check && $(PY) c8.py check && $(PY) c8.py fit
+	cd scripts/crypto && $(PY) c9.py check && $(PY) c9.py fit
 
 notebooks:
 	$(PY) scripts/run_notebooks.py

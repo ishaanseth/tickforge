@@ -276,7 +276,7 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Setups from trading influencers: none survives.** Rounds 255 to 260 tested eleven: breakouts of yesterday's range, CPR, narrow CPR and NR7 on the Nifty and Bank Nifty; Supertrend, EMA 9/21, MACD and Connors RSI(2) on the Nifty; RSI(2), Supertrend, Donchian and Bollinger Bands on every stock future; open equals high or low; and buying strong IPO listings. Only NR7 on the Nifty qualified on its fit years (3.0% a year, t 2.88), and it lost 0.6% a year on 2021 to November 2026. The IPO rule had too few listings to fit. The bar is now 0.000140, set by 358 tests.
 - **Intraday setups on minute bars lose to costs.** Round 261 tested the opening range breakout, VWAP, gap fades and first-half-hour momentum on minute bars of the Nifty and Bank Nifty futures (2011 to 2020). The breakout on Bank Nifty made 15.8% a year before costs (t 3.8), but every setup lost money after costs. The India bar is now 0.000138, set by 362 tests.
 - **The 9:20 straddle on Nifty expiry days is the closest India rule yet.** Round 262 fitted it on 2021 to 2023 and it earned on 2024 to June 2026 (p 0.003, every year up, positive at 1.5 times costs), short of the bar of 0.000137 set by 365 tests; most of the gain came in 2024.
-- **Crypto, searched on its own: nothing passes.** Rounds C1 to C8 tested 21 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
+- **Crypto, searched on its own: nothing passes.** Rounds C1 to C9 tested 23 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
@@ -837,6 +837,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Crypto round C4: Bitcoin held into scheduled Fed announcements](#crypto-round-c4-bitcoin-held-into-scheduled-fed-announcements)
 - [Crypto round C5: Wikipedia attention spikes and an Ether catch-up](#crypto-round-c5-wikipedia-attention-spikes-and-an-ether-catch-up)
 - [Crypto rounds C6 to C8: momentum and low volatility across Binance coins](#crypto-rounds-c6-to-c8-momentum-and-low-volatility-across-binance-coins)
+- [Crypto round C9: buying new USDT listings on Binance](#crypto-round-c9-buying-new-usdt-listings-on-binance)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -7199,6 +7200,26 @@ Fit on October 2018 to December 2020. Neither book qualified, so neither was tes
 - **Coin momentum made more than Bitcoin on the fit years, but too unevenly to count.** It made 115% a year after
   costs against 96% for holding Bitcoin, with only 1 of 3 years up and t 1.5. It turned its book over about 42 times
   a year, so Indian exchange fees took about 14% a year.
+
+---
+
+## Crypto round C9: buying new USDT listings on Binance
+
+Buying each coin two days after its USDT pair first trades on Binance and holding it 7 or 30 days, all such coins
+sharing the book equally ([`docs/crypto/C9_plan.md`](docs/crypto/C9_plan.md)). 185 new USDT pairs in 2018 to 2020. Crypto
+ideas 22 and 23; the crypto bar is 0.05 / 23 = 0.0022. Annual figures are twelve times the mean month, so they can fall
+below −100% when months lose heavily.
+
+<!-- begin:cryptoC9 -->
+| Hold | Fit after costs, a year | Before costs | Holding Bitcoin | Days invested | Newey-West t | Years up | Qualifies? |
+|:---|---:|---:|---:|---:|---:|---:|:---:|
+| 7 days | −106.0% | −84.5% | 55.0% | 54% | -1.13 | 0 of 3 | no |
+| 30 days | −51.5% | −41.2% | 55.0% | 83% | -0.82 | 0 of 3 | no |
+
+Fit on 2018 to 2020. Nothing qualified, so nothing was tested.
+<!-- end:cryptoC9 -->
+
+- **New listings fell after their first days.** Bought on day two, they lost money in every fit year, before costs too.
 
 ---
 
