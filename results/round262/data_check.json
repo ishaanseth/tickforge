@@ -1,0 +1,20 @@
+{
+ "bank_all": {
+  "days": 639,
+  "ok": false,
+  "priced": 305,
+  "share": 0.47730829420970267
+ },
+ "nifty_all": {
+  "days": 639,
+  "ok": true,
+  "priced": 638,
+  "share": 0.9984350547730829
+ },
+ "nifty_expiry": {
+  "days": 134,
+  "ok": true,
+  "priced": 134,
+  "share": 1.0
+ }
+}

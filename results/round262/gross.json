@@ -1,0 +1,38 @@
+[
+ {
+  "ann_return_before_costs": 0.053292402270354054,
+  "idea": "nifty_all",
+  "stop": 0.25,
+  "t_nw": 3.1818136337915672
+ },
+ {
+  "ann_return_before_costs": 0.06334343414715952,
+  "idea": "nifty_all",
+  "stop": 0.5,
+  "t_nw": 2.3613022015038867
+ },
+ {
+  "ann_return_before_costs": 0.03216235291321843,
+  "idea": "nifty_all",
+  "stop": null,
+  "t_nw": 2.14419198269511
+ },
+ {
+  "ann_return_before_costs": 0.029014497996948205,
+  "idea": "nifty_expiry",
+  "stop": 0.25,
+  "t_nw": 4.424115822447049
+ },
+ {
+  "ann_return_before_costs": 0.02991862143064279,
+  "idea": "nifty_expiry",
+  "stop": 0.5,
+  "t_nw": 4.920141097643284
+ },
+ {
+  "ann_return_before_costs": -0.0010336829724038688,
+  "idea": "nifty_expiry",
+  "stop": null,
+  "t_nw": -0.08192263346069088
+ }
+]
