@@ -46,7 +46,7 @@ def listing(prefix: str, pattern: str) -> list[str]:
 
 def symbols() -> None:
     syms = listing("data/spot/monthly/klines/", r"<Prefix>data/spot/monthly/klines/([^/<]+)/</Prefix>")
-    usdt = sorted(s for s in syms if s.endswith("USDT"))
+    usdt = sorted(s for s in syms if s.endswith("USDT") and s.isascii() and s.isalnum())
     DIR.mkdir(parents=True, exist_ok=True)
     (DIR / "symbols.txt").write_text("\n".join(usdt) + "\n")
     print(len(usdt))
@@ -57,29 +57,29 @@ def months(sym: str) -> list[str]:
     return listing(f"data/spot/monthly/klines/{sym}/1d/", pat)
 
 
-def fetch_one(sym: str) -> int:
-    out = DIR / "1d" / sym
-    out.mkdir(parents=True, exist_ok=True)
-    n = 0
-    for ym in months(sym):
-        f = out / f"{ym}.zip"
-        if f.exists() and f.stat().st_size > 0:
+def _download(job: tuple[str, str]) -> bool:
+    sym, ym = job
+    f = DIR / "1d" / sym / f"{ym}.zip"
+    if f.exists() and f.stat().st_size > 0:
+        return False
+    f.parent.mkdir(parents=True, exist_ok=True)
+    for _ in range(3):
+        try:
+            f.write_bytes(_get(FILES.format(s=sym, ym=ym)))
+            return True
+        except OSError:
             continue
-        for _ in range(3):
-            try:
-                f.write_bytes(_get(FILES.format(s=sym, ym=ym)))
-                n += 1
-                break
-            except OSError:
-                continue
-    return n
+    return False
 
 
 def fetch() -> None:
     syms = (DIR / "symbols.txt").read_text().split()
-    with ThreadPoolExecutor(8) as ex:
-        for s, n in zip(syms, ex.map(fetch_one, syms), strict=True):
-            print(s, n, flush=True)
+    with ThreadPoolExecutor(32) as ex:
+        lists = list(ex.map(months, syms))
+        jobs = [(s, ym) for s, ms in zip(syms, lists, strict=True) for ym in ms]
+        print(len(jobs), "files", flush=True)
+        got = sum(ex.map(_download, jobs))
+    print("downloaded", got, flush=True)
 
 
 def build() -> None:
