@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import math
 import sys
-from datetime import UTC, date, datetime
+from datetime import date, datetime, timezone
 from typing import Any
 
 import numpy as np
@@ -20,6 +20,8 @@ from pit import judge
 from r3common import ROOT, excess_over_market, save, summarise
 from r5common import build
 from r138 import daily, monthly, positions
+
+UTC = timezone.utc  # datetime.UTC needs Python 3.11; the package supports 3.10
 
 OUT216 = ROOT / "results" / "round216"
 N_TESTS216 = 306  # 305 tests to round 215, 1 idea here
