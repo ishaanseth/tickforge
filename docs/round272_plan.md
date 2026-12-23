@@ -110,3 +110,12 @@ was matched to a price.
   trading (a merger or delisting). A symbol that cannot be found in the share files at all still counts toward it.
 - Headings are matched after lower-casing and dropping everything but letters and digits, and a trailing "index" or
   "no change". The Nifty Quality 30 before its June 2018 renaming is not the Nifty200 Quality 30 and is not used.
+
+## Result (23 December 2026)
+
+- Notices: 218 read; 3,688 rows for the pooled indices after tier moves (170) and repeats; 2,833 events per share and
+  effective date after netting (318 netted out). Saved in `results/round272/events.json`.
+- Data check passed: 648 legs in the fit (480 additions, 168 deletions; 295 on futures) and 1,121 in the test; under
+  0.5% of events in either window could not be placed.
+- Fit, May 2016 to December 2020: **-1.1% a year after costs** (+2.2% before costs), Newey-West t -0.30, 2 of 5 years
+  up. It does not qualify, nothing is frozen and **the test years were not run**. Idea 377 fails.
