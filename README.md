@@ -275,6 +275,7 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Switching between ETFs on the same index or gold: cannot be fitted.** Round 254 meant to swap the oldest Nifty, Next 50, Bank Nifty and gold ETFs for peers trading cheap against them. Before 2021 the peers were too thin: two families had a liquid peer on only 2.0% of fit days, so the data check failed. The bar is now 0.000145, set by 344 tests.
 - **Setups from trading influencers: none survives.** Rounds 255 to 260 tested eleven: breakouts of yesterday's range, CPR, narrow CPR and NR7 on the Nifty and Bank Nifty; Supertrend, EMA 9/21, MACD and Connors RSI(2) on the Nifty; RSI(2), Supertrend, Donchian and Bollinger Bands on every stock future; open equals high or low; and buying strong IPO listings. Only NR7 on the Nifty qualified on its fit years (3.0% a year, t 2.88), and it lost 0.6% a year on 2021 to November 2026. The IPO rule had too few listings to fit. The bar is now 0.000140, set by 358 tests.
 - **Intraday setups on minute bars lose to costs.** Round 261 tested the opening range breakout, VWAP, gap fades and first-half-hour momentum on minute bars of the Nifty and Bank Nifty futures (2011 to 2020). The breakout on Bank Nifty made 15.8% a year before costs (t 3.8), but every setup lost money after costs. The India bar is now 0.000138, set by 362 tests.
+- **The 9:20 straddle on Nifty expiry days is the closest India rule yet.** Round 262 fitted it on 2021 to 2023 and it earned on 2024 to June 2026 (p 0.003, every year up, positive at 1.5 times costs), short of the bar of 0.000137 set by 365 tests; most of the gain came in 2024.
 - **Crypto, searched on its own: nothing passes.** Rounds C1 to C8 tested 21 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
@@ -827,6 +828,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 259: "open equals high" and "open equals low" on stock futures](#round-259-open-equals-high-and-open-equals-low-on-stock-futures)
 - [Round 260: Donchian breakouts and Bollinger Band reversals on every stock future](#round-260-donchian-breakouts-and-bollinger-band-reversals-on-every-stock-future)
 - [Round 261: four intraday setups on minute bars of the Nifty and Bank Nifty futures](#round-261-four-intraday-setups-on-minute-bars-of-the-nifty-and-bank-nifty-futures)
+- [Round 262: the 9:20 short straddle on Nifty and Bank Nifty options](#round-262-the-920-short-straddle-on-nifty-and-bank-nifty-options)
 - [Crypto round C1: four trend filters on Bitcoin](#crypto-round-c1-four-trend-filters-on-bitcoin)
 - [Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin](#crypto-round-c2-weekends-dips-the-turn-of-the-month-the-halving-cycle-and-rsi-2-on-bitcoin)
 - [Crypto round C3: volatility-managed Bitcoin, Bitcoin-Ether rotation and weekdays only](#crypto-round-c3-volatility-managed-bitcoin-bitcoin-ether-rotation-and-weekdays-only)
@@ -6970,6 +6972,45 @@ Fit on January 2011 to December 2020. Nothing qualified, so nothing was tested.
 - **Intraday edges exist before costs and are smaller than the costs.** The opening range breakout on Bank Nifty
   made 15.8% a year before costs (t 3.8, all ten years up), but a round trip each day costs more than that; the costs
   were fixed in the plan and were not loosened after the fit.
+
+---
+
+## Round 262: the 9:20 short straddle on Nifty and Bank Nifty options
+
+Selling the at-the-money straddle at 9:20 and buying it back by 15:15, with a stop on each leg, is the most taught
+intraday option trade among Indian traders. Minute bars of the Nifty and Bank Nifty index and options come from the
+Hugging Face dataset `thetrademarkk/india-index-options-1m` (CC BY-NC 4.0, offered for educational use, not copied
+here). Those data start in May 2021, so this round fits on June 2021 to December 2023 and tests on January 2024 to
+June 2026 ([`docs/round262_plan.md`](docs/round262_plan.md)). Returns are per rupee of the index's notional for one
+straddle; on the margin a broker asks for, they would be several times larger with the same t.
+
+<!-- begin:round262 -->
+| Idea | Stop | After costs, a year | Before costs | Newey-West t | Years up | Qualifies? |
+|:---|---:|---:|---:|---:|---:|:---:|
+| Nifty, every day | 25% | −2.39% | 5.33% | -1.83 | 1 of 3 | no |
+| Nifty, every day | 50% | −1.43% | 6.33% | -0.65 | 1 of 3 | no |
+| Nifty, every day | none | −4.61% | 3.22% | -2.91 | 1 of 3 | no |
+| Nifty, expiry days | 25% | 1.80% | 2.90% | 2.84 | 3 of 3 | yes |
+| Nifty, expiry days | 50% | 1.87% | 2.99% | 3.05 | 3 of 3 | yes |
+| Nifty, expiry days | none | −1.30% | −0.10% | -1.01 | 2 of 3 | no |
+| Bank Nifty, every day | | data check failed: 48% of days priced | | | | no |
+
+Fit on June 2021 to December 2023. The frozen rule, Nifty expiry days with a 50% stop, ran once on January 2024 to
+June 2026:
+
+| Test | After costs, a year | Sharpe | Newey-West t | p (Newey-West) | p (bootstrap) | Bar | At 1.5x costs | Years up | Passes? |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
+| Nifty expiry days, 50% stop | 2.14% | 1.54 | 2.96 | 0.0031 | 0.00035 | 0.000137 | 1.66% (p 0.013) | 3 of 3 | no |
+
+By year: 2024 3.60%, 2025 0.66%, 2026 to June 0.91%.
+<!-- end:round262 -->
+
+- **The closest India rule yet, and still not a pass.** Selling the Nifty straddle at 9:20 on expiry days earned on
+  data it never saw (p 0.003, bootstrap p 0.0003, every year up, positive at 1.5 times the costs), but the bar after
+  365 tests is 0.000137. Most of the gain came in 2024; it was much smaller in 2025 and 2026, after SEBI's November 2024
+  changes to weekly expiries, lot sizes and expiry-day margins. Selling it every day lost money after costs.
+- **ORB, VWAP and gap fades were not rerun on these data.** Round 261 fitted them on 2011 to 2020 and none survived
+  costs, so under the rules there is nothing frozen to test.
 
 ---
 

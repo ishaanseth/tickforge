@@ -8,18 +8,21 @@ shares that have no futures at NSE's printed opening-auction price; on shares th
 open to close shows nothing, and at twice the costs the book makes 4.6% a year. It needs a paper record with real
 fills before it is worth money. The search changed approach from round 250 ([`NEW_SEARCH.md`](NEW_SEARCH.md)).
 
-Before round 250, no strategy had passed. 261 rounds have tried 362 ideas or tests; rounds 251 to 253 (stock futures
+Before round 250, no strategy had passed. 262 rounds have tried 365 ideas or tests; rounds 251 to 253 (stock futures
 held for a week or a month, picked by the same kind of model) did not qualify on their fit years, and round 254
 (switching between ETFs on the same index) failed its data check. Rounds 255 to 260 tested eleven setups that Indian
 trading influencers teach (breakouts, CPR, NR7, Supertrend, moving averages, MACD, RSI(2), Bollinger Bands, open equals
 high or low, strong IPO listings); only NR7 on the Nifty qualified on its fit years, and it lost money on its test.
 Round 261 tried four intraday setups on minute bars of the Nifty and Bank Nifty futures (opening range breakout, VWAP,
 gap fade, first-half-hour momentum): the opening range breakout on Bank Nifty made 15.8% a year before costs on
-2011 to 2020, but every setup lost money after costs. An audit of round 250 found no look-ahead, but its
+2011 to 2020, but every setup lost money after costs. Round 262 tested the 9:20 short straddle on option minute
+bars from 2021 to 2026: on Nifty expiry days, with a 50% stop on each leg, it earned on January 2024 to June 2026 data
+it never saw (p 0.003, every year up), the closest any India rule has come, but short of the bar; most of the gain
+came in 2024. An audit of round 250 found no look-ahead, but its
 gain depends on extreme opening-auction prints that real orders mostly could not get: on shares with futures it earns
 nothing, and it faded after NSE changed its pre-open session on 7 September 2026. Under the point-in-time rules in
 [`METHOD.md`](METHOD.md), which every round from 63 follows, a rule must earn a positive mean on January 2021 to
-November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000138**, set by 362 tests), by
+November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000137**, set by 365 tests), by
 Newey-West and by a 6-month block bootstrap, and stay positive at 1.5 times the costs.
 
 The README has a section for every round; every table in it is written by a script from the JSON files in
