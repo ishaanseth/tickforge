@@ -1,0 +1,12 @@
+[
+ {
+  "ann_return_before_costs": -0.10373066495015087,
+  "idea": "rsi2",
+  "t_nw": -1.4383239772556156
+ },
+ {
+  "ann_return_before_costs": 0.10648384642872637,
+  "idea": "supertrend",
+  "t_nw": 1.5930218773645124
+ }
+]
