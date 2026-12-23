@@ -1,0 +1,29 @@
+{
+ "exit_not_close_share": 0.1054372669313124,
+ "exit_sources": {
+  "close": 14873,
+  "future": 321,
+  "settle": 1432
+ },
+ "fit_periods": 54,
+ "hedge_days": 145404,
+ "passes_plan_check": true,
+ "q3": {
+  "flat": 1,
+  "flat_share": 0.018518518518518517,
+  "ok": true
+ },
+ "q5": {
+  "flat": 2,
+  "flat_share": 0.037037037037037035,
+  "ok": true
+ },
+ "rank_corr_with_atm_iv_round12_dearest": 0.7645866761898826,
+ "rank_corr_with_rv_minus_iv_round12_vol_gap": 0.2673750594108135,
+ "share_with_60": 0.9814814814814815,
+ "universe_max": 196,
+ "universe_median": 164.5,
+ "universe_min": 0,
+ "universe_ok": true,
+ "vol_kept_share": 0.06045913454925587
+}
