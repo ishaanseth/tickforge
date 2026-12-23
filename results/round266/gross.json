@@ -1,0 +1,14 @@
+[
+ {
+  "ann_return_before_costs": -0.047214077115029354,
+  "direction": "follow",
+  "t_nw": -1.545714884120984,
+  "years_up": 1
+ },
+ {
+  "ann_return_before_costs": 0.046642226005789704,
+  "direction": "fade",
+  "t_nw": 1.5201104406631714,
+  "years_up": 2
+ }
+]
