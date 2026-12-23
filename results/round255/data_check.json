@@ -1,0 +1,12 @@
+{
+ "bank": {
+  "fit_days": 3195,
+  "ok": true,
+  "share_clean": 0.9996870109546165
+ },
+ "nifty": {
+  "fit_days": 3179,
+  "ok": true,
+  "share_clean": 1.0
+ }
+}
