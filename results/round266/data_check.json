@@ -1,0 +1,12 @@
+{
+ "days": 638,
+ "days_with_z": 613,
+ "differing_duplicate_keys": 0,
+ "median_flow": 0.04993606148558564,
+ "median_strikes_ce": 14.0,
+ "median_strikes_pe": 14.0,
+ "ok": true,
+ "share": 0.9984326018808778,
+ "share_z_above": 0.14890282131661442,
+ "share_z_below": 0.14733542319749215
+}
