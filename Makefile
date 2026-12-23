@@ -1460,12 +1460,13 @@ round261:          ## round 261: four intraday setups on Nifty and Bank Nifty mi
 	cd scripts/round3 && $(PY) r261.py fit
 	cd scripts/round3 && $(PY) r261.py gross
 
-crypto:            ## crypto rounds C1 to C4 on daily Bitcoin and Ether closes from Yahoo (C4 also needs make data-fomc) -> results/crypto/
+crypto:            ## crypto rounds C1 to C5 on daily Bitcoin and Ether closes from Yahoo (C4 also needs make data-fomc) -> results/crypto/
 	cd scripts/crypto && $(PY) -c "import c1; c1.download('BTC-USD'); c1.download('ETH-USD')"
 	cd scripts/crypto && $(PY) c1.py fit && $(PY) c1.py test
 	cd scripts/crypto && $(PY) c2.py fit && $(PY) c2.py test
 	cd scripts/crypto && $(PY) c3.py fit && $(PY) c3.py test
 	cd scripts/crypto && $(PY) c4.py fit && $(PY) c4.py test
+	cd scripts/crypto && $(PY) c5.py fit
 
 notebooks:
 	$(PY) scripts/run_notebooks.py

@@ -1,0 +1,17 @@
+{
+ "bar": 0.0033333333333333335,
+ "crypto_tests": 15,
+ "not_tested": {
+  "attention": {
+   "reason": "the test years' page views would scan about 8.2 TB in BigQuery (about $47 at $6.25 per TiB), because the 2021-2023 tables are not pruned by title; the rule held Bitcoin on 92% of fit days, so its test would mostly measure holding Bitcoin",
+   "dry_run_bytes": {
+    "2021": 2361648780422,
+    "2022": 2345934514732,
+    "2023": 2488278128460,
+    "2024": 320145355210,
+    "2025": 404099133120,
+    "2026_to_Nov": 324236241721
+   }
+  }
+ }
+}

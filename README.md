@@ -275,7 +275,7 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Switching between ETFs on the same index or gold: cannot be fitted.** Round 254 meant to swap the oldest Nifty, Next 50, Bank Nifty and gold ETFs for peers trading cheap against them. Before 2021 the peers were too thin: two families had a liquid peer on only 2.0% of fit days, so the data check failed. The bar is now 0.000145, set by 344 tests.
 - **Setups from trading influencers: none survives.** Rounds 255 to 260 tested eleven: breakouts of yesterday's range, CPR, narrow CPR and NR7 on the Nifty and Bank Nifty; Supertrend, EMA 9/21, MACD and Connors RSI(2) on the Nifty; RSI(2), Supertrend, Donchian and Bollinger Bands on every stock future; open equals high or low; and buying strong IPO listings. Only NR7 on the Nifty qualified on its fit years (3.0% a year, t 2.88), and it lost 0.6% a year on 2021 to November 2026. The IPO rule had too few listings to fit. The bar is now 0.000140, set by 358 tests.
 - **Intraday setups on minute bars lose to costs.** Round 261 tested the opening range breakout, VWAP, gap fades and first-half-hour momentum on minute bars of the Nifty and Bank Nifty futures (2011 to 2020). The breakout on Bank Nifty made 15.8% a year before costs (t 3.8), but every setup lost money after costs. The India bar is now 0.000138, set by 362 tests.
-- **Crypto, searched on its own: nothing passes.** Rounds C1 to C4 tested thirteen rules on daily Bitcoin and Ether closes with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
+- **Crypto, searched on its own: nothing passes.** Rounds C1 to C5 tested fifteen rules on daily Bitcoin and Ether closes (and Wikipedia attention) with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
@@ -831,6 +831,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin](#crypto-round-c2-weekends-dips-the-turn-of-the-month-the-halving-cycle-and-rsi-2-on-bitcoin)
 - [Crypto round C3: volatility-managed Bitcoin, Bitcoin-Ether rotation and weekdays only](#crypto-round-c3-volatility-managed-bitcoin-bitcoin-ether-rotation-and-weekdays-only)
 - [Crypto round C4: Bitcoin held into scheduled Fed announcements](#crypto-round-c4-bitcoin-held-into-scheduled-fed-announcements)
+- [Crypto round C5: Wikipedia attention spikes and an Ether catch-up](#crypto-round-c5-wikipedia-attention-spikes-and-an-ether-catch-up)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -7055,6 +7056,30 @@ Fit on 2015 to 2020. It did not qualify, so it was not tested.
 
 - **Fed days carry no Bitcoin drift.** Held only over announcement days, Bitcoin made 3.6% a year before costs on
   2015 to 2020.
+
+---
+
+## Crypto round C5: Wikipedia attention spikes and an Ether catch-up
+
+Two ideas ([`docs/crypto/C5_plan.md`](docs/crypto/C5_plan.md)): step out of Bitcoin for a week after daily views of
+the English Wikipedia article "Bitcoin" jump above twice their 30-day average, and hold Ether the day after Bitcoin
+beats it by more than 3%. Page views come from BigQuery's public copy of Wikimedia's dumps (CC0); Wikimedia's own
+pageview service refused the project's generic client name. 15 crypto tests so far, so the crypto bar is
+0.05 / 15 = 0.0033.
+
+<!-- begin:cryptoC5 -->
+| Rule | Fit years | Days held | Fit after costs | Before costs | Holding Bitcoin | Newey-West t | Years up | Qualifies? |
+|:---|:---|---:|---:|---:|---:|---:|---:|:---:|
+| cash for 7 days after a Wikipedia attention spike | 2015 to 2020 | 92% | 97.8% | 100.2% | 118.2% | 2.83 | 5 of 6 | yes |
+| Ether the day after Bitcoin beats it by 3% | 2018 to 2020 | 9% | −27.5% | −9.7% | 54.3% | -1.85 | 0 of 3 | no |
+
+The attention filter qualified but was not tested: the test years' page views would scan about 8.2 TB in BigQuery
+(about $47), and the rule held Bitcoin on 92% of days, so its test would mostly measure holding Bitcoin, which made
+29% a year at t 1.21 on the test years. It stays counted in the bar.
+<!-- end:cryptoC5 -->
+
+- **Attention spikes did not help on the fit years.** Stepping out after spikes made 97.8% a year against 118% for
+  holding Bitcoin over the same months.
 
 ---
 
