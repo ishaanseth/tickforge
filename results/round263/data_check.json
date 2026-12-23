@@ -1,0 +1,14 @@
+{
+ "strangle": {
+  "days": 134,
+  "ok": true,
+  "priced": 134,
+  "share": 1.0
+ },
+ "trend": {
+  "days": 134,
+  "ok": true,
+  "priced": 134,
+  "share": 1.0
+ }
+}

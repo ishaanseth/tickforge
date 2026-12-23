@@ -1,0 +1,26 @@
+[
+ {
+  "ann_return_before_costs": -0.008843919570607029,
+  "idea": "strangle",
+  "t_nw": -5.821528698932689,
+  "target": 3.0
+ },
+ {
+  "ann_return_before_costs": -0.010405555757313615,
+  "idea": "strangle",
+  "t_nw": -6.36407941157671,
+  "target": null
+ },
+ {
+  "ann_return_before_costs": -0.0077322354060621636,
+  "idea": "trend",
+  "t_nw": -1.8849205875986927,
+  "target": 3.0
+ },
+ {
+  "ann_return_before_costs": -0.007290397181706761,
+  "idea": "trend",
+  "t_nw": -1.922133013306199,
+  "target": null
+ }
+]

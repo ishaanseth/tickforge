@@ -829,6 +829,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 260: Donchian breakouts and Bollinger Band reversals on every stock future](#round-260-donchian-breakouts-and-bollinger-band-reversals-on-every-stock-future)
 - [Round 261: four intraday setups on minute bars of the Nifty and Bank Nifty futures](#round-261-four-intraday-setups-on-minute-bars-of-the-nifty-and-bank-nifty-futures)
 - [Round 262: the 9:20 short straddle on Nifty and Bank Nifty options](#round-262-the-920-short-straddle-on-nifty-and-bank-nifty-options)
+- [Round 263: "hero-zero" option buying on Nifty expiry afternoons](#round-263-hero-zero-option-buying-on-nifty-expiry-afternoons)
 - [Crypto round C1: four trend filters on Bitcoin](#crypto-round-c1-four-trend-filters-on-bitcoin)
 - [Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin](#crypto-round-c2-weekends-dips-the-turn-of-the-month-the-halving-cycle-and-rsi-2-on-bitcoin)
 - [Crypto round C3: volatility-managed Bitcoin, Bitcoin-Ether rotation and weekdays only](#crypto-round-c3-volatility-managed-bitcoin-bitcoin-ether-rotation-and-weekdays-only)
@@ -7012,6 +7013,28 @@ By year: 2024 3.60%, 2025 0.66%, 2026 to June 0.91%.
 - **A step-by-step version for paper trading** is in [`docs/paper_920_straddle.md`](docs/paper_920_straddle.md).
 - **ORB, VWAP and gap fades were not rerun on these data.** Round 261 fitted them on 2011 to 2020 and none survived
   costs, so under the rules there is nothing frozen to test.
+
+---
+
+## Round 263: "hero-zero" option buying on Nifty expiry afternoons
+
+Buying cheap out-of-the-money Nifty options at 14:00 on expiry day and selling at a 3x target or by 15:15, as taught
+on Indian trading YouTube and Instagram, on round 262's data and split ([`docs/round263_plan.md`](docs/round263_plan.md)).
+India ideas 366 and 367; the bar is 0.05 / 367 = 0.000136.
+
+<!-- begin:round263 -->
+| Idea | Target | After costs, a year | Before costs | Newey-West t | Years up | Qualifies? |
+|:---|---:|---:|---:|---:|---:|:---:|
+| buy both sides 0.5% out of the money | 3x | −1.84% | −0.88% | -10.87 | 0 of 3 | no |
+| buy both sides 0.5% out of the money | none | −2.00% | −1.04% | -10.99 | 0 of 3 | no |
+| buy the side of the day's move | 3x | −1.26% | −0.77% | -3.05 | 0 of 3 | no |
+| buy the side of the day's move | none | −1.22% | −0.73% | -3.22 | 0 of 3 | no |
+
+Fit on June 2021 to December 2023. Nothing qualified, so nothing was tested.
+<!-- end:round263 -->
+
+- **Expiry-afternoon option buying loses, before costs too, in every year.** Time decay on the last afternoon outweighs
+  the occasional 3x day; it is the losing side of round 262's trade.
 
 ---
 
