@@ -1,0 +1,9 @@
+{
+ "fit_sundays": 134,
+ "first_fit_sunday": 20200607,
+ "share_btc_funding_and_candle": 1.0,
+ "share_15_eligible_with_spot": 1.0,
+ "eligible_min": 24,
+ "eligible_median": 113.5,
+ "passes": true
+}
