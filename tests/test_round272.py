@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -100,7 +101,7 @@ def test_deferred_exit() -> None:
     assert r272.exit_day({"announced": 20200610, "effective": 20200626}) == (20200626, 0)
 
 
-def make_data() -> dict[str, object]:
+def make_data() -> dict[str, Any]:
     dates = np.array([20200101 + i for i in range(100)])
     close = np.ones((100, 2))
     return {"dates": dates, "syms": np.array(["AAA", "BBB"]), "close": close,

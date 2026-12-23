@@ -276,8 +276,8 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Setups from trading influencers: none survives.** Rounds 255 to 260 tested eleven: breakouts of yesterday's range, CPR, narrow CPR and NR7 on the Nifty and Bank Nifty; Supertrend, EMA 9/21, MACD and Connors RSI(2) on the Nifty; RSI(2), Supertrend, Donchian and Bollinger Bands on every stock future; open equals high or low; and buying strong IPO listings. Only NR7 on the Nifty qualified on its fit years (3.0% a year, t 2.88), and it lost 0.6% a year on 2021 to November 2026. The IPO rule had too few listings to fit. The bar is now 0.000140, set by 358 tests.
 - **Intraday setups on minute bars lose to costs.** Round 261 tested the opening range breakout, VWAP, gap fades and first-half-hour momentum on minute bars of the Nifty and Bank Nifty futures (2011 to 2020). The breakout on Bank Nifty made 15.8% a year before costs (t 3.8), but every setup lost money after costs. The India bar is now 0.000138, set by 362 tests.
 - **The 9:20 straddle on Nifty expiry days is the closest India rule yet.** Round 262 fitted it on 2021 to 2023 and it earned on 2024 to June 2026 (p 0.003, every year up, positive at 1.5 times costs), short of the bar of 0.000137 set by 365 tests; most of the gain came in 2024.
-- **Buying new listings after the anchor lock-in ends nearly passed.** Round 271's long book made 38% a year on 2021 to November 2026 (t 3.75, every year up), but p 0.000182 missed the bar of 0.000133 set by 376 tests, and much of it is the market.
-- **Crypto, searched on its own: nothing passes.** Rounds C1 to C15 tested 30 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
+- **Buying new listings after the anchor lock-in ends nearly passed.** Round 271's long book made 38% a year on 2021 to November 2026 (t 3.75, every year up), but p 0.000182 missed the bar of 0.000133 set by 376 tests (now 0.000132 after 378), and much of it is the market.
+- **Crypto, searched on its own: nothing passes.** Rounds C1 to C17 tested 32 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
@@ -835,6 +835,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Rounds 265 and 266: option skew and early option volume as signals for the Nifty](#rounds-265-and-266-option-skew-and-early-option-volume-as-signals-for-the-nifty)
 - [Rounds 267 to 269: dealer gamma, F&O exclusions and expiry-week option unwinds](#rounds-267-to-269-dealer-gamma-fo-exclusions-and-expiry-week-option-unwinds)
 - [Rounds 270 and 271: hedged stock straddles by idiosyncratic volatility, and IPO anchor unlocks](#rounds-270-and-271-hedged-stock-straddles-by-idiosyncratic-volatility-and-ipo-anchor-unlocks)
+- [Rounds 272 and 273: smart-beta index changes and the share of lottery calls](#rounds-272-and-273-smart-beta-index-changes-and-the-share-of-lottery-calls)
 - [Crypto round C1: four trend filters on Bitcoin](#crypto-round-c1-four-trend-filters-on-bitcoin)
 - [Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin](#crypto-round-c2-weekends-dips-the-turn-of-the-month-the-halving-cycle-and-rsi-2-on-bitcoin)
 - [Crypto round C3: volatility-managed Bitcoin, Bitcoin-Ether rotation and weekdays only](#crypto-round-c3-volatility-managed-bitcoin-bitcoin-ether-rotation-and-weekdays-only)
@@ -844,6 +845,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Crypto round C9: buying new USDT listings on Binance](#crypto-round-c9-buying-new-usdt-listings-on-binance)
 - [Crypto rounds C10 to C11: reversal, volume shocks and altcoin season across Binance coins](#crypto-rounds-c10-to-c11-reversal-volume-shocks-and-altcoin-season-across-binance-coins)
 - [Crypto rounds C12 to C15: funding rates on Binance perpetuals](#crypto-rounds-c12-to-c15-funding-rates-on-binance-perpetuals)
+- [Crypto rounds C16 to C17: shorting new perpetuals, and one perpetuals ensemble](#crypto-rounds-c16-to-c17-shorting-new-perpetuals-and-one-perpetuals-ensemble)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -7139,6 +7141,24 @@ India ideas 374 to 376; the bar is 0.05 / 376 = 0.000133.
 
 ---
 
+## Rounds 272 and 273: smart-beta index changes and the share of lottery calls
+
+India ideas 377 and 378; the bar is 0.05 / 378 = 0.000132. Neither qualified on its fit years, so nothing was tested.
+
+<!-- begin:round272 -->
+- **Round 272** ([plan](docs/round272_plan.md)): additions to and deletions from seven smart-beta and secondary indices
+  (Midcap 150, Smallcap 250, Alpha 50, Low Volatility 30, Quality 30 and two momentum indices), from 218 change notices
+  on niftyindices.com, traded from the day after the announcement to the day before the change, hedged with the Nifty
+  future. Fit May 2016 to 2020 (648 legs): −1.1% a year after costs, 2.2% before, t −0.30, 2 of 5 years up.
+- **Round 273** ([plan](docs/round273_plan.md)): the weekly share of stock-option premium in cheap far out-of-the-money
+  calls, as a contrarian (or following) Nifty tilt. Fit November 2016 to 2020: contrarian 3.4% a year after costs,
+  t 0.49; following −5.0%.
+<!-- end:round272 -->
+
+- **Index-change flows in the smaller indices, and retail lottery demand, carried no usable signal** on the fit years.
+
+---
+
 ## Crypto round C1: four trend filters on Bitcoin
 
 At Ishaan's request crypto is searched separately from India: rounds C1, C2 and on, their own count of ideas and their
@@ -7345,6 +7365,22 @@ perpetuals. Crypto ideas 27 to 30; the crypto bar is 0.05 / 30 = 0.0017.
   from funding (about 22% a year before costs, Sharpe 1.7, worst fall 2%), but with only 31 fit months its t was 1.8,
   short of 2; in 2022 no coin's funding cleared the hurdle and the book sat in cash. The cross-sectional funding book was
   a momentum tilt in disguise, and the funding filter did not avoid the 2022 crash.
+
+---
+
+## Crypto rounds C16 to C17: shorting new perpetuals, and one perpetuals ensemble
+
+Crypto ideas 31 and 32; the crypto bar is 0.05 / 32 = 0.0016. Fit June 2020 to 2022, test 2023 to November 2026.
+
+<!-- begin:cryptoC16 -->
+- **C16** ([plan](docs/crypto/C16_plan.md)): short each newly listed Binance USDT perpetual against a long Bitcoin
+  perpetual for 10 or 30 days (Miller 1977: overpriced listings fall once shorting is possible). The 30-day hold
+  qualified on the fit (105% a year after costs, t 2.65). **On the test it made 50.7% a year, t 1.00, p 0.16, 2 of 4 years
+  up: fails.** Most of the return was the Bitcoin leg; the short side alone made 9.5% a year, and shorts paid funding.
+- **C17** ([plan](docs/crypto/C17_plan.md)): one fixed ensemble of five perpetual signals (funding, 30-day and 7-day
+  returns, volatility, volume surge), counted once. Data check failed: 40 eligible perpetuals on only 82% of fit days
+  (needed 90%), because few were listed before November 2020. Nothing fitted.
+<!-- end:cryptoC16 -->
 
 ---
 

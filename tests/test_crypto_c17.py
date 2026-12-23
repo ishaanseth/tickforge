@@ -2,6 +2,7 @@
 
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -10,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "crypto
 import c17
 
 
-def _fake(n: int, k: int, seed: int = 5) -> tuple:
+def _fake(n: int, k: int, seed: int = 5) -> tuple[Any, ...]:
     rng = np.random.default_rng(seed)
     dates = pd.date_range("2020-01-01", periods=n)
     days = np.array([int(x.strftime("%Y%m%d")) for x in dates])

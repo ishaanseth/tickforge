@@ -8,7 +8,7 @@ shares that have no futures at NSE's printed opening-auction price; on shares th
 open to close shows nothing, and at twice the costs the book makes 4.6% a year. It needs a paper record with real
 fills before it is worth money. The search changed approach from round 250 ([`NEW_SEARCH.md`](NEW_SEARCH.md)).
 
-Before round 250, no strategy had passed. 271 rounds have tried 376 ideas or tests; rounds 251 to 253 (stock futures
+Before round 250, no strategy had passed. 273 rounds have tried 378 ideas or tests; rounds 251 to 253 (stock futures
 held for a week or a month, picked by the same kind of model) did not qualify on their fit years, and round 254
 (switching between ETFs on the same index) failed its data check. Rounds 255 to 260 tested eleven setups that Indian
 trading influencers teach (breakouts, CPR, NR7, Supertrend, moving averages, MACD, RSI(2), Bollinger Bands, open equals
@@ -24,16 +24,16 @@ of its return is the market's. An audit of round 250 found no look-ahead, but it
 gain depends on extreme opening-auction prints that real orders mostly could not get: on shares with futures it earns
 nothing, and it faded after NSE changed its pre-open session on 7 September 2026. Under the point-in-time rules in
 [`METHOD.md`](METHOD.md), which every round from 63 follows, a rule must earn a positive mean on January 2021 to
-November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000133**, set by 376 tests), by
+November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000132**, set by 378 tests), by
 Newey-West and by a 6-month block bootstrap, and stay positive at 1.5 times the costs.
 
 The README has a section for every round; every table in it is written by a script from the JSON files in
 `results/`. This page is the short version.
 
 **Crypto is searched separately** ([`crypto/METHOD.md`](crypto/METHOD.md)), with its own rounds (C1, C2, ...), its own
-count of ideas and its own bar. Rounds C1 to C15 tested 30 ideas on daily Bitcoin and Ether closes (trend filters,
+count of ideas and its own bar. Rounds C1 to C17 tested 32 ideas on daily Bitcoin and Ether closes (trend filters,
 weekends, buying after a big fall, the turn of the month, the halving cycle, RSI 2, volatility management, a
-Bitcoin-Ether rotation, Fed announcement days, Wikipedia attention spikes, momentum and low volatility across Binance coins, new Binance listings, short-term reversal, volume shocks, altcoin season, funding carry on perpetuals); none passed. The closest, holding Bitcoin
+Bitcoin-Ether rotation, Fed announcement days, Wikipedia attention spikes, momentum and low volatility across Binance coins, new Binance listings, short-term reversal, volume shocks, altcoin season, funding carry on perpetuals, shorting new perpetuals); none passed. The closest, holding Bitcoin
 while it closes above its 50-day average, made 33% a year after costs on 2021 to November 2026 against 29% for simply
 holding it, at p 0.046 against a crypto bar of 0.0125. After India's 30% tax on gains and 1% TDS on each sale it kept
 9% to 21% a year.
