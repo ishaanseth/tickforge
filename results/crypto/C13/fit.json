@@ -1,0 +1,267 @@
+{
+ "fit": [
+  20200601,
+  20221231
+ ],
+ "grid": {
+  "H10": {
+   "months": 31,
+   "first": 202006,
+   "last": 202212,
+   "mean_month": 0.012653205734040478,
+   "ann_return": 0.15183846880848573,
+   "ann_vol": 0.10346318143225004,
+   "sharpe": 1.4675604085102765,
+   "t_nw": 1.4131927715662436,
+   "p_one_sided": 0.08394567727590087,
+   "years": 3,
+   "years_up": 2,
+   "max_drawdown": -0.09074427366970561,
+   "worst_month": -0.05644462219725055,
+   "before_costs": {
+    "months": 31,
+    "first": 202006,
+    "last": 202212,
+    "mean_month": 0.017659099262408686,
+    "ann_return": 0.21190919114890422,
+    "ann_vol": 0.10066175602502445,
+    "sharpe": 2.1051608825125574,
+    "t_nw": 1.9530621354914905,
+    "p_one_sided": 0.03009784728789948,
+    "years": 3,
+    "years_up": 2,
+    "max_drawdown": -0.05575468423701091,
+    "worst_month": -0.05292408192196474
+   },
+   "funding_part_ann": 0.21148848738645026,
+   "basis_part_ann": 0.0005791319657075728,
+   "avg_coins_held": 13.797669491525424,
+   "share_days_invested": 0.7129237288135594,
+   "turnover_a_year_one_leg": 16.038976449783412,
+   "coins_ever_held": 81,
+   "after_tax_30pct_positive_weeks": {
+    "months": 31,
+    "first": 202006,
+    "last": 202212,
+    "mean_month": 0.007584905597039436,
+    "ann_return": 0.09101886716447324,
+    "ann_vol": 0.08221941306912073,
+    "sharpe": 1.1070240441628418,
+    "t_nw": 1.143748797522549,
+    "p_one_sided": 0.13088625904662854,
+    "years": 3,
+    "years_up": 2,
+    "max_drawdown": -0.0919673415808645,
+    "worst_month": -0.061977744797028445
+   },
+   "share_weeks_invested": 0.7089552238805971,
+   "avg_coins_held_all_days": 13.797669491525424,
+   "avg_coins_held_invested_days": 19.353640416047547,
+   "funding_earned_ann": 0.2053012253971224,
+   "basis_drift_ann": 0.0010256252755310494,
+   "by_year": {
+    "2020": {
+     "funding": 0.15215296223176128,
+     "basis": -0.0005622963999611073
+    },
+    "2021": {
+     "funding": 0.4238939550499103,
+     "basis": -0.0044484068280469065
+    },
+    "2022": {
+     "funding": -0.04568541833910533,
+     "basis": 0.007660235189796558
+    }
+   },
+   "qualifies": false,
+   "bitcoin_only": {
+    "months": 31,
+    "first": 202006,
+    "last": 202212,
+    "mean_month": 0.011557025448328265,
+    "ann_return": 0.1386843053799392,
+    "ann_vol": 0.06682618575269327,
+    "sharpe": 2.0752988341003715,
+    "t_nw": 2.058568916484475,
+    "p_one_sided": 0.024155613154747846,
+    "years": 3,
+    "years_up": 3,
+    "max_drawdown": -0.0034269785113268947,
+    "worst_month": -0.002905516722357393
+   }
+  },
+  "H20": {
+   "months": 31,
+   "first": 202006,
+   "last": 202212,
+   "mean_month": 0.01373107920249805,
+   "ann_return": 0.16477295042997658,
+   "ann_vol": 0.09458952939288216,
+   "sharpe": 1.7419787526966566,
+   "t_nw": 1.8231203262621443,
+   "p_one_sided": 0.03913237078077227,
+   "years": 3,
+   "years_up": 2,
+   "max_drawdown": -0.022070146581871453,
+   "worst_month": -0.01971279975321072,
+   "before_costs": {
+    "months": 31,
+    "first": 202006,
+    "last": 202212,
+    "mean_month": 0.018394026877254905,
+    "ann_return": 0.22072832252705887,
+    "ann_vol": 0.0955098404708736,
+    "sharpe": 2.311053200788996,
+    "t_nw": 2.2342882975627183,
+    "p_one_sided": 0.016532826071266396,
+    "years": 3,
+    "years_up": 2,
+    "max_drawdown": -0.010574032083074059,
+    "worst_month": -0.01057403208307417
+   },
+   "funding_part_ann": 0.22308987103167324,
+   "basis_part_ann": -0.0022720435125752002,
+   "avg_coins_held": 9.495762711864407,
+   "share_days_invested": 0.5052966101694916,
+   "turnover_a_year_one_leg": 14.83846476727182,
+   "coins_ever_held": 73,
+   "after_tax_30pct_positive_weeks": {
+    "months": 31,
+    "first": 202006,
+    "last": 202212,
+    "mean_month": 0.008885182868745694,
+    "ann_return": 0.10662219442494833,
+    "ann_vol": 0.07019916112107248,
+    "sharpe": 1.5188528284698022,
+    "t_nw": 1.7219815249457946,
+    "p_one_sided": 0.0476850050753889,
+    "years": 3,
+    "years_up": 2,
+    "max_drawdown": -0.02339144218751088,
+    "worst_month": -0.01831623873748567
+   },
+   "share_weeks_invested": 0.5,
+   "avg_coins_held_all_days": 9.495762711864407,
+   "avg_coins_held_invested_days": 18.79245283018868,
+   "funding_earned_ann": 0.2171878729537316,
+   "basis_drift_ann": -0.0022441445069414884,
+   "by_year": {
+    "2020": {
+     "funding": 0.15712382132446434,
+     "basis": -0.003971210758477924
+    },
+    "2021": {
+     "funding": 0.4039448504726756,
+     "basis": -0.0018261625511209213
+    },
+    "2022": {
+     "funding": 0.0,
+     "basis": 0.0
+    }
+   },
+   "qualifies": false,
+   "bitcoin_only": {
+    "months": 31,
+    "first": 202006,
+    "last": 202212,
+    "mean_month": 0.008592444766117112,
+    "ann_return": 0.10310933719340534,
+    "ann_vol": 0.0628533411172669,
+    "sharpe": 1.6404750385668743,
+    "t_nw": 1.6253908879660792,
+    "p_one_sided": 0.0572701771211356,
+    "years": 3,
+    "years_up": 2,
+    "max_drawdown": -0.0037000000000001476,
+    "worst_month": -0.0037000000000000366
+   }
+  },
+  "H30": {
+   "months": 31,
+   "first": 202006,
+   "last": 202212,
+   "mean_month": 0.012998562071553104,
+   "ann_return": 0.15598274485863725,
+   "ann_vol": 0.09257627211105542,
+   "sharpe": 1.6849106288436282,
+   "t_nw": 1.6433542508078414,
+   "p_one_sided": 0.05537558949778208,
+   "years": 3,
+   "years_up": 2,
+   "max_drawdown": -0.007993007943769004,
+   "worst_month": -0.007993007943768893,
+   "before_costs": {
+    "months": 31,
+    "first": 202006,
+    "last": 202212,
+    "mean_month": 0.018299146237365983,
+    "ann_return": 0.2195897548483918,
+    "ann_vol": 0.0977971833616172,
+    "sharpe": 2.2453586831476677,
+    "t_nw": 2.0633190190589206,
+    "p_one_sided": 0.02391427299309532,
+    "years": 3,
+    "years_up": 2,
+    "max_drawdown": -0.00022847261262448626,
+    "worst_month": -0.00022847261262437524
+   },
+   "funding_part_ann": 0.22152811326938965,
+   "basis_part_ann": -0.0018735373950823186,
+   "avg_coins_held": 7.039194915254237,
+   "share_days_invested": 0.423728813559322,
+   "turnover_a_year_one_leg": 16.777604503187277,
+   "coins_ever_held": 71,
+   "after_tax_30pct_positive_weeks": {
+    "months": 31,
+    "first": 202006,
+    "last": 202212,
+    "mean_month": 0.008395474537928589,
+    "ann_return": 0.10074569445514306,
+    "ann_vol": 0.06900205184469611,
+    "sharpe": 1.4600391113280633,
+    "t_nw": 1.5335046308042415,
+    "p_one_sided": 0.06781550341489122,
+    "years": 3,
+    "years_up": 2,
+    "max_drawdown": -0.008030584845350353,
+    "worst_month": -0.008030584845350353
+   },
+   "share_weeks_invested": 0.4253731343283582,
+   "avg_coins_held_all_days": 7.039194915254237,
+   "avg_coins_held_invested_days": 16.6125,
+   "funding_earned_ann": 0.21548581908192416,
+   "basis_drift_ann": -0.0018255963110891562,
+   "by_year": {
+    "2020": {
+     "funding": 0.1690054040676787,
+     "basis": -0.0019105926219116476
+    },
+    "2021": {
+     "funding": 0.38766629522729207,
+     "basis": -0.002805531181735338
+    },
+    "2022": {
+     "funding": 0.0,
+     "basis": 0.0
+    }
+   },
+   "qualifies": false,
+   "bitcoin_only": {
+    "months": 31,
+    "first": 202006,
+    "last": 202212,
+    "mean_month": 0.007155567931249585,
+    "ann_return": 0.08586681517499502,
+    "ann_vol": 0.062022555323783965,
+    "sharpe": 1.3844449769399847,
+    "t_nw": 1.381559483700177,
+    "p_one_sided": 0.08865517361814425,
+    "years": 3,
+    "years_up": 2,
+    "max_drawdown": 0.0,
+    "worst_month": 0.0
+   }
+  }
+ },
+ "frozen": null
+}
