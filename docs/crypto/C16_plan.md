@@ -18,9 +18,9 @@ computed.
 
 Binance's public monthly files (`data.binance.vision`, allowed by Ishaan), already on disk under
 `data/crypto/binance_um/` and read with [`c12.py`](../../scripts/crypto/c12.py)'s `perp_panel` and `funding_arrays`:
-for every USDT-margined perpetual whose name ends in USDT (930 contracts with candles, delisted ones kept, dated contracts left
-out), daily candles (close and quote volume, each day's bar from 00:00 UTC, panel from 1 January 2020) and every
-settled funding rate with its time (rounded to the nearest minute).
+for every USDT-margined perpetual whose name ends in USDT (930 contracts with candles, delisted ones kept, dated
+contracts left out), daily candles (close and quote volume, each day's bar from 00:00 UTC, panel from 1 January
+2020) and every settled funding rate with its time (rounded to the nearest minute).
 
 ## The idea (crypto idea 31)
 
