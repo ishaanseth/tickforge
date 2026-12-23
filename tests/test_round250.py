@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "round3"))
@@ -41,6 +42,7 @@ def test_book_buys_top_sells_bottom_and_missing_earns_nothing() -> None:
 
 
 def test_walk_forward_trains_only_on_earlier_target_days() -> None:
+    pytest.importorskip("lightgbm")  # the model needs it; CI installs only the package's own dependencies
     rng = np.random.default_rng(0)
     n = 4000
     day = np.repeat(np.arange(n // 40), 40) + 20100101
