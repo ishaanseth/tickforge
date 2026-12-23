@@ -21,7 +21,7 @@ CRYPTO_N = 23
 
 
 def listings(days: np.ndarray, syms: list[str], close: np.ndarray) -> list[tuple[int, int]]:
-    """(first-candle row, column) for each eligible pair; pairs already trading on the panel's first day are left out."""
+    """(first-candle row, column) per eligible pair; pairs trading on the panel's first day are left out."""
     ex = c6.excluded(syms)
     out = []
     for j in range(close.shape[1]):
@@ -62,8 +62,9 @@ def run(stage: str) -> None:
             w = weights(days, syms, close, h)
             m, r = monthly(days, c6.daily(close, w), *FIT)
             s = summarise(m, r)
+            invested = float(w[(days >= FIT[0]) & (days <= FIT[1])].sum(axis=1).mean())
             out[idea] = {**s, **c6.describe(days, close, w, *FIT, btc), "qualifies": qualifies(s),
-                         "share_days_invested": float(w[(days >= FIT[0]) & (days <= FIT[1])].sum(axis=1).mean())}  # fmt: skip
+                         "share_days_invested": invested}  # fmt: skip
             o = out[idea]
             print(idea, f"{s['ann_return']:.3f} t {s['t_nw']:.2f} {s['years_up']}/{s['years']}",
                   f"gross {o['before_costs']['ann_return']:.3f} btc {o['bitcoin_buy_and_hold']['ann_return']:.3f}",
