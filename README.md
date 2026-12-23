@@ -276,7 +276,8 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Setups from trading influencers: none survives.** Rounds 255 to 260 tested eleven: breakouts of yesterday's range, CPR, narrow CPR and NR7 on the Nifty and Bank Nifty; Supertrend, EMA 9/21, MACD and Connors RSI(2) on the Nifty; RSI(2), Supertrend, Donchian and Bollinger Bands on every stock future; open equals high or low; and buying strong IPO listings. Only NR7 on the Nifty qualified on its fit years (3.0% a year, t 2.88), and it lost 0.6% a year on 2021 to November 2026. The IPO rule had too few listings to fit. The bar is now 0.000140, set by 358 tests.
 - **Intraday setups on minute bars lose to costs.** Round 261 tested the opening range breakout, VWAP, gap fades and first-half-hour momentum on minute bars of the Nifty and Bank Nifty futures (2011 to 2020). The breakout on Bank Nifty made 15.8% a year before costs (t 3.8), but every setup lost money after costs. The India bar is now 0.000138, set by 362 tests.
 - **The 9:20 straddle on Nifty expiry days is the closest India rule yet.** Round 262 fitted it on 2021 to 2023 and it earned on 2024 to June 2026 (p 0.003, every year up, positive at 1.5 times costs), short of the bar of 0.000137 set by 365 tests; most of the gain came in 2024.
-- **Crypto, searched on its own: nothing passes.** Rounds C1 to C11 tested 26 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
+- **Buying new listings after the anchor lock-in ends nearly passed.** Round 271's long book made 38% a year on 2021 to November 2026 (t 3.75, every year up), but p 0.000182 missed the bar of 0.000133 set by 376 tests, and much of it is the market.
+- **Crypto, searched on its own: nothing passes.** Rounds C1 to C15 tested 30 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
@@ -832,6 +833,8 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 263: "hero-zero" option buying on Nifty expiry afternoons](#round-263-hero-zero-option-buying-on-nifty-expiry-afternoons)
 - [Round 264: trading the Nifty for the day on the morning put-call ratio](#round-264-trading-the-nifty-for-the-day-on-the-morning-put-call-ratio)
 - [Rounds 265 and 266: option skew and early option volume as signals for the Nifty](#rounds-265-and-266-option-skew-and-early-option-volume-as-signals-for-the-nifty)
+- [Rounds 267 to 269: dealer gamma, F&O exclusions and expiry-week option unwinds](#rounds-267-to-269-dealer-gamma-fo-exclusions-and-expiry-week-option-unwinds)
+- [Rounds 270 and 271: hedged stock straddles by idiosyncratic volatility, and IPO anchor unlocks](#rounds-270-and-271-hedged-stock-straddles-by-idiosyncratic-volatility-and-ipo-anchor-unlocks)
 - [Crypto round C1: four trend filters on Bitcoin](#crypto-round-c1-four-trend-filters-on-bitcoin)
 - [Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin](#crypto-round-c2-weekends-dips-the-turn-of-the-month-the-halving-cycle-and-rsi-2-on-bitcoin)
 - [Crypto round C3: volatility-managed Bitcoin, Bitcoin-Ether rotation and weekdays only](#crypto-round-c3-volatility-managed-bitcoin-bitcoin-ether-rotation-and-weekdays-only)
@@ -840,6 +843,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Crypto rounds C6 to C8: momentum and low volatility across Binance coins](#crypto-rounds-c6-to-c8-momentum-and-low-volatility-across-binance-coins)
 - [Crypto round C9: buying new USDT listings on Binance](#crypto-round-c9-buying-new-usdt-listings-on-binance)
 - [Crypto rounds C10 to C11: reversal, volume shocks and altcoin season across Binance coins](#crypto-rounds-c10-to-c11-reversal-volume-shocks-and-altcoin-season-across-binance-coins)
+- [Crypto rounds C12 to C15: funding rates on Binance perpetuals](#crypto-rounds-c12-to-c15-funding-rates-on-binance-perpetuals)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -7089,6 +7093,52 @@ Fit on June 2021 to December 2023. Nothing qualified, so nothing was tested.
 
 ---
 
+## Rounds 267 to 269: dealer gamma, F&O exclusions and expiry-week option unwinds
+
+Three ideas from the idea playbook ([`docs/IDEA_METHODS.md`](docs/IDEA_METHODS.md)), India ideas 369 to 373 counted
+with the batch; the bar is 0.05 / 373 = 0.000134. Nothing qualified on its fit years, so nothing was tested.
+
+<!-- begin:round267 -->
+| Round | Idea | Setting | After costs, a year | Before costs | Newey-West t | Years up |
+|:---|:---|:---|---:|---:|---:|---:|
+| 267 ([plan](docs/round267_plan.md)) | Nifty last half hour follows the day's move when dealers are short gamma (synthetic future, 15:00 to 15:28, fit June 2021 to 2023) | only when gamma is negative | −0.3% | 0.7% | −0.52 | 1 of 3 |
+| 267 | | always | −3.7% | 3.3% | −2.38 | 0 of 3 |
+| 268 ([plan](docs/round268_plan.md)) | Short stock futures dropped from F&O (fit July 2016 to 2020, 76 exclusions) | hedged with Nifty | 14.3% | 16.3% | 0.69 | 2 of 5 |
+| 268 | | unhedged | 4.8% | 5.9% | 0.24 | 2 of 5 |
+| 269 ([plan](docs/round269_plan.md)) | Expiry-week unwind of in-the-money stock options (fit October 2019 to 2020, physical settlement) | 10 a side | 1.3% | 4.4% | 0.25 | 1 of 2 |
+| 269 | | 20 a side | −4.7% | −1.5% | −2.07 | 1 of 2 |
+<!-- end:round267 -->
+
+- **The hedging and forced-flow stories were too weak in India's data.** Dealers were short gamma on 18% of days and the
+  last half hour then made little before costs; most of round 268's hedged return came from the long Nifty leg; and
+  round 269's signal turned out to be the max-pain gap of rounds 57 to 60 in another form (rank correlation −0.83).
+
+---
+
+## Rounds 270 and 271: hedged stock straddles by idiosyncratic volatility, and IPO anchor unlocks
+
+India ideas 374 to 376; the bar is 0.05 / 376 = 0.000133.
+
+<!-- begin:round270 -->
+- **Round 270** ([plan](docs/round270_plan.md)): sell delta-hedged stock straddles of the most idiosyncratically volatile
+  F&O stocks and buy them on the calmest (Cao and Han, 2013), monthly, fit July 2016 to 2020. Before costs it made 8.6%
+  a year (t 2.97, every year up), but after option slippage it lost 37.9% a year: stock-option spreads on cheap, volatile
+  stocks swamp the edge. Did not qualify.
+- **Round 271** ([plan](docs/round271_plan.md)), long-only share books:
+  - Shares returning from trade-for-trade (series BE) to normal trading: 19% to 21% a year after costs on 2010 to 2020,
+    t 1.2. Did not qualify.
+  - Buying new listings 5 days after the anchor investors' lock-in ends (day 30; day 90 too from April 2022), held 10
+    days: qualified on July 2013 to 2020 (36.6% a year, t 3.26, 8 of 8 years up). **On January 2021 to November 2026 it
+    made 38.2% a year after costs, t 3.75, every year up, positive at 1.5 times costs, but its p of 0.000182 and
+    bootstrap p of 0.00035 miss the bar of 0.000133: not a pass.** It was invested on 92% of test days with a beta of
+    0.85 to the Nifty; without the market it made about 28% a year (t 3.0).
+<!-- end:round270 -->
+
+- **The IPO anchor-unlock book is the second near miss of the new search** after round 262. It is a long book of small
+  new listings, so much of its return is the market's.
+
+---
+
 ## Crypto round C1: four trend filters on Bitcoin
 
 At Ishaan's request crypto is searched separately from India: rounds C1, C2 and on, their own count of ideas and their
@@ -7272,6 +7322,29 @@ Fit on October 2018 to December 2020. Nothing qualified, so nothing was tested.
 
 - **None of the three beat simply holding Bitcoin** (96% a year over the same months), and none was steady enough to
   qualify.
+
+---
+
+## Crypto rounds C12 to C15: funding rates on Binance perpetuals
+
+Funding-rate ideas from the playbook on Binance's public USDT-perpetual files (931 contracts, delisted included,
+funding settlements and daily candles; [`scripts/crypto/binance_um.py`](scripts/crypto/binance_um.py)). Perpetuals start
+in 2020, so these rounds fit on 2020 to 2022 and test on 2023 to November 2026. Costs: 0.3% a side on spot, 0.07% on
+perpetuals. Crypto ideas 27 to 30; the crypto bar is 0.05 / 30 = 0.0017.
+
+<!-- begin:cryptoC12 -->
+| Round | Idea | Setting | After costs, a year | Before costs | Newey-West t | Years up | Qualifies? |
+|:---|:---|:---|---:|---:|---:|---:|:---:|
+| C12 ([plan](docs/crypto/C12_plan.md)) | Cash and carry: long spot, short perpetual where 30-day funding clears a hurdle | | data check failed: 15 eligible coins on 88.5% of 2020 Sundays (needed 90%) | | | | no |
+| C13 ([plan](docs/crypto/C13_plan.md)) | C12 again, fit from June 2020 | hurdle 20% a year | 16.5% | 22.1% | 1.82 | 2 of 3 | no |
+| C14 ([plan](docs/crypto/C14_plan.md)) | Long the 5 lowest-funding, short the 5 highest-funding perpetuals | daily | 87.3% | 104.9% | 0.93 | 2 of 3 | no |
+| C15 ([plan](docs/crypto/C15_plan.md)) | Hold Bitcoin only while 7-day funding is below its yearly 90th percentile | 90th | 43.1% | 44.9% | 0.86 | 2 of 3 | no |
+<!-- end:cryptoC12 -->
+
+- **The funding carry was real in 2020 and 2021 and gone in 2022.** The cash-and-carry book earned almost all its return
+  from funding (about 22% a year before costs, Sharpe 1.7, worst fall 2%), but with only 31 fit months its t was 1.8,
+  short of 2; in 2022 no coin's funding cleared the hurdle and the book sat in cash. The cross-sectional funding book was
+  a momentum tilt in disguise, and the funding filter did not avoid the 2022 crash.
 
 ---
 

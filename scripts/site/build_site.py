@@ -216,14 +216,19 @@ def round_of(title: str) -> tuple[str, float, str, list[str]] | None:
         lo, hi = int(c.group(1)), int(c.group(2) or c.group(1))
         ckey = f"C{lo}" if lo == hi else f"C{lo}–C{hi}"
         return ckey, float(hi), c.group(3), [f"crypto/C{n}" for n in range(lo, hi + 1)]
-    m = re.match(r"Rounds? (\d+)(?: and (\d+))?: (.+)", title)
+    m = re.match(r"Rounds? (\d+)(?: (and|to) (\d+))?: (.+)", title)
     if not m:
         return None
     a = int(m.group(1))
-    b = int(m.group(2)) if m.group(2) else None
-    dirs = [f"round{a}"] + ([f"round{b}"] if b else [])
+    b = int(m.group(3)) if m.group(3) else None
+    if b is None:
+        dirs = [f"round{a}"]
+    elif m.group(2) == "to":
+        dirs = [f"round{n}" for n in range(a, b + 1)]
+    else:
+        dirs = [f"round{a}", f"round{b}"]
     key = f"{a}–{b}" if b else str(a)
-    return key, float(a), m.group(3), dirs
+    return key, float(a), m.group(4), dirs
 
 
 def load(path: Path) -> Any:
