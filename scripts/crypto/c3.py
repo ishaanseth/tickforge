@@ -11,8 +11,8 @@ import c2
 import numpy as np
 
 sys.path.insert(0, str(c1.ROOT / "scripts" / "round3"))
-from pit import judge  # noqa: E402
-from r3common import monthly, qualifies, summarise  # noqa: E402
+from pit import judge
+from r3common import monthly, qualifies, summarise
 
 OUT = c1.ROOT / "results" / "crypto" / "C3"
 IDEAS = ("volmanaged", "rotation", "weekdays")

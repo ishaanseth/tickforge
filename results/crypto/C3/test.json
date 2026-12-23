@@ -1,0 +1,93 @@
+{
+ "bar": 0.004166666666666667,
+ "crypto_tests": 12,
+ "volmanaged": {
+  "months": 71,
+  "first": 202101,
+  "last": 202611,
+  "mean_month": 0.021835895580408184,
+  "ann_return": 0.2620307469648982,
+  "ann_vol": 0.5287410312237093,
+  "sharpe": 0.49557483057151563,
+  "t_nw": 1.1702583974615597,
+  "p_one_sided": 0.12293292908577014,
+  "years": 6,
+  "years_up": 3,
+  "max_drawdown": -0.706834292898064,
+  "worst_month": -0.31923558902021854,
+  "p_bootstrap": 0.10924453777311134,
+  "bar": 0.004166666666666667,
+  "costs_x1.5": {
+   "ann_return": 0.26053405567233595,
+   "p_one_sided": 0.12438045391300553
+  },
+  "checks": {
+   "mean_positive": true,
+   "years_up": false,
+   "newey_west": false,
+   "bootstrap": false,
+   "costs_x1.5": false
+  },
+  "passes": false,
+  "before_costs": {
+   "months": 71,
+   "first": 202101,
+   "last": 202611,
+   "mean_month": 0.02208543140185994,
+   "ann_return": 0.2650251768223193,
+   "ann_vol": 0.5288180086841149,
+   "sharpe": 0.501165188155742,
+   "t_nw": 1.1846929296855568,
+   "p_one_sided": 0.12007281327585163,
+   "years": 6,
+   "years_up": 3,
+   "max_drawdown": -0.704689510910028,
+   "worst_month": -0.31852676691428605
+  },
+  "bitcoin_buy_and_hold": {
+   "months": 71,
+   "first": 202101,
+   "last": 202611,
+   "mean_month": 0.024181477005081064,
+   "ann_return": 0.29017772406097275,
+   "ann_vol": 0.5907661343149603,
+   "sharpe": 0.49118882617984966,
+   "t_nw": 1.2125714565485137,
+   "p_one_sided": 0.1146851234792401,
+   "years": 6,
+   "years_up": 3,
+   "max_drawdown": -0.7301406140140816,
+   "worst_month": -0.3776883082049305
+  },
+  "after_tax_tds_recovered": {
+   "months": 71,
+   "first": 202101,
+   "last": 202611,
+   "mean_month": 0.01588649787006916,
+   "ann_return": 0.19063797444082992,
+   "ann_vol": 0.3940476327706098,
+   "sharpe": 0.48379423853006,
+   "t_nw": 1.1600292149465168,
+   "p_one_sided": 0.12498911052698045,
+   "years": 6,
+   "years_up": 3,
+   "max_drawdown": -0.510534122269765,
+   "worst_month": -0.21180568876441486
+  },
+  "after_tax_tds_lost": {
+   "months": 71,
+   "first": 202101,
+   "last": 202611,
+   "mean_month": 0.015794514043798256,
+   "ann_return": 0.18953416852557908,
+   "ann_vol": 0.3944425864850068,
+   "sharpe": 0.4805114230047355,
+   "t_nw": 1.1511442907694105,
+   "p_one_sided": 0.12679489875495203,
+   "years": 6,
+   "years_up": 3,
+   "max_drawdown": -0.5135241288029635,
+   "worst_month": -0.21180357331875588
+  }
+ }
+}
