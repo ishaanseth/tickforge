@@ -29,7 +29,14 @@ def test_the_site_lists_every_round_from_the_readme(tmp_path: Path) -> None:
     assert "<script>" in page
     assert "every strategy round" in page
     data = json.loads((tmp_path / "rounds.json").read_text())
-    assert len(data["rounds"]) == len(rounds)
+    india = [r for r in rounds if r.market == "india"]
+    assert len(data["rounds"]) == len(india)
+    crypto = [r for r in rounds if r.market == "crypto"]
+    if crypto:  # the crypto search has its own page, count and bar
+        cdata = json.loads((tmp_path / "crypto" / "rounds.json").read_text())
+        assert [r["key"] for r in cdata["rounds"]] == [r.key for r in crypto]
+        assert all(r["key"].startswith("C") for r in cdata["rounds"])
+        assert "every crypto round" in (tmp_path / "crypto" / "index.html").read_text()
 
 
 def test_the_site_carries_test_series_fit_grids_and_nested_tests(tmp_path: Path) -> None:

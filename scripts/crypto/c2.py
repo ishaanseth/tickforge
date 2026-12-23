@@ -90,8 +90,12 @@ def fit() -> None:
         s = summarise(m, r)
         out[idea] = {**s, **describe(dates, c, pos, *c1.FIT), "qualifies": qualifies(s)}
         g = out[idea]["before_costs"]
-        print(idea, f"{s['ann_return']:.3f} t {s['t_nw']:.2f} {s['years_up']}/{s['years']} gross {g['ann_return']:.3f}",
-              f"held {out[idea]['days_held']:.2f}", out[idea]["qualifies"])
+        print(
+            idea,
+            f"{s['ann_return']:.3f} t {s['t_nw']:.2f} {s['years_up']}/{s['years']} gross {g['ann_return']:.3f}",
+            f"held {out[idea]['days_held']:.2f}",
+            out[idea]["qualifies"],
+        )
     (OUT / "fit.json").write_text(json.dumps(out, indent=1))
 
 
@@ -107,6 +111,9 @@ def test() -> None:
         m, r = monthly(dates, c1.daily(c, pos), *c1.TEST)
         _, r15 = monthly(dates, c1.daily(c, pos, scale=1.5), *c1.TEST)
         out[idea] = {**judge(m, r, r15, bar), **describe(dates, c, pos, *c1.TEST)}
+        series = [[int(a), float(b)] for a, b in zip(m, r, strict=True)]
+        one = {**out[idea], "bar": bar, "idea": idea, "monthly": series}
+        (OUT / f"test_{idea}.json").write_text(json.dumps(one, indent=1))
         o = out[idea]
         print(idea, f"{o['ann_return']:.3f} t {o['t_nw']:.2f} p {o['p_one_sided']:.4f}", o["checks"], o["passes"])
     (OUT / "test.json").write_text(json.dumps(out, indent=1))

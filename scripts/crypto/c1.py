@@ -187,9 +187,16 @@ def test() -> None:
         out[idea] = {**judge(m, r, r15, bar), "before_costs": summarise(m, g),
                      "after_tax_tds_recovered": summarise(m, after_tax(dates, c, pos, *TEST, True)),
                      "after_tax_tds_lost": summarise(m, after_tax(dates, c, pos, *TEST, False))}  # fmt: skip
+        series = [[int(a), float(b)] for a, b in zip(m, r, strict=True)]
+        one = {**out[idea], "bar": bar, "idea": idea, "monthly": series}
+        (OUT / f"test_{idea}.json").write_text(json.dumps(one, indent=1))
         o = out[idea]
-        print(idea, f"{o['ann_return']:.3f} t {o['t_nw']:.2f} p {o['p_one_sided']:.4f} boot {o['p_bootstrap']:.4f}",
-              o["checks"], o["passes"])
+        print(
+            idea,
+            f"{o['ann_return']:.3f} t {o['t_nw']:.2f} p {o['p_one_sided']:.4f} boot {o['p_bootstrap']:.4f}",
+            o["checks"],
+            o["passes"],
+        )
     (OUT / "test.json").write_text(json.dumps(out, indent=1))
 
 

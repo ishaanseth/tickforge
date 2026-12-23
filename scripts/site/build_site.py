@@ -58,6 +58,7 @@ class Round:
     note: str = ""
     links: list[dict[str, str]] = field(default_factory=list)
     paper: dict[str, Any] | None = None
+    market: str = "india"
 
 
 # ------------------------------------------------------------------ text
@@ -210,6 +211,10 @@ def round_of(title: str) -> tuple[str, float, str, list[str]] | None:
         key, short, dirs = SPECIAL[title]
         order = {"1": 1.0, "3b": 3.5, "4b": 4.5}[key]
         return key, order, short, dirs
+    c = re.match(r"Crypto round C(\d+): (.+)", title)
+    if c:
+        n = int(c.group(1))
+        return f"C{n}", float(n), c.group(2), [f"crypto/C{n}"]
     m = re.match(r"Rounds? (\d+)(?: and (\d+))?: (.+)", title)
     if not m:
         return None
@@ -455,6 +460,8 @@ def read_round(title: str, body: str) -> Round | None:
     findings = [ln[2:].strip() for ln in res.splitlines() if ln.startswith("- **")]
     tests = read_tests(dirs)
     r = Round(key, order, short, anchor_of(title), inline(intro_md), md_html(body), tests=tests)
+    if title.startswith("Crypto round "):
+        r.market = "crypto"
     r.fit = read_fit(dirs, tests)
     lesson = next((f for f in findings if f.startswith("**Lesson for the method")), None)
     if lesson:
@@ -489,7 +496,8 @@ def read_round(title: str, body: str) -> Round | None:
         passing = [i for i in cands if r.tests[i]["passes"]]
         r.primary = (passing or sorted(cands, key=lambda i: r.tests[i]["p"] / (r.tests[i]["bar"] or 1.0)) or [0])[0]
     r.links = [{"label": "README section", "href": f"{REPO_URL}#{r.anchor}"}]
-    for label, pat in (("Plan", r"\((docs/round[\w]*plan\.md)\)"), ("Report", r"\((results/[\w/]*report\.md)\)")):
+    plan = r"\((docs/(?:round[\w]*|crypto/C\d+_)plan\.md)\)"
+    for label, pat in (("Plan", plan), ("Report", r"\((results/[\w/]*report\.md)\)")):
         m = re.search(pat, body)
         if m:
             r.links.append({"label": label, "href": _href(m.group(1))})
@@ -533,20 +541,23 @@ def commit() -> str:
 
 
 def page(data: dict[str, Any]) -> str:
+    crypto = data.get("market") == "crypto"
+    sub = "every crypto round" if crypto else "every strategy round"
+    other = '<a href="../">India rounds</a>' if crypto else '<a href="crypto/">crypto rounds</a>'
     blob = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     css = (SITE / "app.css").read_text()
     js = (SITE / "app.js").read_text()
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>tickforge: every strategy round</title>
+<title>tickforge: {sub}</title>
 <meta name="description" content="Every pre-registered strategy round in tickforge: fits, frozen rules, one-off tests.">
 <style>{css}</style></head><body>
 <header class="top"><div class="brand"><span class="mark">tf</span><span class="name">tickforge</span>
-<span class="sub">every strategy round</span></div>
+<span class="sub">{sub}</span></div>
 <nav class="tabs" role="tablist"><a role="tab" href="#overview" data-tab="overview">Overview</a>
 <a role="tab" href="#rounds" data-tab="rounds">Rounds</a><a role="tab" href="#compare" data-tab="compare">Compare
 <span class="count" id="cmp-count"></span></a><a role="tab" href="#lessons" data-tab="lessons">Lessons</a></nav>
-<div class="meta"><a href="{REPO_URL}">repo</a><a href="{REPO_URL}/blob/main/docs/METHOD.md">method</a>
+<div class="meta">{other}<a href="{REPO_URL}">repo</a><a href="{REPO_URL}/blob/main/docs/METHOD.md">method</a>
 <span class="mono" id="build-meta"></span></div></header>
 <main id="app"><noscript><p class="pad">This dashboard needs JavaScript. Every round is also in the
 <a href="{REPO_URL}#contents">README</a> and the data in <a href="rounds.json">rounds.json</a>.</p></noscript></main>
@@ -557,20 +568,32 @@ def page(data: dict[str, Any]) -> str:
 
 
 def build(out_dir: Path) -> list[Round]:
+    """India rounds go to out_dir; crypto rounds (kept apart, with their own count and bar) to out_dir/crypto."""
     readme = (ROOT / "README.md").read_text()
-    rounds = [r for t, b in sections(readme) if (r := read_round(t, b)) is not None]
+    secs = sections(readme)
+    rounds = [r for t, b in secs if (r := read_round(t, b)) is not None]
+    crypto_text = "\n".join(b for t, b in secs if t.startswith("Crypto round "))
+    india_text = "\n".join(b for t, b in secs if not t.startswith("Crypto round "))
     out_dir.mkdir(parents=True, exist_ok=True)
     lessons = load(SITE / "lessons.json") or {}
-    data = {
-        "repo": REPO_URL,
-        "commit": commit(),
-        "n_now": current_n(readme),
-        "pit_from": 63,
-        "rounds": [asdict(r) for r in rounds],
-        "lessons": lessons,
-    }
-    (out_dir / "index.html").write_text(page(data))
-    (out_dir / "rounds.json").write_text(json.dumps(data, indent=1))
+    sha = commit()
+    for market, sub, n_now, pit in (("india", out_dir, current_n(india_text), 63),
+                                     ("crypto", out_dir / "crypto", current_n(crypto_text), 1)):  # fmt: skip
+        mine = [r for r in rounds if r.market == market]
+        if not mine:
+            continue
+        sub.mkdir(parents=True, exist_ok=True)
+        data = {
+            "repo": REPO_URL,
+            "commit": sha,
+            "market": market,
+            "n_now": n_now,
+            "pit_from": pit,
+            "rounds": [asdict(r) for r in mine],
+            "lessons": lessons if market == "india" else {},
+        }
+        (sub / "index.html").write_text(page(data))
+        (sub / "rounds.json").write_text(json.dumps(data, indent=1))
     (out_dir / ".nojekyll").write_text("")
     return rounds
 

@@ -274,6 +274,8 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Stock futures held for a week or a month, picked by the same model: nothing qualifies.** Round 251's weekly book stopped at its data check (24 fit-year signal days have no F&O file). Round 252 filled those days from the shares and made 18.1% a year on 2016 to 2020 (t 1.36) with a beta of −0.51. Round 253 held a month, judged beyond the market: 12.6% and 15.0% a year, t 0.87 and 1.23. Nothing was tested. The bar is now 0.000146, set by 343 tests.
 - **Switching between ETFs on the same index or gold: cannot be fitted.** Round 254 meant to swap the oldest Nifty, Next 50, Bank Nifty and gold ETFs for peers trading cheap against them. Before 2021 the peers were too thin: two families had a liquid peer on only 2.0% of fit days, so the data check failed. The bar is now 0.000145, set by 344 tests.
 - **Setups from trading influencers: none survives.** Rounds 255 to 260 tested eleven: breakouts of yesterday's range, CPR, narrow CPR and NR7 on the Nifty and Bank Nifty; Supertrend, EMA 9/21, MACD and Connors RSI(2) on the Nifty; RSI(2), Supertrend, Donchian and Bollinger Bands on every stock future; open equals high or low; and buying strong IPO listings. Only NR7 on the Nifty qualified on its fit years (3.0% a year, t 2.88), and it lost 0.6% a year on 2021 to November 2026. The IPO rule had too few listings to fit. The bar is now 0.000140, set by 358 tests.
+- **Intraday setups on minute bars lose to costs.** Round 261 tested the opening range breakout, VWAP, gap fades and first-half-hour momentum on minute bars of the Nifty and Bank Nifty futures (2011 to 2020). The breakout on Bank Nifty made 15.8% a year before costs (t 3.8), but every setup lost money after costs. The India bar is now 0.000138, set by 362 tests.
+- **Crypto, searched on its own: nothing passes.** Rounds C1 and C2 tested nine rules on daily Bitcoin closes with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
@@ -824,6 +826,9 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Round 258: riding new listings after a strong first day](#round-258-riding-new-listings-after-a-strong-first-day)
 - [Round 259: "open equals high" and "open equals low" on stock futures](#round-259-open-equals-high-and-open-equals-low-on-stock-futures)
 - [Round 260: Donchian breakouts and Bollinger Band reversals on every stock future](#round-260-donchian-breakouts-and-bollinger-band-reversals-on-every-stock-future)
+- [Round 261: four intraday setups on minute bars of the Nifty and Bank Nifty futures](#round-261-four-intraday-setups-on-minute-bars-of-the-nifty-and-bank-nifty-futures)
+- [Crypto round C1: four trend filters on Bitcoin](#crypto-round-c1-four-trend-filters-on-bitcoin)
+- [Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin](#crypto-round-c2-weekends-dips-the-turn-of-the-month-the-halving-cycle-and-rsi-2-on-bitcoin)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -6931,6 +6936,85 @@ Fit on July 2016 to December 2020. Nothing qualified, so nothing was tested.
 <!-- end:round260 -->
 
 - **Trend rules on stock futures lean against the market.** Supertrend and the Donchian rule both made about 9% to 10% a year on the fit years, but with betas near −0.45; the reversal rules (RSI(2), Bollinger) lost money.
+
+---
+
+## Round 261: four intraday setups on minute bars of the Nifty and Bank Nifty futures
+
+Minute bars from a public repository that offers them for backtesting (Nifty and Bank Nifty spot and nearest futures,
+2008 to February 2023; it carries no licence file, so the bars are not copied into this repo). The setups: the
+15-minute opening range breakout, the side of VWAP at 10:00, fading an opening gap of more than 0.3%, and trading the
+first half hour's direction to the close; entries and exits on the futures, no fill at the opening auction
+([`docs/round261_plan.md`](docs/round261_plan.md)). The minute closes match Yahoo's daily closes on 99.3% (Nifty) and
+98.2% (Bank Nifty) of the fit days.
+
+<!-- begin:round261 -->
+| Setup | Index | After costs, a year | Before costs | Newey-West t | Years up | Qualifies? |
+|:---|:---|---:|---:|---:|---:|:---:|
+| 15-minute opening range breakout | Nifty | −10.1% | 7.3% | -3.73 | 3 of 10 | no |
+| 15-minute opening range breakout | Bank Nifty | −6.4% | 15.8% | -1.55 | 2 of 10 | no |
+| VWAP side at 10:00 | Nifty | −11.5% | 6.0% | -2.66 | 2 of 10 | no |
+| VWAP side at 10:00 | Bank Nifty | −10.1% | 12.3% | -1.89 | 2 of 10 | no |
+| gap fade | Nifty | −16.0% | −7.0% | -7.81 | 0 of 10 | no |
+| gap fade | Bank Nifty | −18.2% | −4.5% | -6.61 | 0 of 10 | no |
+| first-half-hour momentum | Nifty | −15.5% | 2.0% | -15.66 | 0 of 10 | no |
+| first-half-hour momentum | Bank Nifty | −21.4% | 1.1% | -12.84 | 0 of 10 | no |
+
+Fit on January 2011 to December 2020. Nothing qualified, so nothing was tested.
+<!-- end:round261 -->
+
+- **Intraday edges exist before costs and are smaller than the costs.** The opening range breakout on Bank Nifty
+  made 15.8% a year before costs (t 3.8, all ten years up), but a round trip each day costs more than that; the costs
+  were fixed in the plan and were not loosened after the fit.
+
+---
+
+## Crypto round C1: four trend filters on Bitcoin
+
+At Ishaan's request crypto is searched separately from India: rounds C1, C2 and on, their own count of ideas and their
+own bar, and a crypto result never counts for India or the other way round
+([`docs/crypto/METHOD.md`](docs/crypto/METHOD.md)). Data are Yahoo's daily Bitcoin closes (UTC days); exchanges' own
+minute files are not reachable from here. Positions are long Bitcoin or cash, with 0.3% a side for an Indian
+exchange's fee and slippage. Beside every result are the returns after India's 30% tax on each round trip's gain (no
+loss relief) and 1% TDS on each sale, once with the TDS recovered at the year's end and once with it lost. Fit on 2015
+to 2020, one test on January 2021 to November 2026. C1 tested four trend filters
+([`docs/crypto/C1_plan.md`](docs/crypto/C1_plan.md)); 4 crypto tests, so the crypto bar is 0.05 / 4 = 0.0125.
+
+<!-- begin:cryptoC1 -->
+| Rule | Fit after costs (t) | Test after costs | Before costs | After tax, TDS back | After tax, TDS lost | Newey-West t | Bootstrap p | Years up | Passes? |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
+| 20-day momentum | 94.7% (3.05) | 13.9% | 25.7% | 6.3% | −22.4% | 0.73 | 0.229 | 3 of 6 | no |
+| close above its 50-day average | 101.3% (2.98) | 33.2% | 39.3% | 20.8% | 9.1% | 1.71 | 0.050 | 5 of 6 | no |
+| close above its 200-day average | 101.0% (2.69) | 21.2% | 23.6% | 15.4% | 10.9% | 1.23 | 0.113 | 2 of 6 | no |
+| 50-day average above 200-day | 94.2% (2.43) | 15.8% | 16.4% | 11.6% | 11.0% | 0.99 | 0.146 | 3 of 6 | no |
+
+Holding Bitcoin through the test years made 29.0% a year before costs and tax (t 1.21,
+worst fall −73.0%).
+<!-- end:cryptoC1 -->
+
+- **Trend filters did not pass the crypto bar.** Holding Bitcoin above its 50-day average came closest: 33% a year after
+  costs (p 0.046 against 0.0125), and after India's tax and TDS 9% to 21% a year. The filters mostly cut Bitcoin's
+  worst falls rather than adding return.
+
+---
+
+## Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin
+
+Five setups often taught for crypto, none built on C1's test result ([`docs/crypto/C2_plan.md`](docs/crypto/C2_plan.md)).
+9 crypto tests so far, so the crypto bar is 0.05 / 9 = 0.0056.
+
+<!-- begin:cryptoC2 -->
+| Rule | Fit after costs (t) | Test after costs | Before costs | After tax, TDS back | After tax, TDS lost | Newey-West t | Bootstrap p | Years up | Passes? |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
+| weekends only | −13.4% (-1.38) | not tested | | | | | | | no |
+| 5 days after a fall of 5% | −5.6% (-0.35) | not tested | | | | | | | no |
+| turn of the month | 29.4% (3.14) | −0.7% | 6.5% | −17.6% | −19.6% | -0.07 | 0.517 | 2 of 6 | no |
+| 18 months after each halving | 87.0% (2.21) | not tested | | | | | | | no |
+| RSI 2 below 10 | 9.3% (0.87) | not tested | | | | | | | no |
+<!-- end:cryptoC2 -->
+
+- **The turn of the month qualified on 2015 to 2020 and made nothing after.** It made 29% a year after costs on the fit
+  years (t 3.1) and −0.7% a year on 2021 to November 2026.
 
 ---
 
