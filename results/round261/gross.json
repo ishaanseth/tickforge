@@ -1,0 +1,50 @@
+[
+ {
+  "ann_return_before_costs": 0.07253311869892431,
+  "idea": "orb15",
+  "index": "nifty",
+  "t_nw": 2.665183905729487
+ },
+ {
+  "ann_return_before_costs": 0.15785270602902113,
+  "idea": "orb15",
+  "index": "bank",
+  "t_nw": 3.816878084115501
+ },
+ {
+  "ann_return_before_costs": 0.060078638404898146,
+  "idea": "vwap1000",
+  "index": "nifty",
+  "t_nw": 1.3873935573798444
+ },
+ {
+  "ann_return_before_costs": 0.12298344751369088,
+  "idea": "vwap1000",
+  "index": "bank",
+  "t_nw": 2.287886856093738
+ },
+ {
+  "ann_return_before_costs": -0.07049187983219296,
+  "idea": "gap_fade",
+  "index": "nifty",
+  "t_nw": -3.2740956856012153
+ },
+ {
+  "ann_return_before_costs": -0.04527883509423693,
+  "idea": "gap_fade",
+  "index": "bank",
+  "t_nw": -1.5339590380724408
+ },
+ {
+  "ann_return_before_costs": 0.019820786054512454,
+  "idea": "intraday_momentum",
+  "index": "nifty",
+  "t_nw": 2.0017476351210637
+ },
+ {
+  "ann_return_before_costs": 0.010626766761232476,
+  "idea": "intraday_momentum",
+  "index": "bank",
+  "t_nw": 0.6372354979194208
+ }
+]
