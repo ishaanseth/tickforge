@@ -1,0 +1,16 @@
+{
+ "bank": {
+  "close_match": 2415,
+  "full_days": 2452,
+  "ok": true,
+  "share": 0.9821065473769826,
+  "yahoo_days": 2459
+ },
+ "nifty": {
+  "close_match": 2426,
+  "full_days": 2453,
+  "ok": true,
+  "share": 0.9930413426115432,
+  "yahoo_days": 2443
+ }
+}
