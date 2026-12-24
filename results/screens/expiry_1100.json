@@ -1,0 +1,15 @@
+{
+ "by_year": {
+  "2021": 0.9333333333333333,
+  "2022": 0.9038461538461539,
+  "2023": 0.5769230769230769
+ },
+ "expiry_days": 134,
+ "median_price_over_forecast": 1.2851520185696819,
+ "quartiles_price_over_forecast": [
+  1.0294386033839795,
+  1.5025316840142888
+ ],
+ "rest_over_morning_variance": 1.5273399065190152,
+ "share_dearer_than_forecast": 0.7835820895522388
+}

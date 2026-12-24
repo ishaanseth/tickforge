@@ -277,7 +277,7 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Intraday setups on minute bars lose to costs.** Round 261 tested the opening range breakout, VWAP, gap fades and first-half-hour momentum on minute bars of the Nifty and Bank Nifty futures (2011 to 2020). The breakout on Bank Nifty made 15.8% a year before costs (t 3.8), but every setup lost money after costs. The India bar is now 0.000138, set by 362 tests.
 - **The 9:20 straddle on Nifty expiry days is the closest India rule yet.** Round 262 fitted it on 2021 to 2023 and it earned on 2024 to June 2026 (p 0.003, every year up, positive at 1.5 times costs), short of the bar of 0.000137 set by 365 tests; most of the gain came in 2024.
 - **Buying new listings after the anchor lock-in ends nearly passed.** Round 271's long book made 38% a year on 2021 to November 2026 (t 3.75, every year up), but p 0.000182 missed the bar of 0.000133 set by 376 tests (now 0.000132 after 378), and much of it is the market.
-- **Crypto, searched on its own: nothing passes.** Rounds C1 to C17 tested 32 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
+- **Crypto, searched on its own: nothing passes.** Rounds C1 to C18 tested 33 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
@@ -846,6 +846,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Crypto rounds C10 to C11: reversal, volume shocks and altcoin season across Binance coins](#crypto-rounds-c10-to-c11-reversal-volume-shocks-and-altcoin-season-across-binance-coins)
 - [Crypto rounds C12 to C15: funding rates on Binance perpetuals](#crypto-rounds-c12-to-c15-funding-rates-on-binance-perpetuals)
 - [Crypto rounds C16 to C17: shorting new perpetuals, and one perpetuals ensemble](#crypto-rounds-c16-to-c17-shorting-new-perpetuals-and-one-perpetuals-ensemble)
+- [Crypto round C18: buying after a leverage flush](#crypto-round-c18-buying-after-a-leverage-flush)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -7381,6 +7382,29 @@ Crypto ideas 31 and 32; the crypto bar is 0.05 / 32 = 0.0016. Fit June 2020 to 2
   returns, volatility, volume surge), counted once. Data check failed: 40 eligible perpetuals on only 82% of fit days
   (needed 90%), because few were listed before November 2020. Nothing fitted.
 <!-- end:cryptoC16 -->
+
+---
+
+## Crypto round C18: buying after a leverage flush
+
+When a price and the open interest of its perpetual fall together, leveraged positions are being closed by force, and
+the price might recover once that selling ends. The rule buys one of the 20 most traded Binance perpetuals an hour after
+both fell by two standard deviations over four hours, and holds 24 or 72 hours
+([`docs/crypto/C18_plan.md`](docs/crypto/C18_plan.md)). Crypto idea 33; the crypto bar is 0.05 / 33 = 0.0015.
+
+<!-- begin:cryptoC18 -->
+| Hold | After costs, a year | Before costs | Newey-West t | Years up | Trades | Mean per flush trade | Mean after a plain fall | Qualifies? |
+|:---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| 24 hours | 11.3% | 14.1% | 0.63 | 2 of 3 | 375 | −0.5% | −0.4% | no |
+| 72 hours | −1.9% | 0.5% | −0.07 | 2 of 3 | 315 | −2.9% | −1.0% | no |
+
+Fit on October 2020 to December 2022 (Bitcoin alone until 2022, when other coins' open interest starts). Nothing
+qualified, so nothing was tested.
+<!-- end:cryptoC18 -->
+
+- **Falling open interest did not mark the bottom.** Coins kept falling after a flush, and by more than after a sharp
+  fall without one (3-day gap −1.9%, t −1.88). Bitcoin alone made 17% to 19% a year, but from about 50 trades; the
+  other coins lost in 2022.
 
 ---
 

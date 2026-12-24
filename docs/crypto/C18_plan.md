@@ -79,3 +79,11 @@ fit leans on 2022, the only year with coins other than Bitcoin; that is a known 
 Crypto idea 33; the bar is **0.05 / 33 = 0.00152**, with the 6-month block bootstrap and the 1.5-times-costs check
 (rule 4). Before anything is called a pass it is also checked for look-ahead, fills a real order could not get, plain
 market exposure and doubled costs.
+
+## Result (24 December 2026)
+
+The data check passed (99.7% coverage; 375 flush trades at 24 hours, 315 at 72). **Neither setting qualified on the
+fit, so nothing was tested.** Holding 24 hours made 11.3% a year after costs (t 0.63, 2 of 3 years up) and 72 hours
+lost 1.9% (t −0.07). Open interest added nothing: a flush trade lost 0.5% on average over 24 hours against 0.4% after a
+plain fall, and 2.9% against 1.0% over 72 hours. Bitcoin alone made money (17% and 19% a year) from 51 trades at 24
+hours; the other coins, all in 2022, lost.
