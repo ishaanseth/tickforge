@@ -7182,7 +7182,7 @@ too few stocks on one side. Nothing qualified, so nothing was tested.
   futures stocks lent in two months running), but the book lost money before costs too. Large shares can be sold
   through their futures, so a loan here need not mean a bet against the share.
 - **Three more ideas stopped before becoming rounds** ([`docs/screens_24dec2026.md`](docs/screens_24dec2026.md)): MSCI and
-  FTSE index changes (their sites are out of reach from here), selling Nifty's expiry straddle at 11:00 only when it
+  FTSE index changes (both publishers' terms bar automated collection), selling Nifty's expiry straddle at 11:00 only when it
   is dear (built after round 262's result, so paper record only), and dispersion (stock straddles cost more than the
   Nifty's).
 

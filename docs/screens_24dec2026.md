@@ -1,14 +1,21 @@
 # Three ideas that did not become rounds (24 December 2026)
 
-The next-rounds plan of 24 December listed five India and crypto ideas. The crypto leverage flush ran as round C18 and
+The next-rounds plan of 24 December set out five ideas to run. The crypto leverage flush ran as round C18 and
 share lending as round 274. The other three stopped at the checks below. None had a return computed, so none is counted.
 
-## MSCI and FTSE index changes: the data is out of reach
+## MSCI and FTSE index changes: the publishers' terms rule it out
 
-Foreign index funds must trade Indian shares when MSCI or FTSE Russell changes its indices. Both publish their review
-lists, but this machine's network settings do not allow their sites. No other route to the lists was tried. The hosts the
-lists sit on are `app2.msci.com` and `www.msci.com` (MSCI) and `research.ftserussell.com` and `www.lseg.com` (FTSE
-Russell). Their terms of use have not been read either, and would have to allow this use.
+Foreign index funds must trade Indian shares when MSCI or FTSE Russell changes its indices, and both publish their
+review lists. Ishaan allowed their four sites on 24 December 2026 and all four answered. Their terms of use, read before
+any list was collected, do not allow this use:
+
+- **MSCI** (terms revised 15 July 2026, section 2, restrictions on use): without a licence, no bots, scrapers or AI
+  agents to extract its materials, and no populating a database with them or creating works derived from them.
+- **FTSE Russell** (the terms on LSEG's website, which now holds FTSE Russell's pages): no bot, script or other automated
+  tool to access the site, whether the use is internal, commercial or personal.
+
+The idea is dropped, with no other route tried. One MSCI list and one FTSE notice were opened to see whether the sites
+answered; both were deleted and neither was used. It could be tested only with a licence or written permission.
 
 ## The 11:00 expiry-day variance premium: paper record only
 
