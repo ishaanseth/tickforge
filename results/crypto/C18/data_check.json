@@ -1,0 +1,9 @@
+{
+ "coins_in_universe_fit": 54,
+ "coverage_fit": 0.9970506704486849,
+ "flush_trades_fit": {
+  "H24": 375,
+  "H72": 315
+ },
+ "passes": true
+}
