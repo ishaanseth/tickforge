@@ -1,0 +1,47 @@
+{
+ "fit_months": 54,
+ "machine_check": {
+  "ok": true,
+  "rows": [
+   {
+    "n": 10,
+    "rebuilt": -0.04919273498427211,
+    "saved": -0.04919273498427211,
+    "side": "high"
+   },
+   {
+    "n": 20,
+    "rebuilt": -0.018895154627468116,
+    "saved": -0.02212263793174791,
+    "side": "high"
+   },
+   {
+    "n": 10,
+    "rebuilt": -0.028219169015727817,
+    "saved": -0.028219169015727817,
+    "side": "low"
+   },
+   {
+    "n": 20,
+    "rebuilt": -0.0668193473830237,
+    "saved": -0.06359186407874393,
+    "side": "low"
+   }
+  ]
+ },
+ "months_below_40": 1,
+ "months_skipped": {
+  "n10": 9,
+  "n5": 4
+ },
+ "passes_plan_check": true,
+ "rank_corr_with_carry": -0.03225017595570904,
+ "scored_median": 51.5,
+ "settings_ok": {
+  "n10": false,
+  "n5": true
+ },
+ "share_fit_days_with_lending_file": 0.9990958408679927,
+ "stocks_lent_both_windows_median": 121.0,
+ "stocks_lent_both_windows_min": 0
+}
