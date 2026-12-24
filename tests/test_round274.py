@@ -9,6 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "round3"))
 import r10
+import r54
 import r274
 
 ROW = (
@@ -34,7 +35,7 @@ def context(monkeypatch: pytest.MonkeyPatch, loans: dict[int, list[r274.Loan]]) 
     days = np.array([20200101 + i for i in range(28)])
     fut = [{s: np.array([[20200228.0, 100.0, 100.0, 5.0, 10.0]]) for s in "AB"} for _ in days]
     monkeypatch.setattr(r274, "read_slb", lambda d: loans.get(d))
-    monkeypatch.setattr(r274.r54, "read_dividends", lambda: {"B": [20200112]})
+    monkeypatch.setattr(r54, "read_dividends", lambda: {"B": [20200112]})
     return r10.Ctx10(days, fut, {}, {}, np.zeros(28), expiries=[5, 12, 20])
 
 

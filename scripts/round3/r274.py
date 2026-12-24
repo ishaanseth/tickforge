@@ -191,7 +191,7 @@ def data_check(c: Ctx10, ps: list[Period10], moves: r10.Moves, sig: Signal) -> d
     days = [i for i, d in enumerate(c.days.tolist()) if FIT10[0] * 100 <= d <= FIT10[1] * 100 + 31]
     thin = sum(n < MIN_LENT for n in lent)
     corr = float(np.mean(rho)) if rho else math.nan
-    res = {"fit_months": len(fit_ps), "share_fit_days_with_lending_file": float(sig.have[days].mean()),
+    res: dict[str, Any] = {"fit_months": len(fit_ps), "share_fit_days_with_lending_file": float(sig.have[days].mean()),
            "stocks_lent_both_windows_median": float(np.median(lent)), "stocks_lent_both_windows_min": min(lent),
            "months_below_40": thin, "months_skipped": skipped, "rank_corr_with_carry": corr,
            "scored_median": float(np.median([len(sig.table.get(p.signal, {})) for p in fit_ps])),
