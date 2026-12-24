@@ -1,7 +1,7 @@
 """Round 262: the 9:20 short straddle on Nifty and Bank Nifty options (docs/round262_plan.md).
 
 Reads the Hugging Face dataset thetrademarkk/india-index-options-1m (CC BY-NC 4.0) from HF262 (default
-/home/user/hf/data): index/{NIFTY,BANKNIFTY}.parquet and options/{SYMBOL}/{EXPIRY}.parquet.
+data/india-index-options-1m): index/{NIFTY,BANKNIFTY}.parquet and options/{SYMBOL}/{EXPIRY}.parquet.
 
     python r262.py check | fit | gross | test
 """
@@ -20,7 +20,7 @@ from pit import judge
 from r3common import ROOT, monthly, qualifies, save, summarise
 from r7 import GST, NSE_OPT, SEBI, SLIP_MIN, SLIP_PCT, STAMP_OPT, STT_OPT
 
-HF = Path(os.environ.get("HF262", "/home/user/hf/data"))
+HF = Path(os.environ.get("HF262", ROOT / "data" / "india-index-options-1m"))
 OUT262 = ROOT / "results" / "round262"
 FIT262 = (20210601, 20231231)
 TEST262 = (20240101, 20260630)

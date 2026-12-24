@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 from r3common import ROOT
 
-MINUTE_SRC = Path(os.environ.get("MINUTE_SRC", "/home/user/aeron7/nifty-banknifty-intraday-data"))
+MINUTE_SRC = Path(os.environ.get("MINUTE_SRC", ROOT / "data" / "nifty-banknifty-intraday-data"))
 OUT = ROOT / "data" / "minute261"
 NAMES = ("NIFTY", "NIFTY_F1", "BANKNIFTY", "BANKNIFTY_F1")
 
