@@ -71,3 +71,11 @@ A failed check still counts the idea.
 - **Machine check:** this machine rebuilds round 10's caches from fresh downloads of 2016 to 2020 only, so before the
   fit, round 10's saved calendar-spread fit must come out again (each setting's yearly return within one percentage
   point).
+
+## Result (24 December 2026)
+
+- Data check passed: lending files on 99.9% of fit days, a median of 121 futures stocks lent in both windows, 1 month
+  of 54 below 40, and a rank correlation of −0.03 with futures carry. Round 10's saved fit came out again to within 0.4
+  percentage points. The 10-a-side setting skipped 9 of 54 months, over the limit, so only 5 a side was fitted.
+- Fit: **−8.7% a year beyond the market after costs** (−5.1% before), Newey-West t −0.96, 1 of 5 years up. It does not
+  qualify, nothing is frozen and **the test years were not run**. Idea 379 fails.

@@ -276,7 +276,8 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **Setups from trading influencers: none survives.** Rounds 255 to 260 tested eleven: breakouts of yesterday's range, CPR, narrow CPR and NR7 on the Nifty and Bank Nifty; Supertrend, EMA 9/21, MACD and Connors RSI(2) on the Nifty; RSI(2), Supertrend, Donchian and Bollinger Bands on every stock future; open equals high or low; and buying strong IPO listings. Only NR7 on the Nifty qualified on its fit years (3.0% a year, t 2.88), and it lost 0.6% a year on 2021 to November 2026. The IPO rule had too few listings to fit. The bar is now 0.000140, set by 358 tests.
 - **Intraday setups on minute bars lose to costs.** Round 261 tested the opening range breakout, VWAP, gap fades and first-half-hour momentum on minute bars of the Nifty and Bank Nifty futures (2011 to 2020). The breakout on Bank Nifty made 15.8% a year before costs (t 3.8), but every setup lost money after costs. The India bar is now 0.000138, set by 362 tests.
 - **The 9:20 straddle on Nifty expiry days is the closest India rule yet.** Round 262 fitted it on 2021 to 2023 and it earned on 2024 to June 2026 (p 0.003, every year up, positive at 1.5 times costs), short of the bar of 0.000137 set by 365 tests; most of the gain came in 2024.
-- **Buying new listings after the anchor lock-in ends nearly passed.** Round 271's long book made 38% a year on 2021 to November 2026 (t 3.75, every year up), but p 0.000182 missed the bar of 0.000133 set by 376 tests (now 0.000132 after 378), and much of it is the market.
+- **Buying new listings after the anchor lock-in ends nearly passed.** Round 271's long book made 38% a year on 2021 to November 2026 (t 3.75, every year up), but p 0.000182 missed the bar of 0.000133 set by 376 tests (now 0.000132 after 379), and much of it is the market.
+- **Selling shares that more traders pay to borrow: nothing.** Round 274 used NSE's share-lending files for the first time. Selling the futures of stocks whose lending and borrowing fee both rose, and buying those where both fell, lost 8.7% a year beyond the market on 2016 to 2020 (t −0.96, 1 of 5 years up), so nothing was tested. The bar is now 0.000132, set by 379 tests.
 - **Crypto, searched on its own: nothing passes.** Rounds C1 to C18 tested 33 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
@@ -836,6 +837,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Rounds 267 to 269: dealer gamma, F&O exclusions and expiry-week option unwinds](#rounds-267-to-269-dealer-gamma-fo-exclusions-and-expiry-week-option-unwinds)
 - [Rounds 270 and 271: hedged stock straddles by idiosyncratic volatility, and IPO anchor unlocks](#rounds-270-and-271-hedged-stock-straddles-by-idiosyncratic-volatility-and-ipo-anchor-unlocks)
 - [Rounds 272 and 273: smart-beta index changes and the share of lottery calls](#rounds-272-and-273-smart-beta-index-changes-and-the-share-of-lottery-calls)
+- [Round 274: share lending demand in stock futures](#round-274-share-lending-demand-in-stock-futures)
 - [Crypto round C1: four trend filters on Bitcoin](#crypto-round-c1-four-trend-filters-on-bitcoin)
 - [Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin](#crypto-round-c2-weekends-dips-the-turn-of-the-month-the-halving-cycle-and-rsi-2-on-bitcoin)
 - [Crypto round C3: volatility-managed Bitcoin, Bitcoin-Ether rotation and weekdays only](#crypto-round-c3-volatility-managed-bitcoin-bitcoin-ether-rotation-and-weekdays-only)
@@ -7157,6 +7159,32 @@ India ideas 377 and 378; the bar is 0.05 / 378 = 0.000132. Neither qualified on 
 <!-- end:round272 -->
 
 - **Index-change flows in the smaller indices, and retail lottery demand, carried no usable signal** on the fit years.
+
+---
+
+## Round 274: share lending demand in stock futures
+
+Cohen, Diether and Malloy (2007) found that US shares fall after both the quantity on loan and the borrowing fee rise,
+because more traders want to short them. Round 274 ([plan](docs/round274_plan.md)) read NSE's daily share-lending files
+for the first time and, each month, sold the futures of the 5 stocks where both rose most and bought the 5 where both
+fell most, on round 10's machine. India idea 379; the bar is 0.05 / 379 = 0.000132.
+
+<!-- begin:round274 -->
+| Stocks a side | Beyond the market a year | Before costs | Newey-West t | Years up | Months skipped | Qualifies? |
+|---:|---:|---:|---:|---:|---:|:---:|
+| 5 | −8.7% | −5.1% | −0.96 | 1 of 5 | 4 of 54 | no |
+
+Fit on monthly expiries July 2016 to December 2020. The 10-a-side setting was not fitted, because 9 of 54 months had
+too few stocks on one side. Nothing qualified, so nothing was tested.
+<!-- end:round274 -->
+
+- **Lending demand says little about India's futures stocks.** The market is not as thin as feared (a median of 121
+  futures stocks lent in two months running), but the book lost money before costs too. Large shares can be sold
+  through their futures, so a loan here need not mean a bet against the share.
+- **Three more ideas stopped before becoming rounds** ([`docs/screens_24dec2026.md`](docs/screens_24dec2026.md)): MSCI and
+  FTSE index changes (their sites are out of reach from here), selling Nifty's expiry straddle at 11:00 only when it
+  is dear (built after round 262's result, so paper record only), and dispersion (stock straddles cost more than the
+  Nifty's).
 
 ---
 

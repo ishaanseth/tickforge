@@ -1,4 +1,4 @@
-# tickforge: where things stand (23 December 2026)
+# tickforge: where things stand (24 December 2026)
 
 **Round 250 passed the bar as written, but is not yet to be trusted.** It held the shares that retail buyers favour
 short during the session (sold at the next open, bought back at the close), with the rest of the book long, picked by
@@ -8,7 +8,7 @@ shares that have no futures at NSE's printed opening-auction price; on shares th
 open to close shows nothing, and at twice the costs the book makes 4.6% a year. It needs a paper record with real
 fills before it is worth money. The search changed approach from round 250 ([`NEW_SEARCH.md`](NEW_SEARCH.md)).
 
-Before round 250, no strategy had passed. 273 rounds have tried 378 ideas or tests; rounds 251 to 253 (stock futures
+Before round 250, no strategy had passed. 274 rounds have tried 379 ideas or tests; rounds 251 to 253 (stock futures
 held for a week or a month, picked by the same kind of model) did not qualify on their fit years, and round 254
 (switching between ETFs on the same index) failed its data check. Rounds 255 to 260 tested eleven setups that Indian
 trading influencers teach (breakouts, CPR, NR7, Supertrend, moving averages, MACD, RSI(2), Bollinger Bands, open equals
@@ -20,11 +20,11 @@ bars from 2021 to 2026: on Nifty expiry days, with a 50% stop on each leg, it ea
 it never saw (p 0.003, every year up), the closest any India rule has come, but short of the bar; most of the gain
 came in 2024. Round 271 bought new listings five days after their anchor investors' lock-in
 ended: it made 38% a year on 2021 to November 2026 (t 3.75, every year up) but missed the bar (p 0.000182), and much
-of its return is the market's. An audit of round 250 found no look-ahead, but its
+of its return is the market's. Round 274, the first to use NSE's share-lending files, lost money on its fit years. An audit of round 250 found no look-ahead, but its
 gain depends on extreme opening-auction prints that real orders mostly could not get: on shares with futures it earns
 nothing, and it faded after NSE changed its pre-open session on 7 September 2026. Under the point-in-time rules in
 [`METHOD.md`](METHOD.md), which every round from 63 follows, a rule must earn a positive mean on January 2021 to
-November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000132**, set by 378 tests), by
+November 2026 that it never saw, at a one-sided p below 0.05 divided by every test so far (now **0.000132**, set by 379 tests), by
 Newey-West and by a 6-month block bootstrap, and stay positive at 1.5 times the costs.
 
 The README has a section for every round; every table in it is written by a script from the JSON files in
@@ -117,7 +117,8 @@ to a new test.
   about 3.6 on six years.
 - **The data that most untested ideas need is out of reach.** NSE and BSE refuse automated downloads, so company
   results dates, accounts and ownership are not available; the search does not get around that. Pre-May 2016 F&O
-  files are no longer available here, so stock-futures fits run from July 2016.
+  files were lost from the search's machine, so stock-futures fits run from July 2016. NSE's archive served sample files
+  from 2012 and 2015 again on 24 December 2026, so a longer fit may be possible for a new idea.
 
 ## Costs
 
