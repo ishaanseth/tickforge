@@ -78,7 +78,7 @@ def scored_coins(
 
 def _universe(ok_t: np.ndarray, medv_t: np.ndarray) -> np.ndarray:
     cand = np.where(ok_t & np.isfinite(medv_t))[0]
-    return cand[np.argsort(-medv_t[cand], kind="stable")[:TOP]]
+    return np.asarray(cand[np.argsort(-medv_t[cand], kind="stable")[:TOP]])
 
 
 def spearman(a: np.ndarray, b: np.ndarray) -> float:

@@ -56,7 +56,7 @@ def past_return(pclose: np.ndarray, look: int = 7) -> np.ndarray:
 
 def universe(ok_t: np.ndarray, medv_t: np.ndarray) -> np.ndarray:
     cand = np.where(ok_t & np.isfinite(medv_t))[0]
-    return cand[np.argsort(-medv_t[cand], kind="stable")[:TOP]]
+    return np.asarray(cand[np.argsort(-medv_t[cand], kind="stable")[:TOP]])
 
 
 def long_short(uni: np.ndarray, score_t: np.ndarray, k: int) -> np.ndarray:
