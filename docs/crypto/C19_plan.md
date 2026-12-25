@@ -88,3 +88,13 @@ and the mean locked-in return per position; Bitcoin alone (same rules, k = 1); t
 and the index on entry days. **Indian tax:** 30% of each position's gain after costs at settlement, no relief for
 losing positions; 1% TDS on each spot sale, shown once recovered at the year's end (no effect on returns) and once as
 lost (the worst case). If a test is run: twice the costs and the two halves of the test.
+
+## Outcome (data check, 25 December 2026): failed, nothing fitted
+
+[`../../results/crypto/C19/data_check.json`](../../results/crypto/C19/data_check.json). Enough positions: 78 could be
+taken in the fit, all with clean daily closes. But on only 53 of the 85 coin-margined contracts expiring in the fit
+(62%; the rule asks 90%) was the contract's last hourly close (its settlement price, which the files repeat flat after
+delivery) within 0.5% of the index's hourly close at 08:00; 71 of 85 were within 1%, and the worst was DOTUSD_210625 at
+7.5%. The settlement is an average over the last half hour, so a single hourly index print does not pin it down, and the
+hedge's value at expiry cannot be modelled to the accuracy the plan asked for with these files. As the plan says, the
+round stops here; no basis, return or P&L was computed. Crypto idea 34 stays counted.

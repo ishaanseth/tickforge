@@ -87,3 +87,14 @@ invested; the basis part (quarterly against perpetual) and the funding part sepa
 30% of each position's gain after costs at exit, no relief for losing positions; 1% TDS on each sale (the quarterly's
 opening short and the perpetual's closing sale), shown once recovered and once lost. If a test is run: twice the costs
 and the two halves of the test.
+
+## Outcome (data check, 25 December 2026): failed, nothing fitted
+
+[`../../results/crypto/C20/data_check.json`](../../results/crypto/C20/data_check.json). Enough positions: 60 could be
+taken in the fit, all with clean daily closes on both legs (all on coin-margined quarterlies: the USDT-margined
+quarterlies of Bitcoin and Ether listed too late before each signal day to take part in a fit tranche). But on only 52
+of the 85 chosen contracts expiring in the fit (61%; the rule asks 90%) was the contract's last hourly close within 0.5%
+of the coin-margined index's hourly close at 08:00; 73 of 85 were within 1%. This round closes both legs eight hours
+before delivery, so the settlement gap would not have entered its P&L, but the check was fixed in the plan and is
+applied as written: the round stops here; no premium, funding level, return or P&L was computed. Crypto idea 35 stays
+counted.
