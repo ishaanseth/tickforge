@@ -155,3 +155,24 @@ January 2023 to December 2026** (the share files end on 16 December 2026). Both 
   RBI, early or final, including for bonds bought on the exchange, but this is not settled for secondary-market
   buyers and later Finance Acts may have narrowed it; without it the gain is a capital gain (short-term at slab for
   holdings under a year). The `GOLDBEES` leg's gains and losses are taxed as an ETF's.
+
+## Result (25 December 2026)
+
+- **Data check passed.** 279 redemption events map to an NSE bond (38 in the fit window, 241 in the test window);
+  36 of the 38 fit events have a discount reading and a day with ₹2 lakh traded inside the 40-day window. Every
+  bond first trades after its issue date and NSE's series numbers agree. 87 of 237 calendar rows are not exactly ten
+  days and 7 of 245 releases state other days than the window rule; both led to the amendments above, written before
+  the fit. `GOLDBEES` shows no split; the gold factor moves from 114 to 122 units a gram over 2020 to 2026.
+- **Fit (November 2020 to December 2022).** θ = 2% with a 40-day lead qualifies: **4.3% a year on capital deployed
+  after costs** (7.5% before), Newey-West t 2.51, 3 of 3 years up, 16 trades, 2.2% average per trade. The other five
+  settings do not qualify (t 0.5 to 1.8). Frozen: θ = 2%, L = 40.
+- **Test (January 2023 to 16 December 2026), run once.** **3.9% a year after costs** (6.6% before), Newey-West t 1.88,
+  one-sided p 0.033, bootstrap p 0.047, 4 of 4 years up, 62 trades averaging 2.1% each (bought on average 6.1% below
+  RBI's later price, gold hedged). At 1.5 times costs 2.5% a year (p 0.11); at twice costs 1.2% (p 0.28). Halves:
+  2.3% (t 1.21) and 5.5% (t 1.59). **It fails rule 4**: p is far above the bar of 0.000131, and the 1.5-times-costs
+  check fails too. Idea 380 fails; N is now 381 with round 276.
+- **Gaps.** The cost of borrowing `GOLDBEES` (or the basis of a gold future in its place) is not charged; the median
+  trade is about ₹70,000, so the book is small whatever its rate.
+- **Tax (beside the result).** Interest at slab rate. Whether a secondary-market buyer's gain on redemption by RBI is
+  exempt under section 47(viic) is not settled; if not, it is a short-term capital gain at slab rate. The hedge leg's
+  gains and losses are taxed as a gold ETF's.
