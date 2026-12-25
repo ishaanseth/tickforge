@@ -182,13 +182,13 @@ def build() -> None:
                 fr.append(r)
         parts = [parse_premium(_csv(z)) for z in sorted((CM / "premium_1m" / coin).glob("*.zip"))]
         if parts:
-            t, r = rebuild(np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts]))
-            rs += [coin] * len(t)
-            rt += list(t)
-            rr += list(r)
+            bt, br = rebuild(np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts]))
+            rs += [coin] * len(bt)
+            rt += list(bt)
+            rr += list(br)
     np.savez_compressed(CM / "cm_daily.npz", day=np.array(dd, dtype=np.int64), sym=np.array(dc), close=np.array(dv))
-    for name, s, t, r in (("cm_funding_real", fs, ft, fr), ("cm_funding_rebuilt", rs, rt, rr)):
-        np.savez_compressed(CM / f"{name}.npz", sym=np.array(s), time=np.array(t, dtype=np.int64), rate=np.array(r))
+    for name, ss, ts, vs in (("cm_funding_real", fs, ft, fr), ("cm_funding_rebuilt", rs, rt, rr)):
+        np.savez_compressed(CM / f"{name}.npz", sym=np.array(ss), time=np.array(ts, dtype=np.int64), rate=np.array(vs))
     print("daily", len(dd), len(set(dc)), "real", len(ft), len(set(fs)), "rebuilt", len(rt), len(set(rs)))
 
 
@@ -362,7 +362,9 @@ def check_notes() -> dict[str, Any]:
                                 "rebuilt": float(r.rebuilt)} for r in big.itertuples()]}  # fmt: skip
 
 
-def describe(p: dict[str, Any], w_um: np.ndarray, w_cm: np.ndarray, pos: np.ndarray, lo: int, hi: int) -> dict:
+def describe(
+    p: dict[str, Any], w_um: np.ndarray, w_cm: np.ndarray, pos: np.ndarray, lo: int, hi: int
+) -> dict[str, Any]:
     days = p["days"]
     b = book(p, w_um, w_cm)
     m, g = monthly(days, b["gross"], lo, hi)

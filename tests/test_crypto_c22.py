@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "crypto"))
+import c14
 import c22
 
 
@@ -73,7 +74,7 @@ def test_books_trade_two_days_after_the_sunday() -> None:
     pclose = 10 * np.exp(np.cumsum(rng.normal(0, 0.02, (n, k)), axis=0))
     qvol = np.ones((n, k))
     count = np.full((n, k), 3.0)
-    act = np.where(np.array([c22.c14.is_sunday(int(d)) for d in days])[:, None], rng.uniform(1, 9, (n, k)), np.nan)
+    act = np.where(np.array([c14.is_sunday(int(d)) for d in days])[:, None], rng.uniform(1, 9, (n, k)), np.nan)
     sup = np.where(np.isfinite(act), 100.0, np.nan)
     w, diag = c22.books(days, syms, pclose, qvol, count, act, sup, np.ones(k))
     first = next(t for t in c22.c14_sundays(days) if t >= 89)  # 90 days of candles needed

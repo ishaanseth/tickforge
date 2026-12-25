@@ -245,7 +245,7 @@ def checks(days: np.ndarray, diag: dict[str, np.ndarray]) -> dict[str, Any]:
     return out
 
 
-def load() -> tuple[np.ndarray, ...]:
+def load() -> tuple[Any, ...]:
     days, syms, pclose, pqvol, paid, _known, count = c14.load()
     series = parse(CACHE.read_text().splitlines())
     act, sup, mult = onchain_arrays(days, syms, series)

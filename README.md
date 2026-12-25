@@ -278,7 +278,8 @@ The strategy search restarted on 18 December 2026 after a short pause for CI min
 - **The 9:20 straddle on Nifty expiry days is the closest India rule yet.** Round 262 fitted it on 2021 to 2023 and it earned on 2024 to June 2026 (p 0.003, every year up, positive at 1.5 times costs), short of the bar of 0.000137 set by 365 tests; most of the gain came in 2024.
 - **Buying new listings after the anchor lock-in ends nearly passed.** Round 271's long book made 38% a year on 2021 to November 2026 (t 3.75, every year up), but p 0.000182 missed the bar of 0.000133 set by 376 tests (now 0.000132 after 379), and much of it is the market.
 - **Selling shares that more traders pay to borrow: nothing.** Round 274 used NSE's share-lending files for the first time. Selling the futures of stocks whose lending and borrowing fee both rose, and buying those where both fell, lost 8.7% a year beyond the market on 2016 to 2020 (t −0.96, 1 of 5 years up), so nothing was tested. The bar is now 0.000132, set by 379 tests.
-- **Crypto, searched on its own: nothing passes.** Rounds C1 to C18 tested 33 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
+- **Gold bonds before redemption: real but small.** Round 275 bought Sovereign Gold Bonds below their gold value before RBI buys them back, hedged with Gold BeES: 3.9% a year on capital used on 2023 to 2026 (p 0.033, every year up), far from the bar of 0.000132 set by 380 tests.
+- **Crypto, searched on its own: nothing passes.** Rounds C1 to C22 tested 37 crypto ideas on daily Bitcoin and Ether closes, Wikipedia attention and Binance's coins, with their own bar. Holding Bitcoin above its 50-day average came closest (33% a year after costs on 2021 to November 2026, p 0.046 against a crypto bar of 0.0125); after India's 30% tax and 1% TDS it kept 9% to 21% a year.
 - **Simple beats deep out of sample.** Predicting the mid 5 s ahead on the held-out day, a regularised logistic regression on OFI and imbalance features improves log loss over the class prior by up to 9.7%; a DeepLOB-style network manages at most 3.3%, and gradient boosting and an MLP are worse than the prior.
 
 ```
@@ -838,6 +839,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Rounds 270 and 271: hedged stock straddles by idiosyncratic volatility, and IPO anchor unlocks](#rounds-270-and-271-hedged-stock-straddles-by-idiosyncratic-volatility-and-ipo-anchor-unlocks)
 - [Rounds 272 and 273: smart-beta index changes and the share of lottery calls](#rounds-272-and-273-smart-beta-index-changes-and-the-share-of-lottery-calls)
 - [Round 274: share lending demand in stock futures](#round-274-share-lending-demand-in-stock-futures)
+- [Round 275: Sovereign Gold Bonds bought at a discount before redemption](#round-275-sovereign-gold-bonds-bought-at-a-discount-before-redemption)
 - [Crypto round C1: four trend filters on Bitcoin](#crypto-round-c1-four-trend-filters-on-bitcoin)
 - [Crypto round C2: weekends, dips, the turn of the month, the halving cycle and RSI 2 on Bitcoin](#crypto-round-c2-weekends-dips-the-turn-of-the-month-the-halving-cycle-and-rsi-2-on-bitcoin)
 - [Crypto round C3: volatility-managed Bitcoin, Bitcoin-Ether rotation and weekdays only](#crypto-round-c3-volatility-managed-bitcoin-bitcoin-ether-rotation-and-weekdays-only)
@@ -849,6 +851,7 @@ make notebooks    # execute notebooks/*.ipynb in place
 - [Crypto rounds C12 to C15: funding rates on Binance perpetuals](#crypto-rounds-c12-to-c15-funding-rates-on-binance-perpetuals)
 - [Crypto rounds C16 to C17: shorting new perpetuals, and one perpetuals ensemble](#crypto-rounds-c16-to-c17-shorting-new-perpetuals-and-one-perpetuals-ensemble)
 - [Crypto round C18: buying after a leverage flush](#crypto-round-c18-buying-after-a-leverage-flush)
+- [Crypto rounds C19 to C22: futures basis, two margin pools and on-chain value](#crypto-rounds-c19-to-c22-futures-basis-two-margin-pools-and-on-chain-value)
 - [The core models on real AAPL](#the-core-models-on-real-aapl)
 - [The simulated test bed](#the-simulated-test-bed)
 - [Benchmarks](#benchmarks)
@@ -7186,6 +7189,36 @@ too few stocks on one side. Nothing qualified, so nothing was tested.
   is dear (built after round 262's result, so paper record only), and dispersion (stock straddles cost more than the
   Nifty's).
 
+## Round 275: Sovereign Gold Bonds bought at a discount before redemption
+
+The RBI buys its gold bonds back at the gold price on fixed dates, every six months after year five, but on NSE
+(series GB, never used by a round before) they sometimes trade below their gold value. Round 275
+([plan](docs/round275_plan.md)) bought a bond at the day's average price when its discount to gold passed a threshold
+20 or 40 trading days before a redemption date, hedged the gold with Gold BeES, and sold it back to the RBI at its
+published price. Redemption dates and prices come from RBI's press releases (source: Reserve Bank of India). India
+idea 380; the plan used a bar of 0.05 / 381 = 0.000131.
+
+<!-- begin:round275 -->
+| Discount | Lead | After costs, a year of capital used | Before costs | Newey-West t | Years up | Trades | Qualifies? |
+|---:|---:|---:|---:|---:|---:|---:|:---:|
+| 2% | 20 days | 6.1% | 9.2% | 1.14 | 2 of 3 | 11 | no |
+| 2% | 40 days | 4.35% | 7.5% | 2.51 | 3 of 3 | 16 | yes |
+| 3% | 20 days | 4.7% | 6.8% | 1.03 | 1 of 3 | 7 | no |
+| 3% | 40 days | 6.2% | 8.4% | 1.84 | 2 of 3 | 9 | no |
+| 4% | 20 days | 1.2% | 2.4% | 0.51 | 1 of 3 | 4 | no |
+| 4% | 40 days | 2.0% | 3.0% | 0.71 | 1 of 3 | 4 | no |
+
+Fit on November 2020 (the first early redemptions) to December 2022. **Test, January 2023 to December 2026, 2% and 40
+days:** 3.9% a year after costs (6.6% before), Newey-West t 1.88, p 0.033, bootstrap p 0.047, 4 of 4 years up, 62
+trades; at 1.5 times costs 2.5% a year, p 0.11. **Fails** the bar and the 1.5-times-costs check.
+<!-- end:round275 -->
+
+- **The discount is real but small and thin.** A trade made about 2% on average, the median trade was about Rs 70,000,
+  and the cost of shorting Gold BeES is not charged, so even a pass would have been a small book.
+- **Tender offers could not be collected.** Buying the targets of open offers and tender buybacks below the offer
+  price needs SEBI's lists of offers. SEBI's terms allow it, but its site blocked the list requests, so the idea was
+  dropped with no plan, no data and nothing counted. The India count is 380, bar 0.000132.
+
 ---
 
 ## Crypto round C1: four trend filters on Bitcoin
@@ -7433,6 +7466,37 @@ qualified, so nothing was tested.
 - **Falling open interest did not mark the bottom.** Coins kept falling after a flush, and by more than after a sharp
   fall without one (3-day gap −1.9%, t −1.88). Bitcoin alone made 17% to 19% a year, but from about 50 trades; the
   other coins lost in 2022.
+
+## Crypto rounds C19 to C22: futures basis, two margin pools and on-chain value
+
+Four structures not tried before, each fitted on June 2020 to December 2022 and, if it qualified, tested on January 2023
+to November 2026. Crypto ideas 34 to 37; the crypto bar is 0.05 / 37 = 0.00135.
+
+- **C19, buying a coin and selling its quarterly future to expiry** ([plan](docs/crypto/C19_plan.md)), and **C20,
+  selling the quarterly against the perpetual when the quarterly's premium beats recent funding**
+  ([plan](docs/crypto/C20_plan.md)): both **failed their data check**. Only 62% and 61% of fit expiries settled within
+  0.5% of the index's hourly close (the plan asked 90%); settlement averages the index over half an hour, which hourly
+  files cannot pin down. Nothing was fitted.
+- **C21, the funding gap between a coin's coin-margined and USDT perpetuals** ([plan](docs/crypto/C21_plan.md)):
+  **failed its data check**. Coin-margined funding before July 2022 had to be rebuilt from Binance's premium files, and
+  the rebuild correlated 0.68 with the real files on July to December 2022 (the plan asked 0.8), mostly because of a
+  few extreme settlements such as the FTX collapse. Nothing was fitted.
+- **C22, on-chain value** ([plan](docs/crypto/C22_plan.md)): Ethereum tokens with a Binance perpetual, ranked each week
+  on active addresses against market value (Cong, Karolyi, Tang and Zhao, 2025), long the top third and short the
+  bottom third. Its rank correlation with past reversal signals was near zero, so it counts as new.
+
+<!-- begin:cryptoC22 -->
+| | After costs, a year | Before costs | Newey-West t | p | Bootstrap p | Years up | 1.5x costs |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| Fit, June 2020 to December 2022 | 56.4% | 58.5% | 2.36 | | | 3 of 3 | |
+| Test, January 2023 to November 2026 | 18.3% | | 1.81 | 0.039 | 0.033 | 2 of 4 | 17.1%, p 0.049 |
+
+C22 qualified on the fit and **fails** its test: p 0.039 against 0.00135, and only 2 of 4 years up (2023 +46%, 2024
++32%, 2025 −0.4%, 2026 to November −8.5%). After India's 30% tax and 1% TDS on each sale, it loses about 10% a year.
+<!-- end:cryptoC22 -->
+
+- **The on-chain premium faded.** It earned 35% a year in the first half of the test and 2% in the second, and nearly
+  all of the fit's gain came from the long side.
 
 ---
 
