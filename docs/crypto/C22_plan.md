@@ -96,6 +96,54 @@ run in parallel, so this is crypto idea 37 and the bar is **0.05 / 37 = 0.00135*
 and the 1.5-times-costs check (rule 4). Before anything is called a pass it is also checked for look-ahead, fills a
 real order could not get, plain market exposure and doubled costs.
 
+## Amendment 1 (after the mapping query, before any return was computed)
+
+Written after the BigQuery tables were built (candidate contracts, weekly activity and mint/burn per contract, and the
+week-by-week mapping) and after looking only at which bases got a mapped contract and over which months; no price,
+return or value ranking of this idea had been computed.
+
+1. **Excluded bases, as rule 2 above promised.** Shares, funds, indices, commodities, currencies and pre-listing share
+   contracts (these perpetuals' ERC-20 matches are unrelated tokens), plus one more pre-listing private-company share
+   perpetual first traded on 2 June 2026, which this record describes rather than names:
+
+AAOI AAPL ABBV ACN ADBE AGPU AKAM ALAB AMAT AMC AMD AMDL AMGN AMZN ANET APLD APP ARM ASML ASTS AVGO AXTI BABA
+BAC BE BITO BMNR BRKB BX BYD BZ CBRS CCJ CEG CHIP CIEN CL COHR COIN COPPER COST CRCL CRDO CRM CRML CRWD CRWV CSCO
+CSOPSAMSUNG2L CSOPSKHYNIX2L CVNA CXMT DDOG DELL DIS DJT DKNG DRAM EBAY EIDO EQT ETN EWJ EWY EWZ EWZS FLNC FRHC GDX GEV
+GLW GME GOOGL GPRO GS GTLB HANMI HD HIMS HK0625 HK0700 HK0992 HK1810 HK1888 HOOD HPE HUT HYUNDAI IBIT IBKR IBM IGV INTC
+IONQ IREN IWM JNJ JPM KLAC KO KODEX200 KORU KUAISHOU LGELECTRONICS LITE LLY LRCX MARA MCD MDB MEITUAN MELI META MINIMAX
+MP MRK MRNA MRVL MSFT MSTR MSTU MU NATGAS NAVER NBIS NET NFLX NIO NKE NOK NOW NVDA NVDL NVO OKLO ONDS OPENAI ORCL OXY
+PANW PATH PAXG PAYP PDD PFE PLTR POPMART PYPL QCOM QQQ RDDT RDW RIVN RKLB SAMSUNG SAMSUNGEM SHOP SKDD SKHY SKHYNIX SKUU
+SLX SMCI SMH SMR SNDK SNOW SNPS SNXX SOFI SONY SOXL SOXS SOXX SPCX SPY SQQQ STXX TBT TEAM TEM TENCENT TER TMF TQQQ TSLA
+TSLL TSM TTWO TXN TZA UBER UNH UNITREE URNM USAR USDBRL UVXY V VKTX VRT WDC WMT XAG XAU XAUT XBI XIAOMI XLE XOM XPD XPT
+ZHIPU ZHONGJI ZM ZS
+
+   Coins whose own ledger is not Ethereum (layer-1 coins, and tokens issued mainly on another chain such as Solana,
+   BNB Chain, Base, Arbitrum, Optimism, TON, Sui, Tron or a Cosmos chain), judged from what each project is, not from
+   any price or on-chain number:
+
+A ACE ACT AERGO AERO AI16Z AIXBT ALCH ALGO ALPACA AMB APT AR ARB ARC ARK ASTER ASTR ATOM AVAX AXL B3 BABY BABYDOGE BAKE
+BAND BANK BAS BB BCH BNB BNC BOME BONK BRETT BSV BSW BTC BTS BTT BTTC C98 CAKE CAT CATI CC CELO CETUS CFX CGPT CHEEMS
+CHESS CHILLGUY CKB CLANKER COCOS COS COTI CTK DASH DEEP DEGEN DGB DOGE DOGS DOT DRIFT DYM EGLD EOS ETC ETH EWT FARTCOIN
+FIDA FIL FLOCK FLOW FLUX FORM FTM G GAS GLMR GMT GMX GOAT GRASS GRIFFAIN HAEDAL HBAR HIPPO HIVE HMSTR HNT ICP ICX INJ IO
+IOST IOTA IOTX JOE JST JTO JUP KAIA KAS KAVA KDA KLAY KMNO KSM LAYER LINEA LISTA LIT LSK LTC LUNA LUNA2 LUNC MAGIC MANTA
+ME MELANIA MERL MET MEW MINA MON MOODENG MOVR MUBARAK MYRO NEAR NEO NOT NTRN NULS OG ONE ONG ONT OP ORCA ORDI PENGU
+PIPPIN PIXEL PLUME PNUT PONKE POPCAT PUMP PYTH QTUM QUICK RATS RAY RAYSOL REEF RENDER ROSE RUNE RVN S SAGA SATS SC SCRT
+SEI SFP SLERF SLP SOL SOMI SRM STEEM STRK STX SUI SUN SWARMS TANSSI TAO THETA TIA TNSR TON TOSHI TRUMP TRX TST TWT USTC
+VANA VANRY VELODROME VET VINE VIRTUAL W WAL WAVES WCT WEN WIF WLD XAI XEC XEM XLM XMR XRP XTZ XVG XVS ZEC ZEN ZEREBRO
+ZETA ZIL ZK ZORA
+
+   Every other base is left to the mechanical rules (activity, dominance and rule 2 below). A coin whose main token
+   sat on its own chain for most of the panel's years is excluded (for example FTM, COTI); one whose main token was an
+   ERC-20 through the fit years is kept on its Ethereum contract (for example CHZ, DYDX, SXP, DUSK).
+2. **Contract older than the perpetual.** A mapped contract is used only if its first transfer is no later than the
+   perpetual's first day on the panel (1 January 2020 for perpetuals that listed before the files start). Copies made
+   after a listing to ride its name are thereby dropped. Contracts that launched on the listing day itself stay.
+3. **How the mapping was built in BigQuery (as run):** candidates came from the `tokens` table on the upper-cased,
+   trimmed symbol (128,800 contracts across 880 bases); the name filter and readable decimals were applied before the
+   ranking; the 13-week activity sum counts each week's distinct addresses; ties are broken by address. A candidate
+   with no transfers in a week counts zero for it. The dominance test compares with the second candidate after the
+   name filter, including candidates that rule 2 later drops, so it can only be stricter.
+
 ## Reported beside (not judged)
 
 Before costs; price and funding parts; long and short sides; average tokens ranked and held; beta to the Bitcoin
