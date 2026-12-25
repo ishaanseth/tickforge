@@ -101,3 +101,19 @@ separately; average coins held and share of days invested; turnover; a Bitcoin-o
 the share of held coin-days in each direction; and the Indian-tax view: 30% of each positive week's gain with no
 relief for losing weeks, and with 1% TDS on the US-dollar value of every sale (every selling trade on either leg,
 treated as lost: the worst case; with TDS recovered at the year's end the 30% view is the answer).
+
+## Outcome (added after the data check; the rules above are unchanged)
+
+**The data check failed, so nothing was fitted or tested; the idea still counts (crypto idea 36).** The rebuilt CM
+funding matched the real files from July to December 2022 with a pooled correlation of **0.683** over 23,024
+settlements of 43 coins (0.684 with the duplicate rows in the ADA and ROSE files dropped), below the 0.8 the plan
+asks ([`../../results/crypto/C21/data_check.json`](../../results/crypto/C21/data_check.json)). Coverage passed (at
+least 5 eligible coins on 95% of the fit's days from 1 December 2020; median 20).
+
+Why, from the descriptive notes ([`data_check_notes.json`](../../results/crypto/C21/data_check_notes.json)), which
+do not change the verdict: the rebuild tracks most coins closely (median correlation per coin 0.997; 0.998 pooled
+without the 1% largest errors; 0.946 for the 7-day mean that the signal uses), but it has no rate cap and no other
+exchange-side adjustments. In the FTX collapse (9 to 11 November 2022) the real SOL rate sat at the −2.5% cap while
+the rebuild reached −20%, and on 26 December 2022 ZIL and VET paid rates the premium index does not explain; CRV's
+first weeks also miss. Those few settlements carry the pooled correlation. Adding a cap or dropping such settlements
+now would be changing the rebuild after seeing it fail, so the round stops here as the plan says.

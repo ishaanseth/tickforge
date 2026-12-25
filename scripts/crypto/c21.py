@@ -4,6 +4,7 @@ same coin on Binance (docs/crypto/C21_plan.md).
 python c21.py fetch    # CM daily candles, funding files and 1m premium-index candles into data/crypto/binance_cm_perp/
 python c21.py build    # cm_daily.npz, cm_funding_real.npz, cm_funding_rebuilt.npz
 python c21.py check    # data check
+python c21.py notes    # descriptive notes on a failed rebuild check (no effect on the verdict)
 python c21.py fit      # fit the three hurdles, freeze the best qualifying one
 python c21.py test     # one test of the frozen setting
 """
@@ -334,6 +335,33 @@ def data_check(p: dict[str, Any]) -> dict[str, Any]:
     return res
 
 
+def check_notes() -> dict[str, Any]:
+    """Why the pooled rebuild correlation is low: duplicate rows in some real files, and the few settlements where the
+    rebuild misses most. Descriptive only; the data check's verdict stands as recorded."""
+    real, reb = np.load(CM / "cm_funding_real.npz"), np.load(CM / "cm_funding_rebuilt.npz")
+    lo = pd.Timestamp(str(CHECK_LO)).value // 10**6
+    hi = (pd.Timestamp(str(CHECK_HI)) + pd.Timedelta(days=1)).value // 10**6
+    a = pd.DataFrame({"sym": real["sym"], "T": np.round(real["time"] / MIN_MS).astype(np.int64) * MIN_MS,
+                      "real": real["rate"]})  # fmt: skip
+    dup = a[a.duplicated(["sym", "T"], keep=False)].groupby("sym").size()
+    b = pd.DataFrame({"sym": reb["sym"], "T": reb["time"], "rebuilt": reb["rate"]})
+    m = a.drop_duplicates(["sym", "T"]).merge(b, on=["sym", "T"])
+    m = m[(m["T"] > lo) & (m["T"] <= hi)].copy()
+    m["err"] = m["rebuilt"] - m["real"]
+    big = m.reindex(m["err"].abs().sort_values(ascending=False).index).head(10)
+    per = m.groupby("sym").apply(lambda g: float(np.corrcoef(g["real"], g["rebuilt"])[0, 1]) if len(g) > 10 else None)
+    per = per.dropna()
+    q99 = m["err"].abs().quantile(0.99)
+    keep = m[m["err"].abs() <= q99]
+    return {"real_rows_duplicated_by_coin": {k: int(v) for k, v in dup.items()},
+            "corr_per_settlement_duplicates_dropped": float(np.corrcoef(m["real"], m["rebuilt"])[0, 1]),
+            "settlements": len(m), "median_corr_per_coin": float(per.median()),
+            "coins_corr_below_0.8": {k: float(v) for k, v in per.items() if v < 0.8},
+            "corr_without_largest_1pct_errors": float(np.corrcoef(keep["real"], keep["rebuilt"])[0, 1]),
+            "largest_errors": [{"coin": r.sym, "utc": str(pd.Timestamp(int(r.T), unit="ms")), "real": float(r.real),
+                                "rebuilt": float(r.rebuilt)} for r in big.itertuples()]}  # fmt: skip
+
+
 def describe(p: dict[str, Any], w_um: np.ndarray, w_cm: np.ndarray, pos: np.ndarray, lo: int, hi: int) -> dict:
     days = p["days"]
     b = book(p, w_um, w_cm)
@@ -363,6 +391,12 @@ def describe(p: dict[str, Any], w_um: np.ndarray, w_cm: np.ndarray, pos: np.ndar
 def run(stage: str) -> None:
     if stage in ("fetch", "build"):
         {"fetch": fetch, "build": build}[stage]()
+        return
+    if stage == "notes":
+        OUT.mkdir(parents=True, exist_ok=True)
+        notes = check_notes()
+        (OUT / "data_check_notes.json").write_text(json.dumps(notes, indent=1))
+        print({k: v for k, v in notes.items() if k != "largest_errors"})
         return
     p = panel()
     days = p["days"]
