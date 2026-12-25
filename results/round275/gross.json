@@ -1,0 +1,44 @@
+[
+ {
+  "ann_return_before_costs": 0.09199772924874601,
+  "lead": 20,
+  "t_nw": 1.3608869109257338,
+  "theta": 0.02,
+  "years_up": 2
+ },
+ {
+  "ann_return_before_costs": 0.07538878468128908,
+  "lead": 40,
+  "t_nw": 3.5903232147593456,
+  "theta": 0.02,
+  "years_up": 3
+ },
+ {
+  "ann_return_before_costs": 0.06819404229875092,
+  "lead": 20,
+  "t_nw": 1.2015709132203491,
+  "theta": 0.03,
+  "years_up": 1
+ },
+ {
+  "ann_return_before_costs": 0.0843552419840799,
+  "lead": 40,
+  "t_nw": 2.218912253843764,
+  "theta": 0.03,
+  "years_up": 2
+ },
+ {
+  "ann_return_before_costs": 0.02434906170944747,
+  "lead": 20,
+  "t_nw": 0.9038006140093716,
+  "theta": 0.04,
+  "years_up": 1
+ },
+ {
+  "ann_return_before_costs": 0.029632104753918087,
+  "lead": 40,
+  "t_nw": 0.9808204944969252,
+  "theta": 0.04,
+  "years_up": 1
+ }
+]
