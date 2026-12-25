@@ -1,0 +1,104 @@
+# Crypto round C22 plan: on-chain value (active addresses per dollar of market value) across ERC-20 perpetuals
+
+Written and committed before any return of this idea was computed and before any on-chain data was fetched. The only
+things looked at so far are the names of the Binance perpetuals on disk and the column layout of the public Ethereum
+tables. Same method as C1 to C21 ([`METHOD.md`](METHOD.md)), with C14's perpetual-futures costs, funding accounting and
+weekly timing, except where this plan says otherwise.
+
+## Where the idea comes from
+
+Crypto idea 37, from fresh research on 25 December 2026 and the cited paper (rule 3): Cong, Karolyi, Tang and Zhao,
+"Crypto Value, Factor Pricing, and Market Segmentation", Management Science (2025). They build a crypto value measure
+from on-chain activity against market value: a token used by many addresses for its size is cheap, one used by few is
+dear, and a long-short sort on it earns a premium across tokens. The mechanism: network use is the fundamental that
+token demand rests on, and prices drift back towards it when speculative attention fades.
+
+Closest rounds: C5 (Wikipedia attention on Bitcoin alone), C10 (7-day reversal across spot coins), C6 to C8 (momentum
+and low volatility), C14 (funding factor). None uses on-chain data across tokens. Value is low after a price rise, so
+it may be a disguised reversal or long-term reversal signal; the overlap check below decides that before the fit.
+Nothing in 2023 to 2026 shaped this specification; the paper's sort (thirds, equal weight, weekly) is copied without
+tuning, and the round numbers below (13 weeks, 3 times, 200 addresses) were set without looking at any return.
+
+## Data
+
+- **Perpetuals:** Binance USDT-margined perpetuals already on disk (`data/crypto/binance_um/daily.npz`, `funding.npz`),
+  read with C12's `perp_panel` and `funding_arrays`, as C14.
+- **On-chain (exception to the brief, allowed for this round):** Google BigQuery's public tables
+  `bigquery-public-data.crypto_ethereum.token_transfers` and `.tokens`, through the BigQuery connector (project
+  tickforge), dry-run first, $8 budget for this round. Aggregates are built inside BigQuery and only small results are
+  pulled; they are cached under `data/crypto/onchain_c22/` (outside git). Bytes and dollars are logged in the shared
+  cost log.
+
+## Mapping perpetuals to contracts (point in time)
+
+1. **Base symbol:** the perpetual's name without `USDT`, and without a leading `1000000`, `1M` or `1000`; that prefix
+   sets a multiplier (10^6 or 10^3) so the price per token is the close divided by it. If two perpetuals share a base,
+   the one with the larger 30-day median quote volume at week t is used.
+2. **Not candidates:** stablecoins, fiat and leveraged tokens (C6's `excluded`), pegged contracts (C12's rule); share,
+   fund, index, commodity and currency perpetuals; coins whose own ledger is not Ethereum (layer-1 coins and tokens
+   issued on another chain, whose ERC-20 versions are bridges). That list is fixed in an amendment after the mapping
+   query (which shows which bases have an Ethereum contract at all) and before any return is computed.
+3. **Candidate contracts:** rows of the `tokens` table whose upper-cased, trimmed `symbol` equals the base, whose
+   `name` does not mark a wrapped, bridged or pegged copy (contains, in any case, `wrapped`, `bridged`, `peg`,
+   `wormhole`, `(pos)`, `portal`, `binance`, `heco`, `bsc`, `allbridge`, `multichain`, `anyswap`, `celer`), and whose
+   `decimals` is readable.
+4. **The contract at week t:** for each base, the candidate with the most activity over the 13 weeks ending with week t
+   (activity: the sum of its weekly active addresses, defined below). It is used only if that sum is at least 2,600
+   (200 a week on average) **and** at least 3 times the second candidate's; otherwise the base is ambiguous or not an
+   Ethereum token that week and is left out. This uses only weeks up to t, and follows a token that moves to a new
+   contract under the same symbol.
+
+## The signal (crypto idea 37)
+
+Weeks run Monday 00:00 UTC to Sunday 24:00 UTC. At Sunday t's close (00:00 UTC Monday), using data up to then only:
+
+- **Active addresses A(t):** distinct addresses that sent or received the mapped contract's token in week t (the zero
+  address left out).
+- **Supply proxy S(t):** cumulative net mint of the mapped contract up to the end of week t: every amount transferred
+  from the zero address less every amount transferred to it, from the contract's first transfer on, divided by
+  10^decimals.
+- **Market value proxy M(t):** S(t) times the perpetual's Sunday close divided by its multiplier.
+- **Value V(t) = A(t) / M(t).** A token is ranked only if A(t) > 0 and S(t) > 0.
+
+Flaws of the supply proxy, stated now: tokens whose supply was assigned without a `Transfer` from the zero address,
+or minted through a separate event, show little or negative supply (non-positive ones drop out; partly captured ones
+look too cheap); burns sent to dead addresses other than zero are not subtracted; locked team, treasury and vesting
+tokens count as circulating; tokens bridged away to other chains still count; rebasing tokens are mismeasured. Active
+addresses include contracts, exchanges and bots, and airdrops inflate them.
+
+## The book
+
+- **Universe at Sunday t:** perpetuals eligible under C14's rule 1 (at least 90 days of candles, a close at t, not
+  excluded, not pegged, at least 14 funding settlements in the last 7 days) whose base has a mapped contract and a
+  ranked V(t). No volume cut.
+- **Weights:** rank V(t); with n ranked tokens, k = floor(n / 3); long the k highest at +1/k each, short the k lowest at
+  −1/k each (dollar neutral, gross 2). Fewer than 9 ranked tokens: no book (cash) that week. Ties by symbol order.
+- **Timing (rule 1):** the book read at Sunday t's close is traded at Monday's close and held over days t + 2 to t + 8,
+  as C14's weekly setting. A contract that stops trading earns nothing after its last close (C14's `legs`).
+- **P&L and costs:** C14's `daily`: longs gain the move and pay funding, shorts the reverse; 0.07% a side on every
+  change in weight. One setting only; no grid.
+
+## Checks before the fit
+
+1. **Data check:** at least 20 mapped, ranked tokens on average over the fit Sundays. If it fails, the idea is
+   recorded and counted, and nothing is fitted.
+2. **Overlap check (playbook, [`../IDEA_METHODS.md`](../IDEA_METHODS.md) section 3):** on the fit Sundays, the mean
+   cross-sectional Spearman correlation of V(t) with C10's reversal score (minus the 7-day return) and, separately, with
+   minus the 52-week (364-day) return, over the same universe. The 52-week return exists only from January 2021 (the
+   panel starts in January 2020), so that one uses the fit Sundays from then. If either mean, in absolute value, is
+   above 0.5, the idea is recorded as a variant of a tested one, counted, and not fitted.
+
+## Fit, test and the bar
+
+Fit 1 June 2020 to 31 December 2022; qualify with a Newey-West t of at least 2 after costs and more than half the
+calendar years (2020, 2021, 2022) up. One test, only if it qualifies: 1 January 2023 to 30 November 2026. C19 to C22
+run in parallel, so this is crypto idea 37 and the bar is **0.05 / 37 = 0.00135**, with the 6-month block bootstrap
+and the 1.5-times-costs check (rule 4). Before anything is called a pass it is also checked for look-ahead, fills a
+real order could not get, plain market exposure and doubled costs.
+
+## Reported beside (not judged)
+
+Before costs; price and funding parts; long and short sides; average tokens ranked and held; beta to the Bitcoin
+perpetual and the return beyond it; Indian tax: 30% of each positive month with no relief for losing months, and 1% TDS
+on the notional of every sale (a long reduced or a short opened) treated as lost (the worst case; recovered at the
+year's end it changes nothing). If a test is run: twice the costs and the two halves.
