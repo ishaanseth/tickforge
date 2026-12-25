@@ -1,0 +1,6307 @@
+{
+ "nominal": {
+  "2015-1": 2684,
+  "2015-2": 2600,
+  "2015-3": 2916,
+  "2016-1": 3119,
+  "2016-2": 3150,
+  "2016-3": 2957,
+  "2016-4": 2943,
+  "2017-1": 2951,
+  "2017-10": 2961,
+  "2017-11": 2952,
+  "2017-12": 2890,
+  "2017-13": 2866,
+  "2017-14": 2881,
+  "2017-2": 2830,
+  "2017-3": 2956,
+  "2017-4": 2987,
+  "2017-5": 2971,
+  "2017-6": 2945,
+  "2017-7": 2934,
+  "2017-8": 2961,
+  "2017-9": 2964,
+  "2018-1": 3114,
+  "2018-2": 3146,
+  "2018-3": 3183,
+  "2018-4": 3119,
+  "2018-5": 3214,
+  "2018-6": 3326,
+  "2019-1": 3196,
+  "2019-10": 4260,
+  "2019-2": 3443,
+  "2019-3": 3499,
+  "2019-4": 3890,
+  "2019-5": 3788,
+  "2019-6": 3835,
+  "2019-7": 3795,
+  "2019-8": 4016,
+  "2019-9": 4070,
+  "2020-1": 4639,
+  "2020-10": 5104,
+  "2020-11": 4912,
+  "2020-12": 4662,
+  "2020-2": 4590,
+  "2020-3": 4677,
+  "2020-4": 4852,
+  "2020-5": 5334,
+  "2020-6": 5117,
+  "2020-7": 5051,
+  "2020-8": 5177,
+  "2020-9": 5000,
+  "2021-1": 4777,
+  "2021-10": 5109,
+  "2021-2": 4842,
+  "2021-3": 4889,
+  "2021-4": 4807,
+  "2021-5": 4790,
+  "2021-6": 4732,
+  "2021-7": 4761,
+  "2021-8": 4791,
+  "2021-9": 4786,
+  "2022-1": 5091,
+  "2022-2": 5197,
+  "2022-3": 5409,
+  "2022-4": 5611,
+  "2023-1": 5926,
+  "2023-2": 5923,
+  "2023-3": 6199,
+  "2023-4": 6263
+ },
+ "releases": [
+  {
+   "calendar_rows": [],
+   "date": "2015-11-03",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2684,
+   "prid": 35380,
+   "title": "Sovereign Gold Bonds Issue Price \u20b9 2684; to remain open from November 5 to 20",
+   "tranche": [
+    2015,
+    1
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-01-15",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2600,
+   "prid": 35997,
+   "title": "Sovereign Gold Bonds Scheme 2016 \u2013 Issue Price",
+   "tranche": [
+    2015,
+    2
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-03-04",
+   "issue_dates": [],
+   "kind": "other",
+   "price": 20000,
+   "prid": 36409,
+   "title": "Sovereign Gold Bond Scheme 2016 \u2013 Series II",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-03-04",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2916,
+   "prid": 36412,
+   "title": "Sovereign Gold Bond 2016 \u2013 Series II: Issue Price",
+   "tranche": [
+    2015,
+    3
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-07-14",
+   "issue_dates": [],
+   "kind": "other",
+   "price": 20000,
+   "prid": 37502,
+   "title": "Sovereign Gold Bond Scheme 2016 -17 \u2013 Series I to open on July 18",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-07-15",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3119,
+   "prid": 37518,
+   "title": "Sovereign Gold Bond 2016-17 \u2013 Series I: Issue Price",
+   "tranche": [
+    2016,
+    1
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-08-30",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3150,
+   "prid": 37918,
+   "title": "Sovereign Gold Bonds Scheme, 2016 -17 - Series II - Issue Price",
+   "tranche": [
+    2016,
+    2
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-08-31",
+   "issue_dates": [],
+   "kind": "other",
+   "price": null,
+   "prid": 37921,
+   "title": "SGBs issued on August 05, 2016 to be tradable from September 1",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-09-22",
+   "issue_dates": [],
+   "kind": "other",
+   "price": null,
+   "prid": 38117,
+   "title": "Sovereign Gold Bonds, 2016-17 Series II",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-10-17",
+   "issue_dates": [],
+   "kind": "other",
+   "price": null,
+   "prid": 38322,
+   "title": "Sovereign Gold Bonds issued on September 30 to be tradable from October 19",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-10-20",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 20000,
+   "prid": 38363,
+   "title": "Sovereign Gold Bond Scheme 2016 -17 \u2013 Series III",
+   "tranche": [
+    2016,
+    3
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-10-21",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2957,
+   "prid": 38377,
+   "title": "Sovereign Gold Bond Scheme 2016 -17 - Series III - Issue Price",
+   "tranche": [
+    2016,
+    3
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2016-12-08",
+   "issue_dates": [],
+   "kind": "other",
+   "price": null,
+   "prid": 38836,
+   "title": "Tradability of SGB Scheme 2016 -17- Series III",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-02-23",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 20000,
+   "prid": 39654,
+   "title": "Sovereign Gold Bond Scheme 2016 -17 \u2013 Series IV",
+   "tranche": [
+    2016,
+    4
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-02-23",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2943,
+   "prid": 39663,
+   "title": "Sovereign Gold Bond Scheme 2016 -17 - Series IV - Issue Price",
+   "tranche": [
+    2016,
+    4
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-04-12",
+   "issue_dates": [],
+   "kind": "other",
+   "price": null,
+   "prid": 40137,
+   "title": "Tradability of Sovereign Gold Bond Scheme 2016 -17 - Series IV",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-04-20",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 20000,
+   "prid": 40227,
+   "title": "Sovereign Gold Bond Scheme 2017-18 \u2013 Series I",
+   "tranche": [
+    2017,
+    1
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-04-21",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2951,
+   "prid": 40243,
+   "title": "Sovereign Gold Bond Scheme 2017 -18 - Series I - Issue Price",
+   "tranche": [
+    2017,
+    1
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-06-01",
+   "issue_dates": [],
+   "kind": "other",
+   "price": null,
+   "prid": 40627,
+   "title": "Tradability of Sovereign Gold Bond Scheme 2017 -18 - Series I",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-07-06",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 20000,
+   "prid": 40989,
+   "title": "Sovereign Gold Bond Scheme 2017-18 \u2013 Series II",
+   "tranche": [
+    2017,
+    2
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-07-07",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2830,
+   "prid": 41007,
+   "title": "Sovereign Gold Bond Scheme 2017 -18 - Series II - Issue Price",
+   "tranche": [
+    2017,
+    2
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-08-07",
+   "issue_dates": [],
+   "kind": "other",
+   "price": null,
+   "prid": 41306,
+   "title": "Tradability of Sovereign Gold Bond Scheme 2017 -18 - Series II",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-10-06",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2956,
+   "prid": 41890,
+   "title": "Sovereign Gold Bond 2017-18 Series-III",
+   "tranche": [
+    2017,
+    3
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-10-13",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2987,
+   "prid": 41976,
+   "title": "Sovereign Gold Bond 2017-18 Series-IV",
+   "tranche": [
+    2017,
+    4
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-10-20",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2971,
+   "prid": 42023,
+   "title": "Sovereign Gold Bond 2017-18 Series - V - Issue Price",
+   "tranche": [
+    2017,
+    5
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-10-27",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2945,
+   "prid": 42105,
+   "title": "Sovereign Gold Bond 2017-18 Series-VI-Issue Price",
+   "tranche": [
+    2017,
+    6
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-11-03",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2934,
+   "prid": 42170,
+   "title": "Sovereign Gold Bond 2017-18 Series-VII-Issue Price",
+   "tranche": [
+    2017,
+    7
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-11-10",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2961,
+   "prid": 42236,
+   "title": "Sovereign Gold Bond 2017-18 Series-VIII-Issue Price",
+   "tranche": [
+    2017,
+    8
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-11-17",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2964,
+   "prid": 42311,
+   "title": "Sovereign Gold Bond 2017-18 Series- IX-Issue Price",
+   "tranche": [
+    2017,
+    9
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-11-24",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2961,
+   "prid": 42374,
+   "title": "Sovereign Gold Bond 2017-18 Series- X-Issue Price",
+   "tranche": [
+    2017,
+    10
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-11-30",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2952,
+   "prid": 42428,
+   "title": "Sovereign Gold Bond 2017-18 Series- XI-Issue Price",
+   "tranche": [
+    2017,
+    11
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-12-08",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2890,
+   "prid": 42507,
+   "title": "Sovereign Gold Bond 2017-18 Series- XII-Issue Price",
+   "tranche": [
+    2017,
+    12
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-12-15",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2866,
+   "prid": 42581,
+   "title": "Sovereign Gold Bond 2017-18 Series-XIII-Issue Price",
+   "tranche": [
+    2017,
+    13
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2017-12-22",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 2881,
+   "prid": 42659,
+   "title": "Sovereign Gold Bond 2017-18 Series- XIV-Issue Price",
+   "tranche": [
+    2017,
+    14
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2018-04-13",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 20000,
+   "prid": 43669,
+   "title": "Sovereign Gold Bond Scheme 2018 -19-Series-I",
+   "tranche": [
+    2018,
+    1
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2018-04-13",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3114,
+   "prid": 43671,
+   "title": "Sovereign Gold Bond 2018-19 Series- I-Issue Price",
+   "tranche": [
+    2018,
+    1
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2018-10-12",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3146,
+   "prid": 45232,
+   "title": "Sovereign Gold Bond 2018-19 Series-II-Issue Price",
+   "tranche": [
+    2018,
+    2
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2018-11-02",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3183,
+   "prid": 45399,
+   "title": "Sovereign Gold Bond 2018-19 Series-III-Issue Price",
+   "tranche": [
+    2018,
+    3
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2018-12-21",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3119,
+   "prid": 45797,
+   "title": "Sovereign Gold Bond 2018-19 Series-IV-Issue Price",
+   "tranche": [
+    2018,
+    4
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2019-01-11",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3214,
+   "prid": 45990,
+   "title": "Sovereign Gold Bond 2018-19 Series-V-Issue Price",
+   "tranche": [
+    2018,
+    5
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2019-02-01",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3326,
+   "prid": 46177,
+   "title": "Sovereign Gold Bond 2018-19 Series-VI-Issue Price",
+   "tranche": [
+    2018,
+    6
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2019-05-31",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3196,
+   "prid": 47188,
+   "title": "Sovereign Gold Bond Scheme 2019-20 Series-I - Issue Price",
+   "tranche": [
+    2019,
+    1
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2019-07-05",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3443,
+   "prid": 47525,
+   "title": "Sovereign Gold Bond Scheme 2019-20 Series-II - Issue Price",
+   "tranche": [
+    2019,
+    2
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2019-08-02",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3499,
+   "prid": 47786,
+   "title": "Sovereign Gold Bond Scheme 2019-20 Series-III - Issue Price",
+   "tranche": [
+    2019,
+    3
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2019-09-06",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3890,
+   "prid": 48093,
+   "title": "Sovereign Gold Bond Scheme 2019-20 Series-IV - Issue Price",
+   "tranche": [
+    2019,
+    4
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2019-10-04",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3788,
+   "prid": 48329,
+   "title": "Sovereign Gold Bond Scheme 2019-20 Series-V - Issue Price",
+   "tranche": [
+    2019,
+    5
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2019-10-18",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3835,
+   "prid": 48444,
+   "title": "Sovereign Gold Bond Scheme 2019-20 Series-VI - Issue Price",
+   "tranche": [
+    2019,
+    6
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2019-11-29",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 3795,
+   "prid": 48755,
+   "title": "Sovereign Gold Bond Scheme 2019-20 Series-VII - Issue Price",
+   "tranche": [
+    2019,
+    7
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-01-10",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4016,
+   "prid": 49122,
+   "title": "Sovereign Gold Bond Scheme 2019-20 Series-VIII - Issue Price",
+   "tranche": [
+    2019,
+    8
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-01-31",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4070,
+   "prid": 49299,
+   "title": "Sovereign Gold Bond Scheme 2019-20 Series IX - Issue Price",
+   "tranche": [
+    2019,
+    9
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-02-28",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4260,
+   "prid": 49455,
+   "title": "Sovereign Gold Bond Scheme 2019-20 Series X - Issue Price",
+   "tranche": [
+    2019,
+    10
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-04-13",
+   "issue_dates": [],
+   "kind": "other",
+   "price": 20000,
+   "prid": 49665,
+   "title": "Sovereign Gold Bond Scheme 2020-21",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-04-17",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4639,
+   "prid": 49695,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series I-Issue Price",
+   "tranche": [
+    2020,
+    1
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-05-08",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4590,
+   "prid": 49794,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series II-Issue Price",
+   "tranche": [
+    2020,
+    2
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-06-05",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4677,
+   "prid": 49912,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series III-Issue Price",
+   "tranche": [
+    2020,
+    3
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-07-03",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4852,
+   "prid": 50044,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series IV - Issue Price",
+   "tranche": [
+    2020,
+    4
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-07-31",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5334,
+   "prid": 50154,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series V - Issue Price",
+   "tranche": [
+    2020,
+    5
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-08-28",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5117,
+   "prid": 50279,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series VI-Issue Price",
+   "tranche": [
+    2020,
+    6
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-10-09",
+   "issue_dates": [],
+   "kind": "other",
+   "price": 20000,
+   "prid": 50488,
+   "title": "Sovereign Gold Bond Scheme 2020-21",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-10-09",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5051,
+   "prid": 50489,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series VII-Issue Price",
+   "tranche": [
+    2020,
+    7
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-11-06",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5177,
+   "prid": 50636,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series VIII-Issue Price",
+   "tranche": [
+    2020,
+    8
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2020-12-24",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5000,
+   "prid": 50862,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series IX - Issue Price",
+   "tranche": [
+    2020,
+    9
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-01-08",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5104,
+   "prid": 50944,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series X - Issue Price",
+   "tranche": [
+    2020,
+    10
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-01-29",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4912,
+   "prid": 51045,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series XI - Issue Price",
+   "tranche": [
+    2020,
+    11
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-02-05",
+   "issue_dates": [
+    "2016-02-08"
+   ],
+   "kind": "premature",
+   "price": 4796,
+   "prid": 51087,
+   "title": "Early Redemption of Sovereign Gold Bond Scheme 2015-16, Tranche 2 - Redemption Price",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-02-26",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4662,
+   "prid": 51197,
+   "title": "Sovereign Gold Bond Scheme 2020-21 Series XII - Issue Price",
+   "tranche": [
+    2020,
+    12
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-03-25",
+   "issue_dates": [
+    "2016-03-29"
+   ],
+   "kind": "premature",
+   "price": 4491,
+   "prid": 51329,
+   "title": "Early Redemption of Sovereign Gold Bond Scheme 2016, Series II, Tranche 3 - Redemption Price",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-05-12",
+   "issue_dates": [],
+   "kind": "other",
+   "price": null,
+   "prid": 51568,
+   "title": "Sovereign Gold Bond Scheme 2021-22",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-05-14",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4777,
+   "prid": 51580,
+   "title": "Sovereign Gold Bond Scheme 2021-22 Series I - Issue Price",
+   "tranche": [
+    2021,
+    1
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-05-21",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4842,
+   "prid": 51623,
+   "title": "Sovereign Gold Bond Scheme 2021-22 Series II - Issue Price",
+   "tranche": [
+    2021,
+    2
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-05-27",
+   "issue_dates": [
+    "2015-11-30"
+   ],
+   "kind": "premature",
+   "price": 4837,
+   "prid": 51639,
+   "title": "Early Redemption of Sovereign Gold Bond Scheme (SGB 2015 I), Tranche 1 - Redemption Price",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-05-28",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4889,
+   "prid": 51652,
+   "title": "Sovereign Gold Bond Scheme 2021-22 Series III - Issue Price",
+   "tranche": [
+    2021,
+    3
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-07-09",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4807,
+   "prid": 51879,
+   "title": "Sovereign Gold Bond Scheme 2021-22 Series IV - Issue Price",
+   "tranche": [
+    2021,
+    4
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-08-04",
+   "issue_dates": [
+    "2016-08-05",
+    "2016-02-08"
+   ],
+   "kind": "premature",
+   "price": 4804,
+   "prid": 52002,
+   "title": "Premature redemption of Sovereign Gold Bond Scheme (SGB) - Redemption Price for premature redemption due on August 5 and 8, 2021 (Series I of SGB 2016-17 and SGB 2016 I)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-08-06",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4790,
+   "prid": 52020,
+   "title": "Sovereign Gold Bond Scheme 2021-22 Series V - Issue Price",
+   "tranche": [
+    2021,
+    5
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-08-27",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4732,
+   "prid": 52132,
+   "title": "Sovereign Gold Bond Scheme 2021-22 Series VI - Issue Price",
+   "tranche": [
+    2021,
+    6
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-09-09",
+   "issue_dates": [],
+   "kind": "other",
+   "price": null,
+   "prid": 52206,
+   "title": "Sovereign Gold Bond (SGB) Scheme - Redressal of customer complaints",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-09-28",
+   "issue_dates": [
+    "2016-03-29",
+    "2016-09-30"
+   ],
+   "kind": "premature",
+   "price": 4652,
+   "prid": 52310,
+   "title": "Premature redemption of Sovereign Gold Bond Scheme (SGB) -  Redemption Price for premature redemption due on September 29 and 30, 2021 (SGB 2016 II and Series II of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-10-21",
+   "issue_dates": [],
+   "kind": "other",
+   "price": 20000,
+   "prid": 52440,
+   "title": "Sovereign Gold Bond Scheme 2021-22",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-10-22",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4761,
+   "prid": 52453,
+   "title": "Sovereign Gold Bond Scheme 2021-22 Series VII - Issue Price",
+   "tranche": [
+    2021,
+    7
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-11-16",
+   "issue_dates": [
+    "2016-11-17"
+   ],
+   "kind": "premature",
+   "price": 4860,
+   "prid": 52569,
+   "title": "Premature redemption of Sovereign Gold Bond Scheme (SGB) \u2013  Redemption Price for premature redemption due on November 17, 2021  (Series III of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-11-26",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4791,
+   "prid": 52628,
+   "title": "Sovereign Gold Bond Scheme 2021-22 Series VIII - Issue Price",
+   "tranche": [
+    2021,
+    8
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2021-11-29",
+   "issue_dates": [
+    "2015-11-30"
+   ],
+   "kind": "premature",
+   "price": 4808,
+   "prid": 52638,
+   "title": "Premature redemption of Sovereign Gold Bond Scheme (SGB) - Redemption Price for premature redemption due on November 30, 2021 (Series I of SGB 2015)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-01-07",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 4786,
+   "prid": 53067,
+   "title": "Sovereign Gold Bond Scheme 2021-22 Series IX - Issue Price",
+   "tranche": [
+    2021,
+    9
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-02-04",
+   "issue_dates": [
+    "2016-08-05"
+   ],
+   "kind": "premature",
+   "price": 4852,
+   "prid": 53226,
+   "title": "Premature redemption of Sovereign Gold Bond Scheme (SGB) \u2013  Redemption Price for premature redemption due on February 5, 2022  (Series I of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-02-08",
+   "issue_dates": [
+    "2016-02-08"
+   ],
+   "kind": "premature",
+   "price": 4813,
+   "prid": 53234,
+   "title": "Premature redemption of Sovereign Gold Bond Scheme (SGB) - Redemption Price for premature redemption due on February 08, 2022-SGB 2016 (I)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-02-25",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5109,
+   "prid": 53329,
+   "title": "Sovereign Gold Bond Scheme 2021-22 Series X - Issue Price",
+   "tranche": [
+    2021,
+    10
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-03-16",
+   "issue_dates": [
+    "2017-03-17"
+   ],
+   "kind": "premature",
+   "price": 5313,
+   "prid": 53426,
+   "title": "Premature redemption of Sovereign Gold Bond Scheme (SGB) - Redemption Price for premature redemption due on March 17, 2022 (Series IV of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-03-28",
+   "issue_dates": [
+    "2016-03-29",
+    "2016-09-30"
+   ],
+   "kind": "premature",
+   "price": 5166,
+   "prid": 53477,
+   "title": "Premature redemption of Sovereign Gold Bond Scheme (SGB) -  Redemption Price for premature redemption due on March 29, 2022 (Series II of SGB 2016) and March 30, 2022 (Series II of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [
+    [
+     "2015-11-30",
+     "2022-05-30",
+     "2022-04-30",
+     "2022-05-20"
+    ],
+    [
+     "2016-02-08",
+     "2022-08-08",
+     "2022-07-08",
+     "2022-07-29"
+    ],
+    [
+     "2016-03-29",
+     "2022-09-29",
+     "2022-08-29",
+     "2022-09-19"
+    ],
+    [
+     "2016-08-05",
+     "2022-08-05",
+     "2022-07-05",
+     "2022-07-26"
+    ],
+    [
+     "2016-09-30",
+     "2022-09-30",
+     "2022-08-30",
+     "2022-09-20"
+    ],
+    [
+     "2016-11-17",
+     "2022-05-17",
+     "2022-04-18",
+     "2022-05-07"
+    ],
+    [
+     "2017-03-17",
+     "2022-09-17",
+     "2022-08-17",
+     "2022-09-07"
+    ],
+    [
+     "2017-05-12",
+     "2022-05-12",
+     "2022-04-12",
+     "2022-05-02"
+    ],
+    [
+     "2017-07-28",
+     "2022-07-28",
+     "2022-06-28",
+     "2022-07-18"
+    ]
+   ],
+   "date": "2022-04-13",
+   "issue_dates": [],
+   "kind": "calendar",
+   "price": null,
+   "prid": 53574,
+   "title": "Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during April - September 2022",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-05-09",
+   "issue_dates": [
+    "2017-05-12"
+   ],
+   "kind": "premature",
+   "price": 5147,
+   "prid": 53680,
+   "title": "Premature redemption under Sovereign Gold Bond Scheme (SGB) - Redemption Price for premature redemption due on May 12, 2022 (Series I of SGB 2017-18)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-05-13",
+   "issue_dates": [
+    "2016-11-17"
+   ],
+   "kind": "premature",
+   "price": 5115,
+   "prid": 53709,
+   "title": "Premature redemption under Sovereign Gold Bond Scheme (SGB) - Redemption Price for premature redemption due on May 17, 2022 (Series III of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-05-27",
+   "issue_dates": [
+    "2015-11-30"
+   ],
+   "kind": "premature",
+   "price": 5119,
+   "prid": 53777,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on May 30, 2022 (Series I of SGB 2015)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-06-16",
+   "issue_dates": [],
+   "kind": "other",
+   "price": 20000,
+   "prid": 53873,
+   "title": "Sovereign Gold Bond Scheme 2022-23",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-06-17",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5091,
+   "prid": 53887,
+   "title": "Sovereign Gold Bond Scheme 2022-23 Series I - Issue Price",
+   "tranche": [
+    2022,
+    1
+   ],
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-07-22",
+   "issue_dates": [
+    "2017-07-28"
+   ],
+   "kind": "premature",
+   "price": 5054,
+   "prid": 54080,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on July 28, 2022 (Series II of SGB 2017 - 18)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-07-29",
+   "issue_dates": [
+    "2016-08-05"
+   ],
+   "kind": "premature",
+   "price": 5104,
+   "prid": 54125,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on August 05, 2022 (Series I of SGB 2016 - 17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-08-05",
+   "issue_dates": [
+    "2016-02-08"
+   ],
+   "kind": "premature",
+   "price": 5177,
+   "prid": 54161,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on August 08, 2022  (SGB 2016 - I)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-08-19",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5197,
+   "prid": 54237,
+   "title": "Sovereign Gold Bond Scheme 2022-23 Series II - Issue Price",
+   "tranche": [
+    2022,
+    2
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-09-09",
+   "issue_dates": [
+    "2017-03-17"
+   ],
+   "kind": "premature",
+   "price": 5077,
+   "prid": 54355,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on September 17, 2022 (SGB 2016-17 Series IV)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-09-23",
+   "issue_dates": [
+    "2016-03-29",
+    "2016-09-30"
+   ],
+   "kind": "premature",
+   "price": 4952,
+   "prid": 54425,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemptions due on September 29 and 30, 2022 (SGB 2016 Series II and SGB 2016-17 Series II)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [
+    [
+     "2015-11-30",
+     "2022-11-30",
+     "2022-10-31",
+     "2022-11-21"
+    ],
+    [
+     "2016-02-08",
+     "2023-02-08",
+     "2023-01-09",
+     "2023-01-30"
+    ],
+    [
+     "2016-03-29",
+     "2023-03-29",
+     "2023-03-01",
+     "2023-03-20"
+    ],
+    [
+     "2016-08-05",
+     "2023-02-05",
+     "2023-01-05",
+     "2023-01-25"
+    ],
+    [
+     "2016-09-30",
+     "2023-03-30",
+     "2023-03-01",
+     "2023-03-20"
+    ],
+    [
+     "2016-11-17",
+     "2022-11-17",
+     "2022-10-17",
+     "2022-11-07"
+    ],
+    [
+     "2017-03-17",
+     "2023-03-17",
+     "2023-02-17",
+     "2023-03-07"
+    ],
+    [
+     "2017-05-12",
+     "2022-11-12",
+     "2022-10-12",
+     "2022-11-02"
+    ],
+    [
+     "2017-07-28",
+     "2023-01-28",
+     "2022-12-28",
+     "2023-01-18"
+    ],
+    [
+     "2017-10-16",
+     "2022-10-16",
+     "2022-09-16",
+     "2022-10-06"
+    ],
+    [
+     "2017-10-23",
+     "2022-10-23",
+     "2022-09-23",
+     "2022-10-13"
+    ],
+    [
+     "2017-10-30",
+     "2022-10-30",
+     "2022-09-30",
+     "2022-10-19"
+    ],
+    [
+     "2017-11-06",
+     "2022-11-06",
+     "2022-10-06",
+     "2022-10-27"
+    ],
+    [
+     "2017-11-13",
+     "2022-11-13",
+     "2022-10-13",
+     "2022-11-03"
+    ],
+    [
+     "2017-11-20",
+     "2022-11-20",
+     "2022-10-20",
+     "2022-11-10"
+    ],
+    [
+     "2017-11-27",
+     "2022-11-27",
+     "2022-10-27",
+     "2022-11-17"
+    ],
+    [
+     "2017-12-04",
+     "2022-12-04",
+     "2022-11-04",
+     "2022-11-24"
+    ],
+    [
+     "2017-12-11",
+     "2022-12-11",
+     "2022-11-11",
+     "2022-12-01"
+    ],
+    [
+     "2017-12-18",
+     "2022-12-18",
+     "2022-11-18",
+     "2022-12-08"
+    ],
+    [
+     "2017-12-26",
+     "2022-12-26",
+     "2022-11-28",
+     "2022-12-16"
+    ],
+    [
+     "2018-01-01",
+     "2023-01-01",
+     "2022-12-01",
+     "2022-12-21"
+    ]
+   ],
+   "date": "2022-10-14",
+   "issue_dates": [],
+   "kind": "calendar",
+   "price": null,
+   "prid": 54543,
+   "title": "Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during October 2022 - March 2023",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-10-14",
+   "issue_dates": [
+    "2017-10-16"
+   ],
+   "kind": "premature",
+   "price": 5069,
+   "prid": 54545,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on October 15, 2022 (October 16, 2022 being a Sunday) (SGB 2017-18 Series III)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-10-20",
+   "issue_dates": [
+    "2017-10-23"
+   ],
+   "kind": "premature",
+   "price": 5028,
+   "prid": 54575,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on October 21, 2022 (October 22 and 23, 2022 being Saturday and Sunday respectively) (SGB 2017-18 Series IV)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-10-28",
+   "issue_dates": [
+    "2017-10-30"
+   ],
+   "kind": "premature",
+   "price": 5058,
+   "prid": 54605,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on October 29, 2022 (October 30, 2022 being a Sunday) (SGB 2017-18 Series V)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-11-04",
+   "issue_dates": [
+    "2017-11-06"
+   ],
+   "kind": "premature",
+   "price": 5049,
+   "prid": 54652,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 05, 2022 (November 06, 2022 being a Sunday) (SGB 2017-18 Series VI)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-11-07",
+   "issue_dates": [
+    "2017-05-12"
+   ],
+   "kind": "premature",
+   "price": 5053,
+   "prid": 54662,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on November 11, 2022 (November 12, 2022 being a second Saturday) (SGB 2017-18 Series I)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-11-10",
+   "issue_dates": [
+    "2017-11-13"
+   ],
+   "kind": "premature",
+   "price": 5133,
+   "prid": 54676,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 11, 2022 (November 12 and November 13, 2022 being Saturday and Sunday respectively) (SGB 2017-18 Series VII)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-11-11",
+   "issue_dates": [
+    "2016-11-17"
+   ],
+   "kind": "premature",
+   "price": 5157,
+   "prid": 54687,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on November 17, 2022 (SGB 2016-17 Series III)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-11-18",
+   "issue_dates": [
+    "2017-11-20"
+   ],
+   "kind": "premature",
+   "price": 5298,
+   "prid": 54730,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 19, 2022 (November 20, 2022 being a Sunday) (SGB 2017-18 Series VIII)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-11-24",
+   "issue_dates": [
+    "2017-11-27"
+   ],
+   "kind": "premature",
+   "price": 5255,
+   "prid": 54749,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 25, 2022 (November 26 and November 27, 2022 being Saturday and Sunday respectively) (SGB 2017-18 Series IX)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-11-25",
+   "issue_dates": [
+    "2015-11-30"
+   ],
+   "kind": "premature",
+   "price": 5254,
+   "prid": 54756,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 30, 2022 (Series I of SGB 2015)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-12-02",
+   "issue_dates": [
+    "2017-12-04"
+   ],
+   "kind": "premature",
+   "price": 5320,
+   "prid": 54799,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on December 03, 2022 (December 04, 2022 being a Sunday) (SGB 2017-18 Series X)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-12-08",
+   "issue_dates": [
+    "2017-12-11"
+   ],
+   "kind": "premature",
+   "price": 5366,
+   "prid": 54829,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on December 09, 2022 (December 10 and December 11, 2022 being Saturday and Sunday respectively) (SGB 2017-18 Series XI)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-12-15",
+   "issue_dates": [],
+   "kind": "other",
+   "price": 20000,
+   "prid": 54871,
+   "title": "Sovereign Gold Bond Scheme 2022-23",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-12-16",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5409,
+   "prid": 54881,
+   "title": "Sovereign Gold Bond Scheme 2022-23 Series III - Issue Price",
+   "tranche": [
+    2022,
+    3
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-12-16",
+   "issue_dates": [
+    "2017-12-18"
+   ],
+   "kind": "premature",
+   "price": 5409,
+   "prid": 54882,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on December 17, 2022 (December 18, 2022 being a Sunday) (SGB 2017-18 Series XII)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-12-23",
+   "issue_dates": [
+    "2017-12-26"
+   ],
+   "kind": "premature",
+   "price": 5459,
+   "prid": 54932,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on December 26, 2022 (SGB 2017-18 Series XIII)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2022-12-30",
+   "issue_dates": [
+    "2018-01-01"
+   ],
+   "kind": "premature",
+   "price": 5470,
+   "prid": 54971,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on December 31, 2022 (January 01, 2023 being a Sunday) (SGB 2017-18 Series XIV)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-01-20",
+   "issue_dates": [
+    "2017-07-28"
+   ],
+   "kind": "premature",
+   "price": 5682,
+   "prid": 55085,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on January 27, 2023 (January 28, 2023 being a holiday) (Series II of SGB 2017-18)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-01-27",
+   "issue_dates": [
+    "2016-08-05"
+   ],
+   "kind": "premature",
+   "price": 5717,
+   "prid": 55127,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on February 04, 2023 (February 05, 2023 being Sunday) (SGB 2016-17 Series I)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-02-03",
+   "issue_dates": [
+    "2016-02-08"
+   ],
+   "kind": "premature",
+   "price": 5770,
+   "prid": 55167,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on February 08, 2023 (SGB 2016-I)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-02-28",
+   "issue_dates": [],
+   "kind": "calendar",
+   "price": null,
+   "prid": 55297,
+   "title": "Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during  April 2023 - September 2023",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-03-03",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5611,
+   "prid": 55327,
+   "title": "Sovereign Gold Bond Scheme 2022-23 Series IV - Issue Price",
+   "tranche": [
+    2022,
+    4
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-03-10",
+   "issue_dates": [
+    "2017-03-17"
+   ],
+   "kind": "premature",
+   "price": 5557,
+   "prid": 55357,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on March 17, 2023 (SGB 2016-17 Series IV)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-03-24",
+   "issue_dates": [
+    "2016-03-29",
+    "2016-09-30"
+   ],
+   "kind": "premature",
+   "price": 5921,
+   "prid": 55414,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on March 29, 2023 (SGB 2016-II and 2016-17-Series II)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-04-13",
+   "issue_dates": [
+    "2017-10-16"
+   ],
+   "kind": "premature",
+   "price": 6063,
+   "prid": 55515,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on April 15, 2023 (April 16, 2023 being a Sunday) (Series III of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-04-20",
+   "issue_dates": [
+    "2017-10-23"
+   ],
+   "kind": "premature",
+   "price": 6038,
+   "prid": 55542,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on April 21, 2023 (April 22 and April 23, 2023 being Saturday and Sunday respectively) (Series IV of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-04-28",
+   "issue_dates": [
+    "2017-10-30"
+   ],
+   "kind": "premature",
+   "price": 6037,
+   "prid": 55599,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on April 29, 2023 (April 30, 2023 being a Sunday) (Series V of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-05-03",
+   "issue_dates": [
+    "2018-05-04"
+   ],
+   "kind": "premature",
+   "price": 6054,
+   "prid": 55625,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on May 04, 2023 (Series I of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-05-05",
+   "issue_dates": [
+    "2017-11-06"
+   ],
+   "kind": "premature",
+   "price": 6140,
+   "prid": 55638,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on May 06, 2023 (Series VI of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-05-08",
+   "issue_dates": [
+    "2017-05-12"
+   ],
+   "kind": "premature",
+   "price": 6115,
+   "prid": 55646,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on May 12, 2023 (Series I of SGB 2017-18)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-05-11",
+   "issue_dates": [
+    "2017-11-13"
+   ],
+   "kind": "premature",
+   "price": 6154,
+   "prid": 55661,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on May 12, 2023 (May 13, 2023 being a non-working Saturday) (Series VII of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-05-12",
+   "issue_dates": [
+    "2016-11-17"
+   ],
+   "kind": "premature",
+   "price": 6135,
+   "prid": 55674,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on May 17, 2023 (Series III of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-05-19",
+   "issue_dates": [
+    "2017-11-20"
+   ],
+   "kind": "premature",
+   "price": 6047,
+   "prid": 55705,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on May 20, 2023 (Series VIII of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-05-25",
+   "issue_dates": [
+    "2017-11-27"
+   ],
+   "kind": "premature",
+   "price": 6046,
+   "prid": 55733,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on May 26, 2023 (May 27, 2023 being a non-working Saturday) (Series IX of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-05-26",
+   "issue_dates": [
+    "2015-11-30"
+   ],
+   "kind": "premature",
+   "price": 6047,
+   "prid": 55744,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on May 30, 2023 (Series I of SGB 2015)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-06-02",
+   "issue_dates": [
+    "2017-12-04"
+   ],
+   "kind": "premature",
+   "price": 6029,
+   "prid": 55781,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on June 03, 2023 (June 04, 2023 being a Sunday) (Series X of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-06-08",
+   "issue_dates": [
+    "2017-12-11"
+   ],
+   "kind": "premature",
+   "price": 5990,
+   "prid": 55824,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on June 09, 2023 (June 10 and June 11, 2023 being non-working Saturday and Sunday respectively) (Series XI of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-06-14",
+   "issue_dates": [],
+   "kind": "other",
+   "price": 20000,
+   "prid": 55856,
+   "title": "Sovereign Gold Bond Scheme 2023-24",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-06-16",
+   "issue_dates": [
+    "2017-12-18"
+   ],
+   "kind": "premature",
+   "price": 5926,
+   "prid": 55875,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on June 17, 2023 (June 18, 2023 being Sunday) (Series XII of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-06-16",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5926,
+   "prid": 55876,
+   "title": "Sovereign Gold Bond Scheme 2023-24 Series I - Issue Price",
+   "tranche": [
+    2023,
+    1
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-06-23",
+   "issue_dates": [
+    "2017-12-26"
+   ],
+   "kind": "premature",
+   "price": 5864,
+   "prid": 55911,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on June 26, 2023 (Series XIII of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-06-30",
+   "issue_dates": [
+    "2018-01-01"
+   ],
+   "kind": "premature",
+   "price": 5822,
+   "prid": 55964,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on July 01, 2023 (Series XIV of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-07-21",
+   "issue_dates": [
+    "2017-07-28"
+   ],
+   "kind": "premature",
+   "price": 5956,
+   "prid": 56087,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on July 28, 2023 (Series II of SGB 2017-18)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-07-28",
+   "issue_dates": [
+    "2016-08-05"
+   ],
+   "kind": "premature",
+   "price": 5950,
+   "prid": 56119,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on August 05, 2023 (Series I of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-08-04",
+   "issue_dates": [
+    "2016-02-08"
+   ],
+   "kind": "premature",
+   "price": 5945,
+   "prid": 56150,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on August 08, 2023 (SGB 2016-I)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [
+    [
+     "2016-08-05",
+     "2024-02-05",
+     "2024-01-05",
+     "2024-01-25"
+    ],
+    [
+     "2016-09-30",
+     "2024-03-30",
+     "2024-02-29",
+     "2024-03-20"
+    ],
+    [
+     "2016-11-17",
+     "2023-11-17",
+     "2023-10-17",
+     "2023-11-07"
+    ],
+    [
+     "2017-03-17",
+     "2024-03-17",
+     "2024-02-17",
+     "2024-03-06"
+    ],
+    [
+     "2017-05-12",
+     "2023-11-12",
+     "2023-10-12",
+     "2023-10-31"
+    ],
+    [
+     "2017-07-28",
+     "2024-01-28",
+     "2023-12-28",
+     "2024-01-15"
+    ],
+    [
+     "2017-10-16",
+     "2023-10-16",
+     "2023-09-16",
+     "2023-10-06"
+    ],
+    [
+     "2017-10-23",
+     "2023-10-23",
+     "2023-09-23",
+     "2023-10-13"
+    ],
+    [
+     "2017-10-30",
+     "2023-10-30",
+     "2023-09-30",
+     "2023-10-20"
+    ],
+    [
+     "2017-11-06",
+     "2023-11-06",
+     "2023-10-06",
+     "2023-10-27"
+    ],
+    [
+     "2017-11-13",
+     "2023-11-13",
+     "2023-10-13",
+     "2023-11-03"
+    ],
+    [
+     "2017-11-20",
+     "2023-11-20",
+     "2023-10-20",
+     "2023-11-10"
+    ],
+    [
+     "2017-11-27",
+     "2023-11-27",
+     "2023-10-27",
+     "2023-11-15"
+    ],
+    [
+     "2017-12-04",
+     "2023-12-04",
+     "2023-11-04",
+     "2023-11-24"
+    ],
+    [
+     "2017-12-11",
+     "2023-12-11",
+     "2023-11-10",
+     "2023-12-01"
+    ],
+    [
+     "2017-12-18",
+     "2023-12-18",
+     "2023-11-18",
+     "2023-12-08"
+    ],
+    [
+     "2017-12-26",
+     "2023-12-26",
+     "2023-11-24",
+     "2023-12-16"
+    ],
+    [
+     "2018-01-01",
+     "2024-01-01",
+     "2023-12-01",
+     "2023-12-22"
+    ],
+    [
+     "2018-05-04",
+     "2023-11-04",
+     "2023-10-04",
+     "2023-10-25"
+    ],
+    [
+     "2018-10-23",
+     "2023-10-23",
+     "2023-09-23",
+     "2023-10-13"
+    ],
+    [
+     "2018-11-13",
+     "2023-11-13",
+     "2023-10-13",
+     "2023-11-03"
+    ],
+    [
+     "2019-01-01",
+     "2024-01-01",
+     "2023-12-01",
+     "2023-12-22"
+    ],
+    [
+     "2019-01-22",
+     "2024-01-22",
+     "2023-12-22",
+     "2024-01-12"
+    ],
+    [
+     "2019-02-12",
+     "2024-02-12",
+     "2024-01-12",
+     "2024-02-02"
+    ]
+   ],
+   "date": "2023-08-30",
+   "issue_dates": [],
+   "kind": "calendar",
+   "price": null,
+   "prid": 56285,
+   "title": "Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during October 2023 - March 2024 (Revised)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-09-08",
+   "issue_dates": [
+    "2017-03-17"
+   ],
+   "kind": "premature",
+   "price": 5929,
+   "prid": 56347,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on September 16, 2023 (September 17 being Sunday) (SGB 2016-17 Series IV)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-09-08",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 5923,
+   "prid": 56348,
+   "title": "Sovereign Gold Bond Scheme 2023-24 Series II - Issue Price",
+   "tranche": [
+    2023,
+    2
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-09-22",
+   "issue_dates": [
+    "2016-03-29",
+    "2016-09-30"
+   ],
+   "kind": "premature",
+   "price": 5921,
+   "prid": 56427,
+   "title": "Premature redemption of Sovereign Gold Bond Scheme (SGB) - Redemption Price for premature redemption due on September 29, 2023 (Series II of SGB 2016) and September 30, 2023 (Series II of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-10-13",
+   "issue_dates": [
+    "2017-10-16"
+   ],
+   "kind": "premature",
+   "price": 5813,
+   "prid": 56563,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on October 16, 2023 (SGB 2017-18 Series III)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-10-20",
+   "issue_dates": [
+    "2017-10-23",
+    "2018-10-23"
+   ],
+   "kind": "premature",
+   "price": 6016,
+   "prid": 56608,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on October 23, 2023 (SGB 2017-18 Series IV and SGB 2018-19 Series II)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-10-27",
+   "issue_dates": [
+    "2017-10-30"
+   ],
+   "kind": "premature",
+   "price": 6079,
+   "prid": 56645,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on October 30, 2023 (SGB 2017-18 Series V)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-11-03",
+   "issue_dates": [
+    "2017-05-12"
+   ],
+   "kind": "premature",
+   "price": 6116,
+   "prid": 56690,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 10, 2023 (November 11 and 12, 2023 being non-working Saturday and Sunday respectively) (SGB 2017-18 Series I)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-11-03",
+   "issue_dates": [
+    "2018-05-04",
+    "2017-11-06"
+   ],
+   "kind": "premature",
+   "price": 6106,
+   "prid": 56691,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 04 and 06, 2023 (SGB 2018-19 Series I and SGB 2017-18 Series VI)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-11-10",
+   "issue_dates": [
+    "2016-11-17"
+   ],
+   "kind": "premature",
+   "price": 6050,
+   "prid": 56730,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on November 17, 2023 (Series III of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-11-10",
+   "issue_dates": [
+    "2018-11-13",
+    "2017-11-13"
+   ],
+   "kind": "premature",
+   "price": 6029,
+   "prid": 56731,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on November 13, 2023 (SGB 2018-19  Series III and SGB 2017-18 Series VII)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-11-17",
+   "issue_dates": [
+    "2017-11-20"
+   ],
+   "kind": "premature",
+   "price": 6076,
+   "prid": 56765,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 20, 2023 (SGB 2017-18 Series VIII)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-11-23",
+   "issue_dates": [
+    "2017-11-27"
+   ],
+   "kind": "premature",
+   "price": 6142,
+   "prid": 56794,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on November 24, 2023 (November 25, 26 and 27 being non-working Saturday, Sunday and holiday respectively) (SGB 2017-18 Series IX)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-11-24",
+   "issue_dates": [
+    "2015-11-30"
+   ],
+   "kind": "final",
+   "price": 6132,
+   "prid": 56808,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Price for final redemption of SGB 2015-I due on November 30, 2023",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-12-01",
+   "issue_dates": [
+    "2017-12-04"
+   ],
+   "kind": "premature",
+   "price": 6265,
+   "prid": 56849,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on December 04, 2023 (SGB 2017-18 Series X)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-12-08",
+   "issue_dates": [
+    "2017-12-11"
+   ],
+   "kind": "premature",
+   "price": 6234,
+   "prid": 56904,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on December 11, 2023 (SGB 2017-18 Series XI)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-12-15",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 6199,
+   "prid": 56945,
+   "title": "Sovereign Gold Bond Scheme 2023-24 Series III - Issue Price",
+   "tranche": [
+    2023,
+    3
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-12-15",
+   "issue_dates": [
+    "2017-12-18"
+   ],
+   "kind": "premature",
+   "price": 6199,
+   "prid": 56946,
+   "title": "Premature redemption under Sovereign Gold Bond Scheme - Redemption Price for premature redemption due on December 18, 2023 (SGB 2017-18 Series XII)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-12-22",
+   "issue_dates": [
+    "2017-12-26"
+   ],
+   "kind": "premature",
+   "price": 6249,
+   "prid": 56985,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on December 26, 2023 (SGB 2017-18 Series XIII)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2023-12-29",
+   "issue_dates": [
+    "2019-01-01",
+    "2018-01-01"
+   ],
+   "kind": "premature",
+   "price": 6331,
+   "prid": 57037,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on January 01, 2024  (SGB 2018-19 Series IV and SGB 2017-18 Series XIV)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-01-19",
+   "issue_dates": [
+    "2019-01-22"
+   ],
+   "kind": "premature",
+   "price": 6221,
+   "prid": 57168,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on January 20, 2024 (January 21 and 22 being Sunday and holiday respectively) (SGB 2018-19 Series V)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-01-19",
+   "issue_dates": [
+    "2017-07-28"
+   ],
+   "kind": "premature",
+   "price": 6239,
+   "prid": 57169,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on January 25, 2024 (January 26, 27 and 28 being holiday, non-working Saturday and Sunday respectively) (SGB 2017-18 Series II)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-02-02",
+   "issue_dates": [
+    "2016-08-05"
+   ],
+   "kind": "premature",
+   "price": 6271,
+   "prid": 57247,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on February 05, 2024 (Series I of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-02-02",
+   "issue_dates": [
+    "2016-02-08"
+   ],
+   "kind": "final",
+   "price": 6271,
+   "prid": 57248,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2016-I due on February 08, 2024",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-02-09",
+   "issue_dates": [],
+   "kind": "issue",
+   "price": 6263,
+   "prid": 57299,
+   "title": "Sovereign Gold Bond Scheme 2023-24 Series IV - Issue Price",
+   "tranche": [
+    2023,
+    4
+   ],
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-02-09",
+   "issue_dates": [
+    "2019-02-12"
+   ],
+   "kind": "premature",
+   "price": 6263,
+   "prid": 57300,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on February 12, 2024 (SGB 2018-19 Series VI)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [
+    [
+     "2016-11-17",
+     "2024-05-17",
+     "2024-04-16",
+     "2024-05-07"
+    ],
+    [
+     "2017-03-17",
+     "2024-09-17",
+     "2024-08-17",
+     "2024-09-06"
+    ],
+    [
+     "2017-05-12",
+     "2024-05-12",
+     "2024-04-10",
+     "2024-04-30"
+    ],
+    [
+     "2017-07-28",
+     "2024-07-28",
+     "2024-06-26",
+     "2024-07-16"
+    ],
+    [
+     "2017-10-16",
+     "2024-04-16",
+     "2024-03-16",
+     "2024-04-06"
+    ],
+    [
+     "2017-10-23",
+     "2024-04-23",
+     "2024-03-23",
+     "2024-04-12"
+    ],
+    [
+     "2017-10-30",
+     "2024-04-30",
+     "2024-03-30",
+     "2024-04-20"
+    ],
+    [
+     "2017-11-06",
+     "2024-05-06",
+     "2024-04-06",
+     "2024-04-26"
+    ],
+    [
+     "2017-11-13",
+     "2024-05-13",
+     "2024-04-12",
+     "2024-05-03"
+    ],
+    [
+     "2017-11-20",
+     "2024-05-20",
+     "2024-04-20",
+     "2024-05-10"
+    ],
+    [
+     "2017-11-27",
+     "2024-05-27",
+     "2024-04-26",
+     "2024-05-17"
+    ],
+    [
+     "2017-12-04",
+     "2024-06-04",
+     "2024-05-04",
+     "2024-05-24"
+    ],
+    [
+     "2017-12-11",
+     "2024-06-11",
+     "2024-05-10",
+     "2024-06-01"
+    ],
+    [
+     "2017-12-18",
+     "2024-06-18",
+     "2024-05-18",
+     "2024-06-07"
+    ],
+    [
+     "2017-12-26",
+     "2024-06-26",
+     "2024-05-27",
+     "2024-06-15"
+    ],
+    [
+     "2018-01-01",
+     "2024-07-01",
+     "2024-06-01",
+     "2024-06-21"
+    ],
+    [
+     "2018-05-04",
+     "2024-05-04",
+     "2024-04-04",
+     "2024-04-24"
+    ],
+    [
+     "2018-10-23",
+     "2024-04-23",
+     "2024-03-23",
+     "2024-04-12"
+    ],
+    [
+     "2018-11-13",
+     "2024-05-13",
+     "2024-04-12",
+     "2024-05-03"
+    ],
+    [
+     "2019-01-01",
+     "2024-07-01",
+     "2024-06-01",
+     "2024-06-21"
+    ],
+    [
+     "2019-01-22",
+     "2024-07-22",
+     "2024-06-21",
+     "2024-07-12"
+    ],
+    [
+     "2019-02-12",
+     "2024-08-12",
+     "2024-07-12",
+     "2024-08-02"
+    ],
+    [
+     "2019-06-11",
+     "2024-06-11",
+     "2024-05-10",
+     "2024-06-01"
+    ],
+    [
+     "2019-07-16",
+     "2024-07-16",
+     "2024-06-15",
+     "2024-07-06"
+    ],
+    [
+     "2019-08-14",
+     "2024-08-14",
+     "2024-07-15",
+     "2024-08-03"
+    ],
+    [
+     "2019-09-17",
+     "2024-09-17",
+     "2024-08-17",
+     "2024-09-06"
+    ]
+   ],
+   "date": "2024-02-27",
+   "issue_dates": [],
+   "kind": "calendar",
+   "price": null,
+   "prid": 57395,
+   "title": "Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during  April 2024 \u2013 September 2024",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-03-07",
+   "issue_dates": [
+    "2017-03-17"
+   ],
+   "kind": "premature",
+   "price": 6438,
+   "prid": 57472,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on March 16, 2024 (March 17, 2024 being Sunday) (SGB 2016-17 Series IV)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-03-22",
+   "issue_dates": [
+    "2016-09-30"
+   ],
+   "kind": "premature",
+   "price": 6601,
+   "prid": 57556,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on March 30, 2024 (SGB 2016-17 Series II)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-03-22",
+   "issue_dates": [
+    "2016-03-29"
+   ],
+   "kind": "final",
+   "price": 6601,
+   "prid": 57557,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2016 Series II due on March 28, 2024 (March 29, 2024 being a holiday)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-04-15",
+   "issue_dates": [
+    "2017-10-16"
+   ],
+   "kind": "premature",
+   "price": 7260,
+   "prid": 57702,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on April 16, 2024 (SGB 2017-18 Series III)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-04-22",
+   "issue_dates": [
+    "2017-10-23",
+    "2018-10-23"
+   ],
+   "kind": "premature",
+   "price": 7325,
+   "prid": 57756,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on April 23, 2024 (SGB 2017-18 Series IV and SGB 2018-19 Series II)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-04-29",
+   "issue_dates": [
+    "2017-10-30"
+   ],
+   "kind": "premature",
+   "price": 7231,
+   "prid": 57810,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on April 30, 2024 (SGB 2017-18 Series V)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-05-03",
+   "issue_dates": [
+    "2018-05-04",
+    "2017-11-06"
+   ],
+   "kind": "premature",
+   "price": 7141,
+   "prid": 57843,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on May 04, 2024 (Series I of SGB 2018-19) and May 06, 2024 (Series VI of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-05-03",
+   "issue_dates": [
+    "2017-05-12"
+   ],
+   "kind": "premature",
+   "price": 7165,
+   "prid": 57844,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on May 10, 2024 (May 11 and 12 being non-working Saturday and Sunday respectively) (Series I of SGB 2017-18)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-05-10",
+   "issue_dates": [
+    "2016-11-17"
+   ],
+   "kind": "premature",
+   "price": 7193,
+   "prid": 57882,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on May 17, 2024 (Series III of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-05-10",
+   "issue_dates": [
+    "2017-11-13",
+    "2018-11-13"
+   ],
+   "kind": "premature",
+   "price": 7205,
+   "prid": 57883,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme -  Redemption Price for premature redemption due on May 13, 2024 (Series VII of SGB 2017-18 and Series III of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-05-17",
+   "issue_dates": [
+    "2017-11-20"
+   ],
+   "kind": "premature",
+   "price": 7325,
+   "prid": 57927,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on May 18, 2024 (May 19 and 20 being Sunday and Holiday respectively) (Series VIII of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-05-24",
+   "issue_dates": [
+    "2017-11-27"
+   ],
+   "kind": "premature",
+   "price": 7296,
+   "prid": 57969,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on May 27, 2024 (Series IX of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-06-03",
+   "issue_dates": [
+    "2017-12-04"
+   ],
+   "kind": "premature",
+   "price": 7208,
+   "prid": 58026,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on June 04, 2024 (Series X of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-06-10",
+   "issue_dates": [
+    "2017-12-11",
+    "2019-06-11"
+   ],
+   "kind": "premature",
+   "price": 7195,
+   "prid": 58070,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on June 11, 2024 (Series XI of SGB 2017-18) and (Series I of 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-06-14",
+   "issue_dates": [
+    "2017-12-18"
+   ],
+   "kind": "premature",
+   "price": 7165,
+   "prid": 58107,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on June 18, 2024 (Series XII of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-06-25",
+   "issue_dates": [
+    "2017-12-26"
+   ],
+   "kind": "premature",
+   "price": 7203,
+   "prid": 58158,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme- Redemption Price for premature redemption due on June 26, 2024 (Series XIII of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-06-28",
+   "issue_dates": [
+    "2018-01-01",
+    "2019-01-01"
+   ],
+   "kind": "premature",
+   "price": 7150,
+   "prid": 58191,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on July 01, 2024 (Series XIV of SGB 2017-18 and Series IV of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-07-15",
+   "issue_dates": [
+    "2019-07-16"
+   ],
+   "kind": "premature",
+   "price": 7272,
+   "prid": 58302,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on July 16, 2024 (Series II of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-07-19",
+   "issue_dates": [
+    "2019-01-22"
+   ],
+   "kind": "premature",
+   "price": 7352,
+   "prid": 58337,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on July 22, 2024 (Series V of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-07-19",
+   "issue_dates": [
+    "2017-07-28"
+   ],
+   "kind": "premature",
+   "price": 7337,
+   "prid": 58338,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on July 26, 2024 (Series II of SGB 2017-18)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-08-02",
+   "issue_dates": [
+    "2016-08-05"
+   ],
+   "kind": "final",
+   "price": 6938,
+   "prid": 58426,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2016-17 Series I due on August 5, 2024",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-08-09",
+   "issue_dates": [
+    "2019-02-12"
+   ],
+   "kind": "premature",
+   "price": 6927,
+   "prid": 58469,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013 Redemption Price for premature redemption due on August 12, 2024 (Series VI of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-08-13",
+   "issue_dates": [
+    "2019-08-14"
+   ],
+   "kind": "premature",
+   "price": 7000,
+   "prid": 58492,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013  Redemption Price for premature redemption due on August 14, 2024  (Series III of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [
+    [
+     "2017-05-12",
+     "2024-11-12",
+     "2024-10-11",
+     "2024-11-02"
+    ],
+    [
+     "2017-07-28",
+     "2025-01-28",
+     "2024-12-27",
+     "2025-01-18"
+    ],
+    [
+     "2017-10-16",
+     "2024-10-16",
+     "2024-09-16",
+     "2024-10-07"
+    ],
+    [
+     "2017-10-23",
+     "2024-10-23",
+     "2024-09-23",
+     "2024-10-14"
+    ],
+    [
+     "2017-10-30",
+     "2024-10-30",
+     "2024-09-30",
+     "2024-10-21"
+    ],
+    [
+     "2017-11-06",
+     "2024-11-06",
+     "2024-10-05",
+     "2024-10-28"
+    ],
+    [
+     "2017-11-13",
+     "2024-11-13",
+     "2024-10-11",
+     "2024-11-04"
+    ],
+    [
+     "2017-11-20",
+     "2024-11-20",
+     "2024-10-19",
+     "2024-11-11"
+    ],
+    [
+     "2017-11-27",
+     "2024-11-27",
+     "2024-10-25",
+     "2024-11-18"
+    ],
+    [
+     "2017-12-04",
+     "2024-12-04",
+     "2024-11-04",
+     "2024-11-25"
+    ],
+    [
+     "2017-12-11",
+     "2024-12-11",
+     "2024-11-11",
+     "2024-12-02"
+    ],
+    [
+     "2017-12-18",
+     "2024-12-18",
+     "2024-11-18",
+     "2024-12-09"
+    ],
+    [
+     "2017-12-26",
+     "2024-12-26",
+     "2024-11-26",
+     "2024-12-16"
+    ],
+    [
+     "2018-01-01",
+     "2025-01-01",
+     "2024-11-30",
+     "2024-12-23"
+    ],
+    [
+     "2018-05-04",
+     "2024-11-04",
+     "2024-10-04",
+     "2024-10-25"
+    ],
+    [
+     "2018-10-23",
+     "2024-10-23",
+     "2024-09-23",
+     "2024-10-14"
+    ],
+    [
+     "2018-11-13",
+     "2024-11-13",
+     "2024-10-11",
+     "2024-11-04"
+    ],
+    [
+     "2019-01-01",
+     "2025-01-01",
+     "2024-11-30",
+     "2024-12-23"
+    ],
+    [
+     "2019-01-22",
+     "2025-01-22",
+     "2024-12-21",
+     "2025-01-13"
+    ],
+    [
+     "2019-02-12",
+     "2025-02-12",
+     "2025-01-10",
+     "2025-02-03"
+    ],
+    [
+     "2019-06-11",
+     "2024-12-11",
+     "2024-11-11",
+     "2024-12-02"
+    ],
+    [
+     "2019-07-16",
+     "2025-01-16",
+     "2024-12-17",
+     "2025-01-06"
+    ],
+    [
+     "2019-08-14",
+     "2025-02-14",
+     "2025-01-15",
+     "2025-02-04"
+    ],
+    [
+     "2019-09-17",
+     "2025-03-17",
+     "2025-02-15",
+     "2025-03-07"
+    ],
+    [
+     "2019-10-15",
+     "2024-10-15",
+     "2024-09-14",
+     "2024-10-05"
+    ],
+    [
+     "2019-10-30",
+     "2024-10-30",
+     "2024-09-30",
+     "2024-10-21"
+    ],
+    [
+     "2019-12-10",
+     "2024-12-10",
+     "2024-11-08",
+     "2024-11-30"
+    ],
+    [
+     "2020-01-21",
+     "2025-01-21",
+     "2024-12-21",
+     "2025-01-13"
+    ],
+    [
+     "2020-02-11",
+     "2025-02-11",
+     "2025-01-10",
+     "2025-02-01"
+    ],
+    [
+     "2020-03-11",
+     "2025-03-11",
+     "2025-02-07",
+     "2025-03-01"
+    ]
+   ],
+   "date": "2024-08-23",
+   "issue_dates": [],
+   "kind": "calendar",
+   "price": null,
+   "prid": 58564,
+   "title": "Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during  October 2024 \u2013 March 2025",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-09-13",
+   "issue_dates": [
+    "2017-03-17"
+   ],
+   "kind": "premature",
+   "price": 7196,
+   "prid": 58711,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on September 17, 2024 (Series IV of SGB 2016-17)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-09-16",
+   "issue_dates": [
+    "2019-09-17"
+   ],
+   "kind": "premature",
+   "price": 7278,
+   "prid": 58717,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on September 17, 2024 (Series IV of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-09-27",
+   "issue_dates": [
+    "2016-09-30"
+   ],
+   "kind": "final",
+   "price": 7517,
+   "prid": 58776,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2016-17 Series II due on September 30, 2024",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-10-14",
+   "issue_dates": [
+    "2019-10-15"
+   ],
+   "kind": "premature",
+   "price": 7549,
+   "prid": 58888,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013 Redemption Price for premature redemption due on October 15, 2024 (Series V of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-10-15",
+   "issue_dates": [
+    "2017-10-16"
+   ],
+   "kind": "premature",
+   "price": 7585,
+   "prid": 58897,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013  Redemption Price for premature redemption due on October 16, 2024  (Series III of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-10-22",
+   "issue_dates": [
+    "2017-10-23",
+    "2018-10-23"
+   ],
+   "kind": "premature",
+   "price": 7796,
+   "prid": 58953,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on October 23, 2024 (Series IV of SGB  2017-18 and Series II of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-10-29",
+   "issue_dates": [
+    "2017-10-30",
+    "2019-10-30"
+   ],
+   "kind": "premature",
+   "price": 7834,
+   "prid": 58994,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on October 30, 2024 (Series V of SGB 2017-18 and Series VI of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-10-31",
+   "issue_dates": [
+    "2018-05-04"
+   ],
+   "kind": "premature",
+   "price": 7929,
+   "prid": 59010,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 04, 2024 (Series I of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-11-05",
+   "issue_dates": [
+    "2017-11-06"
+   ],
+   "kind": "premature",
+   "price": 7850,
+   "prid": 59031,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013  Redemption Price for premature redemption due on November 06, 2024  (Series VI of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-11-08",
+   "issue_dates": [
+    "2017-05-12"
+   ],
+   "kind": "premature",
+   "price": 7788,
+   "prid": 59067,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 12, 2024 (Series I of SGB 2017-18)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-11-08",
+   "issue_dates": [
+    "2016-11-17"
+   ],
+   "kind": "final",
+   "price": 7788,
+   "prid": 59068,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2016-17 Series III due on November 16, 2024 (November 17, 2024 being a holiday)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-11-12",
+   "issue_dates": [
+    "2017-11-13",
+    "2018-11-13"
+   ],
+   "kind": "premature",
+   "price": 7637,
+   "prid": 59085,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013  Redemption Price for premature redemption due on November 13, 2024  (Series VII of SGB 2017-18 and Series III of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-11-18",
+   "issue_dates": [
+    "2017-11-20"
+   ],
+   "kind": "premature",
+   "price": 7460,
+   "prid": 59130,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of Series VIII of SGB 2017-18 due on November 19, 2024 (November 20, 2024 being a holiday)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-11-26",
+   "issue_dates": [
+    "2017-11-27"
+   ],
+   "kind": "premature",
+   "price": 7685,
+   "prid": 59188,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on November 27, 2024 (Series IX of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-12-03",
+   "issue_dates": [
+    "2017-12-04"
+   ],
+   "kind": "premature",
+   "price": 7646,
+   "prid": 59232,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on December 04, 2024 (Series X of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-12-09",
+   "issue_dates": [
+    "2019-12-10"
+   ],
+   "kind": "premature",
+   "price": 7644,
+   "prid": 59266,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013  Redemption Price for premature redemption due on December 10, 2024  (Series VII of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-12-10",
+   "issue_dates": [
+    "2017-12-11",
+    "2019-06-11"
+   ],
+   "kind": "premature",
+   "price": 7668,
+   "prid": 59274,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013 Redemption Price for premature redemption due on December 11, 2024 (Series XI of SGB 2017-18 and Series I of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-12-17",
+   "issue_dates": [
+    "2017-12-18"
+   ],
+   "kind": "premature",
+   "price": 7673,
+   "prid": 59320,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013 Redemption Price for premature redemption due on December 18, 2024 (Series XII of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-12-24",
+   "issue_dates": [
+    "2017-12-26"
+   ],
+   "kind": "premature",
+   "price": 7573,
+   "prid": 59372,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013  Redemption Price for premature redemption due on December 26, 2024  (Series XIII of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2024-12-31",
+   "issue_dates": [
+    "2018-01-01",
+    "2019-01-01"
+   ],
+   "kind": "premature",
+   "price": 7626,
+   "prid": 59428,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013 Redemption Price for premature redemption due on January 01, 2025 (Series XIV of SGB 2017-18 and Series IV of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-01-15",
+   "issue_dates": [
+    "2019-07-16"
+   ],
+   "kind": "premature",
+   "price": 7825,
+   "prid": 59530,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013 Redemption Price for premature redemption due on January 16, 2025 (Series II of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-01-20",
+   "issue_dates": [
+    "2020-01-21"
+   ],
+   "kind": "premature",
+   "price": 7926,
+   "prid": 59559,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on January 21, 2025 (Series VIII of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-01-21",
+   "issue_dates": [
+    "2019-01-22"
+   ],
+   "kind": "premature",
+   "price": 7935,
+   "prid": 59568,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on January 22, 2025 (Series V of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-01-24",
+   "issue_dates": [
+    "2017-07-28"
+   ],
+   "kind": "premature",
+   "price": 7988,
+   "prid": 59602,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on January 28, 2025 (Series II of SGB 2017-18)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-02-10",
+   "issue_dates": [
+    "2020-02-11"
+   ],
+   "kind": "premature",
+   "price": 8499,
+   "prid": 59722,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on February 11, 2025 (Series IX of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-02-11",
+   "issue_dates": [
+    "2019-02-12"
+   ],
+   "kind": "premature",
+   "price": 8528,
+   "prid": 59728,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on February 12, 2025 (Series VI of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-02-13",
+   "issue_dates": [
+    "2019-08-14"
+   ],
+   "kind": "premature",
+   "price": 8536,
+   "prid": 59748,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on February 14, 2025 (Series III of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [
+    [
+     "2017-10-16",
+     "2025-04-16",
+     "2025-03-17",
+     "2025-04-07"
+    ],
+    [
+     "2017-10-23",
+     "2025-04-23",
+     "2025-03-24",
+     "2025-04-15"
+    ],
+    [
+     "2017-10-30",
+     "2025-04-30",
+     "2025-03-31",
+     "2025-04-21"
+    ],
+    [
+     "2017-11-06",
+     "2025-05-06",
+     "2025-04-05",
+     "2025-04-28"
+    ],
+    [
+     "2017-11-13",
+     "2025-05-13",
+     "2025-04-11",
+     "2025-05-03"
+    ],
+    [
+     "2017-11-20",
+     "2025-05-20",
+     "2025-04-19",
+     "2025-05-13"
+    ],
+    [
+     "2017-11-27",
+     "2025-05-27",
+     "2025-04-25",
+     "2025-05-17"
+    ],
+    [
+     "2017-12-04",
+     "2025-06-04",
+     "2025-05-05",
+     "2025-05-26"
+    ],
+    [
+     "2017-12-11",
+     "2025-06-11",
+     "2025-05-09",
+     "2025-06-02"
+    ],
+    [
+     "2017-12-18",
+     "2025-06-18",
+     "2025-05-19",
+     "2025-06-09"
+    ],
+    [
+     "2017-12-26",
+     "2025-06-26",
+     "2025-05-27",
+     "2025-06-16"
+    ],
+    [
+     "2018-01-01",
+     "2025-07-01",
+     "2025-05-31",
+     "2025-06-21"
+    ],
+    [
+     "2018-05-04",
+     "2025-05-03",
+     "2025-04-03",
+     "2025-04-23"
+    ],
+    [
+     "2018-10-23",
+     "2025-04-23",
+     "2025-03-24",
+     "2025-04-15"
+    ],
+    [
+     "2018-11-13",
+     "2025-05-13",
+     "2025-04-11",
+     "2025-05-03"
+    ],
+    [
+     "2019-01-01",
+     "2025-07-01",
+     "2025-05-31",
+     "2025-06-21"
+    ],
+    [
+     "2019-01-22",
+     "2025-07-22",
+     "2025-06-21",
+     "2025-07-14"
+    ],
+    [
+     "2019-02-12",
+     "2025-08-12",
+     "2025-07-11",
+     "2025-08-02"
+    ],
+    [
+     "2019-06-11",
+     "2025-06-11",
+     "2025-05-09",
+     "2025-06-02"
+    ],
+    [
+     "2019-07-16",
+     "2025-07-16",
+     "2025-06-16",
+     "2025-07-07"
+    ],
+    [
+     "2019-08-14",
+     "2025-08-14",
+     "2025-07-15",
+     "2025-08-04"
+    ],
+    [
+     "2019-09-17",
+     "2025-09-17",
+     "2025-08-18",
+     "2025-09-08"
+    ],
+    [
+     "2019-10-15",
+     "2025-04-15",
+     "2025-03-15",
+     "2025-04-05"
+    ],
+    [
+     "2019-10-30",
+     "2025-04-30",
+     "2025-03-31",
+     "2025-04-21"
+    ],
+    [
+     "2019-12-10",
+     "2025-06-10",
+     "2025-05-09",
+     "2025-05-31"
+    ],
+    [
+     "2020-01-21",
+     "2025-07-21",
+     "2025-06-21",
+     "2025-07-11"
+    ],
+    [
+     "2020-02-11",
+     "2025-08-11",
+     "2025-07-11",
+     "2025-08-01"
+    ],
+    [
+     "2020-03-11",
+     "2025-09-11",
+     "2025-08-12",
+     "2025-09-01"
+    ],
+    [
+     "2020-04-28",
+     "2025-04-28",
+     "2025-03-29",
+     "2025-04-19"
+    ],
+    [
+     "2020-05-19",
+     "2025-05-19",
+     "2025-04-19",
+     "2025-05-09"
+    ],
+    [
+     "2020-06-16",
+     "2025-06-16",
+     "2025-05-17",
+     "2025-06-06"
+    ],
+    [
+     "2020-07-14",
+     "2025-07-14",
+     "2025-06-13",
+     "2025-07-04"
+    ],
+    [
+     "2020-08-11",
+     "2025-08-11",
+     "2025-07-11",
+     "2025-08-01"
+    ],
+    [
+     "2020-09-08",
+     "2025-09-08",
+     "2025-08-08",
+     "2025-08-29"
+    ]
+   ],
+   "date": "2025-02-21",
+   "issue_dates": [],
+   "kind": "calendar",
+   "price": null,
+   "prid": 59828,
+   "title": "Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during April 2025 \u2013 September 2025 (Revised)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-03-10",
+   "issue_dates": [
+    "2020-03-11"
+   ],
+   "kind": "premature",
+   "price": 8596,
+   "prid": 59943,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on March 11, 2025 (Series X of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-03-13",
+   "issue_dates": [
+    "2019-09-17"
+   ],
+   "kind": "premature",
+   "price": 8634,
+   "prid": 59975,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013 Redemption Price for premature redemption due on March 17, 2025 (Series IV of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-03-13",
+   "issue_dates": [
+    "2017-03-17"
+   ],
+   "kind": "final",
+   "price": 8624,
+   "prid": 59976,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2016-17 Series IV due on March 17, 2025",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-04-11",
+   "issue_dates": [
+    "2019-10-15"
+   ],
+   "kind": "premature",
+   "price": 9069,
+   "prid": 60210,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on April 15, 2025 (Series V of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-04-15",
+   "issue_dates": [
+    "2017-10-16"
+   ],
+   "kind": "premature",
+   "price": 9221,
+   "prid": 60223,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on April 16, 2025 (Series III of SGB 2017-18)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-04-22",
+   "issue_dates": [
+    "2017-10-23",
+    "2018-10-23"
+   ],
+   "kind": "premature",
+   "price": 9669,
+   "prid": 60272,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on April 23, 2025 (Series IV of SGB 2017-18 and Series II of SGB 2018-19)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-04-25",
+   "issue_dates": [
+    "2020-04-28"
+   ],
+   "kind": "premature",
+   "price": 9600,
+   "prid": 60303,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on April 28, 2025 (Series I of SGB 2020-21)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-04-29",
+   "issue_dates": [
+    "2017-10-30",
+    "2019-10-30"
+   ],
+   "kind": "premature",
+   "price": 9558,
+   "prid": 60325,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption due on April 30, 2025 (Series V of SGB 2017-18 and Series VI of SGB 2019-20)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-05-02",
+   "issue_dates": [
+    "2018-05-04"
+   ],
+   "kind": "premature",
+   "price": 9478,
+   "prid": 60360,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2018-19 Series I due on May 03, 2025 (May 04, 2025 being a holiday)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-05-02",
+   "issue_dates": [
+    "2017-05-12"
+   ],
+   "kind": "final",
+   "price": 9486,
+   "prid": 60361,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2017-18 Series I due on May 09, 2025 (May 12, May 11 and May 10 being holidays)",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-05-05",
+   "issue_dates": [
+    "2017-11-06"
+   ],
+   "kind": "premature",
+   "price": 9453,
+   "prid": 60370,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2017-18 Series VI due on May 06, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-05-12",
+   "issue_dates": [
+    "2017-11-13",
+    "2018-11-13"
+   ],
+   "kind": "premature",
+   "price": 9551,
+   "prid": 60421,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2017-18 Series VII and SGB 2018-19 Series III due on May 13, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-05-16",
+   "issue_dates": [
+    "2020-05-19"
+   ],
+   "kind": "premature",
+   "price": 9284,
+   "prid": 60472,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series II due on May 19, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-05-19",
+   "issue_dates": [
+    "2017-11-20"
+   ],
+   "kind": "premature",
+   "price": 9282,
+   "prid": 60485,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2017-18 Series VIII due on May 20, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-05-26",
+   "issue_dates": [
+    "2017-11-27"
+   ],
+   "kind": "premature",
+   "price": 9560,
+   "prid": 60527,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2017-18 Series IX due on May 27, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-06-03",
+   "issue_dates": [
+    "2017-12-04"
+   ],
+   "kind": "premature",
+   "price": 9630,
+   "prid": 60585,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2017-18 Series X due on June 04, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-06-09",
+   "issue_dates": [
+    "2019-12-10"
+   ],
+   "kind": "premature",
+   "price": 9706,
+   "prid": 60630,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series VII due on June 10, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-06-10",
+   "issue_dates": [
+    "2017-12-11",
+    "2019-06-11"
+   ],
+   "kind": "premature",
+   "price": 9646,
+   "prid": 60636,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013  Redemption Price for premature redemption of SGB 2017-18 Series XI  And SGB 2019-20 Series I due on June 11, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-06-13",
+   "issue_dates": [
+    "2020-06-16"
+   ],
+   "kind": "premature",
+   "price": 9758,
+   "prid": 60659,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series III due on June 16, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-06-17",
+   "issue_dates": [
+    "2017-12-18"
+   ],
+   "kind": "premature",
+   "price": 9919,
+   "prid": 60670,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2017-18 Series-XII due on June 18, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-06-25",
+   "issue_dates": [
+    "2017-12-26"
+   ],
+   "kind": "premature",
+   "price": 9792,
+   "prid": 60706,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2017-18 Series-XIII due on June 26, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-06-30",
+   "issue_dates": [
+    "2018-01-01",
+    "2019-01-01"
+   ],
+   "kind": "premature",
+   "price": 9628,
+   "prid": 60746,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2017-18 Series-XIV and SGB 2018-19 Series-IV due on July 01, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-07-11",
+   "issue_dates": [
+    "2020-07-14"
+   ],
+   "kind": "premature",
+   "price": 9688,
+   "prid": 60820,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-IV due on July 14, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-07-15",
+   "issue_dates": [
+    "2019-07-16"
+   ],
+   "kind": "premature",
+   "price": 9791,
+   "prid": 60835,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series II due on July 16, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-07-18",
+   "issue_dates": [
+    "2020-01-21"
+   ],
+   "kind": "premature",
+   "price": 9773,
+   "prid": 60859,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series-VIII due on July 21, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-07-21",
+   "issue_dates": [
+    "2019-01-22"
+   ],
+   "kind": "premature",
+   "price": 9820,
+   "prid": 60873,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2018-19 Series-V due on July 22, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-07-25",
+   "issue_dates": [
+    "2017-07-28"
+   ],
+   "kind": "final",
+   "price": 9924,
+   "prid": 60904,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2017-18 Series-II due on July 28, 2025",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-08-08",
+   "issue_dates": [
+    "2020-02-11",
+    "2020-08-11"
+   ],
+   "kind": "premature",
+   "price": 10070,
+   "prid": 60990,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series-IX and SGB 2020-21 Series-V due on August 11, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-08-11",
+   "issue_dates": [
+    "2019-02-12"
+   ],
+   "kind": "premature",
+   "price": 10053,
+   "prid": 61000,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2018-19 Series-VI due on August 12, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-08-13",
+   "issue_dates": [
+    "2019-08-14"
+   ],
+   "kind": "premature",
+   "price": 9991,
+   "prid": 61017,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series-III due on August 14, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [
+    [
+     "2018-05-04",
+     "2025-11-04",
+     "2025-10-04",
+     "2025-10-27"
+    ],
+    [
+     "2018-10-23",
+     "2025-10-23",
+     "2025-09-22",
+     "2025-10-13"
+    ],
+    [
+     "2018-11-13",
+     "2025-11-13",
+     "2025-10-13",
+     "2025-11-03"
+    ],
+    [
+     "2019-01-01",
+     "2026-01-01",
+     "2025-12-01",
+     "2025-12-22"
+    ],
+    [
+     "2019-01-22",
+     "2026-01-22",
+     "2025-12-22",
+     "2026-01-12"
+    ],
+    [
+     "2019-02-12",
+     "2026-02-12",
+     "2026-01-12",
+     "2026-02-02"
+    ],
+    [
+     "2019-06-11",
+     "2025-12-11",
+     "2025-11-10",
+     "2025-12-11"
+    ],
+    [
+     "2019-07-16",
+     "2026-01-16",
+     "2025-12-16",
+     "2026-01-06"
+    ],
+    [
+     "2019-08-14",
+     "2026-02-13",
+     "2026-01-14",
+     "2026-02-03"
+    ],
+    [
+     "2019-09-17",
+     "2026-03-17",
+     "2026-02-13",
+     "2026-03-07"
+    ],
+    [
+     "2019-10-15",
+     "2025-10-15",
+     "2025-09-13",
+     "2025-10-06"
+    ],
+    [
+     "2019-10-30",
+     "2025-10-30",
+     "2025-09-29",
+     "2025-10-20"
+    ],
+    [
+     "2019-12-10",
+     "2025-12-10",
+     "2025-11-07",
+     "2025-12-01"
+    ],
+    [
+     "2020-01-21",
+     "2026-01-21",
+     "2025-12-20",
+     "2026-01-12"
+    ],
+    [
+     "2020-02-11",
+     "2026-02-11",
+     "2026-01-09",
+     "2026-02-02"
+    ],
+    [
+     "2020-03-11",
+     "2026-03-11",
+     "2026-02-07",
+     "2026-03-02"
+    ],
+    [
+     "2020-04-28",
+     "2025-10-28",
+     "2025-09-27",
+     "2025-10-18"
+    ],
+    [
+     "2020-05-19",
+     "2025-11-19",
+     "2025-10-18",
+     "2025-11-10"
+    ],
+    [
+     "2020-06-16",
+     "2025-12-16",
+     "2025-11-15",
+     "2025-12-06"
+    ],
+    [
+     "2020-07-14",
+     "2026-01-14",
+     "2025-12-12",
+     "2026-01-05"
+    ],
+    [
+     "2020-08-11",
+     "2026-02-11",
+     "2026-01-09",
+     "2026-02-02"
+    ],
+    [
+     "2020-09-08",
+     "2026-03-07",
+     "2026-02-05",
+     "2026-02-25"
+    ],
+    [
+     "2020-10-20",
+     "2025-10-20",
+     "2025-09-19",
+     "2025-10-10"
+    ],
+    [
+     "2020-11-18",
+     "2025-11-18",
+     "2025-10-18",
+     "2025-11-10"
+    ],
+    [
+     "2021-01-05",
+     "2026-01-05",
+     "2025-12-05",
+     "2025-12-26"
+    ],
+    [
+     "2021-01-19",
+     "2026-01-19",
+     "2025-12-19",
+     "2026-01-09"
+    ],
+    [
+     "2021-02-09",
+     "2026-02-09",
+     "2026-01-09",
+     "2026-01-30"
+    ],
+    [
+     "2021-03-09",
+     "2026-03-09",
+     "2026-02-06",
+     "2026-02-27"
+    ]
+   ],
+   "date": "2025-08-22",
+   "issue_dates": [],
+   "kind": "calendar",
+   "price": null,
+   "prid": 61071,
+   "title": "Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during October 2025 \u2013 March 2026",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-09-05",
+   "issue_dates": [
+    "2020-09-08"
+   ],
+   "kind": "premature",
+   "price": 10610,
+   "prid": 61165,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013  Redemption Price for premature redemption of SGB 2020-21 Series-VI due  on September 06, 2025 (September 07 and September 08 being holidays)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-09-10",
+   "issue_dates": [
+    "2020-03-11"
+   ],
+   "kind": "premature",
+   "price": 10905,
+   "prid": 61193,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme \u2013  Redemption Price for premature redemption of SGB 2019-20 Series-X  due on September 11, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-09-16",
+   "issue_dates": [
+    "2019-09-17"
+   ],
+   "kind": "premature",
+   "price": 11003,
+   "prid": 61223,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series-IV due on September 17, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-10-14",
+   "issue_dates": [
+    "2019-10-15"
+   ],
+   "kind": "premature",
+   "price": 12394,
+   "prid": 61426,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2019-20 Series-V due on October 15, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-10-15",
+   "issue_dates": [
+    "2017-10-16"
+   ],
+   "kind": "final",
+   "price": 12567,
+   "prid": 61435,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2017-18 Series-III due on October 16, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-10-17",
+   "issue_dates": [
+    "2020-10-20"
+   ],
+   "kind": "premature",
+   "price": 12792,
+   "prid": 61458,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2020-21 Series-VII due on October 20, 2025",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-10-22",
+   "issue_dates": [
+    "2018-10-23"
+   ],
+   "kind": "premature",
+   "price": 12704,
+   "prid": 61473,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2018-19 Series-II due on October 23, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-10-22",
+   "issue_dates": [
+    "2017-10-23"
+   ],
+   "kind": "final",
+   "price": 12704,
+   "prid": 61474,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of 2017-18 Series-IV due on October 23, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-10-27",
+   "issue_dates": [
+    "2020-04-28"
+   ],
+   "kind": "premature",
+   "price": 12198,
+   "prid": 61505,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2020-21 Series-I due on October 28, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-10-29",
+   "issue_dates": [
+    "2017-10-30"
+   ],
+   "kind": "final",
+   "price": 11992,
+   "prid": 61527,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of 2017-18 Series-V due on October 30, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-10-29",
+   "issue_dates": [
+    "2019-10-30"
+   ],
+   "kind": "premature",
+   "price": 11992,
+   "prid": 61528,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2019-20 Series-VI due on October 30, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-11-03",
+   "issue_dates": [
+    "2018-05-04"
+   ],
+   "kind": "premature",
+   "price": 12039,
+   "prid": 61556,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2018-19 Series-I due on November 04, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-11-04",
+   "issue_dates": [
+    "2017-11-06"
+   ],
+   "kind": "final",
+   "price": 12066,
+   "prid": 61567,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of 2017-18 Series-VI due on November 06, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-11-12",
+   "issue_dates": [
+    "2018-11-13"
+   ],
+   "kind": "premature",
+   "price": 12350,
+   "prid": 61608,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2018-19 Series-III due on November 13, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-11-12",
+   "issue_dates": [
+    "2017-11-13"
+   ],
+   "kind": "final",
+   "price": 12350,
+   "prid": 61609,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of 2017-18 Series-VII due on November 13, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-11-17",
+   "issue_dates": [
+    "2020-11-18"
+   ],
+   "kind": "premature",
+   "price": 12476,
+   "prid": 61638,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2020-21 Series-VIII due on November 18, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-11-18",
+   "issue_dates": [
+    "2020-05-19"
+   ],
+   "kind": "premature",
+   "price": 12330,
+   "prid": 61642,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2020-21 Series-II due on November 19, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-11-19",
+   "issue_dates": [
+    "2017-11-20"
+   ],
+   "kind": "final",
+   "price": 12300,
+   "prid": 61649,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2017-18 Series-VIII due on November 20, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-11-26",
+   "issue_dates": [
+    "2017-11-27"
+   ],
+   "kind": "final",
+   "price": 12484,
+   "prid": 61686,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of 2017-18 Series-IX due on November 27, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-12-03",
+   "issue_dates": [
+    "2017-12-04"
+   ],
+   "kind": "final",
+   "price": 12820,
+   "prid": 61736,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2017-18 Series-X due on December 04, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-12-09",
+   "issue_dates": [
+    "2019-12-10"
+   ],
+   "kind": "premature",
+   "price": 12827,
+   "prid": 61784,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2019-20 Series VII due on December 10, 2025",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-12-10",
+   "issue_dates": [
+    "2019-06-11"
+   ],
+   "kind": "premature",
+   "price": 12801,
+   "prid": 61790,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2019-20 Series I due on December 11, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-12-10",
+   "issue_dates": [
+    "2017-12-11"
+   ],
+   "kind": "final",
+   "price": 12801,
+   "prid": 61791,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2017-18 Series-XI due on December 11, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-12-15",
+   "issue_dates": [
+    "2020-06-16"
+   ],
+   "kind": "premature",
+   "price": 13152,
+   "prid": 61821,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series III due on December 16, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-12-17",
+   "issue_dates": [
+    "2017-12-18"
+   ],
+   "kind": "final",
+   "price": 13245,
+   "prid": 61838,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2017-18 Series-XII due on December 18, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-12-24",
+   "issue_dates": [
+    "2017-12-26"
+   ],
+   "kind": "final",
+   "price": 13563,
+   "prid": 61885,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2017-18 Series-XIII due on December 26, 2025",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-12-31",
+   "issue_dates": [
+    "2018-01-01"
+   ],
+   "kind": "final",
+   "price": 13486,
+   "prid": 61933,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2017-18 Series-XIV due on January 01, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2025-12-31",
+   "issue_dates": [
+    "2019-01-01"
+   ],
+   "kind": "premature",
+   "price": 13486,
+   "prid": 61934,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2018-19 Series IV due on January 01, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-01-02",
+   "issue_dates": [
+    "2021-01-05"
+   ],
+   "kind": "premature",
+   "price": 13381,
+   "prid": 61953,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2020-21 Series-IX due on January 05, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-01-13",
+   "issue_dates": [
+    "2020-07-14"
+   ],
+   "kind": "premature",
+   "price": 13929,
+   "prid": 62029,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-IV due on January 14, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-01-14",
+   "issue_dates": [
+    "2019-07-16"
+   ],
+   "kind": "premature",
+   "price": 14092,
+   "prid": 62044,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2019-20 Series-II due on January 16, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-01-16",
+   "issue_dates": [
+    "2021-01-19"
+   ],
+   "kind": "premature",
+   "price": 14130,
+   "prid": 62056,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2020-21 Series-X due on January 19, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-01-20",
+   "issue_dates": [
+    "2020-01-21"
+   ],
+   "kind": "premature",
+   "price": 14432,
+   "prid": 62070,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2019-20 Series-VIII due on January 21, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-01-21",
+   "issue_dates": [
+    "2019-01-22"
+   ],
+   "kind": "premature",
+   "price": 14853,
+   "prid": 62079,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2018-19 Series-V due on January 22, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-02-06",
+   "issue_dates": [
+    "2021-02-09"
+   ],
+   "kind": "premature",
+   "price": 15374,
+   "prid": 62184,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-XI due on February 09, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-02-10",
+   "issue_dates": [
+    "2020-02-11",
+    "2020-08-11"
+   ],
+   "kind": "premature",
+   "price": 15440,
+   "prid": 62201,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series IX and SGB 2020-21 Series V due on February 11, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-02-11",
+   "issue_dates": [
+    "2019-02-12"
+   ],
+   "kind": "premature",
+   "price": 15615,
+   "prid": 62209,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of 2018-19 Series-VI due on February 12, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-02-12",
+   "issue_dates": [
+    "2019-08-14"
+   ],
+   "kind": "premature",
+   "price": 15641,
+   "prid": 62217,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series III due on February 13, 2026 (February 14 being holiday)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [
+    [
+     "2018-10-23",
+     "2026-04-23",
+     "2026-03-23",
+     "2026-04-13"
+    ],
+    [
+     "2018-11-13",
+     "2026-05-13",
+     "2026-04-10",
+     "2026-05-04"
+    ],
+    [
+     "2019-01-01",
+     "2026-07-01",
+     "2026-05-30",
+     "2026-06-22"
+    ],
+    [
+     "2019-01-22",
+     "2026-07-22",
+     "2026-06-20",
+     "2026-07-13"
+    ],
+    [
+     "2019-02-12",
+     "2026-08-12",
+     "2026-07-10",
+     "2026-08-03"
+    ],
+    [
+     "2019-06-11",
+     "2026-06-11",
+     "2026-05-11",
+     "2026-06-01"
+    ],
+    [
+     "2019-07-16",
+     "2026-07-16",
+     "2026-06-15",
+     "2026-07-06"
+    ],
+    [
+     "2019-08-14",
+     "2026-08-14",
+     "2026-07-14",
+     "2026-08-04"
+    ],
+    [
+     "2019-09-17",
+     "2026-09-17",
+     "2026-08-17",
+     "2026-09-07"
+    ],
+    [
+     "2019-10-15",
+     "2026-04-15",
+     "2026-03-14",
+     "2026-04-06"
+    ],
+    [
+     "2019-10-30",
+     "2026-04-30",
+     "2026-03-30",
+     "2026-04-20"
+    ],
+    [
+     "2019-12-10",
+     "2026-06-10",
+     "2026-05-08",
+     "2026-06-01"
+    ],
+    [
+     "2020-01-21",
+     "2026-07-21",
+     "2026-06-20",
+     "2026-07-13"
+    ],
+    [
+     "2020-02-11",
+     "2026-08-11",
+     "2026-07-10",
+     "2026-08-01"
+    ],
+    [
+     "2020-03-11",
+     "2026-09-11",
+     "2026-08-11",
+     "2026-09-01"
+    ],
+    [
+     "2020-04-28",
+     "2026-04-28",
+     "2026-03-28",
+     "2026-04-18"
+    ],
+    [
+     "2020-05-19",
+     "2026-05-19",
+     "2026-04-18",
+     "2026-05-11"
+    ],
+    [
+     "2020-06-16",
+     "2026-06-16",
+     "2026-05-16",
+     "2026-06-06"
+    ],
+    [
+     "2020-07-14",
+     "2026-07-14",
+     "2026-06-12",
+     "2026-07-04"
+    ],
+    [
+     "2020-08-11",
+     "2026-08-11",
+     "2026-07-10",
+     "2026-08-01"
+    ],
+    [
+     "2020-09-08",
+     "2026-09-08",
+     "2026-08-07",
+     "2026-08-29"
+    ],
+    [
+     "2020-10-20",
+     "2026-04-20",
+     "2026-03-20",
+     "2026-04-10"
+    ],
+    [
+     "2020-11-18",
+     "2026-05-18",
+     "2026-04-17",
+     "2026-05-08"
+    ],
+    [
+     "2021-01-05",
+     "2026-07-04",
+     "2026-06-04",
+     "2026-06-24"
+    ],
+    [
+     "2021-01-19",
+     "2026-07-18",
+     "2026-06-18",
+     "2026-07-08"
+    ],
+    [
+     "2021-02-09",
+     "2026-08-07",
+     "2026-07-09",
+     "2026-07-28"
+    ],
+    [
+     "2021-03-09",
+     "2026-09-09",
+     "2026-08-07",
+     "2026-08-31"
+    ],
+    [
+     "2021-05-25",
+     "2026-05-25",
+     "2026-04-24",
+     "2026-05-15"
+    ],
+    [
+     "2021-06-01",
+     "2026-06-01",
+     "2026-04-30",
+     "2026-05-22"
+    ],
+    [
+     "2021-06-08",
+     "2026-06-08",
+     "2026-05-08",
+     "2026-05-29"
+    ],
+    [
+     "2021-07-20",
+     "2026-07-20",
+     "2026-06-19",
+     "2026-07-10"
+    ],
+    [
+     "2021-08-17",
+     "2026-08-17",
+     "2026-07-17",
+     "2026-08-07"
+    ],
+    [
+     "2021-09-07",
+     "2026-09-07",
+     "2026-08-07",
+     "2026-08-28"
+    ]
+   ],
+   "date": "2026-02-23",
+   "issue_dates": [],
+   "kind": "calendar",
+   "price": null,
+   "prid": 62269,
+   "title": "Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during  April 2026 \u2013 September 2026",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-03-06",
+   "issue_dates": [
+    "2020-09-08",
+    "2021-03-09"
+   ],
+   "kind": "premature",
+   "price": 16063,
+   "prid": 62345,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series VI due on March 07, 2026 (March 08 being holiday) and SGB 2020-21 Series XII due on March 09, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-03-10",
+   "issue_dates": [
+    "2020-03-11"
+   ],
+   "kind": "premature",
+   "price": 15920,
+   "prid": 62360,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series-X due on March 11, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-03-16",
+   "issue_dates": [
+    "2019-09-17"
+   ],
+   "kind": "premature",
+   "price": 15814,
+   "prid": 62387,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series-IV due on March 17, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-04-13",
+   "issue_dates": [
+    "2019-10-15"
+   ],
+   "kind": "premature",
+   "price": 15009,
+   "prid": 62559,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series-V due on April 15, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-04-17",
+   "issue_dates": [
+    "2020-10-20"
+   ],
+   "kind": "premature",
+   "price": 15254,
+   "prid": 62579,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-VII due on April 20, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-04-22",
+   "issue_dates": [
+    "2018-10-23"
+   ],
+   "kind": "premature",
+   "price": 15219,
+   "prid": 62603,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2018-19 Series-II due on April 23, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-04-27",
+   "issue_dates": [
+    "2020-04-28"
+   ],
+   "kind": "premature",
+   "price": 15124,
+   "prid": 62632,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-I due on April 28, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-04-29",
+   "issue_dates": [
+    "2019-10-30"
+   ],
+   "kind": "premature",
+   "price": 14931,
+   "prid": 62653,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series-VI due on April 30, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-04-30",
+   "issue_dates": [
+    "2018-05-04"
+   ],
+   "kind": "final",
+   "price": 14901,
+   "prid": 62666,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2018-19 Series-I due on May 04, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-05-12",
+   "issue_dates": [
+    "2018-11-13"
+   ],
+   "kind": "premature",
+   "price": 15102,
+   "prid": 62724,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2018-19 Series-III due on May 13, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-05-15",
+   "issue_dates": [
+    "2020-11-18"
+   ],
+   "kind": "premature",
+   "price": 16012,
+   "prid": 62748,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-VIII due on May 18, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-05-18",
+   "issue_dates": [
+    "2020-05-19"
+   ],
+   "kind": "premature",
+   "price": 15904,
+   "prid": 62761,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-II due on May 19, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-05-22",
+   "issue_dates": [
+    "2021-05-25"
+   ],
+   "kind": "premature",
+   "price": 15840,
+   "prid": 62796,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series-I due on May 25, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-05-29",
+   "issue_dates": [
+    "2021-06-01"
+   ],
+   "kind": "premature",
+   "price": 15672,
+   "prid": 62836,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series-II due on June 01, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-06-05",
+   "issue_dates": [
+    "2021-06-08"
+   ],
+   "kind": "premature",
+   "price": 15512,
+   "prid": 62879,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series-III due on June 08, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-06-09",
+   "issue_dates": [
+    "2019-12-10"
+   ],
+   "kind": "premature",
+   "price": 15275,
+   "prid": 62898,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series VII due on June 10, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-06-10",
+   "issue_dates": [
+    "2019-06-11"
+   ],
+   "kind": "premature",
+   "price": 15038,
+   "prid": 62910,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series I due on June 11, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-06-15",
+   "issue_dates": [
+    "2020-06-16"
+   ],
+   "kind": "premature",
+   "price": 14774,
+   "prid": 62937,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-III due on June 16, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-06-30",
+   "issue_dates": [
+    "2019-01-01"
+   ],
+   "kind": "premature",
+   "price": 14086,
+   "prid": 63057,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2018-19 Series-IV due on July 01, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-07-03",
+   "issue_dates": [
+    "2021-01-05"
+   ],
+   "kind": "premature",
+   "price": 14366,
+   "prid": 63084,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-IX due on July 04, 2026 (July 05 being holiday)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-07-13",
+   "issue_dates": [
+    "2020-07-14"
+   ],
+   "kind": "premature",
+   "price": 14307,
+   "prid": 63139,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-IV due on July 14, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-07-15",
+   "issue_dates": [
+    "2019-07-16"
+   ],
+   "kind": "premature",
+   "price": 14199,
+   "prid": 63157,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series-II due on July 16, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-07-17",
+   "issue_dates": [
+    "2021-01-19",
+    "2021-07-20"
+   ],
+   "kind": "premature",
+   "price": 14158,
+   "prid": 63184,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series X due on July 18, 2026 (July 19 being holiday) and SGB 2021-22 Series IV due on July 20, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-07-20",
+   "issue_dates": [
+    "2020-01-21"
+   ],
+   "kind": "premature",
+   "price": 14170,
+   "prid": 63196,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series-VIII due on July 21, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-07-21",
+   "issue_dates": [
+    "2019-01-22"
+   ],
+   "kind": "premature",
+   "price": 14218,
+   "prid": 63206,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2018-19 Series-V due on July 22, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-08-06",
+   "issue_dates": [
+    "2021-02-09"
+   ],
+   "kind": "premature",
+   "price": 14564,
+   "prid": 63307,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series-XI due on August 07, 2026 (August 08 and August 09 being holiday)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-08-10",
+   "issue_dates": [
+    "2020-02-11",
+    "2020-08-11"
+   ],
+   "kind": "premature",
+   "price": 14957,
+   "prid": 63332,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series IX and SGB 2020-21 Series V due on August 11, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-08-11",
+   "issue_dates": [
+    "2019-02-12"
+   ],
+   "kind": "premature",
+   "price": 15102,
+   "prid": 63343,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2018-19 Series VI due on August 12, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-08-13",
+   "issue_dates": [
+    "2019-08-14"
+   ],
+   "kind": "premature",
+   "price": 15310,
+   "prid": 63363,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series III due on August 14, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-08-14",
+   "issue_dates": [
+    "2021-08-17"
+   ],
+   "kind": "premature",
+   "price": 15295,
+   "prid": 63381,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series V due on August 17, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [
+    [
+     "2019-06-11",
+     "2026-12-11",
+     "2026-11-09",
+     "2026-12-01"
+    ],
+    [
+     "2019-07-16",
+     "2027-01-16",
+     "2026-12-16",
+     "2027-01-06"
+    ],
+    [
+     "2019-08-14",
+     "2027-02-12",
+     "2027-01-14",
+     "2027-02-02"
+    ],
+    [
+     "2019-09-17",
+     "2027-03-17",
+     "2027-02-12",
+     "2027-03-08"
+    ],
+    [
+     "2019-10-15",
+     "2026-10-15",
+     "2026-09-14",
+     "2026-10-05"
+    ],
+    [
+     "2019-10-30",
+     "2026-10-30",
+     "2026-09-29",
+     "2026-10-21"
+    ],
+    [
+     "2019-12-10",
+     "2026-12-10",
+     "2026-11-09",
+     "2026-11-30"
+    ],
+    [
+     "2020-01-21",
+     "2027-01-21",
+     "2026-12-21",
+     "2027-01-11"
+    ],
+    [
+     "2020-02-11",
+     "2027-02-11",
+     "2027-01-11",
+     "2027-02-01"
+    ],
+    [
+     "2020-03-11",
+     "2027-03-11",
+     "2027-02-08",
+     "2027-03-01"
+    ],
+    [
+     "2020-04-28",
+     "2026-10-28",
+     "2026-09-26",
+     "2026-10-19"
+    ],
+    [
+     "2020-05-19",
+     "2026-11-19",
+     "2026-10-19",
+     "2026-11-09"
+    ],
+    [
+     "2020-06-16",
+     "2026-12-16",
+     "2026-11-13",
+     "2026-12-07"
+    ],
+    [
+     "2020-07-14",
+     "2027-01-14",
+     "2026-12-14",
+     "2027-01-04"
+    ],
+    [
+     "2020-08-11",
+     "2027-02-11",
+     "2027-01-11",
+     "2027-02-01"
+    ],
+    [
+     "2020-09-08",
+     "2027-03-08",
+     "2027-02-05",
+     "2027-02-26"
+    ],
+    [
+     "2020-10-20",
+     "2026-10-19",
+     "2026-09-19",
+     "2026-10-09"
+    ],
+    [
+     "2020-11-18",
+     "2026-11-18",
+     "2026-10-17",
+     "2026-11-09"
+    ],
+    [
+     "2021-01-05",
+     "2027-01-05",
+     "2026-12-05",
+     "2026-12-28"
+    ],
+    [
+     "2021-01-19",
+     "2027-01-19",
+     "2026-12-19",
+     "2027-01-11"
+    ],
+    [
+     "2021-02-09",
+     "2027-02-09",
+     "2027-01-08",
+     "2027-01-30"
+    ],
+    [
+     "2021-03-09",
+     "2027-03-09",
+     "2027-02-06",
+     "2027-03-01"
+    ],
+    [
+     "2021-05-25",
+     "2026-11-25",
+     "2026-10-23",
+     "2026-11-16"
+    ],
+    [
+     "2021-06-01",
+     "2026-12-01",
+     "2026-10-31",
+     "2026-11-21"
+    ],
+    [
+     "2021-06-08",
+     "2026-12-08",
+     "2026-11-07",
+     "2026-11-30"
+    ],
+    [
+     "2021-07-20",
+     "2027-01-20",
+     "2026-12-19",
+     "2027-01-11"
+    ],
+    [
+     "2021-08-17",
+     "2027-02-17",
+     "2027-01-16",
+     "2027-02-08"
+    ],
+    [
+     "2021-09-07",
+     "2027-03-05",
+     "2027-02-04",
+     "2027-02-23"
+    ],
+    [
+     "2021-11-02",
+     "2026-11-02",
+     "2026-10-01",
+     "2026-10-23"
+    ],
+    [
+     "2021-12-07",
+     "2026-12-07",
+     "2026-11-06",
+     "2026-11-27"
+    ],
+    [
+     "2022-01-18",
+     "2027-01-18",
+     "2026-12-18",
+     "2027-01-08"
+    ],
+    [
+     "2022-03-08",
+     "2027-03-08",
+     "2027-02-05",
+     "2027-02-26"
+    ]
+   ],
+   "date": "2026-08-21",
+   "issue_dates": [],
+   "kind": "calendar",
+   "price": null,
+   "prid": 63416,
+   "title": "Sovereign Gold Bond (SGB) Scheme Calendar for premature redemption during October 2026 \u2013 March 2027",
+   "tranche": null,
+   "week": true
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-09-04",
+   "issue_dates": [
+    "2021-09-07"
+   ],
+   "kind": "premature",
+   "price": 15334,
+   "prid": 63525,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series VI due on September 07, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-09-07",
+   "issue_dates": [
+    "2020-09-08"
+   ],
+   "kind": "premature",
+   "price": 15384,
+   "prid": 63538,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series VI due on September 08, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-09-08",
+   "issue_dates": [
+    "2021-03-09"
+   ],
+   "kind": "premature",
+   "price": 15355,
+   "prid": 63549,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series XII due on September 09, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-09-10",
+   "issue_dates": [
+    "2020-03-11"
+   ],
+   "kind": "premature",
+   "price": 15328,
+   "prid": 63569,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series X due on September 11, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-09-16",
+   "issue_dates": [
+    "2019-09-17"
+   ],
+   "kind": "premature",
+   "price": 15173,
+   "prid": 63604,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series IV due on September 17, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-10-14",
+   "issue_dates": [
+    "2019-10-15"
+   ],
+   "kind": "premature",
+   "price": 14725,
+   "prid": 63807,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series V due on October 15, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-10-16",
+   "issue_dates": [
+    "2020-10-20"
+   ],
+   "kind": "premature",
+   "price": 14614,
+   "prid": 63822,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series VII due on October 19, 2026 (October 20, 2026, being a holiday)",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-10-22",
+   "issue_dates": [
+    "2018-10-23"
+   ],
+   "kind": "final",
+   "price": 14425,
+   "prid": 63847,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2018-19 Series-II due on October 23, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-10-27",
+   "issue_dates": [
+    "2020-04-28"
+   ],
+   "kind": "premature",
+   "price": 14159,
+   "prid": 63872,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series I due on October 28, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-10-29",
+   "issue_dates": [
+    "2019-10-30"
+   ],
+   "kind": "premature",
+   "price": 14213,
+   "prid": 63884,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series VI due on October 30, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-10-30",
+   "issue_dates": [
+    "2021-11-02"
+   ],
+   "kind": "premature",
+   "price": 14167,
+   "prid": 63897,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series VII due on November 02, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-11-12",
+   "issue_dates": [
+    "2018-11-13"
+   ],
+   "kind": "final",
+   "price": 14024,
+   "prid": 63964,
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2018-19 Series-III due on November 13, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-11-17",
+   "issue_dates": [
+    "2020-11-18"
+   ],
+   "kind": "premature",
+   "price": 13499,
+   "prid": 63990,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series VIII due on November 18, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-11-18",
+   "issue_dates": [
+    "2020-05-19"
+   ],
+   "kind": "premature",
+   "price": 13345,
+   "prid": 63996,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series II due on November 19, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-11-23",
+   "issue_dates": [
+    "2021-05-25"
+   ],
+   "kind": "premature",
+   "price": 12612,
+   "prid": 64030,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series I due on November 25, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-11-30",
+   "issue_dates": [
+    "2021-06-01"
+   ],
+   "kind": "premature",
+   "price": 12469,
+   "prid": 64084,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series II due on December 01, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-12-04",
+   "issue_dates": [
+    "2021-12-07"
+   ],
+   "kind": "premature",
+   "price": 12613,
+   "prid": 64127,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series VIII due on December 07, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-12-07",
+   "issue_dates": [
+    "2021-06-08"
+   ],
+   "kind": "premature",
+   "price": 12746,
+   "prid": 64144,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series III due on December 08, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-12-09",
+   "issue_dates": [
+    "2019-12-10"
+   ],
+   "kind": "premature",
+   "price": 12887,
+   "prid": 64161,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series VII due on December 10, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-12-10",
+   "issue_dates": [
+    "2019-06-11"
+   ],
+   "kind": "premature",
+   "price": 12894,
+   "prid": 64174,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2019-20 Series I due on December 11, 2026",
+   "tranche": null,
+   "week": false
+  },
+  {
+   "calendar_rows": [],
+   "date": "2026-12-15",
+   "issue_dates": [
+    "2020-06-16"
+   ],
+   "kind": "premature",
+   "price": 12624,
+   "prid": 64199,
+   "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2020-21 Series III due on December 16, 2026",
+   "tranche": null,
+   "week": false
+  }
+ ],
+ "source": "Reserve Bank of India press releases (rbi.org.in)",
+ "tranches": {
+  "2015-11-30": [
+   2015,
+   1
+  ],
+  "2016-02-08": [
+   2015,
+   2
+  ],
+  "2016-03-29": [
+   2015,
+   3
+  ],
+  "2016-08-05": [
+   2016,
+   1
+  ],
+  "2016-09-30": [
+   2016,
+   2
+  ],
+  "2016-11-17": [
+   2016,
+   3
+  ],
+  "2017-03-17": [
+   2016,
+   4
+  ],
+  "2017-05-12": [
+   2017,
+   1
+  ],
+  "2017-07-28": [
+   2017,
+   2
+  ],
+  "2017-10-16": [
+   2017,
+   3
+  ],
+  "2017-10-23": [
+   2017,
+   4
+  ],
+  "2017-10-30": [
+   2017,
+   5
+  ],
+  "2017-11-06": [
+   2017,
+   6
+  ],
+  "2017-11-13": [
+   2017,
+   7
+  ],
+  "2017-11-20": [
+   2017,
+   8
+  ],
+  "2017-11-27": [
+   2017,
+   9
+  ],
+  "2017-12-04": [
+   2017,
+   10
+  ],
+  "2017-12-11": [
+   2017,
+   11
+  ],
+  "2017-12-18": [
+   2017,
+   12
+  ],
+  "2017-12-26": [
+   2017,
+   13
+  ],
+  "2018-01-01": [
+   2017,
+   14
+  ],
+  "2018-05-04": [
+   2018,
+   1
+  ],
+  "2018-10-23": [
+   2018,
+   2
+  ],
+  "2018-11-13": [
+   2018,
+   3
+  ],
+  "2019-01-01": [
+   2018,
+   4
+  ],
+  "2019-01-22": [
+   2018,
+   5
+  ],
+  "2019-02-12": [
+   2018,
+   6
+  ],
+  "2019-06-11": [
+   2019,
+   1
+  ],
+  "2019-07-16": [
+   2019,
+   2
+  ],
+  "2019-08-14": [
+   2019,
+   3
+  ],
+  "2019-09-17": [
+   2019,
+   4
+  ],
+  "2019-10-15": [
+   2019,
+   5
+  ],
+  "2019-10-30": [
+   2019,
+   6
+  ],
+  "2019-12-10": [
+   2019,
+   7
+  ],
+  "2020-01-21": [
+   2019,
+   8
+  ],
+  "2020-02-11": [
+   2019,
+   9
+  ],
+  "2020-03-11": [
+   2019,
+   10
+  ],
+  "2020-04-28": [
+   2020,
+   1
+  ],
+  "2020-05-19": [
+   2020,
+   2
+  ],
+  "2020-06-16": [
+   2020,
+   3
+  ],
+  "2020-07-14": [
+   2020,
+   4
+  ],
+  "2020-08-11": [
+   2020,
+   5
+  ],
+  "2020-09-08": [
+   2020,
+   6
+  ],
+  "2020-10-20": [
+   2020,
+   7
+  ],
+  "2020-11-18": [
+   2020,
+   8
+  ],
+  "2021-01-05": [
+   2020,
+   9
+  ],
+  "2021-01-19": [
+   2020,
+   10
+  ],
+  "2021-02-09": [
+   2020,
+   11
+  ],
+  "2021-03-09": [
+   2020,
+   12
+  ],
+  "2021-05-25": [
+   2021,
+   1
+  ],
+  "2021-06-01": [
+   2021,
+   2
+  ],
+  "2021-06-08": [
+   2021,
+   3
+  ],
+  "2021-07-20": [
+   2021,
+   4
+  ],
+  "2021-08-17": [
+   2021,
+   5
+  ],
+  "2021-09-07": [
+   2021,
+   6
+  ],
+  "2021-11-02": [
+   2021,
+   7
+  ],
+  "2021-12-07": [
+   2021,
+   8
+  ]
+ }
+}
