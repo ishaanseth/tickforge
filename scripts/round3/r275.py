@@ -36,7 +36,7 @@ LEADS = (20, 40)
 MIN_EVENTS = 8
 MIN_VALUE = 2e5  # Rs 2 lakh traded on the entry day
 MAX_SIZE, SIZE_SHARE = 1e6, 0.10
-DEADLINE_DAYS, SETTLE_DAYS = 10, 3
+DEADLINE_DAYS, SETTLE_DAYS, MIN_GAP = 10, 3, 7
 K_RELEASES = 3
 # bond leg: 0.5% slippage, Rs 20 brokerage, exchange and SEBI fees with GST, stamp duty 0.0001%, no STT
 SGB_SLIP, SGB_BROKER, SGB_STAMP = 0.005, 20.0, 0.000001
@@ -144,14 +144,18 @@ def parse_release(prid: int, rdate: date, title: str, text: str) -> dict[str, An
                 tranche = [int(mt.group(1)), roman(mt.group(3))]
         if tranche is None:
             kind = "other"  # a scheme announcement, not one tranche's price
+    st = re.search(r"closing (?:gold )?price (?:of gold )?for (?:the )?([^\n]{5,160})", text)
     deadlines = []
     if kind == "calendar":
         d = r"([A-Za-z]+ \d{1,2}, ?\d{4})"
         for m in re.finditer(rf"\|\s*{d}\s*\|\s*{d}\s*\|\s*{d}\s*\|\s*{d}\s*\|", text):
             deadlines.append([str(parse_date(m.group(i))) for i in range(1, 5)])
     return {"prid": prid, "date": str(rdate), "kind": kind, "title": title, "price": prices[0] if prices else None,
-            "issue_dates": issues, "week": "three business days" not in text, "tranche": tranche,
-            "named": named, "calendar_rows": deadlines}  # fmt: skip
+            "issue_dates": issues, "week": re.search(r"three (?:business|working) days", text) is None,
+            "tranche": tranche,
+            "named": named, "calendar_rows": deadlines,
+            "stated_window": re.sub(r"^(.*\d{4}).*$", r"\1", st.group(1)) if st and re.search(r"\d{4}", st.group(1))
+            else None}  # fmt: skip
 
 
 def rbi() -> dict[str, Any]:
@@ -264,7 +268,14 @@ def events(table: dict[str, Any], data: dict[str, Any]) -> tuple[list[dict[str, 
             cands = [add_months(idate, 6 * k) for k in range(10, 17)]
             dues = [c for c in cands if rd - timedelta(days=5) <= c <= rd + timedelta(days=20)]
             key = table["tranches"].get(iss)
-            base = {"prid": r["prid"], "release": r["date"], "issue": iss, "price": r["price"], "week": r["week"]}
+            base = {
+                "prid": r["prid"],
+                "release": r["date"],
+                "issue": iss,
+                "price": r["price"],
+                "week": r["week"],
+                "window": release_window(dates, r),
+            }
             if not dues:
                 dropped.append({**base, "why": "no coupon date near the release"})
                 continue
@@ -277,18 +288,36 @@ def events(table: dict[str, Any], data: dict[str, Any]) -> tuple[list[dict[str, 
                                         "isin": imap[(key[0], key[1])], "nominal": nominal,
                                         "coupon": rate / 2 * nominal if nominal else 0.0,
                                         "final": r["kind"] == "final"}  # fmt: skip
+    cal: dict[tuple[str, str], tuple[str, str]] = {}
+    for r in sorted(table["releases"], key=lambda q: q["date"]):
+        for row in r["calendar_rows"]:
+            cal[(row[0], row[1])] = (row[3], r["date"])  # a later (revised) calendar replaces an earlier one
     out = []
     for e in seen.values():
         due = date.fromisoformat(e["due"])
         i_r = int(np.searchsorted(dates, to_int(due), side="right")) - 1
-        i_dl = int(np.searchsorted(dates, to_int(due - timedelta(days=DEADLINE_DAYS)), side="right")) - 1
+        dl = deadline(due, cal.get((e["issue"], e["due"])), dates)
+        e["deadline"] = str(dl)
+        i_dl = int(np.searchsorted(dates, to_int(dl), side="right")) - 1
         if to_int(due) > dates[-1]:
             dropped.append({**e, "why": "redemption after the last share file"})
             continue
-        e.update({"i_r": i_r, "i_last": i_dl - SETTLE_DAYS, "day_r": int(dates[i_r]),
-                  "window": window_days(dates, date.fromisoformat(e["release"]), e["week"])})  # fmt: skip
+        e.update({"i_r": i_r, "i_last": i_dl - SETTLE_DAYS, "day_r": int(dates[i_r])})
         out.append(e)
     return sorted(out, key=lambda q: q["day_r"]), dropped
+
+
+def deadline(due: date, row: tuple[str, str] | None, dates: np.ndarray) -> date:
+    """Last day to lodge the request: the calendar's date if published by the fallback last entry day and at least
+    7 days before the coupon date, otherwise ten calendar days before it (plan, amendment before the fit)."""
+    fallback = due - timedelta(days=DEADLINE_DAYS)
+    if row is None:
+        return fallback
+    to, published = date.fromisoformat(row[0]), date.fromisoformat(row[1])
+    i_fb = int(np.searchsorted(dates, to_int(fallback), side="right")) - 1 - SETTLE_DAYS
+    if (due - to).days >= MIN_GAP and to_int(published) <= dates[max(i_fb, 0)]:
+        return to
+    return fallback
 
 
 def gold_factor(table: dict[str, Any], data: dict[str, Any]) -> np.ndarray:
@@ -298,7 +327,7 @@ def gold_factor(table: dict[str, Any], data: dict[str, Any]) -> np.ndarray:
     for r in table["releases"]:
         if r["kind"] not in ("premature", "final", "issue") or not r["price"]:
             continue
-        w = window_days(dates, date.fromisoformat(r["date"]), r["week"])
+        w = release_window(dates, r)
         g = gc[w] if w else np.array([np.nan])
         if len(w) and np.all(np.isfinite(g)):
             ks.append((to_int(date.fromisoformat(r["date"])), r["price"] / float(g.mean())))
@@ -346,10 +375,8 @@ def trade(e: dict[str, Any], data: dict[str, Any], k: np.ndarray, i_e: int, scal
     gvw = g["v"] / g["q"]
     size = min(MAX_SIZE, SIZE_SHARE * b["v"][i_e])
     q = size / vw
-    h = q * k[i_e - 1]
-    win = [w for w in e["window"] if i_e < w <= i_r]
-    if len(win) != len(e["window"]):
-        raise ValueError(f"averaging window not inside the holding: {e['isin']} {e['due']}")
+    win = [w for w in e["window"] if i_e < w <= i_r]  # window days after the entry day (plan, amendment)
+    h = q * k[i_e - 1] if win else 0.0  # a price struck before the entry carries no gold risk: no hedge
     pnl = np.zeros(i_r - i_e + 1)
     last_b, last_g, left = vw, gvw[i_e], h
     for j, i in enumerate(range(i_e, i_r + 1)):
@@ -450,12 +477,68 @@ def check(d: Data) -> dict[str, Any]:
         "series_names_disagree": series_name_check(d),
         "calendar_rows": len(cal_rows),
         "calendar_rows_not_ten_days": cal_bad,
+        "events_with_calendar_deadline": sum(
+            e["deadline"] != str(date.fromisoformat(e["due"]) - timedelta(days=10)) for e in d.events
+        ),
+        "averaging_windows": window_check(d),
         "goldbees_jumps_over_20pct": jumps,
         "days_with_gold_factor": k_ok,
     }
     res["ok"] = bool(res["fit_events_with_reading_and_trade"] >= MIN_EVENTS and not bad and jumps == 0
                      and not res["series_names_disagree"])  # fmt: skip
     return res
+
+
+def stated_days(snippet: str) -> list[int]:
+    """Days named in a release's 'price for the week November 21-25, 2022' style phrase, ranges filled in; each
+    day takes the next year written after it."""
+    toks = re.findall(r"[A-Za-z]{2,}|\d{4}|\d{1,2}|[-–]", snippet)
+    days: list[date] = []
+    pending: list[tuple[int, int, bool]] = []
+    mon, dash = 0, False
+    for t in toks:
+        if t.lower() == "to" or t in "-–":
+            dash = True
+        elif t.isalpha():
+            hit = [i + 1 for i, k in enumerate(MONTHS) if k.startswith(t.lower()[:3])]
+            mon = hit[0] if hit else mon
+        elif len(t) == 4:
+            for m, dd, ranged in pending:
+                d = date(int(t), m, dd)
+                cur = days[-1] + timedelta(days=1) if ranged and days else d
+                while cur < d:
+                    days.append(cur)
+                    cur += timedelta(days=1)
+                days.append(d)
+            pending = []
+        elif mon:
+            pending.append((mon, int(t), dash))
+            dash = False
+    return [to_int(d) for d in days]
+
+
+def release_window(dates: np.ndarray, r: dict[str, Any]) -> list[int]:
+    """File indices of a release's averaging window: the NSE days among the days it states, else the rule."""
+    if r.get("stated_window"):
+        said = set(stated_days(r["stated_window"]))
+        got = [i for i in range(len(dates)) if int(dates[i]) in said]
+        if got:
+            return got
+    return window_days(dates, date.fromisoformat(r["date"]), r["week"])
+
+
+def window_check(d: Data) -> dict[str, Any]:
+    """Averaging windows computed from the release date against the days each release states (plan, Signal)."""
+    bad, n = [], 0
+    for r in d.table["releases"]:
+        if r["kind"] not in ("premature", "final") or not r["stated_window"]:
+            continue
+        n += 1
+        got = {int(d.dates[i]) for i in window_days(d.dates, date.fromisoformat(r["date"]), r["week"])}
+        said = set(stated_days(r["stated_window"]))
+        if not got or not got <= said:
+            bad.append({"prid": r["prid"], "computed": sorted(got), "stated": r["stated_window"]})
+    return {"releases_with_stated_days": n, "rule_not_inside_stated": bad, "used": "stated days where they parse"}
 
 
 def series_name_check(d: Data) -> list[dict[str, Any]]:

@@ -76,6 +76,23 @@ calendar row before the fit and any mismatch reported). The **last entry day** i
 that deadline (covering T+1 or T+2 settlement and a day to lodge the request). Final redemptions need no request; the
 same last entry day is used for them.
 
+**Amendment before the fit (25 December 2026).** The data check read 237 calendar rows: 150 give exactly ten days,
+the rest 7 to 13 days (holidays move the date) and one gives the coupon date itself (a misprint). The deadline is
+therefore RBI's own date from the latest calendar row for that tranche and coupon date, when that calendar was
+published by the fallback last entry day and its date is at least 7 days before the coupon date; otherwise ten
+calendar days before the coupon date, as above. Calendars exist only from April 2022, so earlier events keep the
+ten-day rule. No return had been computed when this was written.
+
+**Second amendment before the fit (25 December 2026): averaging windows.** The data check compared the window rule
+below with the days that 245 redemption releases state ("based on ... the week November 21-25, 2022", "three business
+days i.e., ..."). After fixing the reading of the phrase (and of "three working days", which the first reading took for
+a week), 7 releases still state days the rule does not give (holiday weeks, a week before the usual one in February
+2022 and March 2024 and 2025). A release's window is therefore **the NSE trading days among the days it states**, and
+the rule below only where it states none (the 2021 releases before August and the issue-price releases). Where some
+window days fall on or before the entry day (possible only under the rule), the hedge is bought back over the window
+days after it, and if none remain RBI's price was already struck at entry, so no hedge is put on. No return had been
+computed when this was written.
+
 ## Signal (point in time)
 
 - **Gold per Gold BeES unit.** For each RBI release j (redemption or issue price), k_j = price_j / mean of

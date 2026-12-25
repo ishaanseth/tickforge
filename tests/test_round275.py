@@ -157,3 +157,26 @@ def test_gold_factor_uses_earlier_releases_only() -> None:
     assert np.isnan(k[2])  # 6 Jan: no release dated before it
     assert abs(k[3] - 100.0) < 1e-12  # 7 Jan: the 6 Jan release only
     assert abs(k[5] - 6000.0 / (170.0 / 3.0)) < 1e-9  # 11 Jan: the 8 Jan release
+
+
+def test_deadline_from_calendar() -> None:
+    dates = np.array([20240401 + i for i in range(30)])  # toy day numbers, increasing
+    due = date(2024, 4, 23)
+    assert r275.deadline(due, None, dates) == date(2024, 4, 13)
+    # a calendar published in time with a 11-day gap is used
+    assert r275.deadline(due, ("2024-04-12", "2024-03-01"), dates) == date(2024, 4, 12)
+    # a calendar row giving the coupon date itself (a misprint) falls back to ten days
+    assert r275.deadline(due, ("2024-04-23", "2024-03-01"), dates) == date(2024, 4, 13)
+    # a calendar published after the fallback last entry day is not known in time
+    assert r275.deadline(due, ("2024-04-12", "2024-04-20"), dates) == date(2024, 4, 13)
+
+
+def test_stated_days() -> None:
+    assert r275.stated_days("week November 21-25, 2022") == [20221121, 20221122, 20221123, 20221124, 20221125]
+    assert r275.stated_days("period May 31 to June 02, 2023") == [20230531, 20230601, 20230602]
+    assert r275.stated_days("three business days i.e., December 31, 2025, January 01, 2026, and January 02, 2026") == [
+        20251231,
+        20260101,
+        20260102,
+    ]
+    assert r275.stated_days("three business days i.e., November 02, 03 and 04, 2022") == [20221102, 20221103, 20221104]
