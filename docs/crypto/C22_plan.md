@@ -150,3 +150,22 @@ Before costs; price and funding parts; long and short sides; average tokens rank
 perpetual and the return beyond it; Indian tax: 30% of each positive month with no relief for losing months, and 1% TDS
 on the notional of every sale (a long reduced or a short opened) treated as lost (the worst case; recovered at the
 year's end it changes nothing). If a test is run: twice the costs and the two halves.
+
+## Result (25 December 2026)
+
+The data check passed (24.4 ranked tokens on average over the fit Sundays; 0 in the first weeks of June 2020, when few
+mapped perpetuals had 90 days of candles, so 81% of fit Sundays had a book). The overlap check passed: the mean rank
+correlation of value with minus the 7-day return was −0.03 and with minus the 52-week return −0.06. As expected from
+the stated flaws, several older tokens (among them LINK, MKR, SNX, MANA, BAT, ZRX, LRC, OMG) never ranked, because their
+supply was assigned without transfers from the zero address, so their supply proxy is zero or negative.
+
+**Fit (June 2020 to December 2022): qualified.** 56.4% a year after costs (58.5% before), Newey-West t 2.36, 3 of 3
+years up, Sharpe 0.96, beta to the Bitcoin perpetual −0.06; almost all from the long side (82% a year against −33% on
+the short side), funding part 0.2% a year.
+
+**Test (January 2023 to November 2026): failed rule 4.** 18.3% a year after costs, t 1.81, p 0.039 against the bar of
+0.00135, block bootstrap p 0.033, 2 of 4 years up (2023 +46%, 2024 +32%, 2025 −0.4%, 2026 to November −8.5%); 17.1% at
+1.5 times costs (p 0.049), 15.9% at twice costs. The first half of the test earned 35.5% a year (t 3.98), the second
+1.9% (t 0.16): the premium faded after 2024. Beta to the Bitcoin perpetual 0.17, return beyond it 11.8% a year
+(t 1.43). After 30% tax on positive months it is 4.2% a year; with 1% TDS on every sale treated as lost, 1.0% before
+tax and −10% after it.
