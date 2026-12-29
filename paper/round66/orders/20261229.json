@@ -1,0 +1,29 @@
+{
+ "as_of": 20261229,
+ "buy": [
+  "360ONE",
+  "DIVISLAB",
+  "FORCEMOT",
+  "KALYANKJIL",
+  "MOTILALOFS",
+  "SONACOMS",
+  "ETERNAL",
+  "SUNPHARMA",
+  "MANKIND",
+  "GLENMARK"
+ ],
+ "hedge": "buy Nifty futures worth 1.17 times one side",
+ "sell": [
+  "KAYNES",
+  "GODFRYPHLP",
+  "WAAREEENER",
+  "SUZLON",
+  "PATANJALI",
+  "SWIGGY",
+  "RVNL",
+  "KPITTECH",
+  "INOXWIND",
+  "PIIND"
+ ],
+ "trade": "at the next trading day's close, held to the 20261229 expiry's close"
+}
