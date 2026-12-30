@@ -1,0 +1,109 @@
+{
+ "as_of": 20261230,
+ "dearest_options": {
+  "close_at": "the close of the day before the next expiry",
+  "hedge": "delta with the stock future at each close",
+  "sell_straddles": [
+   {
+    "iv": 0.5176,
+    "strike": 200.0,
+    "symbol": "SWIGGY"
+   },
+   {
+    "iv": 0.4791,
+    "strike": 720.0,
+    "symbol": "KALYANKJIL"
+   },
+   {
+    "iv": 0.4721,
+    "strike": 21.0,
+    "symbol": "YESBANK"
+   },
+   {
+    "iv": 0.461,
+    "strike": 230.0,
+    "symbol": "PATANJALI"
+   },
+   {
+    "iv": 0.444,
+    "strike": 190.0,
+    "symbol": "CUB"
+   },
+   {
+    "iv": 0.4415,
+    "strike": 30.0,
+    "symbol": "SUZLON"
+   },
+   {
+    "iv": 0.4405,
+    "strike": 52.0,
+    "symbol": "UJJIVANSFB"
+   },
+   {
+    "iv": 0.435,
+    "strike": 380.0,
+    "symbol": "ANGELONE"
+   },
+   {
+    "iv": 0.4338,
+    "strike": 10.0,
+    "symbol": "IDEA"
+   },
+   {
+    "iv": 0.4198,
+    "strike": 87.0,
+    "symbol": "MAHABANK"
+   },
+   {
+    "iv": 0.3987,
+    "strike": 1040.0,
+    "symbol": "ADANIGREEN"
+   },
+   {
+    "iv": 0.3873,
+    "strike": 2700.0,
+    "symbol": "LAURUSLABS"
+   },
+   {
+    "iv": 0.3833,
+    "strike": 172.5,
+    "symbol": "RVNL"
+   },
+   {
+    "iv": 0.372,
+    "strike": 84.0,
+    "symbol": "VMM"
+   },
+   {
+    "iv": 0.363,
+    "strike": 200.0,
+    "symbol": "UNIONBANK"
+   },
+   {
+    "iv": 0.3622,
+    "strike": 540.0,
+    "symbol": "KPITTECH"
+   },
+   {
+    "iv": 0.3619,
+    "strike": 74.0,
+    "symbol": "IRFC"
+   },
+   {
+    "iv": 0.3614,
+    "strike": 215.0,
+    "symbol": "CROMPTON"
+   },
+   {
+    "iv": 0.3566,
+    "strike": 160.0,
+    "symbol": "BANKINDIA"
+   },
+   {
+    "iv": 0.3549,
+    "strike": 435.0,
+    "symbol": "BHEL"
+   }
+  ]
+ }
+}
