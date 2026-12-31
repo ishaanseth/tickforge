@@ -1,0 +1,28 @@
+{
+ "buy": [
+  "CUPID",
+  "RATNAVEER",
+  "BAJFINANCE",
+  "BANKBARODA",
+  "TMPV",
+  "ONGC",
+  "INDUSINDBK",
+  "SOLARINDS",
+  "AUBANK",
+  "GLENMARK"
+ ],
+ "sell": [
+  "KANOHAR",
+  "VEDL",
+  "KEI",
+  "ASHOKLEY",
+  "OLAELEC",
+  "POLYCAB",
+  "MONEYVIEW",
+  "CGCL",
+  "IIFL",
+  "HINDCOPPER"
+ ],
+ "signal_day": 20261231,
+ "trade": "the next session: buy or sell at the open, close at the close"
+}
