@@ -1,0 +1,9 @@
+{
+ "as_of": 20261231,
+ "etf_switching": {
+  "hold_next_month": [
+   "BANKBEES"
+  ],
+  "trade_at": "the next trading day's close"
+ }
+}

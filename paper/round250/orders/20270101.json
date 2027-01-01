@@ -1,0 +1,28 @@
+{
+ "buy": [
+  "TFCILTD",
+  "RATNAVEER",
+  "DIXON",
+  "FEDERALBNK",
+  "BAJFINANCE",
+  "NTPC",
+  "MAHABANK",
+  "AUBANK",
+  "ULTRACEMCO",
+  "MAZDOCK"
+ ],
+ "sell": [
+  "INFY",
+  "UJJIVANSFB",
+  "CHENNPETRO",
+  "OLAELEC",
+  "INDOMIM",
+  "CGCL",
+  "HYUNDAI",
+  "YESBANK",
+  "MONEYVIEW",
+  "IIFL"
+ ],
+ "signal_day": 20270101,
+ "trade": "the next session: buy or sell at the open, close at the close"
+}
